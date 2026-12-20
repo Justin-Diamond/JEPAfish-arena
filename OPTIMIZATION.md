@@ -2,7 +2,7 @@
 
 **HQ stands for High Quality.** HQ tuned scored 71% against the previous best at 20 ms per move. It uses the original four concepts, new weights, the same 50% rule-based blend and a more selective search. It retains 201,481 neural parameters for play. An optional 66,112-parameter predictor provides a forecast after each search.
 
-[Model sizes](COMPARISON.md) · [External results](STRENGTH.md) · [Research build script](engine/package.ps1) · [Training data comparison](https://justin-diamond.github.io/JEPAfish/Championship.html#training-data)
+[Model sizes](COMPARISON.md) · [External results](STRENGTH.md) · [Research build script](engine/package.ps1) · [Training data comparison](https://jepafish.com/Championship.html#training-data)
 
 ## Direct comparisons
 

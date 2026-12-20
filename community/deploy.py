@@ -29,19 +29,25 @@ def main():
     if not secret.exists():
         with secret.open("x", encoding="ascii") as out:
             out.write(secrets.token_urlsafe(32))
-    password = secret.read_text(encoding="ascii").strip()
-    if len(password) < 40:
-        raise SystemExit("Missing administrator secret")
-    digest = hashlib.sha256(password.encode()).hexdigest()
+    password = secret.read_text(encoding="utf-8-sig").strip()
+    if not password or not password.isascii() or not password.isprintable():
+        raise SystemExit("The administrator secret must be a single line of printable ASCII.")
+    salt = secrets.token_bytes(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600_000)
+    verifier = salt.hex() + ":" + digest.hex()
     template = json.loads((here / "stack.json").read_text())
     template["Resources"]["CommunityFunction"]["Properties"]["Code"]["ZipFile"] = (
         here / "index.py").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as work:
         source = Path(work) / "community.json"
         source.write_text(json.dumps(template), encoding="utf-8")
+        # Keep the verifier out of command lines, shell history and the stack template.
+        params = Path(work) / "params.json"
+        params.write_text(json.dumps([{"ParameterKey": "AdminDigest", "ParameterValue": verifier}]),
+                          encoding="utf-8")
         aws("cloudformation", "deploy", "--stack-name", stack, "--template-file", str(source),
             "--capabilities", "CAPABILITY_IAM", "--no-fail-on-empty-changeset",
-            "--parameter-overrides", "AdminDigest="+digest, "--tags", "Project=JEPAfish")
+            "--parameter-overrides", "file://" + str(params), "--tags", "Project=JEPAfish")
     endpoint = aws("cloudformation", "describe-stacks", "--stack-name", stack,
                    "--query", "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue | [0]").rstrip("/")
     if not endpoint.startswith("https://") or not endpoint.endswith(".lambda-url.us-east-1.on.aws"):

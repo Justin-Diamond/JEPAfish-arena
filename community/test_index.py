@@ -18,6 +18,9 @@ else:
 NOW = datetime(2026, 3, 5, 23, 59, tzinfo=timezone.utc)
 IP = "192.0.2.5"
 TOKEN = "synthetic-owner-test"
+TEST_SALT = bytes(range(16))
+TEST_VERIFIER = TEST_SALT.hex() + ":" + hashlib.pbkdf2_hmac(
+    "sha256", TOKEN.encode(), TEST_SALT, 600_000).hex()
 MEMBER = {"name": "Taylor", "email": "Taylor@example.invalid", "consent": True}
 
 
@@ -31,11 +34,10 @@ class CommunityAPI(unittest.TestCase):
         self.db.meta.client.exceptions.ConditionalCheckFailedException = AlreadyExists
         self.db.update_item.return_value = {"Attributes": {"hits": 1}}
         self.db.query.return_value = {"Items": []}
-        digest = hashlib.sha256(TOKEN.encode()).hexdigest()
         for replacement in (
             patch.object(api, "TABLE", self.db),
             patch.object(api, "datetime"),
-            patch.dict(api.os.environ, {"ADMIN_DIGEST": digest}, clear=True),
+            patch.dict(api.os.environ, {"ADMIN_DIGEST": TEST_VERIFIER}, clear=True),
         ):
             replacement.start()
             self.addCleanup(replacement.stop)
@@ -71,10 +73,11 @@ class CommunityAPI(unittest.TestCase):
         self.assertEqual(self.db.method_calls, [])
 
     def test_admin_denies_unauthenticated_reads(self):
-        for auth in ("", "Basic " + TOKEN, "Bearer wrong"):
+        for auth in ("", "Basic " + TOKEN, "Bearer wrong", "Bearer " + TEST_VERIFIER):
             self.assertIsNone(self.call("/admin", 401, auth=auth))
-        with patch.dict(api.os.environ, {"ADMIN_DIGEST": ""}):
-            self.assertIsNone(self.call("/admin", 401, auth="Bearer " + TOKEN))
+        for invalid in ("", hashlib.sha256(TOKEN.encode()).hexdigest(), "0" * 32 + ":invalid"):
+            with patch.dict(api.os.environ, {"ADMIN_DIGEST": invalid}):
+                self.assertIsNone(self.call("/admin", 401, auth="Bearer " + TOKEN))
         self.db.query.assert_not_called()
 
     def test_consent_contact_and_input_validation(self):

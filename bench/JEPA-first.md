@@ -12,7 +12,7 @@ NNUE describes how the engine efficiently represents the pieces on the board. JE
 
 The engine selects the forecast horizon once at the root. It uses four plies in check, with a promotion available or at least four captures, eight with no captures and six otherwise. A ply is one move by one side. The forecast does not add plies to the searched depth. The displayed forecast starts from the board on screen. The adjustment for each move starts one ply later.
 
-**Worked example.** In the [Arena after 12...g5](https://justin-diamond.github.io/JEPAfish/?test=264&game=1&ply=24&view=projection&overview=1), the neural value is +34 cp for White. The rules give −30 cp, so the static evaluation is +2 cp. With 8,000 nodes from that FEN, the hybrid chooses 13.Bg3. After Bg3 its neural value is +36 cp, and its six-ply forecast is +30 cp. The −6 cp change is too small to give that move a penalty after integer division. Other candidates get their own adjustments.
+**Worked example.** In the [Arena after 12...g5](https://jepafish.com/?test=264&game=1&ply=24&view=projection&overview=1), the neural value is +34 cp for White. The rules give −30 cp, so the static evaluation is +2 cp. With 8,000 nodes from that FEN, the hybrid chooses 13.Bg3. After Bg3 its neural value is +36 cp, and its six-ply forecast is +30 cp. The −6 cp change is too small to give that move a penalty after integer division. Other candidates get their own adjustments.
 
 ## Direct tests of what matters at play time
 

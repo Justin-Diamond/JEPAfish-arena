@@ -1,6 +1,6 @@
 # The queen capture that changed the result
 
-[Replay game 22 from the critical board](https://justin-diamond.github.io/JEPAfish/?test=274&game=22&ply=53) · [All 14 wins](wins.pgn) · [Position checks](wins.json)
+[Replay game 22 from the critical board](https://jepafish.com/?test=274&game=22&ply=53) · [All 14 wins](wins.pgn) · [Position checks](wins.json)
 
 The million-game JEPAfish scored 14 wins, 10 draws and 76 losses in OpenBench calibration match 274 against Stockfish 19 with strength limiting enabled and UCI Elo set to 2800. Both players were asked for 20 ms per move. These calibration games sit outside the round robin.
 

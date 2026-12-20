@@ -8,7 +8,7 @@ DEST = PUBLIC / "JEPAfish-source.zip"
 LOCAL_LINKS = ("study384.css", "contact.css", "site-nav.css", "jepafish.png")
 FILES = ("JEPAfish-Study.docx", "JEPAfish-Study.html", *LOCAL_LINKS,
          "site-nav-inter.woff2", "site-nav-inter-LICENSE.txt", "site-nav-lucide-LICENSE.txt",
-         "jepafish-paper.png", "arena-study.png", "logos/README.md")
+         "jepafish-paper.png", "arena-study.png", "arena-neuron.png", "logos/README.md")
 SITE = "https://jepafish.com/"
 
 
@@ -35,8 +35,9 @@ def contents():
         "for artwork credits. Third-party materials retain their own terms.\n\n"
         "Open JEPAfish-Study.docx for editing or JEPAfish-Study.html for reading.\n"
         "Navigation, replay, data and download links open the public Arena online.\n"
-        "Paper generator and engine code at https://github.com/Justin-Diamond/JEPAfish\n"
-        "For engine sources and weights download " + SITE + "JEPAfish-Engine-Source.zip\n"
+        "Paper generator and Arena at https://github.com/Justin-Diamond/JEPAfish-arena\n"
+        "Engine code at https://github.com/Justin-Diamond/JEPAfish\n"
+        "For engine sources and weights download https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip\n"
     ).encode()
 
 

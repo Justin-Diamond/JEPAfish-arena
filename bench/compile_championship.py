@@ -13,7 +13,7 @@ from championship import CANDIDATE, FIELD, LOCAL, LADDER, ROOT
 from score_championship import completed, out, RUNS
 from strength import fit
 
-SITE = "https://justin-diamond.github.io/JEPAfish/"
+SITE = "https://jepafish.com/"
 UCI = SITE + "?games={}"
 RELEASE = "JEPAfish"
 DISPLAY = {

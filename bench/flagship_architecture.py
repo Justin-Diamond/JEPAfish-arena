@@ -6,8 +6,8 @@ from home_paper import COPY, install
 from types import SimpleNamespace
 
 REPO = "https://github.com/Justin-Diamond/JEPAfish"
-BYLINE = f"""<p class="author"><b>Justin Diamond</b> · <a href="https://jepafish.com/">jepafish.com</a> · <a href="https://x.com/justindiamondhq">X Account</a> · <a href="https://www.linkedin.com/in/justin-s-diamond/">LinkedIn</a> · <a href="https://github.com/Justin-Diamond">GitHub</a></p>
-<p class="contact"><a href="mailto:justindiamondhq@gmail.com">justindiamondhq@gmail.com</a> · <a href="tel:+15165261021">516-526-1021</a> · <a href="{REPO}">JEPAfish source code</a></p>"""
+BYLINE = f"""<p class="author"><b>Justin Diamond</b> · <a href="https://jepafish.com/">jepafish.com</a> · <a href="{REPO}">JEPAfish source code</a></p>
+<p class="contact"><a href="mailto:justindiamondhq@gmail.com">justindiamondhq@gmail.com</a> · <a href="tel:+15165261021">516-526-1021</a> · <a href="https://x.com/justindiamondhq">X Account</a> · <a href="https://www.linkedin.com/in/justin-s-diamond/">LinkedIn</a></p>"""
 
 SOURCES = [
     ("Y. LeCun", "A Path Towards Autonomous Machine Intelligence", "Position paper, version 0.9.2, 2022", "https://openreview.net/pdf/315d43ba26f55357a84cec9a7ed15a6610094f79.pdf"),
@@ -44,10 +44,10 @@ def references():
 <div class="prose"><p>Knight centrality is the sum of the knights’ distances to the nearest edge divided by six. Queen mobility counts attacked squares outside friendly occupancy and divides by 27. Each pawn beyond the first on its file counts as doubled. Exposed pieces are attacked, undefended non-kings. For both counts n, the target is 0.25 + 0.12n.</p>
 <p>Isolated pawns lack a friendly pawn on adjacent files. Passed pawns have no enemy pawn ahead on their own or neighboring files. Each count is divided by eight. Two or more bishops give one. Rooks earn one on open files and half on files with only enemy pawns. The target is half that sum. All targets are capped at one.</p></div>
 <h3>How to inspect the results</h3>
-<div class="prose"><p><b>Implementation.</b> The <a href="{REPO}">JEPAfish repository</a> contains the engine, training scripts and Arena. The training objective is in training/train.py. The explicit heuristics and data pipeline are in training/dozen_width.py and training/dozen_million.py. The native build applies engine/super384.py to engine/search.hpp. The historical mode name “super” identifies the published engine.</p>
+<div class="prose"><p><b>Implementation.</b> The <a href="{REPO}">JEPAfish repository</a> contains the engine, weights and training scripts. The <a href="{REPO}-arena">Arena repository</a> contains the website and study. The training objective is in training/train.py. The explicit heuristics and data pipeline are in training/dozen_width.py and training/dozen_million.py. The engine uses engine/search.hpp for search and engine/super384.py for the native build.</p>
 <p><b>Evidence.</b> The <a href="./?openbench=1">public results</a> link to games with their recorded telemetry. The <a href="./study-data/flagship-curve.json">checkpoint manifest</a> includes hashes. The <a href="./study-data/flagship-mae.json">error measurements</a> and <a href="./study-data/flagship-ladder.json">calibration matches</a> are separate from the ranked tournament. Earlier <a href="./study-data/trials.json">pilot matches</a> compare alternative designs.</p></div>
 <p class="caption"><b>Reuse and credit.</b> © 2026 Justin Diamond. Original paper, figures and analysis · <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. Credit Justin Diamond, link to the study and license, and indicate changes. The engine and weights have separate terms. <a href="{REPO}/blob/main/LICENSE">{COPY["credit"]}</a>. Third-party terms still apply.</p>
-<footer><a href="./?play=1">Play JEPAfish</a><a href="{REPO}">Source code</a><a href="./JEPAfish-Windows-x64.zip">Windows x64 engine</a><a href="./Championship.xlsx">Results workbook</a><a href="./JEPAfish-OpenBench-PGN.zip">Portable Game Notation (PGN) archive</a></footer></section>"""
+<footer><a href="./?play=1">Play JEPAfish</a><a href="{REPO}">Source code</a><a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">Windows x64 engine</a><a href="./Championship.xlsx">Results workbook</a><a href="./JEPAfish-OpenBench-PGN.zip">Portable Game Notation (PGN) archive</a></footer></section>"""
 
 
 COLORS = {"net": ("#e8eff4", "#304d62"), "jepa": ("#fff0d3", "#874600"),
@@ -126,7 +126,7 @@ def training():
 {train_figure()}
 <div class="prose"><h3>Which kind of JEPA?</h3>
 <p>This is a <b>single-horizon, action-free temporal JEPA</b>. It predicts the board encoding four plies ahead. Alpha-beta compares legal moves.</p>
-<p>Like image JEPA (I-JEPA) {cite(2)} and video JEPA (V-JEPA) {cite(3)}, JEPAfish uses a slowly updated target encoder. V-JEPA 2-AC {cite(4)} also takes actions as input. During play, JEPAfish’s predictor receives only the NNUE’s 384 features for the current position. They encode piece placement and whose turn it is. The predictor sees no move history or candidate moves.</p>
+<p>Like image JEPA (I-JEPA) {cite(2)} and video JEPA (V-JEPA) {cite(3)}, JEPAfish uses a slowly updated target encoder. V-JEPA 2-AC {cite(4)} also takes actions as input. During play, JEPAfish’s predictor receives only the NNUE’s 384 features for the current position. They encode piece placement and whose turn it is. They also encode twelve essential chess heuristics (king safety, piece activity, etc.) per side. The predictor sees no move history or candidate moves.</p>
 <p>During training, a random mask independently sets each feature of the current encoding z to zero with probability 0.12. The predictor takes this masked vector m, adds a learned change and clips the result to [0, 1]. The rectified linear unit (ReLU) sets negative inputs to zero.</p>
 <p class="equation">P(m) = clip(m + W₂ ReLU(W₁m + b₁) + b₂)</p>
 <p>The target encoder starts as a copy of the online encoder. It encodes the unmasked board four plies later and receives no gradients. At each step it keeps 97.5% of its weights and takes 2.5% from the updated online encoder.</p>
@@ -194,7 +194,7 @@ def tactical_example(ratings):
         fill={chess.C4:"#80b49a", chess.H6:"#80b49a", chess.G7:"#ea9e7b"},
         colors={"square light":"#f3e1c0","square dark":"#b48860"})
     white, black = ratings["Super JEPAfish"]["elo"], ratings["Arasan 26.1"]["elo"]
-    return f"""<figure class="boards tactic">{svg}<div><h3>15.Qg6! · Two bishops make the queen untouchable</h3>
+    return f"""<figure class="boards tactic">{svg}<div><h3>15.Qg6!! · Two bishops make the queen untouchable</h3>
     <p class="byline">JEPAfish ({white:,}) vs. Arasan 26.1 ({black:,}) · Local Elo · Game 37 · 1–0</p>
     <p>After 14…b5 attacks the bishop on c4, JEPAfish leaves it there. That bishop pins the f7-pawn to the king, so it cannot take the queen on g6. The bishop on h6 guards g7. Now 41 of 45 legal replies allow 16.Qxg7#.</p>
     <p class="big">15…Bh2+ 16.Nxh2 Nh5 17.Bxf7+ Kf8 … 34.Be4#</p>
@@ -363,8 +363,9 @@ def size(table, bars, footprint, rows):
 
 def discussion():
     return f"""<section class="full discussion" id="dashboard"><h2>8 · Reading a decision in the Arena</h2>
-<figure><a class="snapshot" href="./?test=632&amp;game=1&amp;ply=24&amp;overview=1"><img src="./arena-study.png" alt="JEPAfish and NNUE Benchmark assess the board after 12…Bxd7. The display includes the main board, searched continuations, four-ply forecast, score history and piece contributions."></a>
-<figcaption><b>Figure 7. OpenBench match 632, game 1.</b> {COPY["explore"]} The large board shows the current position. JEPAfish scores it −0.61 pawns and NNUE Benchmark −0.42. The bar shows the recorded search score, +0.86. The smaller boards follow the moves each engine actually searched. A predicted feature vector cannot supply a chess diagram.</figcaption></figure>
+<figure><a class="snapshot" href="./?test=632&amp;game=1&amp;ply=24&amp;overview=1&amp;feature=192"><img src="./arena-study.png" alt="Three-column Arena after 12…Bxd7. History, moves and recorded search appear on the left, the board and search lines in the middle, and position scores and 384 neurons on the right."></a>
+<a class="snapshot" href="./?test=632&amp;game=1&amp;ply=24&amp;overview=1&amp;feature=192"><img src="./arena-neuron.png" alt="Neuron 192, White’s king safety. Current 81.3, four-ply forecast 76.5, six-ply search line 85.6."></a>
+<figcaption><b>Figure 7. OpenBench match 632, game 1.</b> After 12…Bxd7, JEPAfish scores the board −0.61 pawns and NNUE Benchmark −0.42. The bar shows JEPAfish’s recorded search score, +0.86. The small boards show searched lines. The close-up shows White’s king safety (neuron 192) now, as forecast four plies ahead and at the end of JEPAfish’s six-ply line. {COPY["explore"]}</figcaption></figure>
 <div class="prose"><h3>{COPY["inside"]}</h3>
 <p>{COPY["features"]}</p>
 <p>After 12…Bxd7 the value head reads −0.87 pawns from current features and −0.67 from the predicted features four plies ahead. It makes the latter estimate without playing any moves. A future classical score requires a concrete board, so the Arena shows only the predicted neural value. Search never uses that value as a score.</p>

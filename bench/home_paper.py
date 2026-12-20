@@ -93,4 +93,4 @@ def install():
     return f"""<figure class="boards tactic install">{board(puzzle)}<div>
 <h3>{COPY["run"]}</h3><p>{COPY["install"]}</p><p>{COPY["hardware"]}</p>
 <p class="byline">JEPAfish vs TinyPawn Goliath · {COPY["puzzle"]}</p>
-<a href="{replay(puzzle)}">Replay the solution</a> · <a href="./JEPAfish-Windows-x64.zip">Windows x64 · 1.02 MB ZIP</a> · <a href="./JEPAfish-Engine-Source.zip">Engine source and weights</a></div></figure>"""
+<a href="{replay(puzzle)}">Replay the solution</a> · <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">Windows x64 · 1.02 MB ZIP</a> · <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip">Engine source and weights</a></div></figure>"""

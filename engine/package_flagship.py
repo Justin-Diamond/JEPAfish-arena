@@ -89,7 +89,7 @@ Extract this ZIP, then add JEPAfish.exe as a UCI engine in your chess GUI.
 No installer, network connection, Python runtime or separate model file is
 needed. You can move the executable on its own. Double-clicking it opens
 a text console with sample commands. For a graphical board, visit
-https://justin-diamond.github.io/JEPAfish/?play=1
+https://jepafish.com/?play=1
 
 Use a 64-bit Intel or AMD processor with the Haswell instruction set,
 including AVX2, BMI2 and FMA. This build uses one CPU thread and defaults
@@ -115,7 +115,7 @@ Wait for bestmove, then type quit. A GUI handles these commands for you.
 
 Rebuild
 -------
-Download https://justin-diamond.github.io/JEPAfish/JEPAfish-Engine-Source.zip
+Download https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip
 The source directory contains the exact sources and copies of both weight
 files used to build the executable. From that directory on Windows x64,
 use Zig 0.14.1 with the following command.
@@ -125,7 +125,7 @@ zig """ + " ".join(FLAGS) + """
 Credit and reuse
 ----------------
 JEPAfish by Justin Diamond and JEPAfish contributors
-https://github.com/Justin-Diamond/JEPAfish
+https://jepafish.com/
 
 Personal use, education, research and other noncommercial use are free
 under LICENSE. Keep LICENSE with each copy. When sharing or hosting, credit

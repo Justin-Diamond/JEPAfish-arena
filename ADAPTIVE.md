@@ -30,7 +30,7 @@ Row 72 reverses the published sides to show the selected engine’s perspective.
 
 ## Follow-up games
 
-At 20 ms per move, JEPAfish scored 42% on the 100-game field book and 51.5% on the 200-game retest against fixed four-ply root scoring (tests 99 and 104). Together that is 105 wins, 80 draws and 115 losses, or 48.3% of the points. Against adaptive forecast ordering, it scored 55% and 50% (tests 103 and 114). Together that is 110 wins, 90 draws and 100 losses, or 51.7%. These follow-ups leave the benefit of changing horizons and the choice between ordering and scoring uncertain. The separate [Benchmark NNUE match](https://justin-diamond.github.io/JEPAfish/?games=133) compares the complete engines.
+At 20 ms per move, JEPAfish scored 42% on the 100-game field book and 51.5% on the 200-game retest against fixed four-ply root scoring (tests 99 and 104). Together that is 105 wins, 80 draws and 115 losses, or 48.3% of the points. Against adaptive forecast ordering, it scored 55% and 50% (tests 103 and 114). Together that is 110 wins, 90 draws and 100 losses, or 51.7%. These follow-ups leave the benefit of changing horizons and the choice between ordering and scoring uncertain. The separate [Benchmark NNUE match](https://jepafish.com/?games=133) compares the complete engines.
 
 ## What adaptation costs
 

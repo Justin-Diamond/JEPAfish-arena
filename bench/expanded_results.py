@@ -531,7 +531,7 @@ def archive(path, data, shared, pack, snapshot):
         z.writestr(
             "README.txt",
             "JEPAfish | Local OpenBench championship\n\n"
-            "Play at https://justin-diamond.github.io/JEPAfish/?play=1\n\n"
+            "Play at https://jepafish.com/?play=1\n\n"
             "The JEPAfish and Benchmark NNUE folders contain each engine's games against the external field. "
             "Direct contains their head-to-head match. For external pairs, look in the first player's folder. "
             "Each file starts with the OpenBench test ID. "

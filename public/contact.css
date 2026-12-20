@@ -20,6 +20,25 @@ footer.author-footer a:hover,footer.author-footer a:focus-visible {text-decorati
   footer.author-footer {gap:12px 18px;font-size:12.5px}
   footer.author-footer strong {flex-basis:100%;text-align:center;font-size:14px}
 }
+footer.author-footer a.site-template {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:5px 8px;
+  padding:7px 10px;
+  font-weight:600;
+  white-space:normal;
+  text-align:center;
+  text-wrap:balance;
+}
+footer.author-footer .site-template span {
+  border:1px solid #775b37;
+  border-radius:4px;
+  padding:1px 5px;
+  font-size:10px;
+  letter-spacing:.06em;
+}
 @media print {footer.author-footer {display:none}}
 footer.author-footer .author-license {display:flex;flex:1 0 100%;justify-content:center;gap:5px 18px;flex-wrap:wrap;font-size:12px}
 footer.author-footer .author-license a {color:#c6bbad}

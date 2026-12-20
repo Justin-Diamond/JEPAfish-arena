@@ -1,12 +1,18 @@
 <img src="public/jepafish.png" alt="Spotted leopardfish" width="84">
 
-# JEPAfish
+# JEPAfish Arena
+
+This repository hosts [jepafish.com](https://jepafish.com), the research archive and the scripts used to reproduce the experiments. The [standalone JEPAfish repository](https://github.com/Justin-Diamond/JEPAfish) holds the released engine, training code and model weights.
+
+**[Download the Arena website template (ZIP)](https://github.com/Justin-Diamond/JEPAfish-arena/archive/refs/heads/template.zip)** to customize the site. The [template branch](https://github.com/Justin-Diamond/JEPAfish-arena/tree/template) includes the editable frontend, browser engines and replay data. It leaves out site administration, traffic tracking, the live signup service and custom domain.
+
+To refresh the template from this checkout, run `python bench/arena_template.py` after updating the study. The script stages the standalone project in `tmp/arena-template/`. Publish only the contents of that folder to the separate `template` branch. The download is about 380 MB including all recorded games.
 
 [Play JEPAfish](https://jepafish.com/?play=1) · [Watch](https://jepafish.com/?watch=1) · [OpenBench matches](https://jepafish.com/?openbench=1) · [Research paper](https://jepafish.com/JEPAfish-Study.pdf) · [Engine guide](engine/README.md)
 
-**[Download JEPAfish for Windows x64](https://jepafish.com/JEPAfish-Windows-x64.zip)** · [SHA-256](https://jepafish.com/JEPAfish-Windows-x64.sha256) · [All 35,100 games in PGN](https://jepafish.com/JEPAfish-OpenBench-PGN.zip)
+**[Download JEPAfish for Windows x64](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip)** · [SHA-256](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.sha256) · [All 35,100 games in PGN](https://jepafish.com/JEPAfish-OpenBench-PGN.zip)
 
-Extract the ZIP and select `JEPAfish.exe` as a UCI engine in your chess GUI. The standalone 1.46 MB executable embeds both trained networks. It requires Windows x64 with AVX2, BMI2 and FMA. The unsigned package contains the UCI engine, instructions and licenses. [Rebuildable source and model weights](https://jepafish.com/JEPAfish-Engine-Source.zip) are separate. [Transparent logo](public/jepafish-paper.png) · [Arena logo](public/jepafish.png). The 1.57 MB figure in the study covers the tournament executable and separate weight files. All 82 reference searches agreed on moves, scores, principal variations, node counts and window selection.
+Extract the ZIP and select `JEPAfish.exe` as a UCI engine in your chess GUI. The standalone 1.46 MB executable embeds both trained networks. It requires Windows x64 with AVX2, BMI2 and FMA. The unsigned package contains the UCI engine, instructions and licenses. [Rebuildable source and model weights](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip) are separate. [Transparent logo](public/jepafish-paper.png) · [Arena logo](public/jepafish.png). The 1.57 MB figure in the study covers the tournament executable and separate weight files. All 82 reference searches agreed on moves, scores, principal variations, node counts and window selection.
 
 The public [Arena](https://jepafish.com/) serves a read-only snapshot of the results. Play and Watch use WebAssembly on your own device. The public site never needs a connection to the private training machine or its OpenBench database. Each pairing links to the game records. [Standings CSV](public/study-data/field.csv) · [JEPAfish vs. field CSV](public/study-data/opponents.csv) · [Word paper](https://jepafish.com/JEPAfish-Study.docx)
 
@@ -53,7 +59,7 @@ The [model name map](arena-names.json) keeps original OpenBench game identities 
 
 ## Hosting and verification
 
-After `npm ci`, run `npm test` and `npm run build:official`. The latter checks the archived and current tournaments, the calibration records and the current model hashes. Serve the contents of `dist/` from a static HTTPS host. For a local preview, use `python -m http.server 5196 --bind 127.0.0.1 --directory dist`. GitHub Pages serves the root of the `gh-pages` branch. Keep the generated `.nojekyll` file and the `CNAME` file from `public/` to serve [jepafish.com](https://jepafish.com/). Forks should remove `public/CNAME` or set their own domain before publishing. Ensure the browser supports WebAssembly SIMD and DecompressionStream.
+After `npm ci`, run `npm test` and `npm run build:official`. The latter checks the archived and current tournaments, the calibration records and the current model hashes. Serve the contents of `dist/` from a static HTTPS host. For a local preview, use `python -m http.server 5196 --bind 127.0.0.1 --directory dist`. Push Arena source to `JEPAfish-arena/main`. GitHub Pages serves only the compiled site from the root of `JEPAfish-arena/gh-pages`. The engine and its release downloads live in the separate `JEPAfish` repository. Keep the generated `.nojekyll` file and the `CNAME` file from `public/` to serve [jepafish.com](https://jepafish.com/). Forks should remove `public/CNAME` or set their own domain before publishing. Ensure the browser supports WebAssembly SIMD and DecompressionStream.
 
 Run `python bench/verify_arena.py` to independently recover all 27 Elo estimates from the published match totals and compare them with both CSV tables. It uses only the Python standard library. The original uncertainty estimates use 5,000 paired resamples of openings in [four_ratings.py](bench/four_ratings.py).
 
@@ -261,14 +267,14 @@ New local matches stay in runs, feed.json and the OpenBench database. The public
 
 ## License and credits
 
-**JEPAfish by [Justin Diamond](https://github.com/Justin-Diamond).** The source is available for personal use and research. [Request a commercial license](mailto:justindiamondhq@gmail.com?subject=JEPAfish%20commercial%20license).
+**JEPAfish by Justin Diamond.** The source is available for personal use and research. [Request a commercial license](mailto:justindiamondhq@gmail.com?subject=JEPAfish%20commercial%20license).
 
 - **JEPAfish software and weights.** The [JEPAfish Personal and Research License](LICENSE) permits free personal play, research, study, modification and noncommercial sharing. Retain the license and copyright notice. Credit “JEPAfish by Justin Diamond” in the documentation, interface or credits of copies and adaptations you share or host.
 - **Commercial use.** Obtain a separate written license from Justin Diamond before selling, licensing for a fee, or integrating JEPAfish into a commercial product or service. This includes offering it as a free bot, opponent or analysis tool on a commercial chess site. Contact [justindiamondhq@gmail.com](mailto:justindiamondhq@gmail.com?subject=JEPAfish%20commercial%20license).
 - **Whitepaper, original figures and analysis.** These are available under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). When sharing, credit Justin Diamond, link to [the original study](https://jepafish.com/JEPAfish-Study.html) and the license, and indicate changes. This covers Justin Diamond’s original work, leaving individual moves, results and third-party material outside the grant.
 - **JEPAfish artwork.** The original project artwork follows the [project license](LICENSE). See [artwork credits](public/logos/README.md) for third-party assets.
 
-The current terms preserve permissions already granted for earlier releases, including the [previous ISC license](https://github.com/Justin-Diamond/JEPAfish/blob/18704b63f00f0747c56c786e0e1a56d0c110b6b7/LICENSE).
+The current terms preserve permissions already granted for earlier releases, including the [previous ISC license](https://github.com/Justin-Diamond/JEPAfish-arena/blob/18704b63f00f0747c56c786e0e1a56d0c110b6b7/LICENSE).
 
 The bundled chess library has its own [MIT license](engine/vendor/LICENSE). Training games came from the [Lichess open database](https://database.lichess.org/). Third-party engine names and artwork belong to their respective owners.
 

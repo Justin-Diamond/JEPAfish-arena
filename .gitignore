@@ -14,7 +14,9 @@ training/.teacher/
 .test-build/
 .ruff_cache/
 .playwright-mcp/
+.playwright-cli/
 .env*
+admin-password*.txt
 release/*
 !release/JEPAfish-v1.zip
 tmp/

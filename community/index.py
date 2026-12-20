@@ -108,10 +108,11 @@ def dispatch(event):
         auth = headers.get("authorization", "")
         if not allowed(path, http["sourceIp"], int(now.timestamp()), 30):
             return reply(429)
-        if not auth.startswith("Bearer ") or not re.fullmatch("[a-f0-9]{64}", digest):
+        if not auth.startswith("Bearer ") or not re.fullmatch("[a-f0-9]{32}:[a-f0-9]{64}", digest):
             return reply(401)
-        candidate = hashlib.sha256(auth[7:].encode()).hexdigest()
-        if not hmac.compare_digest(candidate, digest):
+        salt, expected = digest.split(":")
+        candidate = hashlib.pbkdf2_hmac("sha256", auth[7:].encode(), bytes.fromhex(salt), 600_000)
+        if not hmac.compare_digest(candidate, bytes.fromhex(expected)):
             return reply(401)
         members = [{key: row[key] for key in ("name", "email", "phone", "joinedAt")}
                    for row in rows("member")]

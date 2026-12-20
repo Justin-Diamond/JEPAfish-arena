@@ -70,7 +70,7 @@ The runnable weights are included. To train them again, start from the repositor
 
 ### Preserve the featured game
 
-The public [Stockfish 19 win](https://justin-diamond.github.io/JEPAfish/?test=82&game=81&ply=62&view=projection) has a permanent address at test 82, game 81. It belongs to the earlier tournament. Keep `official/historic.bin` and `official/examples.bin` from the published archive. They contain the original game and forecasts, so a clean checkout can export new games without the earlier lab’s files.
+The public [Stockfish 19 win](https://jepafish.com/?test=82&game=81&ply=62&view=projection) has a permanent address at test 82, game 81. It belongs to the earlier tournament. Keep `official/historic.bin` and `official/examples.bin` from the published archive. They contain the original game and forecasts, so a clean checkout can export new games without the earlier lab’s files.
 
 OpenBench assigns its own IDs. The exporter rejects a new tournament pairing with ID 82 to protect that link. If your local database has already passed 82, no setup is necessary. For a **new, empty** SQLite lab that will publish a tournament, you can start IDs at 83. Run this once from the repository root after migrations, before starting OpenBench. It stops if the test table or its sequence has been used.
 
@@ -132,13 +132,13 @@ To rebuild the report directly from the published snapshot and the saved measure
 
 ### Stockfish rating calibration
 
-The [100-game calibration match](https://justin-diamond.github.io/JEPAfish/?games=274) uses Stockfish 19 with `UCI_LimitStrength=true` and `UCI_Elo=2800`. It helps anchor the ratings and is excluded from the round-robin records. The [featured win](https://justin-diamond.github.io/JEPAfish/?test=274&game=22&ply=53&overview=1) opens before Black’s move 27. The search line finds mate. The optional JEPA projections show legal continuations matching the forecast, which can differ from the search line.
+The [100-game calibration match](https://jepafish.com/?games=274) uses Stockfish 19 with `UCI_LimitStrength=true` and `UCI_Elo=2800`. It helps anchor the ratings and is excluded from the round-robin records. The [featured win](https://jepafish.com/?test=274&game=22&ply=53&overview=1) opens before Black’s move 27. The search line finds mate. The optional JEPA projections show legal continuations matching the forecast, which can differ from the search line.
 
 To regenerate `calibration/` from verified local files, keep Vite running and call `.venv/Scripts/python bench/export_calibration.py 274 22 53`. The arguments are the OpenBench test, game and ply. The exporter verifies the limited-strength configuration, identity of the release weights and both projection views at the featured ply.
 
 ### Supplemental LeWM-Chess games
 
-The [LeWM-Chess archive](https://justin-diamond.github.io/JEPAfish/?games=lewm) has its own 200 games and filters. These games do not enter the round-robin standings or ratings. The [study script](lewm/study.py) audits both matches and writes their PGNs and `bench/lewm/result.json`. Run `.venv/Scripts/python bench/export_supplement.py` after the audit to rebuild `supplement/` from the local replays. The static build checks the separate match IDs, scores and original PGN digests.
+The [LeWM-Chess archive](https://jepafish.com/?games=lewm) has its own 200 games and filters. These games do not enter the round-robin standings or ratings. The [study script](lewm/study.py) audits both matches and writes their PGNs and `bench/lewm/result.json`. Run `.venv/Scripts/python bench/export_supplement.py` after the audit to rebuild `supplement/` from the local replays. The static build checks the separate match IDs, scores and original PGN digests.
 
 ### Isolating prediction from search
 
@@ -146,7 +146,7 @@ The [LeWM-Chess archive](https://justin-diamond.github.io/JEPAfish/?games=lewm) 
 
 The [score blend test](blend.py) compares the final configuration against an otherwise identical version using only its neural value for static scoring. Run `.venv/Scripts/python bench/blend.py --jobs 2` with the research binary and its Zig compiler present. It creates an experiment-only binary under `runs/ablate-blend/` and verifies full-arm parity on 300 openings before playing 400 paired games. The control uses the identical network and predictor hashes. The test checks each side’s static score after the standard OpenBench audit. Neither this test nor the other component matches change the rated schedule. [Full scores and parity searches](isolate_blend.json)
 
-The [LeWM supplement](lewm/) contains two independent 100-game comparisons. The games use the same openings and are accessible through [the Arena](https://justin-diamond.github.io/JEPAfish/?games=lewm). They do not change the round-robin ratings. The [survey](../JEPA_RIVALS.md) distinguishes how each engine uses its predictor.
+The [LeWM supplement](lewm/) contains two independent 100-game comparisons. The games use the same openings and are accessible through [the Arena](https://jepafish.com/?games=lewm). They do not change the round-robin ratings. The [survey](../JEPA_RIVALS.md) distinguishes how each engine uses its predictor.
 
 ### Rebuild the paper
 

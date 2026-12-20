@@ -60,7 +60,7 @@ PAGE = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>@@TITLE@@</title>
-<link rel="icon" href="https://justin-diamond.github.io/JEPAfish/jepafish.png">
+<link rel="icon" href="https://jepafish.com/jepafish.png">
 <style>
 :root{--bg:#141311;--panel:#201e1b;--soft:#2c2823;--rule:#423a32;--text:#faf6ee;--dim:#c1b7a8;--mint:#e8c08a;--lavender:#c5b6cf;--rose:#f5a49a;--gold:#e9c78d;--blue:#88cbfa}
 *{box-sizing:border-box}
@@ -369,14 +369,14 @@ button:disabled{opacity:.45;cursor:default}
 </defs>
 </svg>
 <main>
-<header><a class="brand" style="text-decoration:none;color:inherit" href="https://justin-diamond.github.io/JEPAfish/"><img id="mark" style="border-radius:50%" alt="" src="@@LOGO@@" width="39">JEPAfish Arena</a><div class="title">@@TITLE@@</div>
-<div class="tools"><button id="method">Method</button><button id="download">Export CSV</button>@@PAPER@@<a href="https://justin-diamond.github.io/JEPAfish/?play=1">Play JEPAfish</a></div></header>
+<header><a class="brand" style="text-decoration:none;color:inherit" href="https://jepafish.com/"><img id="mark" style="border-radius:50%" alt="" src="@@LOGO@@" width="39">JEPAfish Arena</a><div class="title">@@TITLE@@</div>
+<div class="tools"><button id="method">Method</button><button id="download">Export CSV</button>@@PAPER@@<a href="https://jepafish.com/?play=1">Play JEPAfish</a></div></header>
 <section class="hero" id="hero" aria-label="JEPAfish results"></section>
-<div class="story"><a class="game" href="https://justin-diamond.github.io/JEPAfish/?test=82&amp;game=81&amp;ply=62&amp;view=projection"><b>40. Qg5#</b><span>Replay the win over Stockfish 19 ↗<small>Earlier 7.98M run · Game 81 · Unrestricted Stockfish 19</small></span></a>
-<a href="https://justin-diamond.github.io/JEPAfish/?watch=1">Watch a new match</a>
-<a href="https://justin-diamond.github.io/JEPAfish/?games">Browse games</a>
+<div class="story"><a class="game" href="https://jepafish.com/?test=82&amp;game=81&amp;ply=62&amp;view=projection"><b>40. Qg5#</b><span>Replay the win over Stockfish 19 ↗<small>Earlier 7.98M run · Game 81 · Unrestricted Stockfish 19</small></span></a>
+<a href="https://jepafish.com/?watch=1">Watch a new match</a>
+<a href="https://jepafish.com/?games">Browse games</a>
 <a href="#training-data">Training results ↓</a>
-<a href="https://justin-diamond.github.io/JEPAfish/?leaderboard=1">Leaderboard</a>
+<a href="https://jepafish.com/?leaderboard=1">Leaderboard</a>
 <a href="#review" class="review-link">Read the engine report ↓</a></div>
 <section class="panel" id="results" aria-label="Engine comparison">
 <div class="tabs"><nav id="views" aria-label="Comparison view"></nav><span id="count" role="status"></span></div>
@@ -420,7 +420,7 @@ const roundRobin=Array.isArray(data.rivalMatches);
 const players=new Map(data.rows.map(r=>[r.name,r]));
 const engineURL=name=>{
   const key=name===candidateName?"fish":name==="Benchmark NNUE"?"benchmark":name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-+$/,"");
-  return "https://justin-diamond.github.io/JEPAfish/?games="+key;
+  return "https://jepafish.com/?games="+key;
 };
 const matchSets={matches:data.matches,benchmark:data.benchmarkMatches||[],rivals:data.rivalMatches||[]};
 const allMatches=Object.values(matchSets).flat();
@@ -570,7 +570,7 @@ function details(r){
   const notes=[r.notes&&isMatch()?r.name+" · "+r.notes:r.notes];
   if(r.verified===true)notes.push("Replay audit passed.");
   if(Array.isArray(r.acplCI))notes.push("ACPL 95% interval "+range(...r.acplCI.slice(0,2),2)+" cp.");
-  const source=engine?.source==="engine/README.md"?"https://github.com/Justin-Diamond/JEPAfish/blob/main/engine/README.md":engine?.source;
+  const source=engine?.source==="engine/README.md"?"https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/engine/README.md":engine?.source;
   const links=link(r.url,isMatch()?"Replay match #"+r.id:"Browse games")+link(source,isMatch()?"Opponent source":"Source");
   const title=isMatch()?r.dev+" vs "+r.name:r.name;
   return '<article><div class="inline"><h2>'+escapeText(title)+'</h2><div class="cta">'+links+'</div></div><dl>'+metrics+'</dl><p>'+escapeText(notes.filter(Boolean).join(" "))+'</p></article>';

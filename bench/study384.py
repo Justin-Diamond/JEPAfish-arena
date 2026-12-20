@@ -56,7 +56,7 @@ def footprint(data):
     assert cache["sameMoves"] == cache["sameWindows"] == cache["sameDepths"] == cache["positions"] == 8
     normal, late, compact = [r["memory"] for r in cache["probes"]]
     return f"""<h3>How small can JEPAfish run?</h3>
-    <p>The Windows x64 engine and weights occupy {sample['package_bytes']:,} bytes. It uses one Haswell-class processor thread and needs no graphics processor. The <a href="./JEPAfish-Windows-x64.zip">standalone Windows release</a> embeds the same weights in a 1.46 MB executable. It reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
+    <p>The Windows x64 engine and weights occupy {sample['package_bytes']:,} bytes. It uses one Haswell-class processor thread and needs no graphics processor. The <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">standalone Windows release</a> embeds the same weights in a 1.46 MB executable. It reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
     <p><b>The search cache accounts for most of the native footprint.</b> With the standard 16 MiB cache, the median peak was {normal["medianPeakMiB"]:.2f} MiB. Changing to 1 MiB after startup still peaked at {late["medianPeakMiB"]:.2f} MiB. Allocating 1 MiB from startup cut that to <b>{compact["medianPeakMiB"]:.2f} MiB</b> (range {compact["rangeMiB"][0]:.2f}–{compact["rangeMiB"][1]:.2f}). Across <a href="./study-data/flagship-cache.json">five launches per setting</a>, all eight 8,000-node searches kept the same move, depth and window. Playing strength at 1 MiB remains untested.</p>
     <p>These process peaks exclude the operating system and Arena. The <a href="https://wiki.friendlyelec.com/wiki/index.php/NanoPi_NEO2">40 × 40 mm NanoPi NEO2</a> could host the portable engine under <a href="https://armbian.com/boards/nanopineo2">Linux</a> with ARM64 vector instructions. The <a href="https://docs.m5stack.com/en/core/Stamp-P4">29.8 × 22 mm Stamp-P4</a> has a <a href="https://documentation.espressif.com/esp32-p4_datasheet_en.pdf">10 × 10 mm chip with 32 MB of memory</a> and needs a RISC-V port. Neither board has been tested. The hardware minimum is unknown.</p>"""
 
@@ -167,7 +167,7 @@ def report(data,final):
 {site_nav.navigation(final=final)}
 <main><header><img src="./jepafish-paper.png" alt=""><h1>JEPA<em>fish</em><br><span>Predictive learning for chess evaluation and search</span></h1>
 {architecture.BYLINE}
-<p class="edition">JEPAfish v0.1.0 · {status} · {c["games"]:,} round-robin games</p></header>
+<p class="edition">JEPAfish v0.1.0 · {status} · December 20, 2026</p></header>
 {compact_rank(data,fish)}
 {home_paper.abstract(fish, len(rows), c["games"])}
 {mechanism()}

@@ -11,8 +11,8 @@ from curve import cubic_segments
 FISH = "JEPAfish"
 BENCH = "Benchmark NNUE"
 GPT = "ChessDux"
-REPO = "https://github.com/Justin-Diamond/JEPAfish/blob/main/"
-SITE = "https://justin-diamond.github.io/JEPAfish/"
+REPO = "https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/"
+SITE = "https://jepafish.com/"
 
 
 def read(path):

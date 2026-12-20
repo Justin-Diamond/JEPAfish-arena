@@ -54,7 +54,7 @@
   <p><a href="./?watch=1&amp;explain=1#explain">Open Explain this position</a> to see two searches of the same board, each limited to 8,000 nodes. One applies the forecast correction. The other keeps the same JEPA-trained evaluator and turns off that correction. If the first move changes, this is direct evidence that the forecast mattered in that search. If the move stays the same, compare the score and principal variation. These fresh analyses can differ from the recorded game.</p>
   <p>The piece map asks another question. For each piece we temporarily remove its input from both neural accumulators, keeping the forecast horizon fixed. The displayed difference measures how sensitive the neural estimate is to that piece. A mask can describe an impossible chess position. The effects overlap, so adding them will not recover the score. The map does not prove what the engine intended or assign a chess meaning to every hidden feature.</p>
   </div>
-  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/training/train.py">Training loss</a><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/engine/nnue.hpp">Evaluator and horizon</a><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/engine/search.hpp">Scoring and cutoffs</a><a href="./?watch=1&amp;explain=1#explain">Inspect another decision ↗</a></p>
+  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/training/train.py">Training loss</a><a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/engine/nnue.hpp">Evaluator and horizon</a><a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/engine/search.hpp">Scoring and cutoffs</a><a href="./?watch=1&amp;explain=1#explain">Inspect another decision ↗</a></p>
 
   <h3 id="training-data"><span>03</span> What did more training data buy?</h3>
   <div class="reading">
@@ -71,7 +71,7 @@
   <p>Each cell compares the larger evaluator to its own predecessor at 8,000 nodes per move. Both used identical rule-based scoring and the same alpha-beta search. Forecasts had no role in choosing moves in these tests. Each comparison used 200 openings in both colors. We replayed the original JEPA expansion on the same opening pairs and counted it once. The different training scales use the same openings, so their results are related.</p>
   <p>For the deployed forecasts, the encoder was frozen and each predictor learned from <strong>{{starts}} eligible starts</strong>, up from 14,862,867 at 298,000 games. Each start had room for all eight future plies. The complete engine comparisons include both changes. A separate test with the encoder held fixed would be needed to isolate the benefit of giving the forecast heads more data.</p>
   </div>
-  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/bench/training_pairs.json">Opening-pair results</a><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/bench/training_returns.py">Recompute the comparison</a><a href="https://github.com/Justin-Diamond/JEPAfish/tree/main/models">Checkpoints and metrics</a></p>
+  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/bench/training_pairs.json">Opening-pair results</a><a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/bench/training_returns.py">Recompute the comparison</a><a href="https://github.com/Justin-Diamond/JEPAfish/tree/main/models">Checkpoints and metrics</a></p>
 
   <h3 id="efficiency"><span>04</span> How much time does forecasting cost?</h3>
   {{efficiency}}
@@ -87,7 +87,7 @@
   {{rivals}}
   <h4 id="lewm">Supplemental matches against LeWM-Chess</h4>
   {{lewm}}
-  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/RIVAL_ARCHITECTURES.md">Architecture sources and measurements</a><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/JEPA_RIVALS.md">Other JEPA projects and availability</a></p>
+  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/RIVAL_ARCHITECTURES.md">Architecture sources and measurements</a><a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/JEPA_RIVALS.md">Other JEPA projects and availability</a></p>
   <h4 id="hardware">Small hardware · Could it run on a Raspberry Pi Zero 2 W?</h4>
   <p class="numbers"><strong>512 MB is a plausible practical target.</strong> Our measured peak was 23.14 MiB for the Windows native engine and under 81 MiB for the headless WebAssembly runtime. The board itself remains untested. This is an estimate for playing with the trained weights, without a graphical desktop or training tools.</p>
   <div class="reading">{{hardware}}</div>
@@ -127,7 +127,7 @@
   </div>
   <div class="spread">
   <p><strong>JEPAfish gives each component a narrower job.</strong> The evaluator uses both annotated scores and the four positional concepts to learn what matters now. JEPA adds a training signal about how a position develops. At play time the forecast can tip a close decision by at most 16 centipawns per candidate. Alpha-beta searches legal replies, including forcing sequences that the average forecast may miss. Applying the predictor only at the root also keeps the cost of searching deeper low.</p>
-  <p>In an early 80-game test, adding the rule-based score to the same JEPA evaluator produced 47 wins, 12 draws and 21 losses at fixed nodes. In a later 400-game comparison with the same search and no forecast scoring, the JEPA-trained evaluator scored 49.75% against the supervised evaluator. This is evidence for the scoring blend in that first experiment. The separate benefit of the predictive objective remains uncertain. <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/RESULTS.md">Evaluation trials</a> · <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/OPTIMIZATION.md">Matched training controls</a></p>
+  <p>In an early 80-game test, adding the rule-based score to the same JEPA evaluator produced 47 wins, 12 draws and 21 losses at fixed nodes. In a later 400-game comparison with the same search and no forecast scoring, the JEPA-trained evaluator scored 49.75% against the supervised evaluator. This is evidence for the scoring blend in that first experiment. The separate benefit of the predictive objective remains uncertain. <a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/RESULTS.md">Evaluation trials</a> · <a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/OPTIMIZATION.md">Matched training controls</a></p>
   </div>
   <h4>How a forecast is learned</h4>
   <div class="spread">
@@ -197,7 +197,7 @@
   </div>
   <div class="spread">
   {{search}}
-  <p>In a separate test of the earlier 7.98M engine, the 20, 50, 200 and 650 ms budgets averaged 6.77, 8.17, 10.29 and 12.15 completed plies. ACPL was 22.50, 26.23, 21.54 and 17.73 respectively. The deepest run used 35.6 times the nodes of the shortest. Its paired 95% interval for the change in ACPL was −18.77 to +8.31 cp. Extra depth costs time and the quality gain remains uncertain on 48 boards. <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/V1_SPEED.md">Speed and depth data</a></p>
+  <p>In a separate test of the earlier 7.98M engine, the 20, 50, 200 and 650 ms budgets averaged 6.77, 8.17, 10.29 and 12.15 completed plies. ACPL was 22.50, 26.23, 21.54 and 17.73 respectively. The deepest run used 35.6 times the nodes of the shortest. Its paired 95% interval for the change in ACPL was −18.77 to +8.31 cp. Extra depth costs time and the quality gain remains uncertain on 48 boards. <a href="https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/V1_SPEED.md">Speed and depth data</a></p>
   </div>
 
   <h3 id="methods"><span>08</span> How we scored the matches</h3>
@@ -209,7 +209,7 @@
   <p class="resources closing">
     <a href="#results">Standings ↑</a><a href="#review">Abstract ↑</a>
     <a href="./Championship.xlsx">Excel workbook</a><a href="./Championship-Games.zip">PGNs and judge logs</a>
-    <a href="./JEPAfish-v1.zip">Windows UCI engine</a><a href="https://github.com/Justin-Diamond/JEPAfish">Code and weights</a>
+    <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">Windows UCI engine</a><a href="https://github.com/Justin-Diamond/JEPAfish">Code and weights</a>
     <a href="./?play=1">Play JEPAfish ↗</a>
   </p>
 </article>
@@ -227,7 +227,7 @@
   // An offline copy has no local Arena to handle interactive queries.
   if (location.protocol === "file:") {
     for (const link of document.querySelectorAll('#review a[href^="./?"]')) {
-      link.href = new URL(link.getAttribute("href"), "https://justin-diamond.github.io/JEPAfish/").href
+      link.href = new URL(link.getAttribute("href"), "https://jepafish.com/").href
     }
   }
 </script>

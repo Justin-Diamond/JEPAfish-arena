@@ -311,7 +311,7 @@ class Paper:
         elif tag=="footer" or "paper-links" in classes:
             self.links(e,parent)
         elif "snapshot" in classes:
-            p=pic(parent,WEB/"arena-study.png",width,e[0].get("alt"))
+            p=pic(parent,WEB/e[0].get("src"),width,e[0].get("alt"))
             d=p._p.xpath(".//wp:docPr")[0]
             ref=OxmlElement("a:hlinkClick")
             ref.set(qn("r:id"),p.part.relate_to(urljoin(STUDY_URL,e.get("href")),RT.HYPERLINK,is_external=True))
@@ -341,7 +341,7 @@ class Paper:
         for i,r in enumerate(head[2:]):
             p=para(right,after=2)
             p.alignment=Align.CENTER
-            text(p,r,[10.5,9.5,9][i],False,INK if i==0 else GRAY)
+            text(p,r,[13,9.5,9][i],i==0,INK if i==0 else GRAY)
         tight(self.doc.add_paragraph())
         t=frame(self.doc,1,[W/4]*4,55)
         for c,m in zip(t.rows[0].cells,self.body[1]):
@@ -373,7 +373,8 @@ class Paper:
                 self.render(node)
             else:
                 self.render(node)
-        assert len(self.doc.inline_shapes)==len(self.figures)+2
+        # One title logo and both parts of Figure 7 accompany the rendered diagrams.
+        assert len(self.doc.inline_shapes)==len(self.figures)+3
         dest.parent.mkdir(parents=True,exist_ok=True)
         self.doc.save(dest)
         print("Saved",dest,len(self.tables),"data tables",len(self.figures),"figures")

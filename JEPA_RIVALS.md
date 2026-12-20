@@ -21,7 +21,7 @@ We used the public Hugging Face Space. Its [training program](https://huggingfac
 
 In the archived matches, Classic JEPAfish and NNUE Benchmark each won all 100 games by checkmate. Classic JEPAfish averaged 16.62 ms per move, NNUE Benchmark 16.93 ms and LeWM 98.87 and 98.04 ms in the two matches. LeWM completed each inference even when it exceeded the requested 20 ms. We applied no time forfeits. Neither sweep has a finite direct Elo estimate.
 
-The [200-game study](https://justin-diamond.github.io/JEPAfish/?games=lewm) uses the same 50 opening pairs against both local models. The supplement is separate from the closed 18-engine round robin. The expanded Arena includes LeWM and excludes these two archived matches from the active rating fit. See the [adapter, validation and PGNs](bench/lewm/).
+The [200-game study](https://jepafish.com/?games=lewm) uses the same 50 opening pairs against both local models. The supplement is separate from the closed 18-engine round robin. The expanded Arena includes LeWM and excludes these two archived matches from the active rating fit. See the [adapter, validation and PGNs](bench/lewm/).
 
 ## ChessJEPA Difference
 

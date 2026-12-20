@@ -57,7 +57,7 @@ Smallbrain 7 spends its network budget on current evaluation. The two views of t
 
 The author reports over a billion generated training positions, including positions from depth-7 and depth-9 searches and 150 million Double Fischer Random positions. JEPAfish's initial million-game run supplied 54,759,348 eligible training positions. These counts describe different data-generation and selection procedures. [Smallbrain 7 training notes](https://github.com/Disservin/Smallbrain/blob/7.0.0/README.md) · [JEPAfish run](models/million-jepa.json)
 
-In the [100 official games](https://justin-diamond.github.io/JEPAfish/?games=285), Smallbrain won 91, drew six and lost three. Each engine received a requested 20 ms per move. Per-turn means below exclude opening-book moves.
+In the [100 official games](https://jepafish.com/?games=285), Smallbrain won 91, drew six and lost three. Each engine received a requested 20 ms per move. Per-turn means below exclude opening-book moves.
 
 | Engine | Reported depth | Nodes | Engine time | Wall time | Sampled game ACPL |
 |---|---:|---:|---:|---:|---:|

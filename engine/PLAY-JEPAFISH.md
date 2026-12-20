@@ -12,7 +12,7 @@ JEPAfish is an experimental UCI chess engine for Windows x64 CPUs with AVX2 and 
 
 ## Run without a GUI
 
-The [source repository](https://github.com/Justin-Diamond/JEPAfish) includes a command-line version that uses the Arena’s WebAssembly engine. It runs offline with Node.js 24 or newer and WebAssembly SIMD. No GPU, npm packages, browser or compiler are needed. From the repository root, try these commands.
+The [Arena repository](https://github.com/Justin-Diamond/JEPAfish-arena) includes a command-line version that uses the Arena’s WebAssembly engine. It runs offline with Node.js 24 or newer and WebAssembly SIMD. No GPU, npm packages, browser or compiler are needed. From the repository root, try these commands.
 
 ```sh
 node engine/headless.mjs

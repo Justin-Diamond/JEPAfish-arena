@@ -101,7 +101,7 @@ def publish():
         z.write(ROOT / "bench/retest100.txt", "benchmark-opening-pool.txt")
         z.writestr(
             "README.txt",
-            "JEPAfish v1 | Local OpenBench championship\n\nPlay at https://justin-diamond.github.io/JEPAfish/?play=1\n\nPublic display names replace internal test labels. Audit hashes refer to original local files before the name change.\n\n"
+            "JEPAfish v1 | Local OpenBench championship\n\nPlay at https://jepafish.com/?play=1\n\nPublic display names replace internal test labels. Audit hashes refer to original local files before the name change.\n\n"
             + "\n\n".join(data["notes"])
             + "\n\nPGNs are organized by opponent. The file number is the OpenBench test ID. Each manifest includes hashes and opening-pair outcomes. Judge logs contain the sampled positions, chosen moves and reference scores. Use the dashboard archive to view the original engine telemetry.\n",
         )

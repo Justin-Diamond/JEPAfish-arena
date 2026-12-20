@@ -100,7 +100,7 @@ export default function Home(){
           </div>
           <div className="home-quick-links">
             <div className="home-download">
-              <a href="./JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
+              <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
               <span>Windows x64 · 1.02 MB ZIP</span>
             </div>
             <a className="home-mobile-explore" href="#ed-title">Explore the 384 neurons <ArrowRight size={16}/></a>
@@ -121,10 +121,16 @@ export default function Home(){
           <h2>{copy.inside}</h2>
           <p>{copy.features}</p>
           <p>{copy.explore}</p>
-          <a className="home-text-link" href="./?arena=1">Explore a game <ArrowRight size={17}/></a>
+          <a className="home-neuron" href="./?test=632&game=1&ply=24&overview=1&feature=192" aria-label="Inspect White’s king safety in game 1 after 12…Bxd7">
+            <img loading="lazy" src="./arena-neuron.png" width="878" height="344" alt="White’s king safety, neuron 192. Now 81.3, four-ply forecast 76.5, six-ply search line 85.6."/>
+          </a>
+          <div className="home-preview-links">
+            <a className="home-text-link" href="./?test=632&game=1&ply=24&overview=1&feature=192">Explore this position <ArrowRight size={17}/></a>
+            <a className="home-text-link" href="./arena-study.png" target="_blank" rel="noopener">Full-size image <ArrowUpRight size={15}/></a>
+          </div>
         </div>
-        <a className="home-preview" href="./?test=632&game=1&ply=24" aria-label="Explore JEPAfish versus NNUE Benchmark">
-          <img loading="lazy" src="./arena-study.png" alt="Game board with current evaluations and JEPAfish’s four-ply forecast"/>
+        <a className="home-preview" href="./?test=632&game=1&ply=24&overview=1&feature=192" aria-label="Replay JEPAfish versus NNUE Benchmark after 12…Bxd7">
+          <img loading="lazy" src="./arena-study.png" width="2840" height="2290" alt="Three-column Arena after 12…Bxd7. Evaluation history and moves are on the left, the board and search lines in the center, and the position scores and 384 neurons on the right."/>
         </a>
       </section>
       <div className="home-research">
@@ -157,15 +163,15 @@ export default function Home(){
           <p>{copy.install}</p>
         </div>
         <div>
-          <a className="home-row" href="./JEPAfish-Windows-x64.zip" download>Windows x64 · 1.02 MB ZIP <Download size={17}/></a>
+          <a className="home-row" href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip" download>Windows x64 · 1.02 MB ZIP <Download size={17}/></a>
           <p>{copy.hardware}</p>
-          <a className="home-text-link" href="./JEPAfish-Windows-x64.sha256" download>SHA-256 checksum <Download size={14}/></a><br/>
-          <a className="home-text-link" href="./JEPAfish-Engine-Source.zip" download>Engine source and weights <Download size={14}/></a>
+          <a className="home-text-link" href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.sha256" download>SHA-256 checksum <Download size={14}/></a><br/>
+          <a className="home-text-link" href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip" download>Engine source and weights <Download size={14}/></a>
         </div>
       </section>
       <div className="home-footer"><strong>JEPAfish Arena</strong>
         <Welcome elo={field.elo}/>
-        <a href={source}>Source on GitHub <ArrowUpRight size={15}/></a>
+        <a href={source}>JEPAfish source code <ArrowUpRight size={15}/></a>
         <a href="./?openbench=1">OpenBench</a>
       </div>
     </div>

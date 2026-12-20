@@ -212,7 +212,7 @@ const curve = JSON.parse(readFileSync("public/study-data/flagship-mae.json","utf
 assert.equal(curve.complete, true);
 assert.deepEqual(curve.points.map(p => p.games), Array.from({length:20}, (_, i) => (i + 1) * 50000));
 const reportHtml = readFileSync("public/JEPAfish-Study.html", "utf8");
-for (const label of ["35,100 round-robin games", "2,400 setting", "MAE · centipawns",
+for (const label of ["JEPAfish v0.1.0 · Final results · December 20, 2026", "35,100 OpenBench games", "2,400 setting", "MAE · centipawns",
                      "950,000", "120.44", "120.51", "145.50", "?games=840"]) {
   assert(reportHtml.includes(label), "Missing current report metric " + label);
 }
