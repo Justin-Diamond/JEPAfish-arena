@@ -5,9 +5,11 @@ import { ArenaHeader, PlayBoard } from "./Play";
 import { logoFor, initialsFor } from "./badges";
 import field from "./arena-summary.json";
 import games from "./best-games.json";
+import puzzle from "./home-puzzle.json";
 import "./home.css";
+import EngineDiagram from "./EngineDiagram";
 
-const puzzle = games.find(g=>g.test===639);
+
 const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
 const report = "./JEPAfish-Study.html";
 const source = "https://github.com/Justin-Diamond/JEPAfish";
@@ -56,7 +58,7 @@ function Tactic(){
 function Highlights(){
   return <section className="home-library" aria-labelledby="library">
     <div className="home-heading"><h2 id="library">Best games</h2>
-      <a href="./?games=best">See all six <ArrowRight size={17}/></a></div>
+      <a href="./?games=best">See all {games.length} <ArrowRight size={17}/></a></div>
     <div className="home-picks">{games.slice(0,3).map((g,i)=>{
       const mark = logoFor(g.opponent);
       return <a href={url(g)} key={g.test}>
@@ -89,7 +91,7 @@ export default function Home(){
             <a href="https://en.wikipedia.org/wiki/Self-supervised_learning#Joint-Embedding_and_Predictive_Architectures">
               Joint-Embedding Predictive Architecture
             </a>{" "}
-            (JEPA) to train its NNUE evaluator and guide alpha-beta search during play.
+            (JEPA) to train an efficiently updatable neural network (NNUE) for evaluation and guide alpha-beta search during play.
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
@@ -97,7 +99,7 @@ export default function Home(){
           </div>
           <div className="home-download">
             <a href="./JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
-            <span>Windows x64 · UCI · 1.02 MB ZIP</span>
+            <span>Windows x64 · 1.02 MB ZIP</span>
           </div>
           <dl className="home-facts">
             <div><dt>Local Elo</dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
@@ -108,6 +110,7 @@ export default function Home(){
         <Tactic/>
       </div>
       <Highlights/>
+      <EngineDiagram/>
       <section className="home-learning">
         <div className="home-copy">
           <div className="home-eyebrow">Inside the engine</div>
@@ -136,7 +139,7 @@ export default function Home(){
           <div className="home-eyebrow">Research</div>
           <h2>Can prediction save work?</h2>
           <p>Chess rules already specify what each move does. My hypothesis is that JEPA can help a small engine spend less time searching while playing just as well. It cut retries by 19.4% in timed games. At fixed depth, retries rose. In a separate test it changed 7 of 500 moves. It added 49,600 parameters. I found no clear gain in speed or strength from JEPA alone.</p>
-          <a className="home-row" href={report}>Read the study <FileText size={17}/></a>
+          <a className="home-row" href={report}>Read the Whitepaper <FileText size={17}/></a>
           <a className="home-row" href="./?window=H0887">Inspect the seven changed moves <ChevronRight size={17}/></a>
           <a className="home-row" href={report+"#training"}>Training data and loss curve <ChevronRight size={17}/></a>
           <a className="home-row" href={report+"#references"}>Methods and references <ChevronRight size={17}/></a>
@@ -147,7 +150,7 @@ export default function Home(){
         <div>
           <div className="home-eyebrow">Run JEPAfish locally</div>
           <h2>Bring the engine to your board</h2>
-          <p>Extract the ZIP and add JEPAfish.exe to a UCI-compatible chess app. The 1.46 MB executable includes the evaluator and predictor. You can also play directly in your browser on any supported device.</p>
+          <p>Extract the ZIP and add JEPAfish.exe to a chess app that supports the Universal Chess Interface (UCI). The 1.46 MB executable includes the evaluator and predictor. You can also play directly in your browser on any supported device.</p>
         </div>
         <div>
           <a className="home-row" href="./JEPAfish-Windows-x64.zip" download>Windows x64 · 1.02 MB ZIP <Download size={17}/></a>
@@ -158,7 +161,7 @@ export default function Home(){
       </section>
       <div className="home-footer"><strong>JEPAfish Arena</strong>
         <a href={source}>Source on GitHub <ArrowUpRight size={15}/></a>
-        <a href={source+"/blob/main/public/logos/README.md"}>Artwork credits</a>
+        <a href={source+"/blob/main/LICENSE"}>ISC license · Keep the copyright and permission notices when sharing</a>
         <a href="./?openbench=1">OpenBench</a>
       </div>
     </div>

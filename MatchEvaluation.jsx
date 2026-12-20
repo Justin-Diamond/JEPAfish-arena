@@ -213,8 +213,11 @@ export default function MatchEvaluation({g,i,flip,controls}) {
     gameOver={i===g.moves.length && g.result!=="*"} />;
 }
 
-export function LiveEvaluation({fen, flip, controls, pending,played,gameOver,watch,fishSide}) {
-  const players=["w","b"].map(color=>matchPlayer(color===fishSide ? "JEPAfish" : watch ? "Classic Benchmark NNUE" : "You",true));
+export function LiveEvaluation({fen, flip, controls, pending,played,gameOver,engines}) {
+  const players=["w","b"].map(color=>{
+    const engine=engines[color];
+    return {...matchPlayer(engine?.raw ?? "You",true), name:engine?.name ?? "You"};
+  });
   const roots=useMemo(()=>[pending,played].filter(Boolean).map(search=>({
     side:Number(search.side==="b"),previous:search===played,
     frames:principalFrames(fen,search,search===played),

@@ -11,6 +11,8 @@ import chess.svg
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "best-games.json"
+PUZZLE = (639, 91, 22, "TinyPawn Goliath", "A queen sacrifice on move twelve",
+     "The queen draws the king onto h7. The rook swings across from e5, the knight on e7 covers g8 and g6, and Black’s own pawn blocks g7.")
 GAMES = [
     (635, 87, 82, "Berserk 14", "Two queens from the same square",
      "The push f5+ uncovers a rook check and attacks the bishop on e6. JEPAfish gives up the rook to promote on e8. Eleven moves later a second pawn promotes there and protects the first queen as it delivers mate."),
@@ -20,18 +22,54 @@ GAMES = [
      "The bishop checks on h2, then steps to g3. That opens the h-file for the queen and guards f2, the mating square. White has just one legal reply to each check."),
     (652, 65, 68, "Weiss 2", "A pawn delivers mate",
      "Pushing the e-pawn opens the queen’s diagonal. If Black takes the rook on f8, the pawn promotes with mate. The king runs instead, and a two-square pawn push ends the chase."),
-    (639, 91, 22, "TinyPawn Goliath", "A queen sacrifice on move twelve",
-     "The queen draws the king onto h7. The rook swings across from e5, the knight on e7 covers g8 and g6, and Black’s own pawn blocks g7."),
+    (639, 58, 111, "TinyPawn Goliath", "Three promotions in 70 moves",
+     "In check, Black has two moves. After 56…Kf2? 57.Rxd2+ Kg3 58.Rxg2+, White wins the rook. JEPAfish plays 56…Ke2!, attacking the rook and guarding d1. The d-pawn promotes first, then the b- and h-pawns. Two queens finish the game."),
     (634, 37, 28, "Arasan 26.1", "Two pins save both bishops",
      "With both bishops attacked, JEPAfish plays Qg6. The f7 pawn is pinned by the bishop on c4. The queen now pins g7, protecting the bishop on h6. Taking the other bishop allows Qxg7 mate."),
+    (840, 34, 51, "Stockfish 19 (2400)", "Only a knight gives mate",
+     "After 26…Bd5+, White has two legal replies. JEPAfish expected 27.Kf1 Qe1#. Stockfish played 27.Kh2 instead. Only 27…f1=N# mates immediately. Promoting to a queen would not even give check."),
+    (684, 41, 15, "LeWM-Chess", "Mate on move nine",
+     "In its shortest win over LeWM, JEPAfish needed only four moves after the opening book. White’s knight on f3 guards d1 and blocks the bishop on g4. After 9.Nxe5, the knight can no longer take the rook on d1, and the bishop prevents the king from taking it."),
 ]
+
+
+def verify_finish(test, board, moves, item):
+    if test not in (840, 684):
+        return
+    b = board.copy()
+    pv = next(x["pv"] for changes in item["changes"] for _, x in changes if x and x.get("mode") == "super" and x["ply"] == b.ply())
+    b.push(moves[b.ply()])
+    def mates(pos):
+        return [pos.san(m) for m in pos.legal_moves if pos.san(m).endswith("#")]
+    if test == 840:
+        assert "27. Kf1 Qe1#" in pv and len(moves)==54
+        assert {b.san(m) for m in b.legal_moves} == {"Kf1", "Kh2"}
+        branch = b.copy()
+        branch.push_san("Kf1")
+        assert mates(branch) == ["Qe1#"]
+        b.push_san("Kh2")
+        assert mates(b) == ["f1=N#"] and b.san(b.parse_san("f1=Q")) == "f1=Q"
+    else:
+        assert "9. O-O" in pv and b.is_legal(b.parse_san("O-O"))
+        assert min(x["ply"] for changes in item["changes"] for _, x in changes
+                   if x and x.get("mode") == "super" and x.get("pv")) == 11
+        b.push_san("Nxe5")
+        assert mates(b)==["Rxd1#"]
+        wins=[]
+        for i in range(10):
+            for row in json.loads(gzip.decompress((ROOT/f"public/arena384/684-{i}.bin").read_bytes())):
+                game = chess.pgn.read_game(io.StringIO(row["pgn"]))
+                assert game and not game.errors
+                if game.headers["Result"] == ("1-0" if game.headers["White"]=="Super JEPAfish" else "0-1"):
+                    wins.append((game.end().ply(),row["gameNumber"]))
+        assert len(wins)==99 and sorted(wins)[0]==(18,41) and sorted(wins)[1][0]>18
 
 
 def collect():
     data = []
     pool = json.loads((ROOT / "public/arena384/field.json").read_bytes())
     matches = {t['id']:t for t in pool['matches']}
-    for test, game, ply, opponent, title, note in GAMES:
+    for test, game, ply, opponent, title, note in [*GAMES, PUZZLE]:
         path = ROOT / f"public/arena384/{test}-{(game-1)//10}.bin"
         games = json.loads(gzip.decompress(path.read_bytes()))
         item = next(row for row in games if row['gameNumber'] == game and row['testId'] == test)
@@ -39,7 +77,8 @@ def collect():
         assert g and not g.errors and g.end().board().is_checkmate()
         match = matches[test]
         player = 'Super JEPAfish'
-        assert match['dev'] == player
+        assert player in (match['dev'],match['base'])
+        order = ('w','d','l') if match['dev']==player else ('l','d','w')
         white = g.headers['White'] == player
         assert g.headers["White" if white else "Black"] == player
         assert g.headers["Result"] == ("1-0" if white else "0-1")
@@ -51,7 +90,16 @@ def collect():
         for m in moves[:ply]:
             board.push(m)
         assert board.turn == white
+        verify_finish(test, board, moves, item)
         line = board.variation_san(moves[ply:ply+(7 if test == 634 else 9)]).replace("... ", "…")
+        if test == 639 and game == 58:
+            assert len(moves)==140 and {board.san(m) for m in board.legal_moves} == {"Ke2","Kf2"}
+            assert [i for i,m in enumerate(moves,1) if m.promotion] == [114,124,136]
+            branch=board.copy()
+            for san in ("Kf2","Rxd2+","Kg3","Rxg2+"):
+                assert branch.san(branch.parse_san(san)) == san
+                branch.push_san(san)
+            line = board.variation_san(moves[ply:116]).replace("... ", "…") + "  …  70…Qa5#"
         if test == 634:
             fork = board.copy()
             fork.push_san("Qg6")
@@ -65,7 +113,7 @@ def collect():
         data.append(dict(test=test, game=game, ply=ply, opponent=opponent, title=title,
                          note=note, color="White" if white else "Black", fen=board.fen(),
                          move=moves[ply].uci(), line=line,
-                         record=[match[k] for k in ('w','d','l')]))
+                         record=[match[k] for k in order]))
     return data
 
 
@@ -75,7 +123,7 @@ def panel(v, feature=False):
     picture = chess.svg.board(board,arrows=[(m.from_square,m.to_square)],size=270,
                               orientation=board.turn, colors={"square light":"#f3e1c0","square dark":"#b48860"})
     start = f'./?test={v["test"]}&amp;game={v["game"]}&amp;ply={v["ply"]}'
-    opp = escape(v['opponent'])
+    opp = "Stockfish 19 (2,400 setting)" if v["test"]==840 else escape(v["opponent"])
     summary = "–".join(str(x) for x in v["record"])
     prefix = f'{opp} · JEPAfish as {v["color"]}'
     info = ""
@@ -87,20 +135,31 @@ def panel(v, feature=False):
     <a href="{start}">Replay game {v['game']}</a> · <a href="./?games={v['test']}">All 100 games</a></div></figure>"""
 
 
-def report_games():
+def report_games(limited_elo):
     data = json.loads(OUTPUT.read_text(encoding="utf-8"))
     assert [r['test'] for r in data] == [r[0] for r in GAMES]
     return panel(data[0],True) + """</section><section class="full best-gallery" id="best-games">
-    <h2>Best Games</h2><p class=caption>Each diagram faces JEPAfish, with the arrow marking its next move. Records give wins, draws and losses from JEPAfish’s side. These are selected wins. They cannot isolate the effect of the predictor. <a href="./?games=best">Open the library</a></p>""" + "".join(panel(r) for r in data[1:]) + """
-    <p class=caption>Unrestricted Stockfish 19 won all 100 games against JEPAfish. The separate strength-limited calibration games do not count toward this library or the standings.</p>"""
+    <h2>Best Games</h2><p class=caption>Each diagram faces JEPAfish, with the arrow marking its next move. Records give wins, draws and losses from JEPAfish’s side. These are selected wins. They cannot isolate the effect of the predictor. <a href="./?games=best">Open the library</a></p>""" + "".join(panel(r) for r in data[1:6]) + """
+    </section><section class="full quick-finishes" id="finishes">
+    <h2>Best Games · Two mating patterns</h2>
+    <p>In both games JEPAfish played Black. The arrow shows the next move. The recorded search line gives one expected reply. Each opponent chose a different one.</p>""" + panel(data[6]) + """
+    <h3>How the underpromotion works</h3>
+    <p>After the pawn leaves f2, the queen on e3 covers g1, g3 and h3. The bishop on d5 covers g2 and h1. That leaves the king on h2 with no escape. Of the four promotions, only a knight on f1 attacks h2.</p>""" + panel(data[7]) + """
+    <h3>Where LeWM could have escaped</h3>
+    <p>The book supplied the first 11 plies. JEPAfish castled long, exchanged queens and took on e5. Its depth-seven search anticipated 9.O-O, moving the king away from the open file. LeWM played 9.Nxe5, allowing the only mate in one. The next shortest JEPAfish win in this pairing took 27 plies.</p>
+    <p class=caption>Game 34 used the 2,400 setting, rated """ + f"{limited_elo:,}" + """ here. Unrestricted Stockfish 19 won all 100 games against JEPAfish.</p>"""
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true")
     out = collect()
+    puzzle = out.pop()
+    path = ROOT / "home-puzzle.json"
     if cli.parse_args().check:
+        assert puzzle == json.loads(path.read_bytes())
         assert out == json.loads(OUTPUT.read_bytes())
     else:
+        path.write_text(json.dumps(puzzle,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
         OUTPUT.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n", encoding="utf-8",newline="\n")
     print("Verified",len(out),"JEPAfish wins from the archived PGNs.")

@@ -1,0 +1,72 @@
+/* Replays retain the full source name and timestamp above the board. */
+.evaluation-stage {
+  display: contents;
+}
+.meter-source .meter-badge {
+  display: none;
+}
+
+/* In live games the player rows already name both engines. Keep the
+   native picker inside the meter column, clear of all playable squares. */
+.play-page .evaluation-stage {
+  display: block;
+  position: relative;
+}
+.play-page .meter-source:not(:has(select)),
+.play-page .meter-source > span,
+.play-page .meter-caption {
+  display: none;
+}
+.play-page .meter-source {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+.play-page .meter-source:has(select) + .stage .meter {
+  padding-top: 36px;
+}
+.play-page .meter-source label {
+  width: 35px;
+  height: 32px;
+  border-radius: 6px;
+  justify-content: center;
+  color: var(--mint);
+  background: #29251f;
+}
+.play-page .meter-source label:hover {
+  background: #3b352e;
+}
+.play-page .meter-source label:focus-within {
+  outline: 2px solid var(--mint);
+}
+.play-page .meter-source select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.play-page .meter-source .meter-badge {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-weight: 650;
+  font-size: 10px;
+}
+.play-page .meter-badge img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+}
+.play-page .meter-badge i {
+  position: absolute;
+  left: 1px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #aaa;
+}
+@media (max-width: 940px) {
+  .play-page .meter-source label { width: 31px; }
+  .play-page .meter-badge img { width: 17px; height: 17px; }
+}

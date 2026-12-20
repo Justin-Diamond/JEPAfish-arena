@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141311">
+  <title>Smallbrain 7 · Credits and source · JEPAfish Arena</title>
+  <link rel="icon" href="../../jepafish.png" type="image/png">
+  <link rel="stylesheet" href="../../contact.css">
+  <link rel="stylesheet" href="../../site-nav.css">
+  <style>
+    body { margin: 0; background: #141311; color: #e2ddd4; font: 16px/1.6 system-ui, sans-serif }
+    main { max-width: 680px; margin: auto; padding: clamp(28px, 6vw, 72px) 6vw }
+    main a { color: #e8c08a; text-underline-offset: 3px }
+    main a:hover, main a:focus-visible { color: #fff6e4 }
+    main h1, main h2 { color: #faf6ee; line-height: 1.2; margin: .25em 0 .55em }
+    main h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.045em }
+    main h2 { font-size: 23px; letter-spacing: -.025em }
+    main section { padding-top: 28px; margin-top: 32px; border-top: 1px solid #413b32 }
+    main small { color: #e8c08a; letter-spacing: .1em; font-weight: 600; text-transform: uppercase }
+    main ul { padding-left: 20px }
+    main li { margin: .4em 0 }
+    main code { color: #faf6ee; overflow-wrap: anywhere; font-size: .9em }
+  </style>
+</head>
+<body>
+<div class="site-nav-band">
+<header class="arena-header">
+  <strong><a class="arena-brand" href="../../"><img src="../../jepafish.png" width="38" height="38" alt=""> JEPAfish Arena</a></strong>
+  <nav class="arena-play-links" aria-label="Play and watch">
+    <a class="dashboard-play" href="../../?play=1"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+class="lucide lucide-swords" aria-hidden="true">
+<path d="m13 19 6-6"/><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5"/>
+<path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586"/>
+<path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m5 14 4 4"/><path d="m5 21-2-2"/><path d="M7.5 16.5 4 20"/>
+</svg>Challenge JEPAfish</a>
+    <a class="watch-link" href="../../?watch=1">Watch</a>
+  </nav>
+  <nav class="arena-tabs" aria-label="Main">
+    <a href="../../?arena=1">Arena</a>
+    <a href="../../?games=">Games</a>
+    <a href="../../?leaderboard=1">Leaderboard</a>
+    <a href="../../?openbench=1">OpenBench</a>
+  </nav>
+  <a class="dashboard-report" href="../../JEPAfish-Study.html">Read the Whitepaper</a>
+</header>
+</div>
+  <main>
+    <small>Browser opponent · Credits and source</small>
+    <h1>Smallbrain 7</h1>
+    <p>Smallbrain combines a 394,753-parameter neural evaluator with alpha-beta search.
+      This browser edition runs on one CPU thread and uses the same network as
+      the native Smallbrain 7 on the leaderboard. Search speed depends on your device.
+      Arena ratings come from separate matches with the native engine.</p>
+    <section>
+      <h2>Engine and license</h2>
+      <p>Disservin created <a href="https://github.com/Disservin/Smallbrain/tree/7.0.0">Smallbrain 7.0.0</a>.
+        JEPAfish Arena adapted it for WebAssembly in December 2026. The browser build
+        runs the original search in one worker, loads the release weights from this site
+        and uses a 16 MiB hash table. It omits tablebases and the desktop command loop.
+        The port preserves the original 64-bit calculation for hash table indexing.</p>
+      <p>You may share and modify this engine and the browser port under the
+        <a href="./LICENSE.txt">GNU General Public License, version 3</a>.
+        They come without warranty.</p>
+    </section>
+    <section>
+      <h2>Download the matching source</h2>
+      <ul>
+        <li><a href="./smallbrain-7.tgz" download>Original source archive</a> · version 7.0.0, including the neural network</li>
+        <li><a href="./build.py" download>Browser changes and build script</a> · Python</li>
+        <li><a href="./nn-dfb6dafd17fab88-380.nnue" download>NNUE weights</a> · <code>nn-dfb6dafd17fab88-380.nnue</code></li>
+        <li><a href="./worker.js">Worker source</a> and <a href="./smallbrain.wasm" download>compiled WebAssembly</a></li>
+      </ul>
+      <p>To rebuild the WebAssembly file, save the original archive, network and build
+        script in one folder. With Zig 0.14.1 on your path and Python 3.10 or newer,
+        run <code>python build.py</code> there. The script checks the archive and weights,
+        applies the browser changes in a temporary directory and writes <code>smallbrain.wasm</code>.</p>
+    </section>
+    <section>
+      <h2>Move validation</h2>
+      <p>The worker checks positions and legal moves with
+        <a href="./chess.mjs">chess.js 1.4.0</a>, © 2025 Jeff Hlywa
+        (<a href="./chess-LICENSE.txt">BSD 2-Clause license</a>).
+        Searches run on your device.</p>
+    </section>
+  </main>
+  <footer class="author-footer" aria-label="Contact Justin Diamond">
+    <strong>Justin Diamond</strong>
+    <a href="https://github.com/Justin-Diamond">GitHub</a>
+    <a href="https://x.com/justindiamondhq">X · @justindiamondhq</a>
+    <a href="https://www.linkedin.com/in/justin-s-diamond/">LinkedIn</a>
+    <a href="tel:+15165261021">516-526-1021</a>
+    <div class="author-license">
+      <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/LICENSE">JEPAfish · ISC license</a>
+      <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/public/logos/README.md">Artwork credits</a>
+      <a href="../stockfish/index.html">Stockfish source &amp; license</a>
+      <a href="./index.html">Smallbrain source &amp; license</a>
+    </div>
+  </footer>
+</body>
+</html>

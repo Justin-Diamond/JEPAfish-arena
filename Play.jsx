@@ -1,16 +1,20 @@
 import AnalysisControls, {useAnalysisControls} from "./AnalysisControls";
-import { FoldPanel, BoardToggle, EvaluationHistory } from "./ArenaPanels";
+import { FoldPanel, EvaluationHistory } from "./ArenaPanels";
 import EvaluationBar from "./EvaluationBar";
+import OpponentPicker, { RatingNote } from "./OpponentPicker";
+import { nextOpening } from "./watch-openings.js";
+import { browserMatch, resolveOpponent, setMatchParams, browserEngines } from "./browser-engines";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowDownUp,
+  Clock3,
   Download,
   Pause,
   Play,
   RotateCcw,
-  Settings,
+  Shuffle,
   Swords,
   Undo2,
 } from "lucide-react";
@@ -242,12 +246,12 @@ function Readings({ report }) {
   );
 }
 
-function Search({ report, opponent, rival, showFish }) {
+function Search({ report, opponent, rival, showEngine, engine }) {
   return (
     <FoldPanel className="play-analysis" title="Engine analysis" extra={
-      <small>{opponent ? "Last search by each side" : "JEPAfish"}</small>}>
+      <small>{opponent ? "Last search by each side" : engine}</small>}>
       {[
-        [report, showFish && "JEPAfish"],
+        [report, showEngine && engine],
         [rival, opponent],
       ].map(
         ([entry, name]) =>
@@ -269,14 +273,30 @@ function Search({ report, opponent, rival, showFish }) {
   );
 }
 
-function Game({ side, setSide, ms, setMs, restart, watch }) {
-  const [boardOpen, setBoardOpen] = useState(true);
-  const [started, setStarted] = useState(!watch);
+function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap }) {
+  const [started, setStarted] = useState(false);
+  const [side, setSide] = useState("w");
+  const [opening, setOpening] = useState(null);
+  function startGame() {
+    if (watch) {
+      const book = nextOpening();
+      setOpening(book);
+      setMoves(book.moves);
+    } else {
+      const color = Math.random() < 0.5 ? "w" : "b";
+      setSide(color);
+      flip(color === "b");
+    }
+    setStarted(true);
+  }
+  const untimed = !opponent.timed && !challenger?.timed;
   const [paused, setPaused] = useState(false);
   const [pending, setPending] = useState(null);
-  const rivalName = watch ? "NNUE Benchmark" : null;
-  const names = playerNames(side, rivalName);
-  const fishSide = watch ? side : side === "w" ? "b" : "w";
+  const engine = watch ? challenger.name : opponent.name;
+  const rivalName = watch ? opponent.name : null;
+  const names = playerNames(side, rivalName, engine);
+  const engineSide = watch ? side : side === "w" ? "b" : "w";
+  const engines = { [engineSide]: watch ? challenger : opponent, [engineSide==="w"?"b":"w"]: watch ? opponent : null };
   const [moves, setMoves] = useState([]);
   const [flipped, flip] = useState(!watch && side === "b");
   const [reports, setReports] = useState([]);
@@ -287,10 +307,10 @@ function Game({ side, setSide, ms, setMs, restart, watch }) {
   const seq = useRef(0);
   const moveList = useRef(null);
   const { board, history, result } = useMemo(
-    () => buildGame(moves, side, rivalName),
-    [moves, side, rivalName],
+    () => buildGame(moves, side, rivalName, engine, opening),
+    [moves, side, rivalName, engine, opening],
   );
-  const controls=useAnalysisControls(["w","b"].map(c=>c===fishSide ? "JEPAfish" : rivalName),true,fishSide);
+  const controls=useAnalysisControls(["w","b"].map(c=>c===engineSide ? engine : rivalName),true,engineSide);
   const {visible}=controls;
   const points = Array.from({ length: moves.length + 1 }, () => [null, null]);
   const barReports = [null, null];
@@ -317,10 +337,10 @@ function Game({ side, setSide, ms, setMs, restart, watch }) {
   const engineTurn = !end && (watch || board.turn() !== side);
   const searching = ready && engineTurn && !error;
   const thinking = searching && !paused;
-  const locked = watch && started;
+  const allowChange = !started || (!watch && !moves.length && !engineTurn);
   useEffect(() => {
     if (!started) return;
-    const sources = playWorkers(fishSide, watch);
+    const sources = playWorkers(engineSide, watch, opponent, challenger);
     const waiting = new Set(Object.keys(sources));
     const pool = {};
     workers.current = pool;
@@ -363,7 +383,7 @@ function Game({ side, setSide, ms, setMs, restart, watch }) {
       for (const w of Object.values(pool)) w.terminate();
       workers.current = {};
     };
-  }, [retry, started, watch, fishSide, side]);
+  }, [retry, started, watch, engineSide, side, opponent, challenger]);
   // Keep a single outstanding search. Pausing holds the finished reply until
   // resume and never launches a second search for the same position.
   useEffect(() => {
@@ -436,49 +456,49 @@ function Game({ side, setSide, ms, setMs, restart, watch }) {
             : thinking
               ? watch
                 ? "Thinking…"
-                : "JEPAfish is thinking…"
+                : "Thinking…"
               : board.inCheck()
                 ? "Your move · Check"
                 : "Your move");
-  const player = (color) => (
-    <div className="play-player">
-      <i className={color === "w" ? "white-side" : "black-side"} />
-      <PlayerLogo key={color} name={names[color]} />
-      <strong>{names[color]}</strong>
-      <small>{colorName(color)}</small>
-      {((!end && board.turn() === color) || (end && color === side)) && (
-        <b className={thinking ? "thinking" : ""} role="status">
-          {status}
-        </b>
+  const player = (color) => {
+    const bot=engines[color];
+    const logo=<PlayerLogo key={names[color]} name={names[color]}/>;
+    return <div className="play-player" data-side={color}>
+      {(watch || started) && <i className={color === "w" ? "white-side" : "black-side"} />}
+      {bot && allowChange ?
+        <OpponentPicker player={bot} other={engines[color==="w"?"b":"w"]} color={watch ? colorName(color) : "Opponent"}
+          change={(id,level)=>change(color,id,level)}>{logo}</OpponentPicker> :
+        <>{logo}<strong title={names[color]}>{names[color]}</strong></>}
+      {!bot && <small>{started ? colorName(color) : "Random color"}</small>}
+      {started && ((!end && board.turn() === color) || (end && color === side)) && (
+        <b className={thinking ? "thinking" : ""} role="status">{status}</b>
       )}
-    </div>
-  );
+    </div>;
+  };
   return (
     <>
-      <div className={"play-options" + (watch ? " watch-options" : "")}>
-        <label>
-          {watch ? "JEPAfish plays" : "Play as"}
+      <div className={"play-options engine-options" + (watch ? " watch-options" : "")}>
+        {watch ? !started && <button type="button" className="swap-colors" onClick={swap} title="Swap the two engines">
+          <ArrowDownUp size={14}/> Swap sides
+        </button> : <span className="draw-color">{started ? <>Playing as {colorName(side)}</> : <><Shuffle size={15}/> Random color</>}</span>}
+        <label className="move-budget" title={untimed ? "This player needs no clock" : "Time per engine move"}>
+          <Clock3 size={15} aria-hidden="true"/>
           <select
-            disabled={locked}
-            value={side}
-            onChange={(e) => setSide(e.target.value)}
+            aria-label={watch ? "Think time" : "Time per move"}
+            disabled={(watch && started) || !!thinking || untimed}
+            value={untimed ? "single" : ms}
+            onChange={e=>setMs(Number(e.target.value))}
           >
-            <option value="w">White</option>
-            <option value="b">Black</option>
+            {untimed ? <option value="single">{!watch && opponent.id==="searchless" ? "One ply" : "One pass"}</option> : <>
+              <option value={20}>20 ms</option>
+              <option value={100}>100 ms</option>
+              <option value={500}>500 ms</option>
+              <option value={2000}>2 s</option>
+            </>}
           </select>
         </label>
-        <label>
-          {watch ? "Think time" : "Time per move"}
-          <select
-            disabled={locked || !!thinking}
-            value={ms}
-            onChange={(e) => setMs(Number(e.target.value))}
-          >
-            <option value={100}>100 ms</option>
-            <option value={500}>500 ms</option>
-            <option value={2000}>2 s</option>
-          </select>
-        </label>
+        {!started && <span className="choose-tip">{watch ? "Click either engine name to change it" :
+          "Click the engine name to choose from "+browserEngines.length+" opponents"}</span>}
         <div className="play-buttons">
           {started && (
             <button
@@ -489,8 +509,8 @@ function Game({ side, setSide, ms, setMs, restart, watch }) {
               New game
             </button>
           )}
-          {watch && !started && (
-            <button onClick={() => setStarted(true)}>
+          {!started && (
+            <button onClick={startGame}>
               <Play size={16} />
               Start game
             </button>
@@ -521,12 +541,14 @@ function Game({ side, setSide, ms, setMs, restart, watch }) {
           </button>
         </article>
       )}
-      <AnalysisControls controls={controls}/>
+      {opening && <div className="watch-book" role="note">
+        <strong>{opening.name}</strong><span>{opening.line}</span><small>Live play from here</small>
+      </div>}
+      {started && <AnalysisControls controls={controls}/>}
       <div className="play-layout">
         <section>
-          {boardOpen && <>
           {player(flipped ? "w" : "b")}
-          <EvaluationBar names={visible} reports={barReports} flip={flipped}>
+          <EvaluationBar names={started ? visible : [null,null]} reports={barReports} flip={flipped}>
           {watch ? (
             <div className="play-board">
               <Diagram
@@ -548,9 +570,8 @@ function Game({ side, setSide, ms, setMs, restart, watch }) {
           )}
           </EvaluationBar>
           {player(flipped ? "b" : "w")}
-          </>}
+          {started && <>
           <div className="play-actions">
-            <BoardToggle open={boardOpen} change={setBoardOpen} />
             <button onClick={() => flip(!flipped)}>
               <ArrowDownUp size={15} /> Flip board
             </button>
@@ -590,23 +611,36 @@ function Game({ side, setSide, ms, setMs, restart, watch }) {
                 {history.map((m, i) => (
                   <React.Fragment key={i}>
                     {i % 2 === 0 && <small>{i / 2 + 1}.</small>}
-                    <span>{m.san}</span>
+                    <span className={i < opening?.moves.length ? "book-move" : undefined} title={i < opening?.moves.length ? opening.name+" opening" : undefined}>{m.san}</span>
                   </React.Fragment>
                 ))}
                 {end && <strong>{result}</strong>}
               </div>
             )}
           </FoldPanel>
+          </>}
         </section>
         <aside>
-          {(controls.fish || (watch && controls.benchmark)) && <Search showFish={controls.fish}
-            report={reports.findLast((r) => r.side === fishSide)}
-            opponent={controls.benchmark ? rivalName : null}
-            rival={watch ? reports.findLast((r) => r.side !== fishSide) : null}
+          {!started && <div className="exhibition-info">
+            {watch ? <>
+              <h2>Watch a live game</h2>
+              <p>Click either engine name to choose the players. Each game starts from one of 50 Arena openings. Both engines play the rest of the game here in your browser.</p>
+              <p>Games stay in this tab. Download the PGN to keep a copy.</p>
+            </> : <>
+              <h2>Play against {opponent.name}</h2>
+              <p>Press <strong>Start game</strong> to draw your color. Your pieces will face you. If you get Black, {opponent.name} plays first.</p>
+              <p>Move by dragging a piece or tapping its starting and ending squares.</p>
+            </>}
+          </div>}
+          {started && visible.some(Boolean) && <Search engine={engine} showEngine={!!visible[engineSide==="w" ? 0 : 1]}
+            report={reports.findLast((r) => r.side === engineSide)}
+            opponent={visible[engineSide==="w" ? 1 : 0] ? rivalName : null}
+            rival={watch ? reports.findLast((r) => r.side !== engineSide) : null}
           />}
-          <LiveEvaluation watch={watch} fishSide={fishSide} controls={controls} fen={board.fen()} gameOver={board.isGameOver()} flip={flipped}
+          {started && <LiveEvaluation engines={engines} controls={controls} fen={board.fen()} gameOver={board.isGameOver()} flip={flipped}
             pending={pending}
-            played={reports.at(-1)?.ply===moves.length?reports.at(-1):null} />
+            played={reports.at(-1)?.ply===moves.length?reports.at(-1):null} />}
+          <RatingNote engines={engines}/>
         </aside>
       </div>
     </>
@@ -621,14 +655,14 @@ const arenaPages = [
   ["OpenBench", "./?openbench=1"],
 ];
 
-export function ArenaHeader({ page, navigate, onSettings, children }) {
+export function ArenaHeader({ page, navigate, children }) {
   return (
     <header className="arena-header">
       <strong><a className="arena-brand" href="./">{logo} JEPAfish Arena</a></strong>
       <nav className="arena-play-links" aria-label="Play and watch">
         <a className="dashboard-play" href="./?play=1"
            aria-current={page === "Play" ? "page" : undefined}
-           onClick={page === "Play" ? e => e.preventDefault() : undefined}>
+           onClick={page === "Play" && !new URLSearchParams(location.search).has("opponent") ? e => e.preventDefault() : undefined}>
           <Swords size={18} aria-hidden="true" />
           {playTitle}
         </a>
@@ -654,8 +688,7 @@ export function ArenaHeader({ page, navigate, onSettings, children }) {
         })}
       </nav>
       {children}
-      <a className="dashboard-report" href="./JEPAfish-Study.html">Report</a>
-      {onSettings && <button aria-label="Settings" onClick={onSettings}><Settings /></button>}
+      <a className="dashboard-report" href="./JEPAfish-Study.html">Read the Whitepaper</a>
     </header>
   );
 }
@@ -715,9 +748,20 @@ export function PositionStudy({ code }) {
 }
 
 export default function PlayPage({ watch = false }) {
-  const [side, setSide] = useState("w");
   const [ms, setMs] = useState(500);
   const [session, reset] = useState(0);
+  const [{opponent,challenger}, setMatch] = useState(()=>browserMatch(new URLSearchParams(location.search),watch));
+  function updateMatch(match) {
+    const url=new URL(location.href);
+    setMatchParams(url.searchParams,match);
+    history.replaceState(history.state,"",url);
+    setMatch(match);
+    reset(n=>n+1);
+  }
+  function change(color,id,level) {
+    const choice=resolveOpponent(id,false,level);
+    updateMatch(watch && color==="w" ? {challenger:choice,opponent} : {challenger,opponent:choice});
+  }
   const page = watch ? "Watch" : "Play";
   useEffect(() => {
     document.title = (watch ? "Watch" : playTitle) + " · JEPAfish Arena";
@@ -726,10 +770,12 @@ export default function PlayPage({ watch = false }) {
     <main className="play-page">
       <ArenaHeader page={page} />
       <Game
-        key={side + session}
+        key={session}
+        change={change}
+        swap={()=>updateMatch({challenger:opponent, opponent:challenger})}
+        challenger={challenger}
+        opponent={opponent}
         watch={watch}
-        side={side}
-        setSide={setSide}
         ms={ms}
         setMs={setMs}
         restart={() => reset((n) => n + 1)}

@@ -1,0 +1,17 @@
+{
+  "test": 639,
+  "game": 91,
+  "ply": 22,
+  "opponent": "TinyPawn Goliath",
+  "title": "A queen sacrifice on move twelve",
+  "note": "The queen draws the king onto h7. The rook swings across from e5, the knight on e7 covers g8 and g6, and Black’s own pawn blocks g7.",
+  "color": "White",
+  "fen": "r1bq1r1k/ppp1Nppp/3p4/1n2R2Q/8/8/PPPP1PPP/R1B3K1 w - - 0 12",
+  "move": "h5h7",
+  "line": "12. Qxh7+ Kxh7 13. Rh5#",
+  "record": [
+    43,
+    23,
+    34
+  ]
+}

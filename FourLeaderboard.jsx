@@ -102,9 +102,9 @@ function ColumnHeaders({ order, setOrder, complete, name }) {
   );
 }
 
-function Replay({ result, filterGames, label }) {
+function ViewGames({ result, filterGames, label }) {
   if (!result?.id) return null;
-  const title = "Replay " + count(result.games) + " games · " + label;
+  const title = "View games · " + label + " (" + count(result.games) + ")";
   return (
     <button
       type="button"
@@ -175,7 +175,7 @@ function EngineRow({
   const featured = summary || (!subject && engine.name === FLAGSHIP);
   const versus = subject && arenaName(subject.name) + " vs " + name;
   const action = subject
-    ? "Replay " + versus
+    ? "View games · " + versus
     : "View " + name + " vs the field";
   const contents = (
     <>
@@ -258,7 +258,7 @@ function EngineRow({
       <td className="lb-replay">
         {subject ? (
           result ? (
-            <Replay {...{ result, filterGames }} label={versus} />
+            <ViewGames {...{ result, filterGames }} label={versus} />
           ) : (
             <small>Pending</small>
           )
@@ -442,7 +442,7 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
             <strong>{name} vs the field</strong>
             <span>
               Records and scores are for {name}. Move averages show{" "}
-              <b>{name} / opponent</b> and sort by the first value. Select a game count for replays.
+              <b>{name} / opponent</b> and sort by the first value. Select a game count to view games.
             </span>
           </>
         ) : (

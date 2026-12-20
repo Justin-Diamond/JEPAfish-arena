@@ -159,8 +159,9 @@ function encode(fen, pieces, { width, values }) {
  * Reconstruct JEPAfish's root forecast from the matching million-game weights.
  * Only driftMse feeds search. The White-oriented neuralCp and twelve concept
  * pairs decode that prediction for inspection. It implies no board or rule score.
+ * Optional observe receives current and predicted mover-first activations.
  */
-export function readForecast(fen, weights, predictor) {
+export function readForecast(fen, weights, predictor, observe) {
   if (weights?.key !== "fish" || predictor?.length !== predictorSize) return null;
   const { turn, embed } = encode(fen, ruleScore(fen).pieces, weights);
   const x = embed();
@@ -177,11 +178,13 @@ export function readForecast(fen, weights, predictor) {
     y[i] = Math.min(1, Math.max(0, Math.fround(x[i] + residual) + predictor[outputBias + i]));
     drift += (y[i] - x[i]) ** 2;
   }
-  return {
+  const result = {
     neuralCp: whiteCp(weights.values, y, turn),
     concepts: forecastConcepts(y, turn),
     driftMse: drift / size,
   };
+  observe?.(x, y);
+  return result;
 }
 
 const blend = (neural, rules) => Math.trunc((neural + rules) / 2) || 0;

@@ -69,15 +69,15 @@
   },
   {
     "test": 639,
-    "game": 91,
-    "ply": 22,
+    "game": 58,
+    "ply": 111,
     "opponent": "TinyPawn Goliath",
-    "title": "A queen sacrifice on move twelve",
-    "note": "The queen draws the king onto h7. The rook swings across from e5, the knight on e7 covers g8 and g6, and Black’s own pawn blocks g7.",
-    "color": "White",
-    "fen": "r1bq1r1k/ppp1Nppp/3p4/1n2R2Q/8/8/PPPP1PPP/R1B3K1 w - - 0 12",
-    "move": "h5h7",
-    "line": "12. Qxh7+ Kxh7 13. Rh5#",
+    "title": "Three promotions in 70 moves",
+    "note": "In check, Black has two moves. After 56…Kf2? 57.Rxd2+ Kg3 58.Rxg2+, White wins the rook. JEPAfish plays 56…Ke2!, attacking the rook and guarding d1. The d-pawn promotes first, then the b- and h-pawns. Two queens finish the game.",
+    "color": "Black",
+    "fen": "8/8/8/5K2/1p5p/3R1k1P/P2p2r1/8 b - - 1 56",
+    "move": "f3e2",
+    "line": "56…Ke2 57. Rd4 d1=Q 58. Rxd1 Kxd1  …  70…Qa5#",
     "record": [
       43,
       23,
@@ -99,6 +99,40 @@
       1,
       5,
       94
+    ]
+  },
+  {
+    "test": 840,
+    "game": 34,
+    "ply": 51,
+    "opponent": "Stockfish 19 (2400)",
+    "title": "Only a knight gives mate",
+    "note": "After 26…Bd5+, White has two legal replies. JEPAfish expected 27.Kf1 Qe1#. Stockfish played 27.Kh2 instead. Only 27…f1=N# mates immediately. Promoting to a queen would not even give check.",
+    "color": "Black",
+    "fen": "2k4r/p1p3pp/2p1b3/8/5P1P/N3q3/PPR2pK1/8 b - - 3 26",
+    "move": "e6d5",
+    "line": "26…Bd5+ 27. Kh2 f1=N#",
+    "record": [
+      59,
+      17,
+      24
+    ]
+  },
+  {
+    "test": 684,
+    "game": 41,
+    "ply": 15,
+    "opponent": "LeWM-Chess",
+    "title": "Mate on move nine",
+    "note": "In its shortest win over LeWM, JEPAfish needed only four moves after the opening book. White’s knight on f3 guards d1 and blocks the bishop on g4. After 9.Nxe5, the knight can no longer take the rook on d1, and the bishop prevents the king from taking it.",
+    "color": "Black",
+    "fen": "2kr1bnr/ppp2ppp/2n5/4P3/6b1/2P2N2/PP3PPP/RNBBK2R b KQ - 0 8",
+    "move": "c6e5",
+    "line": "8…Nxe5 9. Nxe5 Rxd1#",
+    "record": [
+      99,
+      1,
+      0
     ]
   }
 ]

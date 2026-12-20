@@ -45,7 +45,7 @@ def references():
 <h3>How to inspect the results</h3>
 <div class="prose"><p><b>Implementation.</b> The <a href="{REPO}">JEPAfish repository</a> contains the engine, training scripts and Arena. The training objective is in training/train.py. The named channels and data pipeline are in training/dozen_width.py and training/dozen_million.py. The native build applies engine/super384.py to engine/search.hpp. The historical mode name “super” identifies the published engine.</p>
 <p><b>Evidence.</b> The <a href="./?openbench=1">public results</a> link to games with their recorded telemetry. The <a href="./study-data/flagship-curve.json">checkpoint manifest</a> includes hashes. The <a href="./study-data/flagship-mae.json">error measurements</a> and <a href="./study-data/flagship-ladder.json">calibration matches</a> are separate from the ranked tournament. My earlier <a href="./study-data/trials.json">pilot matches</a> document the alternatives I tried.</p></div>
-<footer><a href="./?play=1">Play JEPAfish</a><a href="{REPO}">Source code</a><a href="./JEPAfish-Windows-x64.zip">Windows x64 engine</a><a href="./Championship.xlsx">Results workbook</a><a href="./JEPAfish-OpenBench-PGN.zip">All ranked PGNs</a></footer></section>"""
+<footer><a href="./?play=1">Play JEPAfish</a><a href="{REPO}">Source code</a><a href="./JEPAfish-Windows-x64.zip">Windows x64 engine</a><a href="./Championship.xlsx">Results workbook</a><a href="./JEPAfish-OpenBench-PGN.zip">Portable Game Notation (PGN) archive</a></footer></section>"""
 
 
 COLORS = {"net": ("#e8eff4", "#304d62"), "jepa": ("#fff0d3", "#874600"),
@@ -149,7 +149,7 @@ def evaluation():
 <h3>What the other eight capture</h3>
 <p>Indices 180–187 track knight centrality, queen mobility, doubled, isolated and passed pawns, exposed pieces, the bishop pair and rook access to open files. The reproducibility section gives the target definitions. These additional labels reuse existing units.</p>
 <h3>The independent classical score</h3>
-<p>For pawn through queen I use 100, 320, 330, 500 and 900 centipawns (cp). A king contributes placement only. For file f and rank r, numbered 0–7 from the piece owner’s back rank, centrality C = 14 − |2f − 7| − |2r − 7|.</p>
+<p>For pawn through queen I use 100, 320, 330, 500 and 900 cp. A king contributes placement only. For file f and rank r, numbered 0–7 from the piece owner’s back rank, centrality C = 14 − |2f − 7| − |2r − 7|.</p>
 <p>Placement adds 2r² + C for a pawn, 5C for a knight, 2C for a bishop, 20 for a rook on its seventh rank and zero for a queen. The king receives −3C, switching to +4C below 14 pieces. I subtract the opponent’s total from the mover’s.</p>
 <p>I convert the linear output to cp, clip to ±20,000 and round to the nearest integer. I average it with the rule score using integer division toward zero. On the board above, (−87 − 36) / 2 gives −61 cp. Search can overturn this assessment by examining the replies.</p></div></section>"""
 
@@ -254,10 +254,10 @@ def size(table, bars, footprint, rows):
 <p class="caption">The evaluator occupies 604,452 bytes. Fixed selector rows expose the four primary concepts per side. The other eight per side are read directly. The 198,400-byte predictor adds 33.5% to the evaluator’s learned parameter count. The training teacher, optimizer and gradients stay off the playing device.</p>
 <div class="methods"><div>{bars}<p class="caption"><b>Figure 6.</b> Learned parameters of selected neural players, on a common scale starting at zero. The complete ranking also lists larger models.</p></div>
 <div><h3>File size and playing strength</h3><p>TinyPawn David stores 880,538 parameters in a smaller package (1.19 MB) and reached {rows["TinyPawn David"]["elo"]:,}. A file’s size depends on the number format, program and runtime it ships with. The alpha-beta code adds no learned parameters.</p>
-<p>Smaller neural downloads exist outside this field, including <a href="https://github.com/jw1912/akimbo/releases/tag/v0.6.0">Akimbo 0.6.0</a>. Its <a href="https://computerchess.org.uk/4040/rating_list_all.html">CCRL rating</a> belongs to a different pool and time control. My size claim applies to this Arena.</p></div></div>
+<p>Smaller neural downloads exist outside this field, including <a href="https://github.com/jw1912/akimbo/releases/tag/v0.6.0">Akimbo 0.6.0</a>. Its <a href="https://computerchess.org.uk/4040/rating_list_all.html">Computer Chess Rating Lists (CCRL) rating</a> belongs to a different pool and time control. My size claim applies to this Arena.</p></div></div>
 <div class="prose">{footprint}
 <h3>What would demonstrate efficiency?</h3>
-<p>I would compare the smallest networks that reach the same score under matched CPU loads, train several seeds and include a fixed-window control at each size. A convincing gain would require lower total time, memory or energy at the same strength. Here the strongest evidence is a reduction in one kind of repeated work.</p></div></section>"""
+<p>I would compare the smallest networks that reach the same score under matched processor loads, train several seeds and include a fixed-window control at each size. A convincing gain would require lower total time, memory or energy at the same strength. Here the strongest evidence is a reduction in one kind of repeated work.</p></div></section>"""
 
 
 def discussion():

@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { initialsFor, logoFor } from "./badges";
+import "./evaluation-bar.css";
 
 // Only participants with visible search telemetry are sources. The two
 // reports can refer to different plies, even when displayed on one board.
@@ -22,20 +25,28 @@ export default function EvaluationBar({ names, reports, flip, children }) {
   const stamp = score == null ? "No score"
     : report.ply != null ? "Ply " + report.ply : "Last score";
   const label = source + " · " + stamp + " · " + value;
+  const logo = logoFor(source);
   return (
-    <>
+    <div className="evaluation-stage">
       {source && (
         <div className="meter-source">
-          <label>
-            Eval bar
+          <label title={"Eval bar · " + label}>
+            <span className="meter-caption">Eval bar</span>
             {available.length > 1 ? (
-              <select
-                aria-label="Eval bar perspective"
-                value={source}
-                onChange={(e) => setPreferred(e.target.value)}
-              >
-                {available.map((name) => <option key={name}>{name}</option>)}
-              </select>
+              <>
+                <span className="meter-badge" aria-hidden="true">
+                  {logo ? <img src={logo} alt="" /> : initialsFor(source)}
+                  <i className={sources[0] === source ? "white-side" : "black-side"} />
+                  <ChevronDown size={12} />
+                </span>
+                <select
+                  aria-label="Eval bar perspective"
+                  value={source}
+                  onChange={(e) => setPreferred(e.target.value)}
+                >
+                  {available.map((name) => <option key={name}>{name}</option>)}
+                </select>
+              </>
             ) : <strong>{source}</strong>}
           </label>
           <span>{stamp}</span>
@@ -57,6 +68,6 @@ export default function EvaluationBar({ names, reports, flip, children }) {
         )}
         {children}
       </div>
-    </>
+    </div>
   );
 }

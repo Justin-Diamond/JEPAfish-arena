@@ -1,5 +1,5 @@
 import AnalysisControls, {useAnalysisControls} from "./AnalysisControls";
-import { usePreference, FoldPanel, BoardToggle, EvaluationHistory } from "./ArenaPanels";
+import { FoldPanel, EvaluationHistory } from "./ArenaPanels";
 import React, { useState as state, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -85,8 +85,7 @@ function EngineBadge({ name, compact = false }) {
     </span>
   );
 }
-function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible }) {
-  const [boardOpen, setBoardOpen] = usePreference("jepafish.replayBoard", true);
+function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, playbackRate, setPlaybackRate }) {
   const move = g.moves[i - 1],
     turn = +(g.positions[i].split(" ")[1] === "b");
   function player(j) {
@@ -139,13 +138,11 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible }) 
   }
   return (
     <section className="review-board">
-      {boardOpen && <>
       {player(+!flip)}
       <EvaluationBar names={visible} reports={f.engines} flip={flip}>
         <Diagram fen={g.positions[i]} move={move} flip={flip} coordinates />
       </EvaluationBar>
       {player(+flip)}
-      </>}
       <div className="controls box">
         {[
           [SkipBack, "Start", () => seek(0)],
@@ -182,7 +179,18 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible }) 
             </option>
           ))}
         </select>
-        <BoardToggle open={boardOpen} change={setBoardOpen} />
+        <label className="playback-speed" title="Playback speed">
+          <span>Speed</span>
+          <select
+            aria-label="Playback speed"
+            value={playbackRate}
+            onChange={e => setPlaybackRate(Number(e.target.value))}
+          >
+            {[0.5, 1, 1.5, 2, 4].map(rate => (
+              <option key={rate} value={rate}>{rate}×</option>
+            ))}
+          </select>
+        </label>
       </div>
     </section>
   );
@@ -566,7 +574,7 @@ function BestGames({ replay }) {
           <section className="best-win" key={test}>
             <div className="best-opponent">
               <EngineBadge name={opponent} compact />
-              <strong>{opponent}</strong>
+              <strong>{ratedLabel(opponent)}</strong>
               <small>{color === "White" ? "1–0" : "0–1"}</small>
             </div>
             <a href={href} onClick={event=>{
@@ -1268,7 +1276,7 @@ function App() {
     [i, P] = state(21),
     [flip, F] = state(false),
     [playing, A] = state(false),
-    [speed, S] = state(1400),
+    [playbackRate, setPlaybackRate] = state(1),
     [tests, B] = state(null),
     [filter, setFilter] = state(
       official && requested === "best" ? "best" : initialTest || (isSupplement(requested) ? "lewm" : fieldFilter),
@@ -1284,8 +1292,7 @@ function App() {
       ),
     );
   const { live, status } = useFeed();
-  const file = useRef(),
-    settings = useRef();
+  const file = useRef();
   const games = imports;
   const follow = !selected && !!live;
   const g = selected || live || demos[0];
@@ -1303,6 +1310,13 @@ function App() {
   const reviewing=official && detached && !!g.testId && !!g.gameNumber;
   const replayRequest=useRef(0);
   const [loadingGame,setLoadingGame]=state(false);
+  const [replayError,setReplayError]=state(null);
+  function cancelReplay() {
+    // A previous batch may finish loading after leaving the board or match list.
+    ++replayRequest.current;
+    setLoadingGame(false);
+    setReplayError(null);
+  }
   useEffect(()=>{
     if(!reviewing || tab!=="Arena")return;
     const url=new URL(location.href);
@@ -1331,6 +1345,7 @@ function App() {
     !selected &&
     (!launcher.watch?.testId || launcher.watch.testId !== live?.testId);
   function filterGames(id) {
+    cancelReplay();
     setFilter(String(id));
     if (official) history.replaceState(null, "", "?games=" + id);
     T("Games");
@@ -1347,6 +1362,7 @@ function App() {
   }
   async function replay(id, ply) {
     const request=++replayRequest.current;
+    setReplayError(null);
     setLoadingGame(true);
     A(false);
     try {
@@ -1379,8 +1395,7 @@ function App() {
         P(Math.max(0, Math.min(ply, game.moves.length)));
     } catch (err) {
       if(request!==replayRequest.current)return;
-      alert("Could not open replay. " + err.message);
-      if (official && !selected) filterGames("");
+      setReplayError({id, ply, message:err.message});
     } finally {
       if(request===replayRequest.current)setLoadingGame(false);
     }
@@ -1416,12 +1431,12 @@ function App() {
       A(false);
       return;
     }
-    const id = setTimeout(() => P(pos + 1), speed);
+    const id = setTimeout(() => P(pos + 1), 1400 / playbackRate);
     return () => clearTimeout(id);
-  }, [pos, playing, speed]);
+  }, [pos, n, playing, playbackRate]);
   useEffect(() => {
     function key(e) {
-      if (tab !== "Arena" || settings.current?.open || e.defaultPrevented ||
+      if (tab !== "Arena" || e.defaultPrevented ||
           e.isComposing || e.altKey || e.metaKey || e.ctrlKey ||
           e.target.closest?.('dialog, textarea, [contenteditable="true"], input:not([type="range"])')) return;
       // Take horizontal arrows before a focused chart, selector or analysis
@@ -1480,6 +1495,7 @@ function App() {
   const controls=useAnalysisControls(names,!!g.testId,[g.testId,g.gameNumber]);
   const {visible}=controls;
   function navigate(name) {
+    cancelReplay();
     if (official && name === "Arena" && !selected) {
       replay(openingReplay.id, openingReplay.ply);
       return;
@@ -1495,41 +1511,25 @@ function App() {
   }
   return (
     <main>
-      <ArenaHeader page={tab} navigate={navigate} onSettings={() => settings.current.showModal()}>
-        <span
-          className={
-            follow && g.result === "*" && status === "Live" ? "broadcast" : ""
-          }
-        >
-          {tab === "Arena"
-            ? waiting
-              ? "Starting"
-              : g.sample
-                ? "Sample data"
-                : follow
-                  ? g.result === "*"
-                    ? status
-                    : "Finished"
-                  : detached
-                    ? reference ? "Calibration" : extra
-                      ? "Supplement"
-                      : "Replay"
-                    : "Imported"
-            : tests
-              ? official
-                ? tab === "Games" && isCalibration(filter) ? "Calibration" :
-                  tab === "Games" && isSupplement(filter)
-                  ? "Supplement"
-                  : "Arena games"
-                : "Local database"
-              : "Offline"}
-        </span>
+      <ArenaHeader page={tab} navigate={navigate}>
+        {!official && <span>{status}</span>}
       </ArenaHeader>
       {tab === "Arena" && !setup && launcher.problem && (
         <article role="alert">{launcher.problem}</article>
       )}
+      {replayError && (
+        <article className="replay-error" role="alert">
+          <span>Could not open replay. {replayError.message}</span>
+          <button type="button" onClick={()=>replay(replayError.id,replayError.ply)}>Try again</button>
+          {tab==="Arena" && !selected && <button type="button" onClick={()=>filterGames(initialTest)}>View games</button>}
+        </article>
+      )}
       {tab==="Arena" && reviewing ?
-        <ReplayBar g={g} max={maxGames} back={()=>filterGames(filter)} replay={replay} busy={loadingGame} /> :
+        <ReplayBar g={g} max={maxGames} back={()=>filterGames(filter)} replay={replay} busy={loadingGame}
+          pos={pos} playing={playing} togglePlayback={restart=>{
+            if (restart) seek(0);
+            A(!playing);
+          }} /> :
         (tab === "Games" || (tab === "Arena" && !waiting && (!official || selected))) && (
         <div className="toolbar">
           {tab === "Arena" ? (
@@ -1622,7 +1622,7 @@ function App() {
         </article>
       )}
       {tab === "Arena" && official && !selected ? (
-        <article role="status">
+        !replayError && <article role="status">
           <h2>Loading official replay…</h2>
         </article>
       ) : tab === "Arena" && waiting ? (
@@ -1650,6 +1650,8 @@ function App() {
                 seek,
                 playing,
                 setPlay: A,
+                playbackRate,
+                setPlaybackRate,
                 f,
                 tc: g.limit || test?.tc,
                 visible,
@@ -1681,7 +1683,8 @@ function App() {
         </>
       ) : tab === "Games" ? (
         <GameExplorer
-          {...{ games, live, open, replay, tests, filter, setFilter, field }}
+          {...{ games, live, open, replay, tests, filter, field }}
+          setFilter={key=>{cancelReplay();setFilter(key);}}
         />
       ) : tab === "Leaderboard" ? (
         <Leaderboard
@@ -1700,48 +1703,6 @@ function App() {
           />
         </>
       )}
-      <dialog ref={settings}>
-        <h2>
-          Settings
-          <button onClick={() => settings.current.close()}>
-            <X />
-          </button>
-        </h2>
-        Replay speed　
-        <select value={speed} onChange={(e) => S(+e.target.value)}>
-          {[0.5, 1, 2, 4].map((v) => (
-            <option key={v} value={1400 / v}>
-              {v}×
-            </option>
-          ))}
-        </select>
-        <p>
-          Scores use White’s perspective. History shows half-moves. A dash means
-          the engine supplied no reading. In imported PGNs, ≈NPS is calculated
-          from the recorded node count and search time.
-        </p>
-        <p>
-          The left and right arrow keys step through the moves. Home and End jump to the first and last positions.
-          Choose a point on the history chart to jump to that ply.
-        </p>
-        <p>
-          Position evaluations describe the board you see. Recorded decisions show each player’s most recent turn.
-          Select either player’s line to compare evaluations on the same future board. Optional analysis uses separate, labeled weights.
-        </p>
-        <p>
-          {official
-            ? "Official replays retain the original search data."
-            : "Sample games use simulated search data."}{" "}
-          Imported games stay in this browser.
-        </p>
-        <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/public/logos/README.md">
-          Engine artwork credits
-        </a>
-        <a href="https://github.com/Justin-Diamond/JEPAfish">
-          Open source on GitHub
-        </a>
-        {official && <a href="./NOTICES.txt">Software credits</a>}
-      </dialog>
     </main>
   );
 }

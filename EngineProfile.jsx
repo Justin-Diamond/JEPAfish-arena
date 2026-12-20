@@ -28,6 +28,7 @@ function Matches({ matches, filterGames }) {
         <button
           key={r.id}
           type="button"
+            title={"View games against " + r.opponent}
           onClick={() => filterGames(String(r.id))}
         >
           <span>
@@ -40,7 +41,7 @@ function Matches({ matches, filterGames }) {
           <span>
             {r.w}W · {r.d}D · {r.l}L
           </span>
-          <CirclePlay size={16} aria-label="Replay games" />
+          <CirclePlay size={16} aria-label="View games" />
         </button>
       ))}
     </div>

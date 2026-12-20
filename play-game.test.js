@@ -68,3 +68,66 @@ test("each displayed principal variation starts at its own search position", () 
   assert.equal(previewMoves(board.fen(), undefined), "");
   assert.equal(board.turn(), "b");
 });
+
+test("all challenge choices resolve to local workers with the correct Watch sides",async()=>{
+  const { browserEngines, resolveOpponent }=await import("./browser-engines.js");
+  assert.equal(resolveOpponent().id,"jepafish");
+  assert.equal(resolveOpponent("jepafish",true).id,"nnue");
+  assert.equal(resolveOpponent("../url").id,"jepafish");
+  assert.equal(resolveOpponent("stockfish",false,-1).target,2400);
+  assert.equal(resolveOpponent("stockfish",false,0).path,"opponents/stockfish/worker.js");
+  const ids = new Set(browserEngines.map(p=>p.id));
+  assert.equal(ids.size,browserEngines.length);
+  for(const key of ["jepafish","tiny","searchless","nnue","classical","stockfish"])assert.ok(ids.has(key));
+  for(const key of ["50k","500k","classic","latent","tiny-latent","tiny-nnue","tiny-latent-nnue"])assert.ok(!ids.has(key));
+  for(const {id} of browserEngines){
+    const player=resolveOpponent(id);
+    assert.match(player.path,/^(engine|opponents)\//);
+    assert.ok(readFileSync(new URL("./public/"+player.path,import.meta.url)).length>0);
+    for(const side of ["w","b"]){
+      assert.deepEqual(playWorkers(side,false,player),{[side]:player.path});
+      if (id!=="jepafish") {
+        const first=resolveOpponent();
+        assert.deepEqual(playWorkers(side,true,player),{
+          [side]:first.path,[side==="w"?"b":"w"]:player.path
+        });
+      }
+    }
+  }
+});
+
+test("only exhibitions include a book line, preserving board and PGN history", async()=>{
+  const {nextOpening}=await import("./watch-openings.js");
+  const line=nextOpening();
+  const human=buildGame([], "w", null);
+  assert.equal(human.history.length,0);
+  assert.doesNotMatch(human.board.pgn(),/Opening/);
+  for(const side of ["w","b"]){
+    const {board,history}=buildGame(line.moves,side,"NNUE Benchmark","JEPAfish",line);
+    assert.equal(board.getHeaders().Opening,line.name);
+    assert.equal(board.getHeaders().OpeningId,line.id);
+    assert.equal(+board.getHeaders().BookPlyCount,history.length);
+    assert.deepEqual(history.map(m=>m.lan),line.moves);
+    assert.equal(board.getHeaders()[side==="w"?"White":"Black"],"JEPAfish");
+    assert.ok(board.pgn().includes(line.line));
+  }
+});
+
+test("both Watch seats round-trip through URLs, workers, PGN and player names",async()=>{
+  const {browserEngines, browserMatch, setMatchParams, resolveOpponent}=await import("./browser-engines.js");
+  for(const {id:w} of browserEngines)for(const {id:b} of browserEngines){
+    if (w===b)continue;
+    const challenger=resolveOpponent(w,false,1900);
+    const opponent=resolveOpponent(b,false,0);
+    const params=new URLSearchParams("watch=1&white=stale&whiteElo=99&opponent=missing&elo=888");
+    setMatchParams(params,{challenger,opponent});
+    const resolved=browserMatch(params,true);
+    assert.deepEqual(resolved,{challenger,opponent});
+    assert.deepEqual(playWorkers("w",true,opponent,challenger),{w:challenger.path,b:opponent.path});
+    const {board}=buildGame([], "w", opponent.name, challenger.name);
+    assert.equal(board.getHeaders().White,challenger.name);
+    assert.equal(board.getHeaders().Black,opponent.name);
+  }
+  assert.equal(browserMatch(new URLSearchParams("white=nnue&opponent=nnue"),true).opponent.id,"jepafish");
+  assert.equal(browserMatch(new URLSearchParams("opponent=500k"),false).opponent.id,"jepafish");
+});

@@ -13,3 +13,7 @@ engine/vendor/chess.hpp -text
 bench/*.txt -text
 *.docx binary
 *.predictor binary
+*.tgz binary
+public/opponents/stockfish/stockfish-19-lite-single.js -text -diff
+public/opponents/stockfish/chess.mjs -text -diff
+public/opponents/smallbrain/chess.mjs -text -diff

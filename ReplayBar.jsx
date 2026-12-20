@@ -1,8 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, Link2, Check } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Link2, Check, Pause, Play, RotateCcw } from "lucide-react";
 
-export function ReplayBar({g,max,back,replay,busy}){
+export function ReplayBar({g,max,back,replay,busy,pos,playing,togglePlayback}){
   const [status,change]=useState("");
+  const [paused,setPaused]=useState(false);
+  useEffect(()=>setPaused(false),[g,pos]);
+  const action = playing ? "Pause" : paused ? "Resume" : "Replay";
+  const Icon = playing ? Pause : paused ? Play : RotateCcw;
   useEffect(()=>{
     if(!status)return;
     const timer=setTimeout(()=>change(""),2000);
@@ -30,6 +34,15 @@ export function ReplayBar({g,max,back,replay,busy}){
       <span title={g.opening}>{g.opening || "Unknown opening"}</span>
       {g.result!=="*" && <b title={g.termination}>{g.result}</b>}
     </div>
+    <button type="button" className="replay-playback"
+            title={playing ? "Pause replay" : paused ? "Resume replay" : "Replay from the start"}
+            disabled={busy || !g.moves.length}
+            onClick={()=>{
+              setPaused(playing);
+              togglePlayback(!playing && !paused);
+            }}>
+      <Icon size={16} aria-hidden="true" /> {action}
+    </button>
     <button className="replay-share" aria-label="Copy position link" title={status||"Copy position link"} onClick={share}>
       {status ? <Check size={16}/> : <Link2 size={16}/>} <span aria-live="polite">{status||"Copy position link"}</span>
     </button>

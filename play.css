@@ -432,16 +432,6 @@
     font-size: 13px;
     padding-inline: 10px;
   }
-  .watch-options label {
-    flex-direction: column;
-    gap: 5px;
-    align-items: flex-start;
-    font-size: 12px;
-  }
-  .watch-options {
-    align-items: flex-end;
-    gap: 12px;
-  }
 }
 @media (max-width: 940px) {
   .play-page {
@@ -525,28 +515,60 @@
   .readings strong {
     font-size: 15px;
   }
-  .watch-options .play-buttons {
-    gap: 6px;
-  }
-  .watch-options .play-buttons button {
-    width: 100%;
-    justify-content: center;
-    font-size: 12px;
-    padding: 5px;
-  }
-  .watch-options .play-buttons button svg {
-    display: none;
-  }
-  .watch-options .play-buttons button:only-child {
-    padding: 8px;
-  }
 }
-@media (max-width: 445px) {
-  .watch-options .play-buttons:has(.secondary) {
-    flex-direction: column-reverse;
-    gap: 3px;
-  }
-  .watch-options .play-buttons .secondary {
-    padding-block: 3px;
-  }
+.play-options.engine-options {
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 auto;
+  border:0;padding:9px 0;max-width:1120px;font-size:12px
 }
+.play-options.engine-options label {flex-direction:row;align-items:center;gap:5px;white-space:nowrap;font-size:12px}
+.play-options.engine-options select,.play-options button.swap-colors {
+  margin:0;max-width:100%;width:auto;height:30px;min-height:30px;padding:0 3px;background:transparent;
+  font:550 12px/1.25 "Inter Variable",system-ui,sans-serif;color:#ead9c2;border:1px solid transparent;cursor:pointer
+}
+.play-options.engine-options select:hover,.play-options button.swap-colors:hover {border-color:#544838;background:#26211c}
+.play-options select option,.play-player select option,.play-player optgroup {background:#28231f;color:#f4e7d3}
+.play-options .play-buttons button {min-height:32px;font-size:13px;padding:6px 12px;white-space:nowrap}
+.engine-options .choose-tip {font-size:12px;color:#bfb4a4}
+.play-page .play-player {gap:7px;min-height:36px;height:auto;min-width:0}
+.play-player i,.play-player img,.play-player b,.play-player svg {flex:none}
+.play-player i {width:12px;height:12px}
+.opponent-picker,.engine-target {
+  position:relative;display:inline-flex;gap:7px;align-items:center;min-width:0;cursor:pointer;
+  padding:3px 6px;border-radius:6px;color:#f0cb95;border:1px solid #524433;background:#211d19
+}
+.engine-target {font-weight:600;font-size:12px;padding:5px;gap:3px;white-space:nowrap;flex-shrink:0}
+.opponent-picker select,.engine-target select {
+  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:14px
+}
+.opponent-picker:focus-within,.engine-target:focus-within {outline:2px solid var(--mint);outline-offset:1px}
+.opponent-picker:hover,.engine-target:hover {border-color:#caa269;background:#332b22}
+.play-page .play-player strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.play-page .play-player>b {max-width:47%;font-weight:550;font-size:12px}
+.play-page .seat-rating {white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.play-page .opponent-note {color:#bfb5a8;font-size:12px;line-height:1.55;margin-top:2px}
+.opponent-note a {color:var(--mint);text-decoration:underline;padding:0;display:inline}
+.play-page .watch-book {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:1.48;margin:0 auto 8px;max-width:1120px}
+.watch-book strong,.play-page .watch-book small {color:var(--mint)}
+.play-page .watch-book small {font-size:12px}
+.play-page .notation .book-move {color:#c4ae8e}
+.play-page .exhibition-info {padding:20px;background:#211e1a;border:1px solid var(--line);border-radius:10px;margin-top:5px}
+.play-page .exhibition-info h2 {font:400 28px/1.2 Georgia,serif;color:var(--mint);margin:0}
+.play-page .exhibition-info p {line-height:1.55;font-size:14px;margin:10px 0 0}
+@media(max-width:760px){
+  .play-options.engine-options {gap:4px 10px}
+  .engine-options .choose-tip {flex-basis:100%;order:3;font-size:11px}
+}
+@media(max-width:565px){
+  .play-options.engine-options {gap:5px}
+  .play-options.engine-options label {font-size:11px;gap:2px}
+  .engine-options .play-buttons {gap:6px}
+  .engine-options .play-buttons button {font-size:12px;padding:5px 8px}
+  .engine-options .play-buttons button svg {display:none}
+  .play-page .play-player {gap:5px}
+  .play-page .seat-rating {display:none}
+  .play-page .play-player>b {font-size:11px;max-width:33%}
+  .play-page .opponent-picker {gap:4px;font-size:13px;padding:3px 4px}
+  .play-page .opponent-note {font-size:11px}
+}
+.play-options .draw-color {display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#dfd3c3;white-space:nowrap}
+@media(max-width:380px){.play-options .draw-color {font-size:11px}.play-options .draw-color svg{display:none}}

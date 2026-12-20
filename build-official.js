@@ -1,6 +1,6 @@
 // Publish only the portable client and public, pre-verified results.
 import { build } from "vite";
-import { readFileSync, cpSync, writeFileSync, existsSync } from "node:fs";
+import { readdirSync, statSync, readFileSync, cpSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
@@ -174,7 +174,8 @@ assert.equal(current.rows.length, 27);
 const topFish = current.rows.find(row => row.name === "Super JEPAfish");
 const homepage = JSON.parse(readFileSync("arena-summary.json", "utf8"));
 assert.deepEqual(homepage, {elo: topFish.elo, rank: topFish.rank, games: current.counts.games,
-  players: current.rows.length, stockfish2400: true});
+  players: current.rows.length, stockfish2400: true,
+  ratings: Object.fromEntries(current.rows.map(r=>[r.name,r.elo]))});
 assert.equal(catalogue.tests.length, pairs(current.rows.length));
 assert.equal(current.matches.length, catalogue.tests.length);
 const currentIds = new Set(current.matches.map(m => m.id));
@@ -210,6 +211,15 @@ assert(!reportHtml.includes("Stockfish 16"));
 for (const file of ["Championship.xlsx", "JEPAfish-Study.pdf", "JEPAfish-Study.docx",
                     "JEPAfish-source.zip", "JEPAfish-Engine-Source.zip", "JEPAfish-OpenBench-PGN.zip"]) {
   assert(existsSync("public/" + file), "Missing public artifact " + file);
+}
+const library = JSON.parse(readFileSync("best-games.json","utf8"));
+assert.equal(library.length, 8);
+for (const game of library) {
+  assert(currentIds.has(game.test));
+  const record = current.matches.find(m => m.id === game.test);
+  assert.deepEqual(game.record, record.dev === "Super JEPAfish"
+    ? [record.w, record.d, record.l] : [record.l, record.d, record.w]);
+  assert(reportHtml.includes(`?test=${game.test}&amp;game=${game.game}&amp;ply=${game.ply}`));
 }
 const flagship = curve.points.find(row => row.games === 1000000);
 for (const [path, hash] of [
@@ -357,3 +367,9 @@ const notices = components.map(
 );
 writeFileSync("dist/NOTICES.txt", notices.join("\n\n"));
 writeFileSync("dist/.nojekyll", "");
+
+// Include archive aliases and on-demand downloads in the published size.
+const publishedFiles = readdirSync("dist",{recursive:true,withFileTypes:true}).filter(item=>item.isFile());
+const publishedBytes = publishedFiles.reduce((sum,item)=>sum+statSync(item.parentPath+"/"+item.name).size,0);
+assert(publishedBytes < 1_000_000_000, "Published site exceeds GitHub Pages' 1 GB limit");
+console.log("Published site:",publishedFiles.length,"files,",publishedBytes,"bytes including optional downloads.");

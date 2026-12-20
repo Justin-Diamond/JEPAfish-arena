@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./evaluation-history.css";
-import { ChevronDown, ChevronRight, PanelTopClose, PanelTopOpen } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 
 export function usePreference(key, fallback) {
   const [value, setValue] = useState(() => {
@@ -34,17 +34,6 @@ export function FoldPanel({ title, className, extra, children }) {
       </h2>
       {open && children}
     </article>
-  );
-}
-
-export function BoardToggle({ open, change }) {
-  const Icon = open ? PanelTopClose : PanelTopOpen;
-  const label = open ? "Minimize board" : "Restore board";
-  return (
-    <button type="button" className="board-toggle" title={label} aria-label={label}
-      aria-expanded={open} onClick={() => change(!open)}>
-      <Icon size={17} aria-hidden="true" />
-    </button>
   );
 }
 

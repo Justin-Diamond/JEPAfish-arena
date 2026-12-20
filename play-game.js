@@ -1,13 +1,10 @@
 import { Chess } from "chess.js";
-import { fishWorker } from "./active384.js";
+import { resolveOpponent } from "./browser-engines.js";
 
-// Watch uses the 512-activation, four-concept supervised control. The
-// archived 384 benchmark has a different checkpoint and aspiration policy.
-export function playWorkers(fishSide, watch) {
-  const sources = { [fishSide]: fishWorker };
-  if (watch)
-    sources[fishSide === "w" ? "b" : "w"] = "opponents/worker.js?engine=baseline";
-  return sources;
+// Start only the selected workers, with independent transposition tables.
+export function playWorkers(engineSide, watch, opponent=resolveOpponent(null,watch), challenger=resolveOpponent()) {
+  if (!watch) return { [engineSide]: opponent.path };
+  return { [engineSide]: challenger.path, [engineSide === "w" ? "b" : "w"]: opponent.path };
 }
 
 export function moveFromUci(board, uci) {
@@ -23,20 +20,25 @@ export function moveFromUci(board, uci) {
 }
 
 // In a human game 'side' is the human's color. In an exhibition it is JEPAfish's.
-export function playerNames(side, opponent) {
-  const first = opponent ? "JEPAfish" : "You";
-  const second = opponent || "JEPAfish";
+export function playerNames(side, opponent, challenger="JEPAfish") {
+  const first = opponent ? challenger : "You";
+  const second = opponent || challenger;
   return side === "w" ? { w: first, b: second } : { w: second, b: first };
 }
 
 // Keep the complete line so the browser and the worker agree on repetition.
-export function buildGame(moves, color, opponent) {
+export function buildGame(moves, color, opponent, challenger="JEPAfish", opening=null) {
   const board = new Chess();
-  const players = playerNames(color, opponent);
+  const players = playerNames(color, opponent, challenger);
   board.setHeader(
     "Event",
-    opponent ? "JEPAfish Arena - Unranked exhibition" : "Play JEPAfish",
+    opponent ? "JEPAfish Arena - Unranked exhibition" : "Play " + challenger,
   );
+  if (opponent && opening) {
+    board.setHeader("Opening", opening.name);
+    board.setHeader("OpeningId", opening.id);
+    board.setHeader("BookPlyCount", String(opening.moves.length));
+  }
   board.setHeader("White", players.w);
   board.setHeader("Black", players.b);
   const history = moves.map((uci) => moveFromUci(board, uci));

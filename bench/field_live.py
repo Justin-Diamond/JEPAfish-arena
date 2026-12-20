@@ -78,6 +78,7 @@ def publish_summary(data, check=False):
     fish = next(row for row in data["rows"] if row["name"] == "Super JEPAfish")
     info = dict(elo=fish["elo"], rank=fish["rank"], games=data["counts"]["games"],
                 players=len(data["rows"]), stockfish2400=any(m["id"] == 840 for m in data["matches"]))
+    info["ratings"] = {r["name"]: r["elo"] for r in data["rows"]}
     path = WEB.parent.parent / "arena-summary.json"
     raw = (json.dumps(info, indent=2)+"\n").encode()
     if check:

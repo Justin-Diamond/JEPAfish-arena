@@ -129,7 +129,7 @@ class Paper:
             if (node.get("class") in ("diagram","bars") or
                 node.tag == "svg" and node.getparent().tag != "g" and not node.xpath("ancestor::svg")):
                 self.figures[node] = FIG / f"figure-{len(self.figures)}.png"
-        assert len(self.figures)==13
+        assert len(self.figures)==15
         self.tables = {t:i for i,t in enumerate(self.body.xpath(".//table"))}
         assert len(self.tables)==9
         self.page = 1
@@ -331,7 +331,7 @@ class Paper:
             if set((node.get("class") or "").split()) & {"first-section","start-page","full"}:
                 self.section(newpage=True)
             self.render(node)
-        assert self.page==13
+        assert self.page==14
         dest.parent.mkdir(parents=True,exist_ok=True)
         self.doc.save(dest)
         print("Saved",dest,len(self.tables),"data tables",len(self.figures),"figures")
