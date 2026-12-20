@@ -1386,6 +1386,8 @@ function App() {
             "&game=" +
             game.gameNumber +
             "&ply=" + (Number.isSafeInteger(ply) ? Math.max(0,Math.min(ply,game.moves.length)) : firstDecision(game)) +
+            (Number(query.get("test"))===game.testId && Number(query.get("game"))===game.gameNumber &&
+              /^[1-9]\d{0,2}$/.test(query.get("feature")) ? "&feature="+query.get("feature") : "") +
             (query.get("view") === "projection" ? "&view=projection" : "") +
             (query.get("overview") === "1" ? "&overview=1" : ""),
         );

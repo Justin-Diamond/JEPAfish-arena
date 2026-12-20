@@ -16,11 +16,17 @@ const assets = {
   largeBenchmark: ["Benchmark-1040", "3982c37d4847840b87285079a4dfca736295422918afb8392227ed9db238bc14"],
 };
 const pending = new Map();
-const forecastSha = "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8";
 const size = 384, hidden = 64;
 const inputBias = hidden * size, outputMatrix = inputBias + hidden;
 const outputBias = outputMatrix + size * hidden;
 const predictorSize = outputBias + size;
+const featureHeads = {
+  fish: ["fish", "JEPAfish-live", "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8"],
+  blind: ["blind", "JEPAfish-latent", "ebf9c814b0a13c8ba50b04c1ee5b183b5aa87b396187739990a3431dd37db619"],
+  oracle: ["fish", "JEPAfish-oracle", "efae7a140c17d4cc19793cf165a5cd064fdd7c3d1772d58a3b9810b712d98d57"],
+};
+// The named and latent networks have identical dimensions but different weights.
+const predictorKeys = new WeakMap();
 
 // The last 12 channels of each perspective use identical supervision and units
 // at both widths. Pack just those columns for the shared dashboard decoder.
@@ -81,7 +87,37 @@ export async function loadMatchWeights(key) {
 
 /** Load the fixed four-ply predictor paired with loadMatchWeights("fish"). */
 export async function loadForecastWeights() {
-  return cached("forecast", () => checkpoint("engine/JEPAfish-live.pred", forecastSha, predictorSize));
+  return loadFeaturePredictor("fish");
+}
+
+/** Sharing an encoder does not imply the player used its predictor. */
+export function featurePredictor(player) {
+  if (!player?.model) return null;
+  switch (player.raw) {
+    case "JEPAfish": // The short name was also used by historical players.
+      return player.overlay && player.model === "fish" ? "fish" : null;
+    case "Super JEPAfish":
+    case "JEPAfish ladder (1000k)":
+    case "Neural JEPAfish (1M)":
+      return player.model === "fish" ? "fish" : null;
+    case "Super Blind JEPAfish":
+      return player.model === "blind" ? "blind" : null;
+    case "Oracle JEPAfish":
+      return player.model === "fish" ? "oracle" : null;
+    default:
+      return null;
+  }
+}
+
+export async function loadFeaturePredictor(key) {
+  if (!Object.hasOwn(featureHeads, key)) return null;
+  return cached("forecast:" + key, async () => {
+    const [, file, sha] = featureHeads[key];
+    const count = predictorSize + (key === "oracle" ? 6 * hidden : 0);
+    const predictor = await checkpoint("engine/" + file + ".pred", sha, count);
+    predictorKeys.set(predictor, key);
+    return predictor;
+  });
 }
 
 // Acc::score and readout in engine/nnue.hpp use the same eight-lane reduction.
@@ -155,6 +191,44 @@ function encode(fen, pieces, { width, values }) {
   return { occupied, embedding, turn, evaluate, embed };
 }
 
+// Accumulators and the predictor run mover-first. Both maps display White
+// first, even after four plies, and are plain arrays for JSX mapping.
+function whiteFirst(x, turn) {
+  const half = size / 2;
+  return turn ? [...x.subarray(half), ...x.subarray(0, half)] : Array.from(x);
+}
+
+export function readFeatures(fen, weights) {
+  if (weights?.width !== size / 2) return null;
+  const { turn, embed } = encode(fen, ruleScore(fen).pieces, weights);
+  return whiteFirst(embed(), turn);
+}
+
+function predictFour(x, predictor, oracle = false) {
+  const h = new Float32Array(hidden);
+  const y = new Float32Array(size);
+  const sums = new Float32Array(8);
+  // Oracle appends six hidden bias vectors for 2/4/6/8/10/12 plies. The
+  // second offset applies before ReLU, never to the output (oracle384.py).
+  for (let i = 0; i < hidden; i++) {
+    const first = Math.fround(dot(predictor, x, i * size, sums) + predictor[inputBias + i]);
+    h[i] = Math.max(0, first + (oracle ? predictor[predictorSize + hidden + i] : 0));
+  }
+  for (let i = 0; i < size; i++) {
+    const residual = dot(predictor, h, outputMatrix + i * hidden, sums);
+    y[i] = Math.min(1, Math.max(0, Math.fround(x[i] + residual) + predictor[outputBias + i]));
+  }
+  return y;
+}
+
+/** Supply the root board for live search, the chosen child board for Oracle. */
+export function forecastFeatures(fen, weights, key, predictor) {
+  if (weights?.width !== size / 2 || !Object.hasOwn(featureHeads, key) ||
+      weights.key !== featureHeads[key][0] || predictorKeys.get(predictor) !== key) return null;
+  const { turn, embed } = encode(fen, ruleScore(fen).pieces, weights);
+  return whiteFirst(predictFour(embed(), predictor, key === "oracle"), turn);
+}
+
 /**
  * Reconstruct JEPAfish's root forecast from the matching million-game weights.
  * Only driftMse feeds search. The White-oriented neuralCp and twelve concept
@@ -162,22 +236,12 @@ function encode(fen, pieces, { width, values }) {
  * Optional observe receives current and predicted mover-first activations.
  */
 export function readForecast(fen, weights, predictor, observe) {
-  if (weights?.key !== "fish" || predictor?.length !== predictorSize) return null;
+  if (weights?.key !== "fish" || predictor?.length !== predictorSize ||
+      (predictorKeys.has(predictor) && predictorKeys.get(predictor) !== "fish")) return null;
   const { turn, embed } = encode(fen, ruleScore(fen).pieces, weights);
-  const x = embed();
-  const h = new Float32Array(hidden);
-  const y = new Float32Array(size);
-  const sums = new Float32Array(8);
-  // engine/nnue.hpp::forecast, fixed head with no distance conditioning.
-  for (let i = 0; i < hidden; i++) {
-    h[i] = Math.max(0, dot(predictor, x, i * size, sums) + predictor[inputBias + i]);
-  }
+  const x = embed(), y = predictFour(x, predictor);
   let drift = 0;
-  for (let i = 0; i < size; i++) {
-    const residual = dot(predictor, h, outputMatrix + i * hidden, sums);
-    y[i] = Math.min(1, Math.max(0, Math.fround(x[i] + residual) + predictor[outputBias + i]));
-    drift += (y[i] - x[i]) ** 2;
-  }
+  for (let i = 0; i < size; i++) drift += (y[i] - x[i]) ** 2;
   const result = {
     neuralCp: whiteCp(weights.values, y, turn),
     concepts: forecastConcepts(y, turn),

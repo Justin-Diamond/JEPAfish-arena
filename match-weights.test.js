@@ -1,14 +1,101 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { loadForecastWeights, loadMatchWeights, pieceImpacts, readForecast, readMatchWeights } from "./match-weights.js";
+import { gunzipSync } from "node:zlib";
+import { Chess } from "chess.js";
+import { featurePredictor, forecastFeatures, loadFeaturePredictor, loadForecastWeights,
+  loadMatchWeights, pieceImpacts, readFeatures, readForecast, readMatchWeights } from "./match-weights.js";
 import { displayedConcepts } from "./dozen.js";
-import { reportConcepts } from "./match-view.js";
+import { matchPlayer, reportConcepts } from "./match-view.js";
+import { searchLine } from "./preview.js";
 
 const french = "rnbq1rk1/pp3pp1/2pb1n1p/3pN3/3P4/3B1Q2/PPP2PPP/RNB2RK1 w - - 4 9";
 const black = "r2qkb1r/ppp2ppp/2n2n2/3pp3/6b1/3P1NP1/PPPNPPBP/R1BQ1RK1 b kq - 4 6";
 const asset = path => readFileSync(new URL("./public" + path, import.meta.url));
 const fromDisk = t => t.mock.method(globalThis, "fetch", async path => new Response(asset(path)));
+
+function recordedMove(testId, gameNumber, ply) {
+  const batch = Math.floor((gameNumber - 1) / 10);
+  const games = JSON.parse(gunzipSync(asset("/arena384/" + testId + "-" + batch + ".bin")));
+  const row = games.find(g => g.gameNumber === gameNumber);
+  const board = new Chess();
+  board.loadPgn(row.pgn);
+  const move = board.history({verbose:true})[ply];
+  const [, report] = row.changes[ply].find(([side]) => side === Number(move.color === "b"));
+  assert.equal(report.ply, ply);
+  return { move, report };
+}
+
+const drift = (a, b) => a.reduce((sum, x, i) => sum + (x - b[i]) ** 2, 0) / 384;
+
+test("Arasan game 37 separates the current board, JEPA at +4 and the searched line at +7", async t => {
+  fromDisk(t);
+  const { move, report } = recordedMove(634, 37, 28);
+  assert.equal(move.san, "Qg6");
+  const w = await loadMatchWeights("fish");
+  const p = await loadFeaturePredictor("fish");
+  assert.equal(p, await loadForecastWeights());
+  const current = readFeatures(move.before, w);
+  const future = forecastFeatures(move.before, w, "fish", p);
+  const pv = searchLine(move.before, report.pv);
+  assert.equal(pv.length - 1, 7);
+  const mobility = v => +(100 * v[181]).toFixed(1);
+  assert.equal(mobility(current), 41.1);
+  assert.equal(mobility(future), 41.5);
+  assert.equal(mobility(readFeatures(pv[7].fen, w)), 55.4);
+  assert.ok(Math.abs(report.driftMse - drift(current, future)) < 1e-12);
+});
+
+test("white-first maps preserve all 384 values for both sides to move", async t => {
+  fromDisk(t);
+  const p = await loadFeaturePredictor("fish"), w = await loadMatchWeights("fish");
+  for (const fen of [french, black]) {
+    const now = readFeatures(fen, w), next = forecastFeatures(fen, w, "fish", p);
+    readForecast(fen, w, p, (x, y) => {
+      for (const [raw, map] of [[x, now], [y, next]]) {
+        assert.ok(Array.isArray(map) && map.length === 384 && map.every(n => n >= 0 && n <= 1));
+        for (let i = 0; i < 384; i++) assert.equal(map[i], raw[(i + (fen === black ? 192 : 0)) % 384]);
+      }
+    });
+  }
+  for (const key of ["benchmark", "blindBenchmark", "fish48", "blind48", "benchmark48"])
+    assert.equal(readFeatures(black, await loadMatchWeights(key)).length, 384);
+  for (const key of ["regularBenchmark", "large", "largeBenchmark", "missing"])
+    assert.equal(readFeatures(black, await loadMatchWeights(key)), null);
+});
+
+test("Latent uses its own predictor, Oracle uses its +4 offset from the chosen child", async t => {
+  fromDisk(t);
+  const blind = await loadMatchWeights("blind"), b = await loadFeaturePredictor("blind");
+  const {move, report} = recordedMove(672, 1, 16);
+  const x = readFeatures(move.before, blind), y = forecastFeatures(move.before, blind, "blind", b);
+  assert.equal(blind.named, null);
+  assert.ok(Math.abs(drift(x, y) - report.driftMse) < 1e-12);
+  const fish = await loadMatchWeights("fish"), o = await loadFeaturePredictor("oracle");
+  const oracle = recordedMove(606, 93, 10);
+  assert.equal(oracle.move.lan, oracle.report.chosen.move);
+  const z = forecastFeatures(oracle.move.after, fish, "oracle", o);
+  const pairs = [188,189,190,191].map(i => [i,i+192].map(k =>
+    +(z[k] * (i === 188 ? 40 : 100)).toFixed(1)));
+  assert.deepEqual(pairs, oracle.report.chosen.forecasts[oracle.report.horizons.indexOf(4)]);
+  const p = await loadFeaturePredictor("fish");
+  for (const [w,key,head] of [[blind,"blind",p], [fish,"fish",b], [fish,"oracle",p],
+    [fish,"fish",o], [blind,"fish",p], [fish,"blind",b], [fish,"fish",null]])
+    assert.equal(forecastFeatures(black, w, key, head), null);
+  assert.equal(readForecast(french, fish, b), null);
+});
+
+test("feature forecasts follow the actual policy, not the shared static checkpoint", async () => {
+  for (const [raw,key] of [["Super JEPAfish","fish"],["Super Blind JEPAfish","blind"],["Oracle JEPAfish","oracle"]]) {
+    assert.equal(featurePredictor(matchPlayer(raw,true)), key);
+    assert.equal(featurePredictor(matchPlayer(raw,false)), null);
+  }
+  assert.equal(featurePredictor({...matchPlayer("JEPAfish",true),overlay:true}), "fish");
+  for (const raw of ["JEPAfish 384 (1M)", "Blind JEPAfish", "Searchless JEPAfish", "Fixed window",
+    "Classic Benchmark NNUE", "Arasan 26.1", "JEPAfish Large", "Oracle Benchmark NNUE"])
+    assert.equal(featurePredictor(matchPlayer(raw,true)), null);
+  assert.equal(await loadFeaturePredictor("toString"), null);
+});
 
 test("four-ply forecast reproduces native drift and all twelve predicted White/Black pairs", async t => {
   fromDisk(t);

@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import FeatureGrid from "./FeatureGrid";
+import { featureLabels } from "./dozen";
 import { Diagram } from "./Lookahead";
 import game from "./home-example.json";
 import copy from "./home-copy.json";
@@ -7,9 +9,6 @@ import "./engine-diagram.css";
 
 // The two views and the projected features come from the deployed weights.
 // Regenerate the example from its archived game with node bench/home_example.mjs.
-const names = ["Knight centrality", "Queen mobility", "Doubled pawns", "Isolated pawns",
-  "Passed pawns", "Exposed pieces", "Bishop pair", "Rook file access",
-  "Material", "Space", "Activity", "King safety"];
 const signed = n => (n < 0 ? "−" : n > 0 ? "+" : "") + Math.abs(n / 100).toFixed(2);
 const modes = ["Current", "Forecast +4 plies", "Change"];
 
@@ -19,7 +18,7 @@ function FeatureMap() {
   const value = i => mode === 2 ? game.predicted[i] - game.current[i]
     : mode === 1 ? game.predicted[i] : game.current[i];
   const label = i => (i < 192 ? "White" : "Black") + " · " +
-    (names[i % 192 - 180] || "Latent feature " + (i % 192 + 1));
+    (featureLabels.get(i % 192)?.label || "Latent feature " + (i % 192 + 1));
   const number = i => (mode === 2 && value(i)>0 ? "+" : "") + value(i).toFixed(3);
   return <div className="ed-encoder">
     <h3>384 features</h3>
@@ -27,22 +26,8 @@ function FeatureMap() {
       {modes.map((name,k)=><button key={name} aria-pressed={mode===k}
         onClick={()=>setMode(k)}>{name}</button>)}
     </div>
-    <div className="ed-map" role="slider" aria-label="Inspect a feature" tabIndex={0}
-      aria-valuenow={index+1} aria-valuemin={1} aria-valuemax={384}
-      aria-valuetext={label(index)+" "+number(index)}
-      onKeyDown={e=>{
-        const next={ArrowLeft:index-1,ArrowRight:index+1,ArrowUp:index-24,ArrowDown:index+24,Home:0,End:383}[e.key];
-        if(next!==undefined){e.preventDefault();inspect(Math.max(0,Math.min(383,next)))}
-      }}>
-      {game.current.map((_,i)=>{
-        const v=value(i);
-        const tint = v<0 ? "169,146,255" : "246,193,116";
-        const opacity = .06 + .94 * Math.min(1,Math.sqrt(Math.abs(v) * (mode===2 ? 5 : 1)));
-        return <i key={i} className={(i%192>=180?"named ":"")+(i===index?"selected":"")}
-          style={{backgroundColor:"rgba("+tint+","+opacity+")"}} aria-hidden="true"
-          onPointerEnter={()=>inspect(i)} onClick={()=>inspect(i)}/>;
-      })}
-    </div>
+    <FeatureGrid values={game.current.map((_,i)=>value(i))} named change={mode===2}
+      index={index} inspect={inspect} description={label(index)+" "+number(index)}/>
     <div className="ed-readout"><strong>{label(index)}</strong><output>{number(index)}</output></div>
     <p>{copy.map}{" "}
       {mode===2 ? copy.color :

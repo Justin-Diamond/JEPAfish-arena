@@ -35,6 +35,10 @@ const concepts = [
     "Count queen targets outside friendly occupancy, including attacks by pinned queens. The score reaches 100 at 27 targets."],
 ];
 
+// Each perspective reserves the same final 12 slots in the labeled checkpoints.
+export const featureLabels = new Map(concepts.map(([, label, unit, slot, decode]) =>
+  [slot, { label, unit, decode }]));
+
 export async function loadDozen(benchmark = false) {
   const response = await fetch((import.meta.env?.BASE_URL ?? "/") + (benchmark ? "engine/Benchmark-384.nnue" : "engine/JEPAfish-384.nnue"));
   if (!response.ok) throw new Error(`Could not load the evaluator (HTTP ${response.status}).`);

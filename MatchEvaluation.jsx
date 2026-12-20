@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { FoldPanel } from "./ArenaPanels";
 import ConceptComparison, { ConceptGrid } from "./ConceptComparison";
 import SearchForecast, { distance } from "./SearchForecast";
+import GameFeatures from "./GameFeatures";
 import RuleHeatmap from "./RuleHeatmap";
 import { ruleScore } from "./rule-score";
 import { matchPlayer, recordedRoot, reportConcepts, staticReading } from "./match-view";
@@ -170,7 +171,7 @@ export function MatchPanels({fen, players, roots, flip, controls, gameOver=false
             onChange={e=>prefer({fen,side:+e.target.value})}>
             {lines.map(l=><option key={l.side} value={l.side}>{players[l.side].name} · {distance(l.step)}</option>)}
           </select>
-        </label> : <small>{players[focus.side].name}’s line · {distance(focus.step)}</small>)}
+        </label> : <small>{players[focus.side].name}’s search line · {distance(focus.step)}</small>)}
         <span><b>White</b> {net ? "−" : "/"} <b>Black</b></span>
       </div>}
       {named.filter(p=>!p.classic).reduce((groups,item,i)=>{
@@ -180,6 +181,7 @@ export function MatchPanels({fen, players, roots, flip, controls, gameOver=false
       },[]).map(group=><Concepts key={group[0].raw} entries={group} net={net} projecting={projecting} forecast={forecast}
         step={focus?.step}/>)}
     </FoldPanel>}
+    <GameFeatures {...{fen,entries,roots,assets,lines}}/>
     <CandidateScores {...{players,visible,roots,net}}/>
     {lines.length>0 && <div className="recorded-lines">
       {lines.map(line=>{

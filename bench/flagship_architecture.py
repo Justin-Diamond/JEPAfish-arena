@@ -175,22 +175,28 @@ def search_path(fish):
 <p class="caption"><b>What the predictor controls.</b> Stockfish 19 uses previous search statistics to adapt its window {cite(11)}. Here the width comes from predicted feature change. This can affect which branches survive alpha-beta and which iteration finishes. JEPA never deletes a move, extends the search by four plies or adds its forecast to the score.</p></section>"""
 
 
-def tactical_example():
-    board = chess.Board("r1bqk1nr/pp1p1ppp/2n5/2b1p3/Q3P3/5N2/PPP2PPP/RNB1KB1R w KQkq - 2 6")
-    assert board.legal_moves.count() == 42
-    quiet, capture = board.parse_san("Be3"), board.parse_san("Qxc6")
+def tactical_example(ratings):
+    board = chess.Board("r1bqr1k1/p4pp1/2pb1n1B/1p6/2BP4/5N1P/PPQ2PP1/R4RK1 w - - 0 15")
+    attack = board.parse_san("Qg6")
     child = board.copy()
-    child.push(capture)
-    reply = child.parse_san("dxc6")
-    arrows = [SimpleNamespace(tail=m.from_square, head=m.to_square, color=c)
-              for m,c in [(capture, "#b74424"), (reply, "#b74424"), (quiet, "#236048")]]
-    svg = chess.svg.board(board, arrows=arrows, size=260,
-                          colors={"square light":"#f3e1c0","square dark":"#b48860"})
-    return f"""<figure class="boards tactic">{svg}<div><h3>A knight that costs a queen</h3>
-    <p class="byline">White to move after 5…Bc5 · OpenBench match 606</p>
-    <p>Red shows the tempting capture from a4 to c6 and Black’s reply from d7. Green shows the bishop move found by search. The material gain lasts exactly one ply.</p>
-    <p class="big">6.Qxc6? dxc6  ·  6.Be3</p>
-    <a href="./?test=606&amp;game=93&amp;ply=10">Oracle’s capture</a> · <a href="./?test=606&amp;game=94&amp;ply=10">Tiny JEPAfish’s choice</a></div></figure>"""
+    child.push(attack)
+    replies = list(child.legal_moves)
+    mates = 0
+    for reply in replies:
+        child.push(reply)
+        mates += any(child.san(move) == "Qxg7#" for move in child.legal_moves)
+        child.pop()
+    assert (board.legal_moves.count(), mates, len(replies)) == (49, 41, 45)
+    svg = chess.svg.board(board, size=260,
+        arrows=[SimpleNamespace(tail=attack.from_square, head=attack.to_square, color="#16604b")],
+        fill={chess.C4:"#80b49a", chess.H6:"#80b49a", chess.G7:"#ea9e7b"},
+        colors={"square light":"#f3e1c0","square dark":"#b48860"})
+    white, black = ratings["Super JEPAfish"]["elo"], ratings["Arasan 26.1"]["elo"]
+    return f"""<figure class="boards tactic">{svg}<div><h3>15.Qg6! · Two bishops make the queen untouchable</h3>
+    <p class="byline">JEPAfish ({white:,}) vs. Arasan 26.1 ({black:,}) · Local Elo · Game 37 · 1–0</p>
+    <p>After 14…b5 attacks the bishop on c4, JEPAfish leaves it there. That bishop pins the f7-pawn to the king, so it cannot take the queen on g6. The bishop on h6 guards g7. Now 41 of 45 legal replies allow 16.Qxg7#.</p>
+    <p class="big">15…Bh2+ 16.Nxh2 Nh5 17.Bxf7+ Kf8 … 34.Be4#</p>
+    <a href="./?test=634&amp;game=37&amp;ply=28&amp;feature=182">Inspect the attack</a> · <a href="./?test=634&amp;game=37&amp;ply=29">Play through the win</a> · <a href="./study-data/arasan-replay.json">Replay data</a></div></figure>"""
 
 
 def signed(value):
@@ -213,12 +219,15 @@ def choices(table, data, interaction, omitted):
         r = ratings[key]
         cells.append([label, targets, search, f"{r['parameters']:,}",f"{r['mb']:.2f}",f"{r['elo']:,}"])
     return f"""<section class="full experiments" id="design"><h2>4 · Why I kept the hybrid design</h2>
-<p>Training examples show a continuation that somebody played. Winning a game often depends on a reply that person never considered. I tested what would happen if I relied on the forecast for move selection, then isolated the contributions of rules, named concepts and search.</p>
-{tactical_example()}
-<div class="prose"><h3>The price of skipping a reply</h3>
-<p>I gave the same evaluator two ways to play without searching replies. The one-ply version scored each resulting board immediately. Oracle predicted the features 2, 4, 6, 8, 10 and 12 plies after each candidate, averaged their neural values and combined them with the candidate’s current rule score.</p>
-<p>Both methods chose <a href="./?test=606&amp;game=93&amp;ply=10">6.Qxc6?</a> from 42 legal moves. Capturing a knight raised the classical score to +3.46 pawns. Even after 252 forecasts, Oracle valued this capture at +1.41. Black played <b>6…dxc6</b> and took the queen. With the colors reversed, Tiny JEPAfish searched replies, chose <a href="./?test=606&amp;game=94&amp;ply=10">6.Be3</a> and won.</p>
-<p>Both <a href="./?games=566">one-ply</a> and <a href="./?games=606">Oracle</a> lost all 100 games each against the searching evaluator. On 500 positions, average centipawn loss (ACPL) rose from 31.34 with search to 292.33 and 301.61. Predicting a typical continuation left these policies vulnerable to a single forcing reply.</p>
+<p>JEPAfish built an attack against an opponent rated 514 points higher. I replayed the game to separate three questions. How did the queen get to c2? What did the network predict? Which players found the winning move?</p>
+{tactical_example(ratings)}
+<div class="prose"><h3>How the attack took shape</h3>
+<p>I replayed <a href="./?test=634&amp;game=37&amp;ply=24">move 13</a> with an empty cache, a fixed ±40 cp window and 17,920 nodes. Both searches reached depth four. My JEPA-trained evaluator led alpha-beta to <b>Qc2</b>. Tiny NNUE Benchmark’s evaluator led it to <b>Re1</b>. The training objective changed this choice. Qc2 put the queen on the diagonal to g6, though JEPAfish expected to play Qb3 next.</p>
+<p>Before move 15, White’s queen mobility read <b>41.1</b> out of 100. JEPA predicted <b>41.5</b> four plies ahead. The <b>55.4</b> reading came from evaluating the position at the end of the seven-ply search line.</p>
+<p>Three successive searches tell the story in pawns for White. Arasan gave <b>+0.57</b> before playing …b5. JEPAfish saw <b>+4.79</b> before Qg6. Facing the queen on g6, Arasan jumped to <b>+16.85</b>.</p>
+<h3>What found Qg6?</h3>
+<p>With the same JEPA-trained evaluator, <a href="./?games=566">Searchless</a> ranked Qg6 joint 14th of 49. <a href="./?games=606">Oracle</a> ranked it 15th despite forecasting two to twelve plies ahead. Each lost all 100 games against Tiny JEPAfish with search.</p>
+<p>Alpha-beta found Qg6 at depth one with quiescence search, which checks forcing replies. JEPA chose the standard ±40 cp window. Fixing it at that width reproduced all seven iterations. The supervised control also found Qg6. Search converted the attack. The live predictor was dispensable here. Stockfish 19 uses alpha-beta {cite(11)} and AlphaZero uses Monte Carlo tree search {cite(12)}.</p>
 <h3>Why average the two scores?</h3>
 <p>JEPAfish scored <a href="./?games=758">94.5% against classical evaluation alone</a>. This comparison also changes window selection. To isolate the classical term, I kept the same learned weights and live search and removed the rules from static scoring. The blend <a href="./?games=816">won 43, drew 31 and lost 26</a> at 8,000 nodes, scoring 58.5% (+60 match Elo, 95% interval −4 to +127).</p>
 <p>The rules ensure an immediate response to exchanges. The network can distinguish two boards with similar material. That is my rationale for keeping both. The neural score alone actually fit annotations better, and the match interval includes a tie. The best mixing weight remains open.</p></div>
@@ -234,15 +243,15 @@ def effects(attribution, trials, gaps):
 <p><b>The full engine scored 56.5% against NNUE Benchmark.</b> With <a href="./?games=632">38 wins, 37 draws and 25 losses</a>, the direct estimate was +45 Elo [−11, +104]. Its 95% interval includes zero. Across the field the difference was {interval(gaps["superVsRegularBenchmark"])}. NNUE Benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four labels per side and full search bounds. That comparison changes several things at once.</p>
 {attribution}
 <div class="prose"><p><b>Training.</b> I compared Tiny JEPAfish’s JEPA-trained NNUE with Tiny NNUE Benchmark at 148,033 parameters each. I held data order, initialization, labels, rules and search fixed. The difference is the masked forecast objective and variance penalty. They changed many scores, with learned validation errors of 1.2051 and 1.2023 pawns respectively. Tiny JEPAfish scored 49% directly, with a field difference of {interval(gaps["jepaVsNnue"])}.</p>
-<p><b>Play.</b> I then held every evaluator weight fixed and compared live JEPA with an ordinary ±40 cp window. This matters because a <a href="./?games=743">fixed window alone</a> scored 58% against full bounds with the same supervised weights. Giving JEPA credit for the entire difference from full bounds would overstate its effect.</p></div>
+<p><b>Play.</b> I compared live JEPA with a fixed ±40 cp window using identical weights. A <a href="./?games=743">fixed window alone</a> scored 58% against full bounds with supervised weights, so that distinction matters.</p></div>
 <h3>Does the predictor save work?</h3>
 {trials}
-<p class="caption">Each pair of measurements lists live JEPA first and the same evaluator with a fixed window second. For each budget I played 50 opening pairs followed by 200 new pairs. I resampled opening pairs within each cohort for 95% intervals. The fixed-node and timed results are separate.</p>
+<p class="caption">Each row compares live JEPA with a fixed window. For each budget I resampled opening pairs within two cohorts (50 and 200 pairs) for 95% intervals.</p>
 <div class="prose"><p>In the timed games, retries fell from 0.630 to 0.507 per move, a <b>19.4% reduction</b> using unrounded values. Wall time changed by −0.127 ms per move [−0.275, +0.025] and depth by −0.0006 ply [−0.028, +0.024]. A forecast and change calculation cost 6.9 μs in a warm microbenchmark. At depth five I saw 0.29% fewer nodes, with uncertainty spanning an increase.</p>
-<p>At fixed depths five and six on the 500 boards, retries per position actually rose from 0.236 to 0.272 and from 0.320 to 0.368. The benefit depends on the search budget.</p><p>The signal tracks instability. Across 500 positions, the score moved by at least 40 cp between successive depths in 0.8%, 13.8% and 16.9% of transitions in the narrow, middle and wide groups. I measured depths three to four and four to five under full bounds.</p>
-<p>Named features account for 6.25% of the vector and 11.32% of total squared change. Excluding them from the average while holding everything else fixed <a href="./study-data/forecast-channels.json">changed 35 of 500 windows</a>. This gives a plausible route for a concept to influence search. It does not establish a rating benefit.</p>
-<p><a href="./?window=H0887">Seven choices changed</a> at 16,000 nodes. Three improved, three worsened and one tied. The change in ACPL was +1.25 [−0.54, +4.34]. In one case an extra completed ply saved 100 cp. In another a lost ply cost 662 cp. The predictor reduced retries without a statistically clear gain in speed or strength.</p></div>
-<p class="caption">I sampled one board per game from 500 games and cleared the cache before each search. Stockfish 19 judged moves at 60,000 nodes. I assigned its first choice zero loss and compared other forced candidates with its unrestricted score, capping loss at 1,000 cp. Position intervals reflect paired boards. One training seed leaves variability across training runs unknown.</p></section>"""
+<p>At fixed depths five and six on the 500 boards, retries per position actually rose from 0.236 to 0.272 and from 0.320 to 0.368. The benefit depends on the search budget.</p><p>With full bounds, scores shifted at least 40 cp between successive depths (three to five) in 0.8%, 13.8% and 16.9% of transitions for narrow, middle and wide windows.</p>
+<p>Named features account for 6.25% of the vector and 11.32% of total squared change. Excluding them from the average while holding everything else fixed <a href="./study-data/forecast-channels.json">changed 35 of 500 windows</a>. A named feature can therefore influence search.</p>
+<p><a href="./?window=H0887">Seven choices changed</a> at 16,000 nodes. Three improved, three worsened and one tied. The change in average centipawn loss (ACPL) was +1.25 [−0.54, +4.34]. In one case an extra completed ply saved 100 cp. In another a lost ply cost 662 cp. The predictor reduced retries without a statistically clear gain in speed or strength.</p></div>
+<p class="caption">I cleared the cache for each of 500 paired boards, one per game. Stockfish 19 judged moves at 60,000 nodes. Its top choice scored zero loss. I compared other forced candidates with its unrestricted score, capping loss at 1,000 cp. A single seed leaves training variability unknown.</p></section>"""
 
 
 def range_example():

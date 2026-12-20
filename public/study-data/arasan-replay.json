@@ -1,0 +1,2182 @@
+{
+  "source": "https://justin-diamond.github.io/JEPAfish/?test=634&game=37&ply=28",
+  "fen": "r1bqr1k1/p4pp1/2pb1n1B/1p6/2BP4/5N1P/PPQ2PP1/R4RK1 w - - 0 15",
+  "ply": 28,
+  "hashMiB": 16,
+  "threads": 1,
+  "sha256": {
+    "engine/super384.exe": "707563f4399ebda06f36b252e6a60ffb4fa002dc4c48b4222eb281af68eaa86b",
+    "public/arena384/634-3.bin": "5306324537fb98fca41e87cf404272db7e2ecf1675cccab54aea3804cf6c301e",
+    "models/super384/live.nnue": "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1",
+    "models/super384/live.nnue.pred": "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8",
+    "public/engine/Benchmark-384.nnue": "41123c864870403fb20d2f9e14c38a35b889a71b4223e3f8848868f4b06ca855",
+    "models/dozen-million/dozen.nnue": "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1",
+    "models/oracle384/live.nnue": "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1",
+    "models/oracle384/live.nnue.pred": "efae7a140c17d4cc19793cf165a5cd064fdd7c3d1772d58a3b9810b712d98d57",
+    "engine/searchless384.exe": "0c38d1512916ee516a87dc61ed817b21e45812f897c9c7dcb268d348b3bdf3c8",
+    "engine/oracle384.exe": "7b07a8219508eaa5ea9d4512f4b2fa61d944f94df9da15ef7f055f880e746d4d"
+  },
+  "method": "Independent 17,247-node and depth-seven runs. Fresh starts with zero search history. Replayed retains cache, move history and killers across White's eight previous searches at recorded node limits, always advancing along the actual game even after a different choice.",
+  "units": "White cp. Nodes in trace are cumulative through each completed depth. Final nodes include unfinished work. windowCp is the half-width from depth four. Zero indicates full bounds.",
+  "recordedWhite": [
+    {
+      "ply": 12,
+      "move": "c4",
+      "cp": 13,
+      "depth": 6,
+      "nodes": 19042,
+      "pv": "7. c4 dxc4 8. Bxc4 O-O 9. dxe5 Nxe5 10. Nxe5 Bxe5",
+      "windowCp": 20,
+      "retries": 0
+    },
+    {
+      "ply": 14,
+      "move": "Bxc4",
+      "cp": 9,
+      "depth": 5,
+      "nodes": 5868,
+      "pv": "8. Bxc4 exd4 9. Nxd4 Ne5 10. f4",
+      "windowCp": 40,
+      "retries": 0
+    },
+    {
+      "ply": 16,
+      "move": "Nxd4",
+      "cp": -1,
+      "depth": 6,
+      "nodes": 12764,
+      "pv": "9. Nxd4 Nxd4 10. exd4 O-O 11. h3 c6",
+      "windowCp": 40,
+      "retries": 0
+    },
+    {
+      "ply": 18,
+      "move": "exd4",
+      "cp": -7,
+      "depth": 6,
+      "nodes": 25088,
+      "pv": "10. exd4 O-O 11. h3 c6 12. a4 Bf5",
+      "windowCp": 40,
+      "retries": 0
+    },
+    {
+      "ply": 20,
+      "move": "h3",
+      "cp": -13,
+      "depth": 5,
+      "nodes": 14464,
+      "pv": "11. h3 a5 12. Nf3 Bf5 13. Re1",
+      "windowCp": 20,
+      "retries": 0
+    },
+    {
+      "ply": 22,
+      "move": "Nf3",
+      "cp": 2,
+      "depth": 4,
+      "nodes": 4592,
+      "pv": "12. Nf3 Bf5 13. Ne5 c6",
+      "windowCp": 20,
+      "retries": 0
+    },
+    {
+      "ply": 24,
+      "move": "Qc2",
+      "cp": 5,
+      "depth": 4,
+      "nodes": 17920,
+      "pv": "13. Qc2 Re8 14. Qb3 Qc7",
+      "windowCp": 20,
+      "retries": 0
+    },
+    {
+      "ply": 26,
+      "move": "Bxh6",
+      "cp": 39,
+      "depth": 5,
+      "nodes": 9168,
+      "pv": "14. Bxh6 gxh6 15. Qg6+ Kh8 16. Qxh6+ Nh7 17. Bxf7",
+      "windowCp": 40,
+      "retries": 1
+    },
+    {
+      "ply": 28,
+      "move": "Qg6",
+      "cp": 479,
+      "depth": 7,
+      "nodes": 17247,
+      "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+      "windowCp": 40,
+      "retries": 1
+    }
+  ],
+  "move13": {
+    "fen": "r1bq1rk1/pp3pp1/2pb1n1p/8/2BP4/5N1P/PP3PP1/R1BQ1RK1 w - - 0 13",
+    "ply": 24,
+    "fresh": [
+      {
+        "name": "JEPAfish",
+        "nodes 17920": {
+          "depth": 4,
+          "nodes": 17920,
+          "cp": 5,
+          "move": "Qc2",
+          "pv": "13. Qc2 Nd5 14. Re1 Be6",
+          "windowCp": 20,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 52,
+              "cp": -6,
+              "move": "Re1",
+              "pv": "13. Re1"
+            },
+            {
+              "depth": 2,
+              "nodes": 592,
+              "cp": 2,
+              "move": "Ne5",
+              "pv": "13. Ne5 Bf5"
+            },
+            {
+              "depth": 3,
+              "nodes": 4218,
+              "cp": -4,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. Re1"
+            },
+            {
+              "depth": 4,
+              "nodes": 8964,
+              "cp": 5,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Re1 Be6"
+            }
+          ],
+          "ply": 24,
+          "differsFromRecord": [
+            "pv"
+          ]
+        },
+        "depth 6": {
+          "depth": 6,
+          "nodes": 41782,
+          "cp": -1,
+          "move": "Qc2",
+          "pv": "13. Qc2 Nd5 14. Bxd5 cxd5 15. Bd2 Bd7",
+          "windowCp": 20,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 52,
+              "cp": -6,
+              "move": "Re1",
+              "pv": "13. Re1"
+            },
+            {
+              "depth": 2,
+              "nodes": 592,
+              "cp": 2,
+              "move": "Ne5",
+              "pv": "13. Ne5 Bf5"
+            },
+            {
+              "depth": 3,
+              "nodes": 4218,
+              "cp": -4,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. Re1"
+            },
+            {
+              "depth": 4,
+              "nodes": 8964,
+              "cp": 5,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Re1 Be6"
+            },
+            {
+              "depth": 5,
+              "nodes": 21314,
+              "cp": -6,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. a4 Re8 15. Bd2"
+            },
+            {
+              "depth": 6,
+              "nodes": 41782,
+              "cp": -1,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Bxd5 cxd5 15. Bd2 Bd7"
+            }
+          ],
+          "ply": 24,
+          "differsFromRecord": [
+            "cp",
+            "depth",
+            "nodes",
+            "pv"
+          ]
+        }
+      },
+      {
+        "name": "JEPAfish fixed",
+        "nodes 17920": {
+          "depth": 4,
+          "nodes": 17920,
+          "cp": 5,
+          "move": "Qc2",
+          "pv": "13. Qc2 Nd5 14. Re1 Be6",
+          "windowCp": 40,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 52,
+              "cp": -6,
+              "move": "Re1",
+              "pv": "13. Re1"
+            },
+            {
+              "depth": 2,
+              "nodes": 592,
+              "cp": 2,
+              "move": "Ne5",
+              "pv": "13. Ne5 Bf5"
+            },
+            {
+              "depth": 3,
+              "nodes": 4218,
+              "cp": -4,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. Re1"
+            },
+            {
+              "depth": 4,
+              "nodes": 9031,
+              "cp": 5,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Re1 Be6"
+            }
+          ],
+          "ply": 24,
+          "differsFromRecord": [
+            "pv",
+            "windowCp"
+          ]
+        },
+        "depth 6": {
+          "depth": 6,
+          "nodes": 47459,
+          "cp": -1,
+          "move": "Qc2",
+          "pv": "13. Qc2 Nd5 14. Bxd5 cxd5 15. Bd2 Bd7",
+          "windowCp": 40,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 52,
+              "cp": -6,
+              "move": "Re1",
+              "pv": "13. Re1"
+            },
+            {
+              "depth": 2,
+              "nodes": 592,
+              "cp": 2,
+              "move": "Ne5",
+              "pv": "13. Ne5 Bf5"
+            },
+            {
+              "depth": 3,
+              "nodes": 4218,
+              "cp": -4,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. Re1"
+            },
+            {
+              "depth": 4,
+              "nodes": 9031,
+              "cp": 5,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Re1 Be6"
+            },
+            {
+              "depth": 5,
+              "nodes": 21546,
+              "cp": -6,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. a4 Re8 15. Bd2"
+            },
+            {
+              "depth": 6,
+              "nodes": 47459,
+              "cp": -1,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Bxd5 cxd5 15. Bd2 Bd7"
+            }
+          ],
+          "ply": 24,
+          "differsFromRecord": [
+            "cp",
+            "depth",
+            "nodes",
+            "pv",
+            "windowCp"
+          ]
+        }
+      },
+      {
+        "name": "Supervised 384 fixed",
+        "nodes 17920": {
+          "depth": 4,
+          "nodes": 17920,
+          "cp": 8,
+          "move": "Re1",
+          "pv": "13. Re1 Nd5 14. Ne5 Be6",
+          "windowCp": 40,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 57,
+              "cp": 1,
+              "move": "Re1",
+              "pv": "13. Re1"
+            },
+            {
+              "depth": 2,
+              "nodes": 551,
+              "cp": 8,
+              "move": "Ne5",
+              "pv": "13. Ne5 Qc7"
+            },
+            {
+              "depth": 3,
+              "nodes": 3795,
+              "cp": 1,
+              "move": "Re1",
+              "pv": "13. Re1 Bf5 14. Ne5"
+            },
+            {
+              "depth": 4,
+              "nodes": 7361,
+              "cp": 8,
+              "move": "Re1",
+              "pv": "13. Re1 Nd5 14. Ne5 Be6"
+            }
+          ],
+          "ply": 24,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "pv",
+            "windowCp"
+          ]
+        },
+        "depth 6": {
+          "depth": 6,
+          "nodes": 71604,
+          "cp": 8,
+          "move": "Ne5",
+          "pv": "13. Ne5 Nd5 14. Bxd5 cxd5 15. Qb3 Bxe5 16. dxe5",
+          "windowCp": 40,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 57,
+              "cp": 1,
+              "move": "Re1",
+              "pv": "13. Re1"
+            },
+            {
+              "depth": 2,
+              "nodes": 551,
+              "cp": 8,
+              "move": "Ne5",
+              "pv": "13. Ne5 Qc7"
+            },
+            {
+              "depth": 3,
+              "nodes": 3795,
+              "cp": 1,
+              "move": "Re1",
+              "pv": "13. Re1 Bf5 14. Ne5"
+            },
+            {
+              "depth": 4,
+              "nodes": 7361,
+              "cp": 8,
+              "move": "Re1",
+              "pv": "13. Re1 Nd5 14. Ne5 Be6"
+            },
+            {
+              "depth": 5,
+              "nodes": 18703,
+              "cp": 1,
+              "move": "Re1",
+              "pv": "13. Re1 a5 14. a4 Bf5 15. Ne5"
+            },
+            {
+              "depth": 6,
+              "nodes": 71604,
+              "cp": 8,
+              "move": "Ne5",
+              "pv": "13. Ne5 Nd5 14. Bxd5 cxd5 15. Qb3 Bxe5 16. dxe5"
+            }
+          ],
+          "ply": 24,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "depth",
+            "nodes",
+            "pv",
+            "windowCp"
+          ]
+        }
+      },
+      {
+        "name": "JEPAfish full",
+        "nodes 17920": {
+          "depth": 4,
+          "nodes": 17920,
+          "cp": 5,
+          "move": "Qc2",
+          "pv": "13. Qc2 Nd5 14. Re1 Be6",
+          "windowCp": 0,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 52,
+              "cp": -6,
+              "move": "Re1",
+              "pv": "13. Re1"
+            },
+            {
+              "depth": 2,
+              "nodes": 592,
+              "cp": 2,
+              "move": "Ne5",
+              "pv": "13. Ne5 Bf5"
+            },
+            {
+              "depth": 3,
+              "nodes": 4218,
+              "cp": -4,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. Re1"
+            },
+            {
+              "depth": 4,
+              "nodes": 9048,
+              "cp": 5,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Re1 Be6"
+            }
+          ],
+          "ply": 24,
+          "differsFromRecord": [
+            "pv",
+            "windowCp"
+          ]
+        },
+        "depth 6": {
+          "depth": 6,
+          "nodes": 48287,
+          "cp": -1,
+          "move": "Qc2",
+          "pv": "13. Qc2 Nd5 14. Bxd5 cxd5 15. Bd2 Bd7",
+          "windowCp": 0,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 52,
+              "cp": -6,
+              "move": "Re1",
+              "pv": "13. Re1"
+            },
+            {
+              "depth": 2,
+              "nodes": 592,
+              "cp": 2,
+              "move": "Ne5",
+              "pv": "13. Ne5 Bf5"
+            },
+            {
+              "depth": 3,
+              "nodes": 4218,
+              "cp": -4,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. Re1"
+            },
+            {
+              "depth": 4,
+              "nodes": 9048,
+              "cp": 5,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Re1 Be6"
+            },
+            {
+              "depth": 5,
+              "nodes": 21586,
+              "cp": -6,
+              "move": "Qc2",
+              "pv": "13. Qc2 a5 14. a4 Re8 15. Bd2"
+            },
+            {
+              "depth": 6,
+              "nodes": 48287,
+              "cp": -1,
+              "move": "Qc2",
+              "pv": "13. Qc2 Nd5 14. Bxd5 cxd5 15. Bd2 Bd7"
+            }
+          ],
+          "ply": 24,
+          "differsFromRecord": [
+            "cp",
+            "depth",
+            "nodes",
+            "pv",
+            "windowCp"
+          ]
+        }
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "JEPAfish",
+      "mode": "super",
+      "evaluator": "live.nnue",
+      "fresh": {
+        "nodes": {
+          "depth": 6,
+          "nodes": 17247,
+          "cp": 459,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2",
+          "windowCp": 40,
+          "retries": 1,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 299,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1379,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2071,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 6684,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 8619,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10977,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "cp",
+            "depth",
+            "pv"
+          ]
+        },
+        "depth": {
+          "depth": 7,
+          "nodes": 17504,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 40,
+          "retries": 1,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 299,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1379,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2071,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 6684,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 8619,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10977,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 17504,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "nodes"
+          ]
+        }
+      },
+      "replayed": {
+        "nodes": {
+          "depth": 7,
+          "nodes": 17247,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 40,
+          "retries": 1,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 105,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 536,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 1231,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 6044,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 8076,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10578,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 17247,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": []
+        },
+        "depth": {
+          "depth": 7,
+          "nodes": 17247,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 40,
+          "retries": 1,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 105,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 536,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 1231,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 6044,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 8076,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10578,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 17247,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": []
+        }
+      },
+      "priorWhiteSearches": [
+        {
+          "depth": 6,
+          "nodes": 19042,
+          "cp": 13,
+          "move": "c4",
+          "pv": "7. c4 dxc4 8. Bxc4 O-O 9. dxe5 Nxe5 10. Nxe5 Bxe5",
+          "windowCp": 20,
+          "retries": 0,
+          "ply": 12,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 5,
+          "nodes": 5868,
+          "cp": 9,
+          "move": "Bxc4",
+          "pv": "8. Bxc4 exd4 9. Nxd4 Ne5 10. f4",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 14,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 6,
+          "nodes": 12764,
+          "cp": -1,
+          "move": "Nxd4",
+          "pv": "9. Nxd4 Nxd4 10. exd4 O-O 11. h3 c6",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 16,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 6,
+          "nodes": 25088,
+          "cp": -7,
+          "move": "exd4",
+          "pv": "10. exd4 O-O 11. h3 c6 12. a4 Bf5",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 18,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 5,
+          "nodes": 14464,
+          "cp": -13,
+          "move": "h3",
+          "pv": "11. h3 a5 12. Nf3 Bf5 13. Re1",
+          "windowCp": 20,
+          "retries": 0,
+          "ply": 20,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 4,
+          "nodes": 4592,
+          "cp": 2,
+          "move": "Nf3",
+          "pv": "12. Nf3 Bf5 13. Ne5 c6",
+          "windowCp": 20,
+          "retries": 0,
+          "ply": 22,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 4,
+          "nodes": 17920,
+          "cp": 5,
+          "move": "Qc2",
+          "pv": "13. Qc2 Re8 14. Qb3 Qc7",
+          "windowCp": 20,
+          "retries": 0,
+          "ply": 24,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 5,
+          "nodes": 9168,
+          "cp": 39,
+          "move": "Bxh6",
+          "pv": "14. Bxh6 gxh6 15. Qg6+ Kh8 16. Qxh6+ Nh7 17. Bxf7",
+          "windowCp": 40,
+          "retries": 1,
+          "ply": 26,
+          "differsFromRecord": []
+        }
+      ]
+    },
+    {
+      "name": "JEPAfish fixed",
+      "mode": "fixed",
+      "evaluator": "live.nnue",
+      "fresh": {
+        "nodes": {
+          "depth": 6,
+          "nodes": 17247,
+          "cp": 459,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2",
+          "windowCp": 40,
+          "retries": 1,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 299,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1379,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2071,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 6684,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 8619,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10977,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "cp",
+            "depth",
+            "pv"
+          ]
+        },
+        "depth": {
+          "depth": 7,
+          "nodes": 17504,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 40,
+          "retries": 1,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 299,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1379,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2071,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 6684,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 8619,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10977,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 17504,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "nodes"
+          ]
+        }
+      },
+      "replayed": {
+        "nodes": {
+          "depth": 7,
+          "nodes": 17247,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 40,
+          "retries": 1,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 105,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 536,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 1231,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 6044,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 8076,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10578,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 17247,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": []
+        },
+        "depth": {
+          "depth": 7,
+          "nodes": 17247,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 40,
+          "retries": 1,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 105,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 536,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 1231,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 6044,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 8076,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10578,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 17247,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": []
+        }
+      },
+      "priorWhiteSearches": [
+        {
+          "depth": 5,
+          "nodes": 19042,
+          "cp": 20,
+          "move": "dxe5",
+          "pv": "7. dxe5 Nxe5 8. Nxe5 Bxe5 9. f4",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 12,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "depth",
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 5,
+          "nodes": 5868,
+          "cp": 9,
+          "move": "Bxc4",
+          "pv": "8. Bxc4 exd4 9. Nxd4 Ne5 10. f4",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 14,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 6,
+          "nodes": 12764,
+          "cp": -1,
+          "move": "Nxd4",
+          "pv": "9. Nxd4 Nxd4 10. exd4 O-O 11. h3 c6",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 16,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 6,
+          "nodes": 25088,
+          "cp": -7,
+          "move": "exd4",
+          "pv": "10. exd4 O-O 11. h3 c6 12. a4 Bf5",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 18,
+          "differsFromRecord": []
+        },
+        {
+          "depth": 5,
+          "nodes": 14464,
+          "cp": -13,
+          "move": "h3",
+          "pv": "11. h3 a5 12. Nf3 Bf5 13. Re1",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 20,
+          "differsFromRecord": [
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 3,
+          "nodes": 4592,
+          "cp": -6,
+          "move": "Qc2",
+          "pv": "12. Qc2 c6 13. Nf3",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 22,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "depth",
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 4,
+          "nodes": 17920,
+          "cp": 5,
+          "move": "Qc2",
+          "pv": "13. Qc2 Re8 14. Qb3 Qc7",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 24,
+          "differsFromRecord": [
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 4,
+          "nodes": 9168,
+          "cp": 39,
+          "move": "Bxh6",
+          "pv": "14. Bxh6 gxh6 15. Qg6+ Kh8 16. Qxh6+ Nh7 17. Bxf7",
+          "windowCp": 40,
+          "retries": 1,
+          "ply": 26,
+          "differsFromRecord": [
+            "depth"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Supervised 384 fixed",
+      "mode": "fixed",
+      "evaluator": "Benchmark-384.nnue",
+      "fresh": {
+        "nodes": {
+          "depth": 6,
+          "nodes": 17247,
+          "cp": 528,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8",
+          "windowCp": 40,
+          "retries": 2,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 326,
+              "cp": -30,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1433,
+              "cp": 334,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2084,
+              "cp": 334,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 7493,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 5,
+              "nodes": 9395,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 11411,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "cp",
+            "depth",
+            "pv",
+            "retries"
+          ]
+        },
+        "depth": {
+          "depth": 7,
+          "nodes": 19660,
+          "cp": 458,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 40,
+          "retries": 2,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 326,
+              "cp": -30,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1433,
+              "cp": 334,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2084,
+              "cp": 334,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 7493,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 5,
+              "nodes": 9395,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 11411,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 7,
+              "nodes": 19660,
+              "cp": 458,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "cp",
+            "nodes",
+            "retries"
+          ]
+        }
+      },
+      "replayed": {
+        "nodes": {
+          "depth": 6,
+          "nodes": 17247,
+          "cp": 528,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8",
+          "windowCp": 40,
+          "retries": 2,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 134,
+              "cp": -30,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1324,
+              "cp": 334,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 1940,
+              "cp": 334,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 5857,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 5,
+              "nodes": 7924,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10188,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "cp",
+            "depth",
+            "pv",
+            "retries"
+          ]
+        },
+        "depth": {
+          "depth": 7,
+          "nodes": 18777,
+          "cp": 458,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 40,
+          "retries": 2,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 134,
+              "cp": -30,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1324,
+              "cp": 334,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 1940,
+              "cp": 334,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 5857,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 5,
+              "nodes": 7924,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10188,
+              "cp": 528,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 7,
+              "nodes": 18777,
+              "cp": 458,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "cp",
+            "nodes",
+            "retries"
+          ]
+        }
+      },
+      "priorWhiteSearches": [
+        {
+          "depth": 6,
+          "nodes": 19042,
+          "cp": 9,
+          "move": "c4",
+          "pv": "7. c4 dxc4 8. Bxc4 O-O 9. dxe5 Nxe5 10. Nxe5 Bxe5",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 12,
+          "differsFromRecord": [
+            "cp",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 5,
+          "nodes": 5868,
+          "cp": 5,
+          "move": "Bxc4",
+          "pv": "8. Bxc4 O-O 9. dxe5 Bxe5 10. h3",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 14,
+          "differsFromRecord": [
+            "cp",
+            "pv"
+          ]
+        },
+        {
+          "depth": 6,
+          "nodes": 12764,
+          "cp": 12,
+          "move": "exd4",
+          "pv": "9. exd4 O-O 10. Re1 Bf5 11. d5 Nb4",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 16,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "pv"
+          ]
+        },
+        {
+          "depth": 6,
+          "nodes": 25088,
+          "cp": 2,
+          "move": "exd4",
+          "pv": "10. exd4 O-O 11. Re1 c6 12. Bd3 Be6",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 18,
+          "differsFromRecord": [
+            "cp",
+            "pv"
+          ]
+        },
+        {
+          "depth": 5,
+          "nodes": 14464,
+          "cp": -6,
+          "move": "Nf3",
+          "pv": "11. Nf3 c6 12. Bg5 Bf5 13. Re1",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 20,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 3,
+          "nodes": 4592,
+          "cp": -1,
+          "move": "Re1",
+          "pv": "12. Re1 Bf5 13. a3",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 22,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "depth",
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 5,
+          "nodes": 17920,
+          "cp": 1,
+          "move": "Re1",
+          "pv": "13. Re1 a5 14. a4 Bf5 15. Ne5",
+          "windowCp": 40,
+          "retries": 0,
+          "ply": 24,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "depth",
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 4,
+          "nodes": 9168,
+          "cp": 30,
+          "move": "Bxh6",
+          "pv": "14. Bxh6 gxh6 15. Qg6+ Kh8 16. Qxh6+ Nh7 17. Bxf7",
+          "windowCp": 40,
+          "retries": 1,
+          "ply": 26,
+          "differsFromRecord": [
+            "cp",
+            "depth"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "JEPAfish full",
+      "mode": "tuned",
+      "evaluator": "live.nnue",
+      "fresh": {
+        "nodes": {
+          "depth": 7,
+          "nodes": 17247,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 0,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 299,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1379,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2071,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 3143,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 7810,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10189,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 16077,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "windowCp",
+            "retries"
+          ]
+        },
+        "depth": {
+          "depth": 7,
+          "nodes": 16077,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 0,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 299,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1379,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2071,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 3143,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 7810,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10189,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 16077,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "nodes",
+            "windowCp",
+            "retries"
+          ]
+        }
+      },
+      "replayed": {
+        "nodes": {
+          "depth": 7,
+          "nodes": 17247,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 0,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 105,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1353,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2042,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 3029,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 7783,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10303,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 16533,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "windowCp",
+            "retries"
+          ]
+        },
+        "depth": {
+          "depth": 7,
+          "nodes": 16533,
+          "cp": 479,
+          "move": "Qg6",
+          "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5",
+          "windowCp": 0,
+          "retries": 0,
+          "trace": [
+            {
+              "depth": 1,
+              "nodes": 105,
+              "cp": -44,
+              "move": "Qg6",
+              "pv": "15. Qg6"
+            },
+            {
+              "depth": 2,
+              "nodes": 1353,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 3,
+              "nodes": 2042,
+              "cp": 290,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2"
+            },
+            {
+              "depth": 4,
+              "nodes": 3029,
+              "cp": 391,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bh2+ 16. Kxh2 Qd6+ 17. Ne5"
+            },
+            {
+              "depth": 5,
+              "nodes": 7783,
+              "cp": 420,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bxe8 Qxe8"
+            },
+            {
+              "depth": 6,
+              "nodes": 10303,
+              "cp": 459,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2"
+            },
+            {
+              "depth": 7,
+              "nodes": 16533,
+              "cp": 479,
+              "move": "Qg6",
+              "pv": "15. Qg6 Bf8 16. Bxf7+ Kh8 17. Bg5 Re2 18. Ne5"
+            }
+          ],
+          "ply": 28,
+          "differsFromRecord": [
+            "nodes",
+            "windowCp",
+            "retries"
+          ]
+        }
+      },
+      "priorWhiteSearches": [
+        {
+          "depth": 5,
+          "nodes": 19042,
+          "cp": 20,
+          "move": "dxe5",
+          "pv": "7. dxe5 Nxe5 8. Nxe5 Bxe5 9. f4",
+          "windowCp": 0,
+          "retries": 0,
+          "ply": 12,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "depth",
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 5,
+          "nodes": 5868,
+          "cp": 9,
+          "move": "Bxc4",
+          "pv": "8. Bxc4 exd4 9. Nxd4 Ne5 10. f4",
+          "windowCp": 0,
+          "retries": 0,
+          "ply": 14,
+          "differsFromRecord": [
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 5,
+          "nodes": 12764,
+          "cp": -2,
+          "move": "Nxd4",
+          "pv": "9. Nxd4 Nxd4 10. exd4 O-O 11. h3",
+          "windowCp": 0,
+          "retries": 0,
+          "ply": 16,
+          "differsFromRecord": [
+            "cp",
+            "depth",
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 6,
+          "nodes": 25088,
+          "cp": -7,
+          "move": "exd4",
+          "pv": "10. exd4 O-O 11. h3 c6 12. a4 Bf5",
+          "windowCp": 0,
+          "retries": 0,
+          "ply": 18,
+          "differsFromRecord": [
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 5,
+          "nodes": 14464,
+          "cp": -13,
+          "move": "h3",
+          "pv": "11. h3 a5 12. Nf3 Bf5 13. Re1",
+          "windowCp": 0,
+          "retries": 0,
+          "ply": 20,
+          "differsFromRecord": [
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 3,
+          "nodes": 4592,
+          "cp": -6,
+          "move": "Qc2",
+          "pv": "12. Qc2 c6 13. Nf3",
+          "windowCp": 0,
+          "retries": 0,
+          "ply": 22,
+          "differsFromRecord": [
+            "move",
+            "cp",
+            "depth",
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 4,
+          "nodes": 17920,
+          "cp": 5,
+          "move": "Qc2",
+          "pv": "13. Qc2 Nd5 14. Re1 Be6",
+          "windowCp": 0,
+          "retries": 0,
+          "ply": 24,
+          "differsFromRecord": [
+            "pv",
+            "windowCp"
+          ]
+        },
+        {
+          "depth": 4,
+          "nodes": 9168,
+          "cp": 39,
+          "move": "Bxh6",
+          "pv": "14. Bxh6 gxh6 15. Qg6+ Kh8 16. Qxh6+ Nh7 17. Bxf7",
+          "windowCp": 0,
+          "retries": 0,
+          "ply": 26,
+          "differsFromRecord": [
+            "depth",
+            "windowCp",
+            "retries"
+          ]
+        }
+      ]
+    }
+  ],
+  "policyMethod": "Inspect and go movetime 20 agree. Ranks are 1 + count strictly ahead. tiedMoves includes Qg6. Each Oracle horizon starts after the candidate move.",
+  "policies": {
+    "greedy": {
+      "move": "Qh7+",
+      "cp": 149,
+      "candidates": 49,
+      "predictions": 0,
+      "horizons": [],
+      "qg6": {
+        "rank": 14,
+        "cp": -44,
+        "ahead": 13,
+        "tiedMoves": [
+          "Qg6",
+          "Rfe1"
+        ]
+      },
+      "scoresCp": {
+        "Qh7+": 149,
+        "Bxf7+": 124,
+        "Bxg7": 67,
+        "Bxb5": 51,
+        "Bd2": 33,
+        "Bg5": 25,
+        "Bc1": 14,
+        "Bf4": 8,
+        "Be3": 5,
+        "Bb3": -6,
+        "Bd3": -9,
+        "Ne5": -28,
+        "Be2": -43,
+        "Qg6": -44,
+        "Rfe1": -44,
+        "Ng5": -46,
+        "Rae1": -57,
+        "Rfd1": -60,
+        "Rfc1": -62,
+        "Rac1": -67,
+        "Rad1": -69,
+        "a4": -69,
+        "Kh1": -70,
+        "a3": -71,
+        "b3": -78,
+        "Qc1": -80,
+        "Rfb1": -87,
+        "Qd2": -88,
+        "g4": -89,
+        "Rab1": -91,
+        "g3": -92,
+        "b4": -93,
+        "h4": -95,
+        "Qd3": -100,
+        "Qb3": -102,
+        "Qc3": -104,
+        "Qd1": -110,
+        "Bd5": -119,
+        "Qb1": -119,
+        "d5": -121,
+        "Qe2": -128,
+        "Nd2": -129,
+        "Nh4": -136,
+        "Nh2": -140,
+        "Ne1": -143,
+        "Qa4": -143,
+        "Qf5": -155,
+        "Be6": -167,
+        "Qe4": -247
+      }
+    },
+    "multioracle": {
+      "move": "Bxf7+",
+      "cp": 92,
+      "candidates": 49,
+      "predictions": 294,
+      "horizons": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "qg6": {
+        "rank": 15,
+        "cp": -33,
+        "ahead": 14,
+        "tiedMoves": [
+          "Qg6"
+        ]
+      },
+      "scoresCp": {
+        "Bxf7+": 92,
+        "Bxg7": 89,
+        "Bxb5": 54,
+        "Bg5": 29,
+        "Qh7+": 25,
+        "Bd2": 18,
+        "Bb3": 3,
+        "Bf4": 2,
+        "Bc1": 0,
+        "Be3": -4,
+        "Ne5": -7,
+        "Bd3": -10,
+        "Ng5": -29,
+        "Rfe1": -29,
+        "Qg6": -33,
+        "Be2": -35,
+        "Rfc1": -41,
+        "Rae1": -44,
+        "Rfd1": -46,
+        "Rac1": -48,
+        "a4": -51,
+        "a3": -54,
+        "Rfb1": -56,
+        "Kh1": -57,
+        "Rad1": -57,
+        "g4": -57,
+        "b3": -58,
+        "Qb3": -61,
+        "Qc1": -62,
+        "Rab1": -62,
+        "b4": -62,
+        "g3": -62,
+        "Qc3": -67,
+        "Qd2": -69,
+        "h4": -77,
+        "Qd3": -80,
+        "d5": -85,
+        "Bd5": -86,
+        "Qb1": -86,
+        "Qd1": -86,
+        "Nd2": -94,
+        "Nh4": -97,
+        "Qe2": -104,
+        "Be6": -112,
+        "Nh2": -117,
+        "Ne1": -119,
+        "Qa4": -122,
+        "Qf5": -165,
+        "Qe4": -280
+      }
+    }
+  }
+}
