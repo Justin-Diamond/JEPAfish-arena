@@ -62,7 +62,7 @@ def footprint(data):
 
 def diagram():
     paths=[
-        ("1 · Training","Current board|Two 192-unit views","*Masked input|Hide about 12%","*JEPA predictor|Estimate all 384 units","*Compare at +4|Update encoder and predictor"),
+        ("1 · Training","Current board|24 named, 360 latent","*Masked input|Hide about 12%","*JEPA predictor|Estimate all 384 units","*Compare at +4|Update encoder and predictor"),
         ("2 · Live JEPA","Root board|Encode once per turn","*JEPA predictor|Forecast four plies","*Expected change|Mean squared difference","+Initial window|±20, ±40 or ±60 cp"),
         ("Static evaluation","Searched board|Update changed pieces","Two parallel scores|NNUE and classical rules","+Equal weighting|Average in centipawns","+Static score|From the mover’s side"),
         ("Move selection","+Alpha-beta|Search legal replies","+Evaluate|Score frontier positions","+Check bounds|Retry if outside window","+Choose move|Last completed iteration")]
@@ -78,7 +78,7 @@ def diagram():
 
 def mechanism():
     return """<section class="mechanism"><h2>Two roles for prediction</h2><div class="methods">
-    <div><h3>1 · Learn what to notice</h3><p>The NNUE turns a board into 384 numbers. I train a predictor to estimate those numbers four plies later. Its errors update the same encoder that scores positions. Twelve concepts per side give 24 of the numbers a chess meaning.</p></div>
+    <div><h3>1 · Learn what to notice</h3><p>I train JEPA to predict the NNUE’s 384 features four plies ahead. Prediction errors update the same encoder that scores positions. JEPAfish has extra interpretability because it predicts 12 explicit chess heuristics all chess players are familiar with.</p></div>
     <div><h3>2 · Decide where to start the search</h3><p>Once per turn, the predictor estimates how much the representation will change. From depth four, small changes suggest a narrow range around the previous score. Large changes widen it. Alpha-beta searches legal replies and retries if the score falls outside that range. It chooses the move.</p></div>
     </div></section>"""
 def attribution():

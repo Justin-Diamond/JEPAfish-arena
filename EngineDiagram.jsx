@@ -18,7 +18,7 @@ function FeatureMap() {
   const value = i => mode === 2 ? game.predicted[i] - game.current[i]
     : mode === 1 ? game.predicted[i] : game.current[i];
   const label = i => (i < 192 ? "White" : "Black") + " · " +
-    (names[i % 192 - 180] || "Feature " + (i % 192 + 1));
+    (names[i % 192 - 180] || "Latent feature " + (i % 192 + 1));
   const number = i => (mode === 2 && value(i)>0 ? "+" : "") + value(i).toFixed(3);
   return <div className="ed-encoder">
     <h3>384 features</h3>
@@ -43,8 +43,9 @@ function FeatureMap() {
       })}
     </div>
     <div className="ed-readout"><strong>{label(index)}</strong><output>{number(index)}</output></div>
-    <p>{mode===2 ? "Gold shows increases and violet shows decreases. Brighter cells changed more." :
-      "Brighter cells have higher values. Outlines mark the 12 named concepts per side."}</p>
+    <p>The 24 outlined cells track the 12 heuristics for White and Black. The other 360 features are latent, learned without individual labels.{" "}
+      {mode===2 ? "Gold shows increases and violet shows decreases. Brighter cells changed more." :
+      "Brighter cells have higher values."}</p>
   </div>;
 }
 
@@ -55,7 +56,7 @@ export default function EngineDiagram(){
       <h2 id="ed-title">Where does JEPA help?</h2>
       <a href={"./?test="+game.match+"&game="+game.game+"&ply="+game.ply}>Replay this position <ArrowUpRight size={16}/></a>
     </div>
-    <p className="ed-summary">During training, JEPAfish learns to predict how another copy of its encoder will describe the board four half-moves later. During play, it makes that prediction from the current position alone.</p>
+    <p className="ed-summary">JEPAfish has extra interpretability because it predicts 12 explicit chess heuristics all chess players are familiar with. From this board alone, it forecasts that White’s king safety will fall from {game.current[191].toFixed(3)} to {game.predicted[191].toFixed(3)} over the next four plies.</p>
     <div className="ed-flow">
       <div className="ed-position">
         <h3>After 12…Bxd7</h3>
@@ -74,7 +75,7 @@ export default function EngineDiagram(){
         </div>
         <div>
           <h3>Guide the search <strong>±{(game.windowCp/100).toFixed(2)}</strong></h3>
-          <p>JEPA forecasts all 384 features. From depth four, alpha-beta uses that forecast to try a narrow range around its last score. This can save work. If the score falls outside, it searches again.</p>
+          <p>JEPA forecasts all 384 features. From depth four, alpha-beta uses that forecast to try a narrow range around its last score. This can save work. If the score hits or crosses either limit, it retries at the same depth with the full score range.</p>
         </div>
         <div className="ed-result">
           <h3>Play {game.move}<strong>{signed(game.searchCp)}</strong></h3>
