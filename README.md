@@ -26,8 +26,6 @@ Run `npm run dev` and open the printed address. Use `?leaderboard=1` for standin
 
 On mobile, use **Board**, **Moves**, **Eval** and **Neurons** to jump between panels. **More** lists the other visible panels. Tap a square on the heatmap or pin a neuron, then step through the game with the arrows at the bottom. **Analysis & layout** lets you hide panels. Tap a panel’s grip to move it up or down. The phone layout is saved separately from the desktop layout.
 
-[Site traffic](https://hitscounter.dev/history?url=https%3A%2F%2Fjepafish.com%2F) shows approximate daily and total page loads. Reloads count again. In-game actions, internal panel changes, downloads and study materials do not count. The hosted app sends only one fixed site URL to Hits Counter, which receives the visitor’s IP address. Global Privacy Control and Do Not Track disable counting. You can also select **Page loads** in the footer to exclude future visits on this browser. Blocking the service has no effect on play.
-
 In **vs field**, the highlighted first row gives the selected engine's record across all opponents. Each remaining row gives that engine's head-to-head results. Paired move statistics put the selected engine first. Select the game count to replay the match.
 
 Select the engine name above the board to change the evaluation bar. Left and Right step through the game, including when a chart or an analysis board has focus. **Forecast +4** displays the readout from the predicted features four plies ahead and projections for the 12 explicit heuristics. This estimate uses no searched moves or future board. Only the predicted change in features guides the search.

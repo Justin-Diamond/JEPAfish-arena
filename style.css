@@ -1492,12 +1492,3 @@ h2 select {
   .arena .replay-moves { order: 2; }
   .arena .recorded-search { order: 3; }
 }
-
-footer.author-footer .site-count {
-  flex:1 0 100%;text-align:center;color:#c6bbad;line-height:1.6;font-size:12px;
-}
-footer.author-footer .site-count summary {cursor:pointer;width:fit-content;margin:auto;padding:6px}
-footer.author-footer .site-count a,footer.author-footer .site-count button {
-  width:fit-content;display:block;font:inherit;text-decoration:underline;cursor:pointer;
-  background:none;color:#e8c08a;border:0;margin:4px auto;padding:4px 8px;
-}

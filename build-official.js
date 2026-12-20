@@ -344,7 +344,7 @@ cpSync("public","dist",{recursive:true,filter:path=>!omitted.has(path.replaceAll
 for (const file of assets) cpSync(file, "dist/" + file);
 cpSync("LICENSE", "dist/LICENSE");
 // The app's counter must stay out of the standalone paper and its aliases.
-assert.doesNotMatch(readFileSync("dist/JEPAfish-Study.html", "utf8"), /site-count\.js|hitscounter\.dev/);
+assert.doesNotMatch(readFileSync("dist/JEPAfish-Study.html", "utf8"), /community-config\.js|community-api\.js|<script\b/i);
 // Maintain historical Pages URLs with the current public artifacts. The root
 // files on the source branch are inputs to verification of the first event.
 for (const [alias, active] of Object.entries({

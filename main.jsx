@@ -41,7 +41,6 @@ import "./style.css";
 import "./game-explorer.css";
 import bestGames from "./best-games.json";
 import Home from "./Home";
-import "./site-count";
 import "./replay.css";
 import { ReplayBar, MoveList } from "./ReplayBar";
 import EvaluationBar from "./EvaluationBar";
