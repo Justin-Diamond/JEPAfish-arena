@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {Check, Download, FileDown, Link2} from "lucide-react";
 import {gameLink} from "./share-game.js";
-import {exportGame} from "./game-export.js";
+import {exportArenaGame, exportGame} from "./game-export.js";
 import "./game-export.css";
 
 function downloadFile(content, filename, type) {
@@ -28,6 +28,38 @@ export function PgnDownload({board,watch,compact=false}) {
     onClick={()=>downloadFile(board.pgn(),filename,"application/x-chess-pgn;charset=utf-8")}>
     <Download size={15} aria-hidden="true"/>PGN
   </button>;
+}
+
+export function ArenaDownloads({game, pos, disabled, filename}) {
+  const [pending, setPending] = useState(false);
+  const [notice, setNotice] = useState("");
+  async function full() {
+    setPending(true);
+    setNotice("");
+    try {
+      const data = await exportArenaGame(game, pos);
+      downloadFile(JSON.stringify(data), filename+".json", "application/json");
+      if (data.warnings.length) setNotice("Saved all recorded data. Some model readings were unavailable. See warnings in the JSON.");
+    } catch {
+      setNotice("Couldn’t prepare the full JSON. Try again or download the PGN.");
+    } finally {
+      setPending(false);
+    }
+  }
+  return <span className="arena-downloads" role="group" aria-label="Download complete game">
+    <button type="button" disabled={disabled} title="Download the entire game with its original annotations"
+      aria-label="Download PGN" onClick={()=>downloadFile(game.pgn, filename+".pgn", "application/x-chess-pgn;charset=utf-8")}>
+      <Download size={15} aria-hidden="true"/>PGN
+    </button>
+    <button type="button" disabled={disabled || pending} onClick={full}
+      title="All moves, positions, recorded telemetry and available model readings"
+      aria-label="Download full JSON with telemetry" aria-busy={pending}>
+      <FileDown size={15} aria-hidden="true"/><span aria-live="polite">{pending ? "Preparing…" : "Full JSON"}</span>
+    </button>
+    {notice && <span className="arena-export-notice" role="status">{notice}
+      <button type="button" onClick={()=>setNotice("")}>Dismiss</button>
+    </span>}
+  </span>;
 }
 
 export default function GameExport({game}) {
@@ -96,7 +128,7 @@ export default function GameExport({game}) {
       <button type="button" disabled={!!busy} onClick={()=>run("full")}
         title="Download JSON with moves, positions, scores, search and available neuron readings">
         <FileDown size={15} aria-hidden="true"/>
-        <span aria-live="polite">{busy==="full" ? "Preparing…" : "Full download"}</span>
+        <span aria-live="polite">{busy==="full" ? "Preparing…" : "Full JSON"}</span>
       </button>
     </div>
     {fallback && <div className="export-manual">

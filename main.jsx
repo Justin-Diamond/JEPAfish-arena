@@ -43,6 +43,7 @@ import bestGames from "./best-games.json";
 import Home from "./Home";
 import "./replay.css";
 import { ReplayBar, MoveList } from "./ReplayBar";
+import { ArenaDownloads } from "./GameExport";
 import EvaluationBar from "./EvaluationBar";
 import { firstDecision } from "./match-view";
 import "./review-layout.css";
@@ -1165,22 +1166,9 @@ function App() {
               }}
             />,
             history: visible.some(Boolean) && <History {...{g,i:pos,seek,visible}}/>,
-            moves: <FoldPanel title="Moves" className="replay-moves" extra={
-              <a
-                download={
-                  "game-" +
-                  (g.testId
-                    ? g.testId + "-" + g.gameNumber
-                    : number(games.indexOf(g))) +
-                  ".pgn"
-                }
-                href={
-                  "data:text/plain;charset=utf-8," + encodeURIComponent(g.pgn)
-                }
-              >
-                <Download size={16} />
-                PGN
-              </a>
+            moves: <FoldPanel title="Moves" className="replay-moves" extra={!reviewing &&
+              <ArenaDownloads key={g.pgn} game={g} pos={pos}
+                filename={"game-"+(g.testId ? g.testId+"-"+g.gameNumber : number(games.indexOf(g)))}/>
             }>
             <MoveList game={g} pos={pos} seek={seek}/>
           </FoldPanel>,

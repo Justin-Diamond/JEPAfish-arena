@@ -1,7 +1,8 @@
 import { featureLabels } from "./dozen.js";
-import { matchPlayer, reportConcepts } from "./match-view.js";
+import { matchPlayer, recordedRoot, reportConcepts, staticReading } from "./match-view.js";
+import { ratedLabel } from "./games.js";
 import {
-  featurePredictor, loadFeaturePredictor, loadMatchWeights, pieceImpacts,
+  featurePredictor, forecastFeatures, loadFeaturePredictor, loadMatchWeights, pieceImpacts,
   readForecast, readMatchWeights, whiteFirst,
 } from "./match-weights.js";
 import { principalFrames } from "./preview.js";
@@ -24,11 +25,11 @@ const guide = {
   missing: "Null means unavailable or inapplicable. External engines supply only their recorded reports. Human moves have no engine report.",
 };
 
-async function loadPlayer(game, side, warnings) {
+async function loadPlayer(game, side, warnings, trusted = true) {
   const engine = game.engines[side];
   const name = game.names[side];
   if (!engine) return { player: { name, human: true } };
-  const policy = matchPlayer(engine.raw, true);
+  const policy = matchPlayer(engine.raw, trusted);
   const head = featurePredictor(policy);
   const load = async (key, loader, label) => {
     if (!key) return null;
@@ -47,7 +48,7 @@ async function loadPlayer(game, side, warnings) {
       timed: engine.timed, checkpoint: policy.model ?? null, predictor: head,
       unitsPerSide: weights?.width ?? null,
       namedIndices: weights?.named ? Object.fromEntries(
-        Array.from(featureLabels, ([i, { label }]) => [label, i]),
+        Array.from(featureLabels, ([i, { label }]) => [label, i + weights.width - 192]),
       ) : null,
     },
   };
@@ -57,8 +58,11 @@ async function loadPlayer(game, side, warnings) {
 // pawns have an offset and must be decoded before computing differences.
 function concepts(values, named, rows) {
   if (named && values) {
-    return Object.fromEntries(Array.from(featureLabels, ([index, { label, unit, decode }]) =>
-      [label, { unit, w: decode(values[index]), b: decode(values[index + values.length / 2]) }]));
+    const width = values.length / 2;
+    return Object.fromEntries(Array.from(featureLabels, ([index, { label, unit, decode }]) => {
+      const k = index + width - 192;
+      return [label, { unit, w: decode(values[k]), b: decode(values[k + width]) }];
+    }));
   }
   if (!rows) return null;
   return Object.fromEntries(rows.map(({ label, fish, range }) => {
@@ -70,7 +74,7 @@ function concepts(values, named, rows) {
 
 function evaluate(fen, model, info, detailed, allowForecast) {
   const { policy, weights, predictor } = model;
-  if (!policy?.rules) return null;
+  if (!policy?.rules && !policy?.neuralOnly) return null;
   const rules = ruleScore(fen);
   if (policy.rulesOnly) {
     return {
@@ -82,23 +86,42 @@ function evaluate(fen, model, info, detailed, allowForecast) {
   const blackTurn = fen.split(" ")[1] === "b";
   let activations = null;
   const reading = readMatchWeights(fen, weights, x => { activations = whiteFirst(x, blackTurn); });
-  const recorded = info?.blendCp;
-  const [neuralCp, classicalCp, staticCp] = recorded ?? reading?.blendCp ?? [null, rules.total, null];
+  const recorded = staticReading(policy, info);
+  const [neuralCp, classicalCp, staticCp] = staticReading(policy, info, reading)
+    ?? [null, policy.neuralOnly ? null : rules.total, null];
   let forecast4 = null;
   if (allowForecast && predictor && weights) {
     let predicted;
-    const prediction = readForecast(fen, weights, predictor, (_, y) => { predicted = whiteFirst(y, blackTurn); });
-    if (prediction) forecast4 = {
-      neuralCp: prediction.neuralCp, driftMse: prediction.driftMse,
-      activations: predicted, concepts: concepts(predicted, weights.named, prediction.concepts),
+    const key = model.player.predictor;
+    const prediction = key === "fish" && readForecast(fen, weights, predictor,
+      (_, y) => { predicted = whiteFirst(y, blackTurn); });
+    predicted ??= forecastFeatures(fen, weights, key, predictor);
+    if (predicted) forecast4 = {
+      neuralCp: prediction?.neuralCp ?? null, driftMse: prediction?.driftMse ?? null,
+      activations: predicted, concepts: concepts(predicted, weights.named, prediction?.concepts),
     };
   }
   return {
     staticCp, neuralCp, classicalCp,
     scoreSource: recorded ? "recorded" : reading ? "recomputed" : null,
-    activations, concepts: concepts(activations, weights?.named, reading?.concepts ?? reportConcepts(info?.current)),
-    ...(detailed && { forecast4, pieces: pieceImpacts(fen, weights, rules) ?? rules.pieces }),
+    activations, concepts: policy.blind ? null : concepts(activations, weights?.named, reading?.concepts ?? reportConcepts(info?.current)),
+    ...(detailed && { forecast4, pieces: policy.neuralOnly ? null : pieceImpacts(fen, weights, rules) ?? rules.pieces }),
   };
+}
+
+function lineEnd(frames, model) {
+  if (frames.length < 2) return null;
+  const fen = frames.at(-1).fen;
+  return {
+    plies: frames.length - 1, fen,
+    san: frames.slice(1).map(frame => frame.move.san),
+    evaluation: evaluate(fen, model, null, false, false),
+  };
+}
+
+function describeMove(move) {
+  return move ? { uci: move.lan, san: move.san, piece: move.piece,
+    captured: move.captured ?? null, promotion: move.promotion ?? null } : null;
 }
 
 // A report is attached to the ply that was played, one later than its root.
@@ -118,14 +141,8 @@ function decision(entry, move, model, warnings) {
   };
   if (info.depth > 0 && info.pv?.length) {
     const frames = principalFrames(move.before, entry);
-    if (frames.length > 1) {
-      const fen = frames.at(-1).fen;
-      result.lineEnd = {
-        plies: frames.length - 1, fen,
-        san: frames.slice(1).map(frame => frame.move.san),
-        evaluation: evaluate(fen, model, null, false, false),
-      };
-    } else warnings.push("Could not replay the recorded line at ply " + (entry.ply - 1) + ".");
+    result.lineEnd = lineEnd(frames, model);
+    if (!result.lineEnd) warnings.push("Could not replay the recorded line at ply " + (entry.ply - 1) + ".");
   }
   return result;
 }
@@ -150,8 +167,7 @@ export async function exportGame(game) {
       side === turn ? recorded?.info : null, true, !!move || !game.end));
     positions.push({
       ply, fen, turn,
-      move: move ? { uci: move.lan, san: move.san, piece: move.piece,
-        captured: move.captured ?? null, promotion: move.promotion ?? null } : null,
+      move: describeMove(move),
       recorded, evaluations,
     });
     // Let the board and the download indicator repaint during long games.
@@ -167,5 +183,67 @@ export async function exportGame(game) {
     selectedBudgetMs: sides.some(side => game.engines[side]?.timed) ? game.ms : null,
     viewedPly: game.ply ?? history.length, result: game.result, end: game.end ?? null,
     pgn: game.board.pgn(), moves: game.moves, guide, warnings, positions,
+  };
+}
+
+// Arena archives retain the latest report for each player in every frame.
+// Keep those exact frames for import, but attribute each decision only once,
+// at the board where the engine actually searched. Unlike worker output,
+// archived scores already favor White and PVs are SAN text.
+export async function exportArenaGame(game, viewedPly = game.moves.length) {
+  const trusted = !!game.testId && !game.sample;
+  const identity = {
+    engines: bySide(side => {
+      const raw = game.names[Number(side === "b")];
+      return { id: raw, raw };
+    }),
+    names: bySide(side => {
+      const name = game.names[Number(side === "b")];
+      return trusted ? ratedLabel(name) : name;
+    }),
+  };
+  const warnings = [];
+  const models = Object.fromEntries(await Promise.all(sides.map(async side =>
+    [side, await loadPlayer(identity, side, warnings, trusted)])));
+  const positions = [];
+  let yielded = Date.now();
+  for (const [ply, fen] of game.positions.entries()) {
+    const turn = fen.split(" ")[1], move = game.moves[ply];
+    const root = move && recordedRoot(game, ply);
+    const info = root?.report;
+    const recorded = info ? {
+      side: turn, info, whiteScorePawns: info.eval ?? null, whiteMateMoves: info.mate ?? null,
+      lineEnd: lineEnd(root.frames, models[turn]),
+    } : null;
+    const evaluations = bySide(side => {
+      const model = models[side];
+      const previous = positions[ply - 1]?.recorded;
+      // Oracle predicts from the board after each candidate, not the root.
+      const forecast = model.player.predictor === "oracle"
+        ? previous?.side === side && previous.info.mode === "multioracle" &&
+          previous.info.chosen?.move === game.moves[ply - 1]?.lan
+        : !!move;
+      return evaluate(fen, model, side === turn ? info : null, true, forecast);
+    });
+    positions.push({ ply, fen, turn, move: describeMove(move), recorded, evaluations });
+    if (Date.now() - yielded > 24) {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      yielded = Date.now();
+    }
+  }
+  return {
+    schema: "jepafish.game.v1", mode: "arena", exportedAt: new Date().toISOString(),
+    testId: game.testId ?? null, gameNumber: game.gameNumber ?? null,
+    opening: game.opening, result: game.result, end: game.termination ?? null,
+    searchLimit: game.limit ?? null, limits: game.limits ?? null, viewedPly,
+    players: bySide(side => models[side].player),
+    pgn: game.pgn, frames: game.frames, moves: game.moves.map(move => move.lan),
+    guide: {
+      ...guide,
+      recorded: "frames preserves the replay snapshots, including carried reports. positions[].recorded.info is the report for that decision only. eval is in pawns and mate in moves, both from White’s perspective. pv is SAN. Book moves may have no report.",
+      timing: "searchLimit and limits are the original game and player limits. MT is a target in milliseconds. timeMs is reported engine time. Depth is in plies, nps in nodes per second.",
+      forecast4: "Recomputed four-ply activations from matching weights. Oracle uses the child after its chosen move. Other forecasts on the opponent’s turn or before the first decision are analysis. Only info contains recorded search decisions.",
+    },
+    warnings, positions,
   };
 }
