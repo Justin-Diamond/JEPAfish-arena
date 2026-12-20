@@ -139,8 +139,9 @@ class Paper:
         assert len(self.tables)==9
         d.core_properties.author = "Justin Diamond"
         self.heading = self.body[0].find("h1")
+        self.italic_title = self.heading.findtext("em", "")
         self.subtitle = self.heading.findtext("span")
-        d.core_properties.title = f"{self.heading.text} — {self.subtitle}"
+        d.core_properties.title = f"{self.heading.text}{self.italic_title} — {self.subtitle}"
         d.core_properties.subject = "OpenBench round robin, evaluation, representation learning and alpha-beta search"
         section = d.sections[0]
         section.page_width, section.page_height = Mm(210),Mm(297)
@@ -333,6 +334,7 @@ class Paper:
         p=para(right,"Title",after=0,spacing=1)
         p.alignment=Align.CENTER
         style_run(p.add_run(self.heading.text),25,True)
+        style_run(p.add_run(self.italic_title),25,True).italic = True
         p=para(right,after=5,spacing=1)
         p.alignment=Align.CENTER
         style_run(p.add_run(self.subtitle),15,True)

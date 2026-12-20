@@ -6,7 +6,7 @@ from home_paper import COPY, install
 from types import SimpleNamespace
 
 REPO = "https://github.com/Justin-Diamond/JEPAfish"
-BYLINE = f"""<p class="author"><b>Justin Diamond</b> · <a href="https://x.com/justindiamondhq">@justindiamondhq</a> · <a href="https://www.linkedin.com/in/justin-s-diamond/">LinkedIn</a> · <a href="https://github.com/Justin-Diamond">GitHub</a></p>
+BYLINE = f"""<p class="author"><b>Justin Diamond</b> · <a href="https://x.com/justindiamondhq">X Account</a> · <a href="https://www.linkedin.com/in/justin-s-diamond/">LinkedIn</a> · <a href="https://github.com/Justin-Diamond">GitHub</a></p>
 <p class="contact"><a href="mailto:justindiamondhq@gmail.com">justindiamondhq@gmail.com</a> · <a href="tel:+15165261021">516-526-1021</a> · <a href="{REPO}">JEPAfish source code</a></p>"""
 
 SOURCES = [

@@ -121,6 +121,7 @@ def report(data,final):
     index = (ROOT / "index.html").read_text(encoding="utf8")
     start = index.index('<footer class="author-footer"')
     contact = index[start:index.index("</footer>", start)+9]
+    contact = contact.replace("X · @justindiamondhq", "X Account")
     rows = {r["name"]: r for r in data["rows"]}
     size_chart = [(display(key), rows[key]["parameters"]) for key in (
         "JEPAfish 384 (1M)", FISH, "Classic Benchmark NNUE",
@@ -141,7 +142,7 @@ def report(data,final):
 <link rel="icon" href="./jepafish.png"><link rel="stylesheet" href="./study384.css"><link rel="stylesheet" href="./contact.css">
 <link rel="stylesheet" href="./site-nav.css">
 {site_nav.navigation(final=final)}
-<main><header><img src="./jepafish-paper.png" alt=""><h1>JEPAfish<br><span>Predictive learning for chess evaluation and search</span></h1>
+<main><header><img src="./jepafish-paper.png" alt=""><h1>JEPA<em>fish</em><br><span>Predictive learning for chess evaluation and search</span></h1>
 {architecture.BYLINE}
 <p class="edition">JEPAfish v0.1.0 · {status} · {c["games"]:,} round-robin games</p></header>
 {compact_rank(data,fish)}
