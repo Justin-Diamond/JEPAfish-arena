@@ -51,6 +51,23 @@ NNUE, 768 → 512 shared, 1,024 → 1. The tagged default network occurs byte fo
 
 769 × 512 + 1,025 = **394,753**.
 
+#### Why a small network can play strong chess
+
+Smallbrain 7 spends its network budget on current evaluation. The two views of the board share a 768-by-512 input matrix. When a piece moves, the engine subtracts the old square's row and adds the new one. Most weights use two bytes. A linear output combines the two 512-unit views after rectification. The evaluation adjusts the result for the halfmove clock and clips scores near mate. [Accumulator and output](https://github.com/Disservin/Smallbrain/blob/7.0.0/src/nnue.cpp) · [Evaluation](https://github.com/Disservin/Smallbrain/blob/7.0.0/src/evaluation.cpp)
+
+The author reports over a billion generated training positions, including positions from depth-7 and depth-9 searches and 150 million Double Fischer Random positions. JEPAfish's initial million-game run supplied 54,759,348 eligible training positions. These counts describe different data-generation and selection procedures. [Smallbrain 7 training notes](https://github.com/Disservin/Smallbrain/blob/7.0.0/README.md) · [JEPAfish run](models/million-jepa.json)
+
+In the [100 official games](https://justin-diamond.github.io/JEPAfish/?games=285), Smallbrain won 91, drew six and lost three. Each engine received a requested 20 ms per move. Per-turn means below exclude opening-book moves.
+
+| Engine | Reported depth | Nodes | Engine time | Wall time | Sampled game ACPL |
+|---|---:|---:|---:|---:|---:|
+| Smallbrain 7 | 13.36 | 16,000 | 12.95 ms | 24.19 ms | 18.63 |
+| JEPAfish | 6.78 | 21,529 | 12.98 ms | 15.95 ms | 23.22 |
+
+Smallbrain uses history-based ordering, static exchange tests, late-move reductions, singular extensions and aspiration windows. It reached greater reported depth on fewer nodes. Different engines count depth and nodes differently, and wall time includes communication. The results are consistent with effective selective search. They cannot isolate how much strength came from search, training data or the wider evaluator. [Smallbrain search](https://github.com/Disservin/Smallbrain/blob/7.0.0/src/search.cpp) · [Tournament snapshot](championship.json)
+
+The JEPAfish evaluator and Benchmark NNUE each use 256 units per perspective and 201,481 evaluation parameters. Both train on four two-sided concept targets. For ordinary static evaluation both average their learned scalar with a fixed score for material and piece placement. These concept outputs have no separate additive weights in that formula. JEPAfish also stores three 66,112-parameter predictors and applies a bounded forecast adjustment to legal root moves. The benchmark has no predictor. [Scoring and search](engine/search.hpp) · [Piece-square rules](engine/nnue.hpp)
+
 ### TinyPawn Goliath
 
 Policy transformer, 16 blocks, width 192, six heads. Locally built Windows UCI adapter with the upstream v1 int8 blob beside it. Parameter count checked against every tensor in the float export manifest. [PC source](https://github.com/Xtardy/tinypawn/tree/9e4adb8c1ec881101ca4e9db0854bb20cc7a9324) · [Blob exporter](https://github.com/Xtardy/tinypawn/blob/9e4adb8c1ec881101ca4e9db0854bb20cc7a9324/tools/tinypawn_blob.py)

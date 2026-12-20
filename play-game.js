@@ -1,4 +1,14 @@
 import { Chess } from "chess.js";
+import { fishWorker } from "./active384.js";
+
+// Watch uses the 512-activation, four-concept supervised control. The
+// archived 384 benchmark has a different checkpoint and aspiration policy.
+export function playWorkers(fishSide, watch) {
+  const sources = { [fishSide]: fishWorker };
+  if (watch)
+    sources[fishSide === "w" ? "b" : "w"] = "opponents/worker.js?engine=baseline";
+  return sources;
+}
 
 export function moveFromUci(board, uci) {
   if (typeof uci !== "string" || !/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(uci))

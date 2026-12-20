@@ -52,6 +52,8 @@ def live_feed():
 def options(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path, default=ROOT / "engine/jepa.exe")
+    parser.add_argument("--dev-native", type=Path, default=argparse.SUPPRESS,
+                        help="Separate dev binary with the same native telemetry and Model/Mode interface")
     for side in ("dev", "base"):
         parser.add_argument(f"--{side}-model", type=Path)
         parser.add_argument(f"--{side}-mode")
@@ -74,6 +76,8 @@ def options(argv=None):
                         help="Disable score-based resignation. Draw rules and ply cap still apply.")
     parser.add_argument("--no-feed", action="store_true", help="Archive only, leave live feed alone")
     args = parser.parse_args(argv)
+    if hasattr(args,"dev_native") and args.dev_engine:
+        parser.error("--dev-native requires a native dev player")
     for side, default_model, default_label in (("dev","jepa","JEPA NNUE"),("base","baseline","Baseline NNUE")):
         ext = getattr(args, side+"_engine")
         model, mode = getattr(args, side+"_model"), getattr(args, side+"_mode")
@@ -158,11 +162,21 @@ def snapshot(path, payload):
             time.sleep(min(.02 * 2**attempt, .5))
 
 
-def report(board, move, info, external=False):
+def report(board, move, info, external=False, classical=False):
     if not move or move not in board.legal_moves:
         raise RuntimeError(f"Illegal UCI move {move} at {board.fen()}")
     if external:
         result = {"mode": "external"}
+        # Keep the external protocol designation for auditing. This local UCI
+        # player has a real rule score and search counters, no concept layer.
+        if classical:
+            line = info.get("string", "")
+            telemetry = json.loads(line[5:]) if line.startswith("jepa ") else {}
+            if telemetry.get("mode") != "classical" or type(telemetry.get("rulesCp")) is not int:
+                raise RuntimeError("Missing classical score")
+            for key in ("rulesCp", "windowCp", "attempts", "retries", "failLow", "failHigh", "tt"):
+                if key in telemetry:
+                    result[key] = telemetry[key]
     else:
         if not info.get("string", "").startswith("jepa "):
             raise RuntimeError(f"Missing JEPA telemetry: {info.get('string')}")
@@ -171,7 +185,12 @@ def report(board, move, info, external=False):
             raise RuntimeError("Missing required position concepts")
         if not {"depth", "nodes", "nps"} <= info.keys():
             raise RuntimeError("Missing JEPA search statistics")
-    if "breakdown" in result or "staticCp" in result:
+    if "correctionCp" in result:
+        base, delta, rules, total = (result.get(k) for k in ("baseCp","correctionCp","rulesCp","staticCp"))
+        if (not all(type(v) is int for v in (base, delta, rules, total)) or abs(delta) > 100
+                or int((base + delta + rules) / 2) != total):
+            raise RuntimeError("Inconsistent boosted evaluation")
+    elif "breakdown" in result or "staticCp" in result:
         parts = result.get("breakdown")
         if (
             not isinstance(parts, list)
@@ -242,7 +261,9 @@ def play(args, engines, test_id, number, opening, stats, heartbeat=None):
         started_ns = time.perf_counter_ns()
         response = engines[side].play(board, limits[side], game=(test_id, number), info=chess.engine.INFO_ALL)
         stats[side + "_wall_ns"] += time.perf_counter_ns() - started_ns
-        entry = report(board, response.move, response.info, getattr(args, side + "_engine", None) is not None)
+        external_path = getattr(args, side + "_engine", None)
+        entry = report(board, response.move, response.info, external_path is not None,
+                       classical=bool(external_path and Path(external_path).name == "classical384.exe"))
         if args.depth:
             entry["limit"] = args.tc if side == "dev" else args.base_tc
         # Attach the observation to the position actually searched; carry only the
@@ -335,10 +356,15 @@ def start_external(args, cleanup, hashes, side="base"):
     # Some UCI engines load an adjacent/default net. Embedded weights are
     # already covered by the executable hash.
     for key, spec in available.items():
-        if (key.lower().startswith("evalfile") or key.lower() in {"nnue file", "weightsfile", "nnuenetpath"}) and (file := config.get(key, spec.default)):
+        if (key.lower().startswith("evalfile") or key.lower() in {"nnue file", "weightsfile", "nnuenetpath", "model"}) and (file := config.get(key, spec.default)):
             path = exe.parent / str(file)
             if path.is_file():
                 hashes[side + "_" + key] = digest(path)
+                if key.lower() == "model":
+                    for suffix in ("policy", "pred", "boost", "add"):
+                        adjacent = Path(str(path) + "." + suffix)
+                        if adjacent.is_file():
+                            hashes[side + "_" + key + "_" + suffix] = digest(adjacent)
     probe = search_limit(args) if args.movetime else chess.engine.Limit(depth=2) if args.depth else chess.engine.Limit(nodes=1000)
     board = chess.Board()
     sample = uci.play(board, probe, info=chess.engine.INFO_ALL)
@@ -357,6 +383,12 @@ def start_players(args, cleanup):
             continue
         model = getattr(args, side + "_model").resolve(strict=True)
         hashes[side] = digest(model)
+        booster = Path(str(model) + ".boost")
+        if booster.exists():
+            hashes[side + "_boost"] = digest(booster)
+        policy = Path(str(model) + ".policy")
+        if policy.exists():
+            hashes[side + "_policy"] = digest(policy)
         additive = Path(str(model) + ".add")
         if additive.exists() and model.name == "structural-jepa.nnue":
             raise ValueError("Unexpected additive sidecar on end-to-end model")
@@ -365,7 +397,10 @@ def start_players(args, cleanup):
         pred = Path(str(model) + ".pred")
         if pred.exists():
             hashes[side + "_pred"] = digest(pred)
-        uci = chess.engine.SimpleEngine.popen_uci(str(args.engine.resolve(strict=True)))
+        binary = getattr(args,"dev_native",args.engine) if side=="dev" else args.engine
+        if side=="dev" and hasattr(args,"dev_native"):
+            hashes["dev_native"] = digest(binary)
+        uci = chess.engine.SimpleEngine.popen_uci(str(binary.resolve(strict=True)))
         cleanup.callback(uci.close)
         config = {"Model": str(model), "Mode": getattr(args, side + "_mode")}
         if "Hash" in uci.options:

@@ -5,15 +5,25 @@ static char positionText[16384];
 
 // The matched supervised control has the same 50/50 blend and no predictor.
 extern "C" Network* setup(int baseline) {
+#ifdef JEPA_WIDTH384
+    static_assert(N==192 && sizeof(Network)==604452);
+    engine.mode=TUNED;
+    net=make_unique<Network>();
+    flex=false;
+    pred.reset();
+#else
     engine.mode=baseline ? TUNED : FORESIGHT;
     net=make_unique<Network>();
     flex=!baseline;
     defaultHorizon=6;
     pred.reset();
     if(flex) pred=make_unique<Predictor[]>(3);
+#endif
     return net.get();
 }
+#ifndef JEPA_WIDTH384
 extern "C" Predictor* predictors() { return pred.get(); }
+#endif
 extern "C" char* inputBuffer() { return positionText; }
 
 static void staticReport(bool terminal) {
@@ -27,6 +37,7 @@ static void staticReport(bool terminal) {
        <<",\"current\":"<<concepts(x,stm)
        <<",\"blendCp\":["<<sign*acc.score(stm)<<','<<acc.positional[b.occ().count()<14]
        <<','<<sign*engine.evaluate(0)<<']';
+#ifndef JEPA_WIDTH384
     if(pred && !terminal) {
         Movelist legal;
         movegen::legalmoves(legal,b);
@@ -35,6 +46,7 @@ static void staticReport(bool terminal) {
         out<<",\"forecast\":"<<concepts(y,stm)<<",\"horizon\":"<<horizon
            <<",\"forecastValueCp\":"<<sign*value(y);
     }
+#endif
     cout<<out.str()<<"}\n"<<flush;
 }
 
@@ -43,16 +55,20 @@ static void staticReport(bool terminal) {
 static void pieceReport() {
     const auto& b=engine.board;
     const int stm=b.sideToMove(), sign=stm ? -1 : 1;
-    Movelist legal;
-    movegen::legalmoves(legal,b);
-    const int horizon=forecastHorizon(b,legal);
     Acc full;
     full.reset(b);
     const auto x=full.embed(stm);
-    const int current=sign*value(x), future=sign*value(forecast(x,horizon));
+    const int current=sign*value(x);
     ostringstream out;
-    out<<"{\"fen\":\""<<b.getFen()<<"\",\"horizon\":"<<horizon
-       <<",\"currentCp\":"<<current<<",\"forecastCp\":"<<future<<",\"pieces\":[";
+    out<<"{\"fen\":\""<<b.getFen()<<"\",\"currentCp\":"<<current;
+#ifndef JEPA_WIDTH384
+    Movelist legal;
+    movegen::legalmoves(legal,b);
+    const int horizon=forecastHorizon(b,legal);
+    const int future=sign*value(forecast(x,horizon));
+    out<<",\"horizon\":"<<horizon<<",\"forecastCp\":"<<future;
+#endif
+    out<<",\"pieces\":[";
     auto occ=b.occ();
     while(occ) {
         const Square sq(occ.pop());
@@ -64,10 +80,13 @@ static void pieceReport() {
         }
         const auto y=masked.embed(stm);
         const int now=current-sign*value(y);
-        const int later=future-sign*value(forecast(y,horizon));
         out<<"{\"square\":\""<<string(sq)<<"\",\"piece\":\""<<string(piece)
-           <<"\",\"currentCp\":"<<now<<",\"forecastCp\":"<<later
-           <<",\"swingCp\":"<<(later-now)<<'}';
+           <<"\",\"currentCp\":"<<now;
+#ifndef JEPA_WIDTH384
+        const int later=future-sign*value(forecast(y,horizon));
+        out<<",\"forecastCp\":"<<later<<",\"swingCp\":"<<(later-now);
+#endif
+        out<<'}';
         if(occ) out<<',';
     }
     cout<<out.str()<<"]}\n"<<flush;
@@ -108,7 +127,11 @@ extern "C" int think(int milliseconds, int nodes, int request) {
         return 0;
     }
     if(terminal) return 4;
+#ifdef JEPA_WIDTH384
+    if(request==CONTROL) return 5;
+#else
     if((request==OCCLUSION || request==CONTROL) && !pred) return 5;
+#endif
     if(request==OCCLUSION) {
         pieceReport();
         return 0;

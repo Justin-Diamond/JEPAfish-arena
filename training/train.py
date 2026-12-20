@@ -199,8 +199,16 @@ def fit(m, data, valid, mode, args, epochs):
     step = 0
     best_error = float("inf")
     best_model = None
+    best_stats = None
+    first_epoch = 0
+    checkpoint = getattr(args, "epoch_checkpoint", None)
+    if checkpoint is not None:
+        restored = checkpoint.restore(m, target, opt)
+        if restored is not None:
+            first_epoch, step, best_model, best_stats = restored
+            best_error = best_stats["sigmoid_mse"]
     t = time.time()
-    for epoch in range(epochs):
+    for epoch in range(first_epoch, epochs):
         total = 0
         for X, Y, ids in batches(data, epoch, args.batch):
             if len(ids) < 2:
@@ -222,6 +230,10 @@ def fit(m, data, valid, mode, args, epochs):
                 )
                 concept = ((out[:, 1:] - y[:, 1:]).square() * weights).mean()
                 loss = value + 6 * outcome + 12 * concept
+                if getattr(args, "extra_targets", None) is not None:
+                    # The CNN reads its final 32 channels. Named selectors use both views.
+                    aux = m.extra(z if getattr(args, "extra_full", False) else z[:, -32:])
+                    loss = loss + 12 * F.mse_loss(aux, args.extra_targets[ids])
             if mode == "baseline" and args.match_jepa_rng:
                 # Consume the same mask draw as JEPA, so later minibatch
                 # permutations stay aligned without a temporal gradient.
@@ -290,6 +302,8 @@ def fit(m, data, valid, mode, args, epochs):
             best_error = metrics["sigmoid_mse"]
             best_model = copy.deepcopy(m.state_dict())
             best_stats = {**metrics, "selected_epoch": epoch + 1}
+        if checkpoint is not None:
+            checkpoint.save(epoch + 1, step, m, target, opt, metrics, best_model, best_stats)
     if best_model is not None:
         m.load_state_dict(best_model)
         return best_stats

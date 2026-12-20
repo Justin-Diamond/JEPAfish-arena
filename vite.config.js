@@ -391,6 +391,21 @@ function watchEndpoint(req, res) {
   return send(202, watchStatus());
 }
 function bridge(server) {
+  // The growing replay archive is excluded from HMR. Serve only published
+  // numeric batches and the two indexes, including files created after startup.
+  server.middlewares.use("/arena384", (req,res,next)=>{
+    const name=new URL(req.url,"http://localhost").pathname.slice(1);
+    if (!/^(?:(?:field|standings|profiles|legacy)\.json|(?:index|pilots|calibrations|reference|\d+-\d+)\.bin)$/.test(name)) return next();
+    try {
+      const content=readFileSync("public/arena384/"+name);
+      res.setHeader("Cache-Control","no-store");
+      res.setHeader("Content-Type",name.endsWith(".json")?"application/json":"application/octet-stream");
+      res.end(content);
+    } catch {
+      res.statusCode=404;
+      res.end("Archive unavailable");
+    }
+  });
   server.middlewares.use("/api", (_, res, next) => {
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
@@ -507,6 +522,7 @@ export default {
         "**/.venv/**",
         "**/feed.json*",
         "**/runs/**",
+        "**/public/arena384/**",
         "**/data/**",
         "**/models/**",
       ],

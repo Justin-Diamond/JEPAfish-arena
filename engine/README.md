@@ -1,8 +1,30 @@
-# JEPAfish v1
+# JEPAfish
+
+## Current Arena
+
+JEPAfish and NNUE Benchmark share iterative deepening, alpha-beta, tactical extensions, a transposition table and the same 50/50 blend of neural and classical evaluation. Both trained on one million games.
+
+| Player | Parameters | Activations | Concepts per side | Search window |
+|---|---:|---:|---:|---|
+| JEPAfish | 197,633 | 384 | 12 | ±20, ±40 or ±60 cp from depth four |
+| NNUE Benchmark | 201,481 | 512 | 4 | Full |
+| Tiny JEPAfish | 148,033 | 384 | 12 | Full |
+| Tiny NNUE Benchmark | 148,033 | 384 | 12 | Full |
+| Large NNUE Benchmark | 400,921 | 1,040 | 12 | Full |
+
+JEPAfish’s 49,600-parameter predictor estimates four-ply change once per turn. Its search starts near the previous score and retries with full bounds on failure. Both Tiny players use the same full-window search, so their comparison isolates predictive training. The 201k model matches the total parameter budget more closely. Miniature boards show searched continuations.
+
+Run `node engine/headless.mjs --model jepafish --nodes 8000 e2e4 e7e5` or select `--model benchmark` for the 201k control. The Watch workers are `engine/worker.js?model=jepafish` and `opponents/worker.js?engine=baseline`. The Tiny models use `--model 384` and `--model benchmark384`. The old 148k control with a fixed ±40 cp window is retained under `--model fixed384` and `engine/worker.js?model=benchmark` for the research archive.
+
+Latent players omit the named concept labels. Super JEPAfish uses only the neural value at every static evaluation, retaining the live predictor. Classical Eval Benchmark uses only material and placement with a fixed ±40 cp window. Tiny Searchless JEPAfish and Oracle JEPAfish rank legal successors without searching replies. See the [Arena study](../public/JEPAfish-Study.html) for comparisons.
+
+Public names in [arena-names.json](../arena-names.json) resolve the original OpenBench identifiers, which remain unchanged for replay and audit integrity.
+
+## Classic JEPAfish v1
 
 ## Portable release and browser build
 
-The [Windows release](../release/JEPAfish-v1.zip) and browser game use the same evaluator, three forecast heads, foresight search and 16 MiB transposition table. The installation guide is in [PLAY-JEPAFISH.md](PLAY-JEPAFISH.md).
+The [Windows release](../release/JEPAfish-v1.zip) and archived browser worker use the same evaluator, three forecast heads, foresight search and 16 MiB transposition table. The installation guide is in [PLAY-JEPAFISH.md](PLAY-JEPAFISH.md).
 
 For an offline command-line search from the repository root, run `node engine/headless.mjs --nodes 8000 e2e4 e7e5`. The [headless setup guide](PLAY-JEPAFISH.md#run-without-a-gui) covers using WebAssembly on small devices.
 
@@ -22,7 +44,7 @@ The release test compares the evaluator and the ordered heads with their trainin
 
 The web build uses Zig 0.14.1 targeting `wasm32-wasi` in reactor mode. It writes the module, two unchanged weight files and the chess-library license alongside [worker.js](../public/engine/worker.js). The browser and Windows release use the same JEPAfish filenames. For browser compatibility, `models/million-baseline.nnue` ships as `public/opponents/hq-baseline.nnue`. Serve both folders over HTTP or HTTPS. The workers run locally and require WebAssembly SIMD.
 
-Watch pairs JEPAfish v1 with Benchmark NNUE at `opponents/worker.js?engine=baseline`. The two workers share the WASM implementation and each uses a separate 16 MiB transposition table allocated on its first search. Benchmark NNUE uses the supervised network and tuned search. It shares JEPAfish’s 50/50 blend of neural and rule-based static scores. Only JEPAfish loads the three prediction heads and applies the forecast adjustment to root moves.
+The Classic benchmark worker is available at `opponents/worker.js?engine=baseline`. The two Classic workers share the WASM implementation and each uses a separate 16 MiB transposition table allocated on its first search. NNUE Benchmark uses the supervised network and tuned search. It shares Classic JEPAfish’s 50/50 blend of neural and rule-based static scores. Only Classic JEPAfish loads the three prediction heads and applies the forecast adjustment to root moves.
 
 Create a classic Worker for `engine/worker.js`. It posts `{type: "ready"}` after initialization. A request includes `type: "go"`, an `id`, a standard `fen`, think time `ms` and optionally an array of UCI `moves` from the starting board. Send the complete move history for repetition checks. The worker validates moves against the legal list, checks that the resulting position matches the FEN and limits elapsed-time requests to 20–10,000 ms. For repeatable tests, a positive integer `nodes` limit of at most one million overrides the time limit.
 

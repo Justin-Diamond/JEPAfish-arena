@@ -77,7 +77,7 @@ def start(stack, exe, model, mode, hash_mb):
     return proc
 
 
-def search(proc, board, nodes, mode, *, depth=None):
+def search(proc, board, nodes, mode, *, depth=None, with_report=False):
     send(proc, "ucinewgame")
     send(proc, "position startpos moves " + " ".join(m.uci() for m in board.move_stack))
     send(proc, "isready")
@@ -107,6 +107,7 @@ def search(proc, board, nodes, mode, *, depth=None):
     if chess.Move.from_uci(best) not in board.legal_moves:
         raise ValueError(f"Illegal move {best}")
     return {
+        **({"report": json.loads(telemetry)} if with_report else {}),
         "wall_ns": wall_ns,
         "score": " ".join(fields[score : score + 2]),
         "bestmove": best,

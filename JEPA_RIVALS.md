@@ -1,23 +1,27 @@
 # How the JEPA players differ
 
-JEPAfish uses learned predictions in two places. A four-ply prediction loss trains the position encoder. At play time a separate predictor estimates a future embedding after each legal candidate. The neural value change can shift each root score by up to 16 centipawns. Alpha-beta tests the opponent’s legal replies. It can overturn even a confident-looking forecast. The four named positional concepts are supervised readouts of the same embedding.
+The current JEPAfish uses an incremental NNUE trained with a four-ply JEPA objective plus value and concept supervision. At play time one forecast of the root representation sets an alpha-beta search window. Tiny JEPAfish uses the same evaluator without the live predictor. Latent JEPAfish omits concept targets. These engines all average the neural value and a material and placement score. Classical Eval Benchmark uses the rule score alone.
 
 | Tested player | Input and targets | Decision in play | Forecast used at decision time | Parameters |
 |---|---|---|---|---:|
-| [JEPAfish](engine/README.md) | Piece-square accumulators, future embeddings, value and four concepts | Score each first move, search actual replies, compare adjusted scores | Yes, four, six or eight plies from each child | 399,817 |
+| [JEPAfish](engine/README.md) | Piece-square accumulators, future embeddings, value and 12 concepts per side | Alpha-beta with an adaptive score window | One four-ply forecast per turn | 197,633 |
+| Tiny JEPAfish | Same evaluator as JEPAfish | Full-window alpha-beta | Training only | 148,033 |
+| Tiny NNUE Benchmark | Value and 12 concepts per side | Full-window alpha-beta | None | 148,033 |
+| Classical Eval Benchmark | Material and placement | Fixed-window alpha-beta | None | 0 |
+| Classic JEPAfish | Piece-square accumulators, future embeddings, value and four concepts | Score each first move, search actual replies, compare adjusted scores | Yes, four, six or eight plies from each child | 399,817 |
 | [ChessJEPA Difference](https://github.com/Antix5/ChessJEPA/blob/43c9a621def7448978e0f7bfc9c0e991ec8ffb0f/chapters/01-a-first-model.md) | Transformer board encoder, mate distance and a successor embedding objective | Compare both players’ mate estimates on each legal child | The tested policy uses the encoder and probe only | 1,357,764 in the encoder and probe |
 | [LeWM-Chess](https://huggingface.co/spaces/fanXvirat/LeWM-chess/tree/9c73b242795650ba2e90ea97228abcd340657362) | Rendered board images, action-conditioned future embeddings, imitation and game outcomes | Highest-scoring legal move from the current image | The public policy uses the image encoder and policy head only | 50,861,761 stored, 27,678,656 used by that policy |
-| [Benchmark NNUE](models/million-baseline.json) | Same current-board inputs, value and concept targets as JEPAfish | Same search and static score blend as JEPAfish | No predictive objective or forecast | 201,481 |
+| [NNUE Benchmark](models/million-baseline.json) | Same current-board inputs, value and concept targets as Classic JEPAfish | Same static blend with no forecast | No predictive objective or forecast | 201,481 |
 
-**Which comparison answers which question?** A win over another project measures the complete system, including its search, training set, hardware and move policy. JEPAfish and the supervised baseline each won all 100 games against ChessJEPA Difference. The [training control](bench/isolate_training.json) and [forecast control](bench/isolate_forecast.json) isolate the two JEPA interventions within our own engine. They scored 49.625% and 53.5% respectively over 400 games each. Both 95% intervals include an even score.
+**Which comparison answers which question?** A win over another project measures the complete system, including its search, training set, hardware and move policy. JEPAfish won 100 games against ChessJEPA Difference and scored 99 wins and one draw against LeWM-Chess. The following tests refer to Classic JEPAfish. The [training control](bench/isolate_training.json) and [forecast control](bench/isolate_forecast.json) isolate the two JEPA interventions within our own engine. They scored 49.625% and 53.5% respectively over 400 games each. Both 95% intervals include an even score.
 
 ## LeWM-Chess
 
 We used the public Hugging Face Space. Its [training program](https://huggingface.co/spaces/fanXvirat/LeWM-chess/blob/9c73b242795650ba2e90ea97228abcd340657362/train.py) learns to predict future latent states given actions. At inference its [public player](https://huggingface.co/spaces/fanXvirat/LeWM-chess/blob/9c73b242795650ba2e90ea97228abcd340657362/app.py) maps a 128 × 128 image to a 256-number vector and masks illegal policy outputs. The predictor is available in the checkpoint. This particular player never calls it to rank moves. The [separate planning repository](https://github.com/fanXvirat/lewm-chess-engine) explores a different procedure. These results apply only to the pinned policy.
 
-JEPAfish and Benchmark NNUE each won all 100 games by checkmate. JEPAfish averaged 16.62 ms per move, Benchmark NNUE 16.93 ms and LeWM 98.87 and 98.04 ms in the two matches. LeWM completed each inference even when it exceeded the requested 20 ms. We applied no time forfeits. Neither sweep has a finite direct Elo estimate.
+In the archived matches, Classic JEPAfish and NNUE Benchmark each won all 100 games by checkmate. Classic JEPAfish averaged 16.62 ms per move, NNUE Benchmark 16.93 ms and LeWM 98.87 and 98.04 ms in the two matches. LeWM completed each inference even when it exceeded the requested 20 ms. We applied no time forfeits. Neither sweep has a finite direct Elo estimate.
 
-The [200-game study](https://justin-diamond.github.io/JEPAfish/?games=lewm) uses the same 50 opening pairs against both local models. The supplement is separate from the closed 18-engine round robin. Giving LeWM a joint rank would require games against all 16 other entrants under the same protocol. See the [adapter, validation and PGNs](bench/lewm/).
+The [200-game study](https://justin-diamond.github.io/JEPAfish/?games=lewm) uses the same 50 opening pairs against both local models. The supplement is separate from the closed 18-engine round robin. The expanded Arena includes LeWM and excludes these two archived matches from the active rating fit. See the [adapter, validation and PGNs](bench/lewm/).
 
 ## ChessJEPA Difference
 

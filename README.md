@@ -2,13 +2,61 @@
 
 # JEPAfish
 
-[**Play JEPAfish**](https://justin-diamond.github.io/JEPAfish/?play=1) · [Watch a new game](https://justin-diamond.github.io/JEPAfish/?watch=1) · [JEPAfish Arena](https://justin-diamond.github.io/JEPAfish/) · [Leaderboard](https://justin-diamond.github.io/JEPAfish/?leaderboard=1) · [Research paper](https://justin-diamond.github.io/JEPAfish/JEPAfish.pdf) · [Windows UCI download](release/JEPAfish-v1.zip)
+[Play JEPAfish](https://justin-diamond.github.io/JEPAfish/?play=1) · [Watch](https://justin-diamond.github.io/JEPAfish/?watch=1) · [OpenBench matches](https://justin-diamond.github.io/JEPAfish/?openbench=1) · [Research paper](https://justin-diamond.github.io/JEPAfish/JEPAfish-Study.pdf) · [Engine guide](engine/README.md)
 
-**JEPAfish is a 399,817-parameter chess engine that predicts how positions develop.** A small neural evaluator learns from the same one million annotated games as Benchmark NNUE. A joint embedding predictive architecture (JEPA) also trains the encoder to predict a future position representation. During play, JEPAfish consults one of three predictors after each legal first move. It then uses alpha-beta to check the opponent’s replies.
+**[Download JEPAfish for Windows x64](https://justin-diamond.github.io/JEPAfish/JEPAfish-Windows-x64.zip)** · [SHA-256](https://justin-diamond.github.io/JEPAfish/JEPAfish-Windows-x64.sha256) · [All 35,100 games in PGN](https://justin-diamond.github.io/JEPAfish/JEPAfish-OpenBench-PGN.zip)
 
-## What did prediction buy?
+Extract the ZIP and select `JEPAfish.exe` as a UCI engine in your chess GUI. The standalone 1.46 MB executable embeds both trained networks. It requires Windows x64 with AVX2, BMI2 and FMA. The unsigned package contains the UCI engine, instructions and licenses. [Rebuildable source and model weights](https://justin-diamond.github.io/JEPAfish/JEPAfish-Engine-Source.zip) are separate. [Transparent logo](public/jepafish-paper.png) · [Arena logo](public/jepafish.png). The 1.57 MB figure in the study covers the tournament executable and separate weight files. All 82 reference searches agreed on moves, scores, principal variations, node counts and window selection.
 
-The forecasts changed 175 of 2,839 moves. They reduced future concept error by 9–16% compared with carrying the current estimates forward. We found **no clear improvement in playing strength or search efficiency**. In separate 400-game matches, adding predictive training scored 49.625% against the supervised evaluator. Turning on forecast scoring then earned 53.5% against the same predictive evaluator with scoring off. Both 95% intervals include a tie. At 8,000 nodes per move the full engine measured −10 Elo [−40, +19] against Benchmark NNUE. In a separate 400-game test, combining the current neural score with material and placement rules gained +70 Elo [+41, +99] over using the neural score alone. Both players in that test used JEPA. [See the decision diagram](https://justin-diamond.github.io/JEPAfish/Championship.html#decision). Forecasts added 8.5% to the time for 8,000 nodes and 1.8% at 60,000 nodes.
+The public [Arena](https://justin-diamond.github.io/JEPAfish/) serves a read-only snapshot of the results. Play and Watch use WebAssembly on your own device. The public site never needs a connection to the private training machine or its OpenBench database. Each pairing links to the game records. [Standings CSV](public/study-data/field.csv) · [JEPAfish vs. field CSV](public/study-data/opponents.csv) · [Word paper](https://justin-diamond.github.io/JEPAfish/JEPAfish-Study.docx)
+
+**JEPAfish uses 197,633 learned parameters.** Its NNUE encoder learns from annotated scores, twelve concepts per side and future representations. The 148,033-parameter evaluator averages a neural value with material and piece placement. Once per move a 49,600-parameter predictor estimates how the representation will change over four plies. From depth four, alpha-beta uses that change to set an initial score window and searches again if a bound fails.
+
+The [final report](public/JEPAfish-Study.pdf) covers 35,100 games among 27 engines. JEPAfish ranked 9 of 27 with **2,414 local Elo** (95% interval 2,367–2,460), 52.7 points ahead of the 201,481-parameter NNUE Benchmark. It won 38, drew 37 and lost 25 against that engine. This comparison changes the network, concept labels and search. The same-size Tiny comparison did not establish a gain from predictive training alone.
+
+[Stockfish 19 at its 2,400 setting](https://justin-diamond.github.io/JEPAfish/?games=840) earned 2,298 local Elo from all 2,600 games. JEPAfish won 59, drew 17 and lost 24 against it, scoring 67.5%. Unrestricted Stockfish 19 reached 3,089 and won all 100 against JEPAfish. The limited and unrestricted entries use the same executable. Their ratings use the same fit as the rest of the field. The requested strength setting is separate from measured Elo.
+
+[Training curve](public/study-data/flagship-mae.svg) · [All 20 checkpoints](public/study-data/flagship-mae.json) · [Separate 1,200-game strength test](public/study-data/flagship-ladder.json). With 197,633 parameters held constant, pre-search error in the learned value fell from 146.00 to 120.51 centipawns between 50,000 games and one million. This compares scores against annotations. The ACPL column in the Arena measures played moves.
+
+Run `npm run dev` and open the printed address. Use `?leaderboard=1` for standings and `?test=632&game=1&ply=24` for the main pair. The [engine guide](engine/README.md) lists the Tiny, regular and Large benchmarks.
+
+In **vs field**, the highlighted first row gives the selected engine's record across all opponents. Each remaining row gives that engine's head-to-head results. Paired move statistics put the selected engine first. Select the game count to replay the match.
+
+Select the engine name above the board to change the evaluation bar. Left and Right step through the game, including when a chart or an analysis board has focus. **Show JEPAfish forecast** displays the readout from the predicted features four plies ahead and twelve concept projections. This estimate uses no searched moves or future board. Only the predicted change in features guides the search.
+
+The **Piece heatmap** measures how the static score changes when one piece's inputs are hidden. **Neural** uses the selected player's checkpoint. **Engine value** follows the player’s static scoring rule. For JEPAfish, it hides the piece from both the network and the classical score, keeping the turn and game phase fixed. The engine truncates each blended score to whole centipawns before subtraction. **Placement** isolates the square bonus. The heatmap is a replay diagnostic. Piece effects can overlap, so adding them will not recover the position score.
+
+| Comparison | What changes |
+|---|---|
+| JEPAfish vs NNUE Benchmark | Comparable total parameters. JEPAfish adapts its score window, and the benchmark begins with full bounds. |
+| 148k fixed-window NNUE vs Classical Eval Benchmark | Half neural and half rules vs rules alone. Both use fixed ±40 cp windows. |
+| Tiny JEPAfish vs Tiny NNUE Benchmark | Predictive training, with the same full-window search. |
+| Tiny Latent JEPAfish vs Tiny Latent NNUE Benchmark | The same training comparison without concept labels. |
+| JEPAfish vs Tiny JEPAfish Fixed | A live prediction chooses the window width instead of always using ±40 cp. |
+| Latent JEPAfish vs JEPAfish | Omission of the twelve concept targets per side. Both retain the live predictor. |
+
+The [model name map](arena-names.json) keeps original OpenBench game identities intact. Archived Elo estimates and pilot games do not affect the current ratings.
+
+## Hosting and verification
+
+After `npm ci`, run `npm test` and `npm run build:official`. The latter checks the archived and current tournaments, the calibration records and the current model hashes. Serve the contents of `dist/` from a static HTTPS host. For a local preview, use `python -m http.server 5196 --bind 127.0.0.1 --directory dist`. GitHub Pages serves the root of the `gh-pages` branch. Keep the generated `.nojekyll` file. Ensure the browser supports WebAssembly SIMD and DecompressionStream.
+
+Run `python bench/verify_arena.py` to independently recover all 27 Elo estimates from the published match totals and compare them with both CSV tables. It uses only the Python standard library. The original uncertainty estimates use 5,000 paired resamples of openings in [four_ratings.py](bench/four_ratings.py).
+
+The current report generator is [study384.py](bench/study384.py). The report and exports in `public/` are ready for deployment without retraining or an OpenBench server. Rebuilding the research results from scratch also needs the original dataset and experimental run files. [PGN export](bench/export_openbench_pgn.py) · [JEPA training](training/dozen_million.py) · [Loss computation](training/train.py) · [Live predictor](engine/super384.py) · [Native packaging](engine/package_flagship.py)
+
+<details>
+<summary>Historical experiments and the original 18-engine tournament</summary>
+
+## Classic JEPAfish archive
+
+The historical results below refer to the 399,817-parameter Classic JEPAfish and NNUE Benchmark. They describe an earlier 18-player field and its original checkpoint. The archived games retain their original identifiers.
+
+[Classic paper](JEPAfish.pdf) · [Classic Windows UCI download](release/JEPAfish-v1.zip)
+
+### What did prediction buy in Classic JEPAfish?
+
+The forecasts changed 175 of 2,839 moves. They reduced future concept error by 9–16% compared with carrying the current estimates forward. We found **no clear improvement in playing strength or search efficiency**. In separate 400-game matches, adding predictive training scored 49.625% against the supervised evaluator. Turning on forecast scoring then earned 53.5% against the same predictive evaluator with scoring off. Both 95% intervals include a tie. At 8,000 nodes per move the full engine measured −10 Elo [−40, +19] against NNUE Benchmark. In a separate 400-game test, combining the current neural score with material and placement rules gained +70 Elo [+41, +99] over using the neural score alone. Both players in that test used JEPA. [See the decision diagram](https://justin-diamond.github.io/JEPAfish/Championship.html#decision). Forecasts added 8.5% to the time for 8,000 nodes and 1.8% at 60,000 nodes.
 
 [**See a better decision**](https://justin-diamond.github.io/JEPAfish/?study=H1800&explain=1#explain) · [See a worse decision](https://justin-diamond.github.io/JEPAfish/?study=H1184&explain=1#explain) · [Inspect the position-level test](bench/move_quality.json) · [See the training curves](https://justin-diamond.github.io/JEPAfish/Championship.html#training-data)
 
@@ -21,7 +69,7 @@ OpenBench recorded 15,300 games across 153 pairings. Every entrant played 50 sta
 | **JEPAfish** | 15 | 2322 [2284–2360] | 462–165–1073 | 25.22 | 15.35 | 22.11 | 6.08 | 399,817 | 2.34 |
 | **Benchmark NNUE** | 14 | 2341 [2304–2378] | 477–183–1040 | 23.57 | 24.75 | 22.50 | 6.23 | 201,481 | 1.83 |
 
-The joint Elo difference was −18.61 [−46.45, +8.50] for JEPAfish, based on 5,000 paired opening resamples. JEPAfish scored 44.5% against Benchmark NNUE, 72.5% against TinyPawn David, 50.5% against TinyPawn Goliath and 6% against Smallbrain 7. Against their 16 common opponents, JEPAfish scored 31.25% and Benchmark NNUE 32.06%. The paired difference was −0.81 percentage points with a 95% interval of −2.84 to +1.12. The benchmark uses half as many parameters. A lower average centipawn loss (ACPL) is better. The game samples and common boards measure different sets of decisions.
+The joint Elo difference was −18.61 [−46.45, +8.50] for JEPAfish, based on 5,000 paired opening resamples. JEPAfish scored 44.5% against NNUE Benchmark, 72.5% against TinyPawn David, 50.5% against TinyPawn Goliath and 6% against Smallbrain 7. Against their 16 common opponents, JEPAfish scored 31.25% and NNUE Benchmark 32.06%. The paired difference was −0.81 percentage points with a 95% interval of −2.84 to +1.12. The benchmark uses half as many parameters. A lower average centipawn loss (ACPL) is better. The game samples and common boards measure different sets of decisions.
 
 [**All opponents against JEPAfish**](https://justin-diamond.github.io/JEPAfish/?leaderboard=1) · [Interactive report](https://justin-diamond.github.io/JEPAfish/Championship.html) · [Spreadsheet](Championship.xlsx) · [PGNs and judge logs](Championship-Games.zip) · [LaTeX source](JEPAfish-source.zip) · [Machine-readable snapshot](championship.json)
 
@@ -31,7 +79,7 @@ Both local engines won all 100 games against ChessJEPA Difference, which compare
 
 ### Explore a game
 
-[![JEPAfish and Benchmark NNUE on the same board, with a six-ply projection and evaluation history](paper/arena.png)](https://justin-diamond.github.io/JEPAfish/?test=264&game=1&ply=24&view=projection&overview=1)
+[![JEPAfish and NNUE Benchmark on the same board, with a six-ply projection and evaluation history](paper/arena.png)](https://justin-diamond.github.io/JEPAfish/?test=264&game=1&ply=24&view=projection&overview=1)
 
 Use **Games** to filter the archive, then select a move. The concept panels show material, space, activity and king safety estimated from the current board and from a forecast four, six or eight plies away. The forecast used for scoring begins after each candidate, one ply later. The search uses the predicted change in neural value, capped after scaling at 16 centipawns per move. The legal projection illustrates a prediction. The principal variation is the line the search actually chose. **Explain this position** lets you toggle the scoring intervention and inspect the effect of individual pieces.
 
@@ -51,7 +99,7 @@ The browser engine uses the same learned weights as the Windows release. The sta
 
 Run `./start.ps1` in PowerShell from this directory. The local Windows setup needs Python 3.12 via py, Node 24 or newer, Git and an x64 CPU with AVX2 and FMA. This starts the local development server and the match worker. The public site runs from a separate static build. Initial setup downloads the pinned OpenBench source, dependencies and a local Zig compiler if absent. The OpenBench summary guard handles zero-millisecond measurements without changing any results. No GPU is needed to play with exported weights.
 
-1. Open the [local lab](http://127.0.0.1:5180/?lab=1) and choose **New match**. Set a time budget and select **Watch match** for two color-reversed games against Benchmark NNUE.
+1. Open the [local lab](http://127.0.0.1:5180/?lab=1) and choose **New match**. Set a time budget and select **Watch match** for two color-reversed games against NNUE Benchmark.
 2. **Positional Concepts** runs both networks on the exact position on screen. **Recorded search** shows the last search for each player, which may refer to neighboring plies.
 3. **Games** loads recorded matches, including moves, principal variations, clocks or budgets, concepts and evaluations. Select a move or click the graph to inspect a position. Importing a plain PGN cannot recover unrecorded concepts. Browser imports use local storage.
 4. **Leaderboard** shows the tournament, direct match records and joint Elo estimates. Use the named opponent and the same time or node limit for comparisons. Failed runs are excluded. The three demonstration games use synthetic values and never contribute to results.
@@ -62,7 +110,7 @@ Run `./start.ps1` in PowerShell from this directory. The local Windows setup nee
 
 In the earlier matched hybrid experiment, the dashboard uses **refined.nnue** with **heuristic** mode against the supervised model with the same chess rules. This is the same evaluator as jepa.nnue, with an improved forecast module. That module does not affect moves in heuristic or plain mode. The plain JEPA NNUE preset isolates training without the rule-based score.
 
-## What is trained
+## Classic training and earlier experiments
 
 The shared evaluator has 201,481 FP32 parameters, 805,924 bytes. The models encode a position twice, from each side's perspective, with shared sparse piece-square weights. A 512-dimensional representation feeds one value output and eight concept estimates. The targets below come from deterministic rules. The dashboard shows learned estimates. Baseline learns them with supervision, while the JEPA models also learn to predict future representations.
 
@@ -194,6 +242,8 @@ Earlier controls can be run separately.
 The matrix covers controls and exploratory variants. The 100 confirmation openings are split across the first 40 shuffled starts (seed 81) and the remaining 60 in extension.txt. Never pool repeated runs of the same deterministic opening with the same settings as independent evidence. Use `bench/audit.py` with test IDs after PGN upload to verify completed tests. Use `bench/report.py` to rebuild the fixed-node report from local manifests. New timed tests are shown separately in the dashboard.
 
 New local matches stay in runs, feed.json and the OpenBench database. The public export separates 153 tournament matches, two LeWM supplements and the historical Stockfish game. To preserve replays, back up runs and .openbench/Media with the SQLite database while the services are stopped. The experiment report and model weights are included separately from these ignored working directories.
+
+</details>
 
 ## License and credits
 

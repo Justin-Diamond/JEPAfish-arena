@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ChevronDown, Network } from "lucide-react";
+import { ChevronDown, Maximize2, Minimize2, Network } from "lucide-react";
 import { defaultPieces } from "react-chessboard";
 import {
   comparisonLines,
@@ -9,11 +9,31 @@ import {
 } from "./insight.js";
 import "./position-insight.css";
 
-const metrics = {
+const archiveMetrics = {
   currentCp: "Current",
   forecastCp: "Forecast",
   swingCp: "Change",
 };
+
+const modeKey = "jepafish:piece-heatmap";
+
+function initialView() {
+  if (
+    new URLSearchParams(globalThis.location?.search).get("explain") === "1" ||
+    globalThis.location?.hash === "#explain"
+  ) {
+    return { expanded: true, minimized: false };
+  }
+  try {
+    const view = JSON.parse(globalThis.localStorage.getItem(modeKey));
+    return {
+      expanded: view?.expanded === true,
+      minimized: view?.minimized === true,
+    };
+  } catch {
+    return { expanded: false, minimized: false };
+  }
+}
 
 function ForecastTest({ data, study }) {
   const { on, off } = useMemo(() => comparisonLines(data), [data]);
@@ -57,7 +77,8 @@ function ForecastTest({ data, study }) {
   );
 }
 
-function PieceMap({ data, flip, metric, setMetric }) {
+function PieceMap({ data, flip, metric, setMetric, compact }) {
+  const metrics = !!data.model ? { currentCp: "Current" } : archiveMetrics;
   const [selected, select] = useState(null);
   const list = useRef(null);
   const ranked = rankPieces(data.pieces, metric);
@@ -68,12 +89,13 @@ function PieceMap({ data, flip, metric, setMetric }) {
   useEffect(() => {
     // Keep the selected row in view without scrolling the surrounding replay.
     const box = list.current;
-    const row = box.querySelector('[aria-pressed="true"]');
+    const row = box?.querySelector('[aria-pressed="true"]');
+    if (!row) return;
     const bottom = row.offsetTop + row.offsetHeight;
     if (row.offsetTop < box.scrollTop) box.scrollTop = row.offsetTop;
     else if (bottom > box.scrollTop + box.clientHeight)
       box.scrollTop = bottom - box.clientHeight;
-  }, [active.square, metric]);
+  }, [active.square, metric, compact]);
   const label = (p) =>
     p.name +
     " on " +
@@ -137,22 +159,26 @@ function PieceMap({ data, flip, metric, setMetric }) {
 
   return (
     <>
-      <div className="ins-head">
-        <strong>Piece impact</strong>
-        <div className="ins-tabs" role="group" aria-label="Heatmap values">
-          {Object.entries(metrics).map(([key, title]) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={metric === key}
-              onClick={() => setMetric(key)}
-            >
-              {title}
-              {key === "forecastCp" && " +" + data.horizon}
-            </button>
-          ))}
+      {!compact && (
+        <div className="ins-head">
+          <strong>Piece impact</strong>
+          {!data.model && (
+            <div className="ins-tabs" role="group" aria-label="Heatmap values">
+              {Object.entries(metrics).map(([key, title]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={metric === key}
+                  onClick={() => setMetric(key)}
+                >
+                  {title}
+                  {key === "forecastCp" && " +" + data.horizon}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
+      )}
       <div className="ins-pieces">
         <div>
           <div
@@ -196,60 +222,98 @@ function PieceMap({ data, flip, metric, setMetric }) {
             <span>+ White</span>
           </div>
         </div>
-        <div className="ins-list">
-          <div aria-live="polite" className="ins-selection">
+        {compact ? (
+          <div className="ins-brief" aria-live="polite" aria-atomic="true">
+            <small>Neural impact</small>
             <strong>
               {active.name} · {active.square}
             </strong>
-            <div>
-              {Object.entries(metrics).map(([key, title]) => (
-                <span key={key} className={metric === key ? "ins-active" : ""}>
-                  {title}
-                  <b>{signedCp(active[key])}</b>
-                </span>
+            <b className={active[metric] < 0 ? "ins-negative" : ""}>
+              {signedCp(active[metric])}
+            </b>
+            <span>
+              {active[metric] === 0
+                ? "Neutral"
+                : active[metric] > 0
+                  ? "Favors White"
+                  : "Favors Black"}
+            </span>
+            <small>Select a piece to inspect it.</small>
+          </div>
+        ) : (
+          <div className="ins-list">
+            <div aria-live="polite" className="ins-selection">
+              <strong>
+                {active.name} · {active.square}
+              </strong>
+              <div>
+                {Object.entries(metrics).map(([key, title]) => (
+                  <span
+                    key={key}
+                    className={metric === key ? "ins-active" : ""}
+                  >
+                    {title}
+                    <b>{signedCp(active[key])}</b>
+                  </span>
+                ))}
+              </div>
+            </div>
+            <small>
+              Ranked by absolute {metric === "swingCp" ? "change" : "impact"}
+            </small>
+            <div
+              className="ins-rank"
+              ref={list}
+              role="group"
+              aria-label="Ranked pieces"
+              onKeyDown={navigate}
+            >
+              {ranked.map((p, i) => (
+                <button key={p.square} {...control(p)}>
+                  <small>{i + 1}</small>
+                  <span>{p.name}</span> {p.square}
+                  <b className={p[metric] < 0 ? "ins-negative" : ""}>
+                    {signedCp(p[metric])}
+                  </b>
+                </button>
               ))}
             </div>
           </div>
-          <small>
-            Ranked by absolute {metric === "swingCp" ? "change" : "impact"}
-          </small>
-          <div
-            className="ins-rank"
-            ref={list}
-            role="group"
-            aria-label="Ranked pieces"
-            onKeyDown={navigate}
-          >
-            {ranked.map((p, i) => (
-              <button key={p.square} {...control(p)}>
-                <small>{i + 1}</small>
-                <span>{p.name}</span> {p.square}
-                <b className={p[metric] < 0 ? "ins-negative" : ""}>
-                  {signedCp(p[metric])}
-                </b>
-              </button>
-            ))}
-          </div>
-        </div>
+        )}
       </div>
-      <p>
-        Select a piece to inspect its impact on the neural value. Change is
-        forecast minus current impact. 100 cp equals one pawn.
-      </p>
-      <details className="scoring">
-        <summary>How the heatmap works</summary>
-        <p>
-          JEPAfish hides one piece at a time from the network’s inputs. Each
-          value is the full neural score minus the score with that piece hidden.
-          The forecast starts from this board and stays at {data.horizon} plies.
-          Brighter colors indicate a larger effect within the selected view.
-        </p>
-        <p>
-          These altered inputs can represent impossible boards. The engine
-          searches only the original position. Piece effects interact, so they
-          cannot be added together or used to prove why a move was chosen.
-        </p>
-      </details>
+      {!compact && (
+        <>
+          <p>
+            Select a piece to inspect its impact on the neural value.{" "}
+            {!data.model && "Change is forecast minus current impact."} 100 cp
+            equals one pawn.
+          </p>
+          <details className="scoring">
+            <summary>How the heatmap works</summary>
+            <p>
+              The heatmap hides one piece at a time from the network’s inputs.
+              Each value is the full neural score minus the score with that
+              piece hidden. A piece can affect many activations. Each side’s
+              material reading estimates its total material. The heatmap
+              includes all features used by the neural value head and excludes
+              search and the separate rules score.{" "}
+              {!data.model && (
+                <>
+                  The forecast starts from this board and stays at{" "}
+                  {data.horizon} plies.
+                </>
+              )}
+              Brighter colors indicate a larger effect within the selected view.
+            </p>
+            <p>
+              These altered inputs can represent impossible boards. The engine
+              searches only the original position. Piece effects interact, so
+              they cannot be added together or used to prove why a move was
+              chosen.
+            </p>
+          </details>
+        </>
+      )}
     </>
   );
 }
@@ -262,17 +326,41 @@ export default function PositionInsight({
   finished,
   problem,
   study,
+  compare = true,
 }) {
-  const [open, setOpen] = useState(
-    () => new URLSearchParams(location.search).get("explain") === "1",
+  const [studyOpen, setStudyOpen] = useState(
+    () =>
+      new URLSearchParams(globalThis.location?.search).get("explain") === "1",
   );
+  const [view, setView] = useState(initialView);
+  const open = study ? studyOpen : !view.minimized;
+  const expanded = study || view.expanded;
+  function changeView(next) {
+    setView(next);
+    try {
+      globalThis.localStorage.setItem(modeKey, JSON.stringify(next));
+    } catch {
+      // Keep the controls usable if a private browsing session blocks storage.
+    }
+  }
   const [record, setRecord] = useState(null);
-  const [metric, setMetric] = useState("swingCp");
+  const [metric, setMetric] = useState(study ? "swingCp" : "currentCp");
+  const [selectedSide, setSide] = useState(0);
+  const side = !study && compare ? selectedSide : 0;
   const sequence = useRef(0);
   const panel = useId();
-  const current = record?.fen === fen ? record : null;
+  const current =
+    record &&
+    record.fen === fen &&
+    record.side === side &&
+    record.study === study &&
+    record.compare === compare
+      ? record
+      : null;
   const section = useRef(null);
-  const linked = useRef(!study && open && location.hash === "#explain");
+  const linked = useRef(
+    !study && open && globalThis.location?.hash === "#explain",
+  );
   useEffect(() => {
     if (linked.current && current && open) {
       linked.current = false;
@@ -283,48 +371,132 @@ export default function PositionInsight({
     if (!open || !ready || finished || problem || current) return;
     // Negative IDs isolate these messages from PositionEval's positive IDs.
     // Never use either of the workers that are actually playing a game.
-    const worker = workers.current[0];
+    let worker;
     const id = --sequence.current;
+    const context = { fen, side, study, compare };
     const listener = ({ data }) => {
       if (data.id !== id) return;
-      if (data.type === "error") setRecord({ fen, error: data.message });
-      if (data.type === "explanation" && data.fen === fen) setRecord(data);
+      if (data.type === "error") setRecord({ ...context, error: data.message });
+      if (data.type === "explanation" && data.fen === fen)
+        setRecord({ ...data, ...context });
     };
-    worker.addEventListener("message", listener);
     const delay = setTimeout(
-      () => worker.postMessage({ type: "explain", fen, id }),
-      420,
+      () => {
+        // The parent replaces its workers when comparison is toggled. Subscribe
+        // after those effects run, even when the displayed FEN stays the same.
+        worker = workers.current?.[side];
+        if (!worker) {
+          setRecord({ ...context, error: "Evaluation worker unavailable." });
+          return;
+        }
+        worker.addEventListener("message", listener);
+        worker.postMessage({ type: "explain", fen, id });
+      },
+      study ? 420 : 90,
     );
     const limit = setTimeout(
-      () => setRecord({ fen, error: "Analysis timed out." }),
+      () => setRecord({ ...context, error: "Analysis timed out." }),
       15000,
     );
     return () => {
       clearTimeout(delay);
       clearTimeout(limit);
-      worker.removeEventListener("message", listener);
+      worker?.removeEventListener("message", listener);
     };
-  }, [open, ready, finished, problem, fen, current, workers]);
+  }, [
+    open,
+    ready,
+    finished,
+    problem,
+    fen,
+    current,
+    workers,
+    side,
+    compare,
+    study,
+  ]);
 
+  const mode = !open ? "minimized" : expanded ? "expanded" : "compact";
+  const toggleLabel = open ? "Minimize piece heatmap" : "Restore piece heatmap";
+  const headerLabel =
+    open && expanded ? "Show compact piece heatmap" : "Expand piece heatmap";
   return (
     <article
-      className="insight"
+      className={study ? "insight" : "insight ins-" + mode}
       id={study ? undefined : "explain"}
       ref={section}
     >
-      <button
-        className="ins-trigger"
-        type="button"
-        aria-expanded={open}
-        aria-controls={panel}
-        onClick={() => setOpen(!open)}
-      >
-        <Network size={17} aria-hidden="true" />
-        <strong>Explain this position</strong>
-        <small>Forecast test · Piece heatmap</small>
-        <ChevronDown size={17} aria-hidden="true" />
-      </button>
+      {study ? (
+        <button
+          className="ins-trigger"
+          type="button"
+          aria-expanded={open}
+          aria-controls={panel}
+          onClick={() => setStudyOpen(!open)}
+        >
+          <Network size={17} aria-hidden="true" />
+          <strong>Explain this position</strong>
+          <small>Historical forecast test</small>
+          <ChevronDown size={17} aria-hidden="true" />
+        </button>
+      ) : (
+        <div className="ins-toolbar">
+          <button
+            className="ins-trigger"
+            type="button"
+            aria-label={headerLabel}
+            title={headerLabel}
+            aria-expanded={open && expanded}
+            aria-controls={panel}
+            onClick={() =>
+              changeView({ expanded: !open || !expanded, minimized: false })
+            }
+          >
+            <Network size={17} aria-hidden="true" />
+            <strong>Piece heatmap</strong>
+            {open && (
+              <small>
+                {expanded ? (
+                  <Minimize2 size={13} aria-hidden="true" />
+                ) : (
+                  <Maximize2 size={13} aria-hidden="true" />
+                )}
+                {expanded ? "Compact" : "Expand"}
+              </small>
+            )}
+          </button>
+          <button
+            className="ins-toggle"
+            type="button"
+            aria-controls={panel}
+            aria-expanded={open}
+            aria-label={toggleLabel}
+            title={toggleLabel}
+            onClick={() => changeView({ ...view, minimized: open })}
+          >
+            <ChevronDown size={17} aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <div id={panel} hidden={!open}>
+        {open && !study && compare && !problem && !finished && (
+          <div
+            className="ins-tabs ins-models"
+            role="group"
+            aria-label="Heatmap engine"
+          >
+            {["JEPAfish", "NNUE Benchmark"].map((name, i) => (
+              <button
+                type="button"
+                onClick={() => setSide(i)}
+                key={name}
+                aria-pressed={side === i}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
         {open &&
           (finished ? (
             <p role="status">
@@ -340,18 +512,19 @@ export default function PositionInsight({
               )}
             </p>
           ) : !current || !ready ? (
-            <p role="status">
-              Comparing moves with and without forecast scoring…
+            <p className="ins-wait" role="status">
+              Reading piece impacts…
             </p>
           ) : (
             <>
-              <ForecastTest data={current} study={study} />
+              {study && <ForecastTest data={current} study={study} />}
               <PieceMap
                 key={fen}
                 data={current}
                 flip={flip}
-                metric={metric}
+                metric={study ? metric : "currentCp"}
                 setMetric={setMetric}
+                compact={!expanded}
               />
             </>
           ))}

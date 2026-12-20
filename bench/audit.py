@@ -25,7 +25,7 @@ def expected_horizon(board, model):
     """Replicate the UCI selector from legal moves, independently of its output."""
     if model == "fixed6.nnue":
         return 6
-    if model not in ("flex.nnue", "flex6.nnue", "large-fish.nnue", "JEPAfish-v1.nnue"):
+    if model not in ("flex.nnue", "flex6.nnue", "large-fish.nnue", "JEPAfish-v1.nnue", "JEPA-first.nnue"):
         return 4
     default = 4 if model == "flex.nnue" else 6
     captures = 0
@@ -97,6 +97,35 @@ def audit(test_id):
                         continue
                     check(len(e["current"]) == 4, "Missing concepts")
                     model = cfg[side + "_model"]
+                    if cfg.get("engine") in {"jepa-single.exe","jepa-drift.exe"}:
+                        if e["mode"]=="tuned":
+                            check(e["predictions"]==0, "Disabled predictor affected this search")
+                        else:
+                            check(e["mode"] in ("fixedsix","foresight","drift"), "Unexpected single mode")
+                            legal=list(board.legal_moves)
+                            caps=sum(board.is_capture(m) for m in legal)
+                            danger=board.is_check() or any(m.promotion for m in legal) or caps>=4
+                            horizon=6 if e["mode"]=="fixedsix" else 4 if danger else 8 if caps<=1 else 6
+                            if e["mode"]=="drift":
+                                check(e["calibrationForecasts"]==1, "Wrong calibration forecast count")
+                                d=e["driftMse"]
+                                horizon=8 if d<=0.0009580397494134589 else 4 if d>=0.002437420366288793 else 6
+                            check(e["horizon"]==horizon and e["predictions"]==len(legal),
+                                  f"Single predictor mismatch in game {i}, ply {ply}")
+                            check(abs(e["forecastBiasCp"])<=16, "Excessive forecast correction")
+                    if cfg.get("engine") in ("jepa-presearch.exe","jepa-order384.exe"):
+                        mode=e["mode"]
+                        check(mode in ("tuned","ordering","order6","foresight"),"Bad preprocessing mode")
+                        legal=list(board.legal_moves)
+                        captures=sum(board.is_capture(m) for m in legal)
+                        danger=board.is_check() or any(m.promotion for m in legal) or captures>=4
+                        horizon=6 if mode=="order6" else 4 if danger else 8 if captures<=1 else 6
+                        num=0 if mode=="tuned" else len(legal) if mode=="foresight" else sum(
+                            not m.promotion and not board.is_capture(m) for m in legal)
+                        check(e["predictions"]==num,"Bad pre-search forecast count")
+                        check(mode=="tuned" or e["horizon"]==horizon,"Bad pre-search horizon")
+                        check(abs(e["forecastBiasCp"])<=16 if mode=="foresight" else not e.get("forecastBiasCp"),
+                              "Unexpected root correction")
                     if model in STRUCTURAL_MODELS:
                         check(e.get("conceptSet") == "structural", "Mislabeled structural concepts")
                     else:
@@ -110,11 +139,57 @@ def audit(test_id):
                         )
                         if model in ("concepts.nnue", "structural-only.nnue"):
                             check(parts[4] == 0, "Nonzero residual in control")
-                    if side + "_pred" in manifest["sha256"]:
+                    if cfg.get("engine") in ("searchless384.exe","oracle384.exe"):
+                        mode=e["mode"]
+                        check(mode in {"greedy","oracle","multioracle"}, "Unknown one-ply policy")
+                        check(e["nodes"]==e["depth"]==0, "Expected no search")
+                        check(e["candidates"]==board.legal_moves.count(), "Incorrect candidate count")
+                        check(e["predictions"]=={"greedy":0,"oracle":1,"multioracle":6}[mode]*e["candidates"],
+                              "Forecast count mismatch")
+                        chosen=e["chosen"]
+                        check(chosen["move"]==moves[ply].uci() and chosen["originPly"]==1, "Wrong candidate")
+                        if mode!="greedy":
+                            check(side+"_pred" in manifest["sha256"], "Missing predictor hash")
+                            if mode=="oracle":check(e["horizon"]==4, "Wrong horizon")
+                            else:
+                                check(e["horizons"]==[2,4,6,8,10,12], "Wrong horizons")
+                                vals=chosen["forecastCps"]
+                                check(len(vals)==6 and abs(sum(vals)/6-chosen["forecastCp"])<=.5, "Wrong mean")
+                        neural=chosen["currentCp"] if mode=="greedy" else chosen["forecastCp"]
+                        check(chosen["blendedCp"]==int((neural+chosen["rulesCp"])/2), "Wrong one-ply score")
+                    elif cfg.get("engine") == "super384.exe":
+                        mode = e["mode"]
+                        check(mode in ("fixed","tuned") or side + "_pred" in manifest["sha256"], "Missing predictor hash")
+                        check(mode in {"tuned", "fixed", "super", "classic4"}, "Unknown search")
+                        calls = {"super": 1, "classic4": board.legal_moves.count()}.get(mode, 0)
+                        check(e["predictions"] == calls, "Incorrect live forecast count")
+                        check(e.get("horizon") == (4 if calls else None), "Incorrect forecast distance")
+                        check(e["failLow"] + e["failHigh"] == e["retries"] <= e["attempts"], "Incorrect retries")
+                        width = 40 if mode == "fixed" else 0
+                        if mode == "super":
+                            drift = e["driftMse"]
+                            check(0 <= drift <= 1, "Invalid forecast drift")
+                            width = 20 if drift <= .0008 else 60 if drift >= .0028 else 40
+                        check(e["windowCp"] == width, "Incorrect aspiration window")
+                        check(width or not e["attempts"], "Unexpected narrow window")
+                        check(abs(e["forecastBiasCp"]) <= 16 if mode == "classic4" else not e.get("forecastBiasCp"),
+                              "Unexpected Super JEPAfish score correction")
+                    elif side + "_pred" in manifest["sha256"]:
                         check(len(e["forecast"]) == 4, "Missing forecast")
-                        if model in {"arena.nnue", "flex.nnue", "flex6.nnue", "large-fish.nnue", "JEPAfish-v1.nnue", "fixed6.nnue"}:
+                        if model in {"arena.nnue", "flex.nnue", "flex6.nnue", "large-fish.nnue", "JEPAfish-v1.nnue", "fixed6.nnue", "JEPA-first.nnue"}:
                             check(e.get("horizon") == expected_horizon(board, model),
                                   f"Unexpected forecast horizon in game {i}, ply {ply}")
+                        if model == "JEPA-first.nnue":
+                            chosen = e["chosen"]
+                            check(chosen["move"] == moves[ply].uci(), "Selected move differs from PGN")
+                            check(chosen["horizon"] == e["horizon"] and chosen["originPly"] == 1,
+                                  "Forecast origin or horizon mismatch")
+                            count = board.legal_moves.count() if e["mode"] == "foresight" else 0
+                            check(e["predictions"] == count, "Forecast count mismatch")
+                            for src in (e, chosen):
+                                for label in ("current", "forecast"):
+                                    check(len(src[label]) == 4 and all(len(pair) == 2 for pair in src[label]),
+                                          "Expected four pairs of concept values")
                     if "blendCp" in e:
                         neural, handcrafted, total = e["blendCp"]
                         check(int((neural + handcrafted) / 2) == total,

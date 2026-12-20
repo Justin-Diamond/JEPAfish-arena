@@ -1,0 +1,113 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { archivePage, archivePlayers } from "./games.js";
+import { arenaCatalogue, gameListing, gameNames } from "./replay-archive.js";
+
+const match = (id, dev, base) => ({ id, dev, base, games: 2 });
+const classic = "Classic JEPAfish";
+const benchmark = "Classic Benchmark NNUE";
+const current = "JEPAfish 384 (1M)";
+const currentBenchmark = "Benchmark NNUE 384 (1M)";
+const modern = "Super JEPAfish";
+const lewm = "LeWM-Chess";
+const original = [match(264, "JEPAfish", "Benchmark NNUE")];
+const legacy = [
+  match(307, "JEPAfish (supplement)", lewm),
+  match(308, "Benchmark NNUE (supplement)", lewm),
+];
+const pilots = [
+  match(552, modern, "JEPAfish"),
+  match(571, modern, "JEPAfish"),
+  match(629, modern, currentBenchmark),
+  match(632, modern, "Benchmark NNUE"),
+].map((t) => ({ test: { ...t, scope: "pilot" } }));
+const matches = [
+  match(264, classic, benchmark),
+  match(307, classic, lewm),
+  match(308, benchmark, lewm),
+  match(552, modern, current),
+  match(629, modern, currentBenchmark),
+  match(632, modern, benchmark),
+];
+
+test("the verified field admits pilots once and keeps unranked controls accessible only by ID", () => {
+  const { entries, tests } = arenaCatalogue(
+    original,
+    legacy,
+    [pilots[0]],
+    pilots,
+    matches,
+  );
+  assert.deepEqual(
+    tests.map((t) => t.id),
+    [632, 629, 552, 308, 307, 264],
+  );
+  assert.equal(entries.get(571).rated, false);
+  assert.equal(entries.get(571).test.base, current);
+  assert.equal(entries.get(307).source, "supplement");
+  assert.equal(entries.get(552).source, "arena384");
+  assert.equal(entries.get(632).test.scope, "tournament");
+  assert.equal(archivePlayers(tests).size, 6);
+});
+
+test("PGN colors, explorer names and result filters agree for both generations", () => {
+  const { entries, tests } = arenaCatalogue(
+    original,
+    legacy,
+    [],
+    pilots,
+    matches,
+  );
+  const raw = [...original, ...legacy, ...pilots.map((x) => x.test)];
+  const games = [];
+  for (const { id, dev, base } of matches) {
+    const t = raw.find((x) => x.id === id);
+    for (const reversed of [false, true]) {
+      const names = reversed ? [t.base, t.dev] : [t.dev, t.base];
+      const pgn =
+        '[White "' + names[0] + '"]\r\n[Black "' + names[1] + '"]\r\n';
+      const expected = reversed ? [base, dev] : [dev, base];
+      assert.deepEqual(gameNames(pgn, entries.get(id)), expected);
+      const [summary] = gameListing(entries, [
+        { testId: id, names, result: "1-0" },
+      ]);
+      assert.deepEqual(summary.names, expected);
+      games.push(summary);
+    }
+  }
+  const page = (name, outcome) =>
+    archivePage({ tests, games }, name, 0, outcome);
+  assert.equal(page("lewm-chess").total, 4);
+  assert.equal(page("super-jepafish", "super-jepafish-w").total, 3);
+  assert.equal(
+    page("classic-benchmark-nnue", "classic-benchmark-nnue-l").total,
+    3,
+  );
+  assert.equal(page("benchmark-nnue-384-1m").total, 2);
+  assert.equal(page("classic-jepafish").total, 4);
+  assert.equal(page("jepafish-384-1m").total, 2);
+});
+
+test("completed pairings wait for verified replay batches without inventing rows", () => {
+  const results = [
+    ...matches,
+    { ...match(900, lewm, current), w: 0, d: 0, l: 2 },
+  ];
+  const before = arenaCatalogue(original, legacy, [], pilots, results);
+  assert.equal(before.entries.get(900).test.pending, true);
+  assert.equal(before.entries.get(900).games, undefined);
+  const published = {
+    test: match(900, lewm, current),
+    games: [{ testId: 900 }],
+  };
+  const after = arenaCatalogue(
+    original,
+    legacy,
+    [],
+    [...pilots, published],
+    results,
+  );
+  assert.equal(after.entries.get(900).test.pending, undefined);
+  assert.equal(after.entries.get(900).games.length, 1);
+  assert.equal(after.tests.length, before.tests.length);
+});

@@ -18,7 +18,19 @@
 namespace jepa {
 using namespace chess;
 using namespace std;
+#ifndef JEPA_WIDE
+#ifdef JEPA_LARGE
+constexpr int N = 456;
+#elif defined(JEPA_WIDTH712)
+constexpr int N = 356;
+#elif defined(JEPA_WIDTH520)
+constexpr int N = 260;
+#elif defined(JEPA_WIDTH384)
+constexpr int N = 192;
+#else
 constexpr int N = 256;
+#endif
+static_assert((2*N)%8==0);
 using Half = array<float,N>;
 using Vector = array<float,2*N>;
 using Hidden = array<float,64>;
@@ -30,11 +42,11 @@ struct Network {
 };
 struct Predictor {
     Vector w[64];
-    Hidden b, v[512];
+    Hidden b, v[2*N];
     Vector c;
 };
-static_assert(sizeof(Network)==201481*sizeof(float));
-static_assert(sizeof(Predictor)==66112*sizeof(float));
+static_assert(sizeof(Network)==(787*N+9)*sizeof(float));
+static_assert(sizeof(Predictor)==(258*N+64)*sizeof(float));
 
 template<class T>
 unique_ptr<T> load(const string& name) {
@@ -56,6 +68,28 @@ struct Additive {
     float bias;
 };
 inline unique_ptr<Additive> additive;
+#ifdef JEPA_POLICY
+inline void loadPolicy(const string& path);
+#endif
+#ifdef JEPA_BOOSTED
+inline void loadBoosted(const Network& model,const string& path);
+#endif
+
+#ifdef JEPA_FIRST
+// The value row is just the sum of the eight readout rows with fixed signs.
+// Check every coefficient (and intercept) before allowing this engine to play.
+constexpr array<float,4> firstWeights={40.f,1.f,2.f,1.f};
+inline void validateFirst(const Network& model) {
+    for(int j=0;j<=2*N;++j) {
+        auto coeff=[&](int k){ return j==2*N ? model.output[k] : model.head[k][j]; };
+        float total=0;
+        for(int k=0;k<4;++k)
+            total+=firstWeights[k]*(coeff(2*k+1)-coeff(2*k+2));
+        if(!(abs(total-coeff(0))<=.00001f*(1.f+abs(total))))
+            throw invalid_argument("Expected JEPA-first concept weights");
+    }
+}
+#endif
 
 #ifndef __wasm__
 // The eight concept heads are linear. Fold the four weighted differences into
@@ -69,6 +103,48 @@ inline void loadNetwork(const string& path) {
     structuralConcepts=false;
     auto model=load<Network>(path);
     if(!model) throw invalid_argument("Model not loaded: "+path);
+#ifdef JEPA_POLICY
+    loadPolicy(path+".policy");
+#endif
+#if defined(JEPA_NAMED) || defined(JEPA_SINGLE)
+#ifdef JEPA_PRESEARCH
+    static_assert(N==260 || N==192);
+    constexpr int firstSelector=N-4;
+#else
+    static_assert(N==356);
+    constexpr int firstSelector=252;
+#endif
+    for(int k=0;k<8;++k) {
+        if(model->output[k+1]!=0) throw invalid_argument("Unexpected named bias");
+        for(int j=0;j<2*N;++j)
+            if(model->head[k+1][j]!=(j==firstSelector+k/2+(k%2)*N ? 1.f : 0.f))
+                throw invalid_argument("Expected named concept selectors");
+    }
+#ifdef JEPA_SINGLE
+    defaultHorizon=6;
+    const string sidecar=path+".pred";
+    if(filesystem::exists(sidecar)) {
+        const auto bytes=filesystem::file_size(sidecar);
+        flex=bytes==3*sizeof(Predictor);
+        if(!flex && bytes!=sizeof(Predictor))
+            throw invalid_argument("Expected a shared or three-head "+to_string(2*N)+" predictor");
+        const int count=flex ? 3 : 1;
+        auto heads=make_unique<Predictor[]>(count);
+        ifstream in(sidecar,ios::binary);
+        if(!in.read(reinterpret_cast<char*>(heads.get()),sizeof(Predictor)*count)
+           || in.peek()!=EOF) throw invalid_argument("Invalid "+to_string(2*N)+" predictor: "+sidecar);
+        pred=std::move(heads);
+    }
+#endif
+#elif defined(JEPA_BOOSTED)
+    loadBoosted(*model,path+".boost");
+    defaultHorizon=6;
+#else
+#ifdef JEPA_FIRST
+    validateFirst(*model);
+    flex=true;
+    defaultHorizon=6;
+#else
     string name=filesystem::path(path).filename().string();
     for(char& ch:name) ch=char(tolower(static_cast<unsigned char>(ch)));
     const string sidecar=path+".add";
@@ -90,6 +166,8 @@ inline void loadNetwork(const string& path) {
     const bool adaptiveSix=name=="flex6.nnue" || name=="jepafish-v1.nnue" || name=="large-fish.nnue";
     flex=name=="flex.nnue" || adaptiveSix;
     if(adaptiveSix || name=="fixed6.nnue") defaultHorizon=6;
+    structuralConcepts=structuralAdditive || structuralJepa;
+#endif
     const int count=flex ? 3 : 1;
     auto heads=make_unique<Predictor[]>(count);
     ifstream in(path+".pred",ios::binary);
@@ -97,7 +175,7 @@ inline void loadNetwork(const string& path) {
         pred=std::move(heads);
     else if(flex) throw invalid_argument("Missing or invalid flex predictors: "+path+".pred");
     else if(defaultHorizon==6) throw invalid_argument("Missing or invalid fixed6 predictor: "+path+".pred");
-    structuralConcepts=structuralAdditive || structuralJepa;
+#endif
     net=std::move(model);
 }
 #endif
@@ -127,8 +205,10 @@ inline float dot(const array<float,D>& x, const array<float,D>& y) {
 }
 
 inline float clip(float x) {return clamp(x,0.f,1.f);}
+#endif
 
 constexpr int pieceValue[]={100,320,330,500,900,0,0};
+#ifndef JEPA_FIRST
 // White-oriented integer contributions in both phases. Switching phase at 14
 // pieces must also update the value of the stationary king.
 inline const auto pieceSquare=[] {
@@ -148,21 +228,29 @@ inline const auto pieceSquare=[] {
     }
     return table;
 }();
+#endif
 
+#ifndef JEPA_WIDE
 struct alignas(32) Acc {
     Half side[2];
+#ifndef JEPA_FIRST
     int positional[2];
+#endif
     static const Half& row(int view, int p, int sq) {
         return net->features[((p + view*6)%12)*64 + (sq ^ (view*56))];
     }
     void reset(const Board& board) {
         side[0]=side[1]=net->bias;
+#ifndef JEPA_FIRST
         positional[0]=positional[1]=0;
+#endif
         auto occ=board.occ();
         while(occ) {
             int sq=occ.pop(),p=board.at(Square(sq));
             for(int view=0;view<2;++view) {
+#ifndef JEPA_FIRST
                 positional[view]+=pieceSquare[view][p][sq];
+#endif
                 auto& w=row(view,p,sq);
                 for(int j=0;j<N;++j) side[view][j]+=w[j];
             }
@@ -179,11 +267,13 @@ struct alignas(32) Acc {
             capture=board.at(Square(captureSq));
         }
         for(int view=0;view<2;++view) {
+#ifndef JEPA_FIRST
             const auto& ps=pieceSquare[view];
             int next=parent.positional[view]-ps[p][a]+ps[q][castle ? a+(a<b ? 2 : -2) : b];
             if(capture!=int(Piece::NONE)) next-=ps[capture][captureSq];
             if(castle) next+=ps[capture][a+(a<b ? 1 : -1)];
             positional[view]=next;
+#endif
             const auto& src=parent.side[view];
             auto& dest=side[view];
             const auto& sub=row(view,p,a);
@@ -209,11 +299,23 @@ struct alignas(32) Acc {
         __m256 sum=_mm256_setzero_ps();
         for(int v=0;v<2;++v) {
             const auto& a=side[stm^v];
-            for(int j=0;j<N;j+=8) {
+            for(int j=v*(N%8);j+8<=N;j+=8) {
                 __m256 x=_mm256_loadu_ps(&a[j]);
                 x=_mm256_max_ps(x,_mm256_setzero_ps());
                 x=_mm256_min_ps(x,_mm256_set1_ps(1.f));
                 sum=_mm256_fmadd_ps(_mm256_loadu_ps(&net->head[0][v*N+j]),x,sum);
+            }
+            if constexpr(N%8==4) {
+                // One AVX vector straddles the two perspectives. Load its
+                    // halves separately, preserving contiguous readout order.
+                if(!v) {
+                    auto lo=_mm_loadu_ps(&a[N-4]);
+                    auto hi=_mm_loadu_ps(&side[1-stm][0]);
+                    auto x=_mm256_insertf128_ps(_mm256_castps128_ps256(lo),hi,1);
+                    x=_mm256_max_ps(x,_mm256_setzero_ps());
+                    x=_mm256_min_ps(x,_mm256_set1_ps(1.f));
+                    sum=_mm256_fmadd_ps(_mm256_loadu_ps(&net->head[0][N-4]),x,sum);
+                }
             }
         }
         __m128 t=_mm_add_ps(_mm256_castps256_ps128(sum),_mm256_extractf128_ps(sum,1));
@@ -232,7 +334,9 @@ struct alignas(32) Acc {
     }
 };
 inline int forecastHorizon(const Board& board,const Movelist& legal) {
+#ifndef JEPA_SINGLE
     if(!flex) return defaultHorizon;
+#endif
     const int tactical=defaultHorizon-2;
     if(board.inCheck()) return tactical;
     int captures=0;
@@ -240,19 +344,45 @@ inline int forecastHorizon(const Board& board,const Movelist& legal) {
         if(m.typeOf()==Move::PROMOTION) return tactical;
         if(board.isCapture(m) && ++captures>=4) return tactical;
     }
+#ifdef JEPA_SINGLE
+    return captures<=1 ? 8 : defaultHorizon;
+#else
     return captures==0 ? 8 : defaultHorizon;
+#endif
 }
 inline Vector forecast(const Vector& x,int horizon) {
     const int index=!flex || horizon<defaultHorizon ? 0 : horizon==defaultHorizon ? 1 : 2;
     const auto& head=pred[index];
     Hidden h;
+#ifdef JEPA_SINGLE
+    // The fixed sign pattern encodes distance without any additional weights.
+    // Three separate heads use the same selector and need no conditioning.
+    const float t=flex ? 0.f : (horizon-6)*.5f;
+    for(int i=0;i<64;++i)
+        h[i]=max(0.f,dot(head.w[i],x)+head.b[i]+t*(i%2==0 ? .125f : -.125f));
+#else
     for(int i=0;i<64;++i) h[i]=max(0.f,dot(head.w[i],x)+head.b[i]);
+#endif
     Vector y;
-    for(int i=0;i<512;++i) y[i]=clip(x[i]+dot(head.v[i],h)+head.c[i]);
+    for(int i=0;i<2*N;++i) y[i]=clip(x[i]+dot(head.v[i],h)+head.c[i]);
     return y;
 }
 inline float readout(const Vector& x,int k) {return dot(net->head[k],x)+net->output[k];}
 inline int value(const Vector& x) {return int(round(clamp(readout(x,0)*100,-20000.f,20000.f)));}
+#ifdef JEPA_FIRST
+// White's perspective throughout the report. Keep signed fractional
+// contributions so readers can distinguish tiny changes near a tie.
+inline void reportFirst(ostream& out,const Vector& x,int stm,const char* label) {
+    const int sign=stm ? -1 : 1;
+    out<<",\""<<label<<"Cp\":"<<sign*value(x)<<",\""<<label<<"TermsCp\":[";
+    for(int k=0;k<4;++k) {
+        if(k) out<<',';
+        const float contribution=sign*100.f*firstWeights[k]*(readout(x,2*k+1)-readout(x,2*k+2));
+        out<<round(contribution*1000.f)/1000.f;
+    }
+    out<<']';
+}
+#endif
 inline void reportBreakdown(ostream& out,const Vector& x,int stm) {
     const int sign=stm ? -1 : 1;
     const int total=sign*value(x);
@@ -288,7 +418,12 @@ inline string concepts(const Vector& x,int stm) {
     os << '[';
     for(int k=0;k<4;++k) {
         auto val=[&](int s) {
+#if defined(JEPA_FIRST) || defined(JEPA_BOOSTED)
+            // No clipping: the score uses the model's actual readout.
+            return round(readout(x,1+2*k+(stm^s))*(k ? 100.f : 40.f)*1000.f)/1000.f;
+#else
             return round(clamp(readout(x,1+2*k+(stm^s))*(k ? 100.f : 40.f),0.f,100.f)*10)/10;
+#endif
         };
         if(k) os << ',';
         os << '[' << val(0) << ',' << val(1) << ']';
@@ -297,5 +432,6 @@ inline string concepts(const Vector& x,int stm) {
     return os.str();
 }
 
+#endif
 } // namespace jepa
 

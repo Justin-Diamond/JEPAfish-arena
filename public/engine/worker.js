@@ -1,6 +1,11 @@
-// JEPAfish v1. One worker owns one independent WASM search and transposition table.
+// One WASM search and transposition table per worker. Default to the historical
+// v1 engine so archived studies retain their original forecast comparisons.
 "use strict";
 
+const requestModel = new URL(self.location.href).searchParams.get("model");
+const liveWindow = self.jepaOpponent !== "baseline" && ["jepafish","benchmark"].includes(requestModel);
+const compact384 = self.jepaOpponent !== "baseline" &&
+  (liveWindow || requestModel === "384" || requestModel === "benchmark384");
 let engine;
 let output = "";
 const utf8 = new TextDecoder();
@@ -59,16 +64,20 @@ async function loadFile(name, expected) {
 
 async function start() {
   const baseline = self.jepaOpponent === "baseline";
-  const model = baseline ? "hq-baseline.nnue" : "JEPAfish-v1.nnue";
+  const model = compact384
+    ? (["benchmark384","benchmark"].includes(requestModel) ? "Benchmark-384.nnue" : "JEPAfish-384.nnue")
+    : (baseline ? "hq-baseline.nnue" : "JEPAfish-v1.nnue");
+  const wasm = liveWindow ? "JEPAfish-live.wasm" : compact384 ? "JEPAfish-384.wasm" : baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm";
   const [module, net, pred] = await Promise.all([
-    loadFile(baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm"),
-    loadFile(model, 805924),
-    baseline ? null : loadFile(model + ".pred", 793344),
+    loadFile(wasm),
+    loadFile(model, compact384 ? 604452 : 805924),
+    requestModel === "jepafish" && liveWindow ? loadFile("JEPAfish-live.pred",198400) :
+      baseline || compact384 ? null : loadFile(model + ".pred", 793344),
   ]);
   const { instance } = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: wasi });
   engine = instance.exports;
   engine._initialize();
-  const addr = engine.setup(Number(baseline));
+  const addr = engine.setup(Number(!pred));
   const memory = new Uint8Array(engine.memory.buffer);
   memory.set(net, addr);
   if (pred) memory.set(pred, engine.predictors());
@@ -153,10 +162,13 @@ function search(data) {
   new Uint8Array(engine.memory.buffer).set(bytes, engine.inputBuffer());
   if (data.type === "evaluate") return { type: "evaluation", info: run(EVALUATE, ms, nodes) };
   if (data.type === "explain") {
+    const report = run(OCCLUSION, 0, 0);
+    if (compact384) {
+      return { type: "explanation", model: requestModel, ...report, fen: fen || report.fen };
+    }
     // Each call replays the same input buffer. A fixed budget isolates the
     // forecast correction without changing the evaluator or using the clock.
     const budget = 8000;
-    const report = run(OCCLUSION, 0, 0);
     return {
       type: "explanation", ...report, fen: fen || report.fen, nodes: budget,
       withForecast: run(PLAY, 0, budget),

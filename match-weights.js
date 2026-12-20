@@ -1,0 +1,220 @@
+import { displayedConcepts, forecastConcepts } from "./dozen.js";
+import { reportConcepts } from "./match-view.js";
+import { ruleScore } from "./rule-score.js";
+
+// Exact exported checkpoints. Super JEPAfish uses the same static value head as fish.
+const assets = {
+  fish: ["JEPAfish-384", "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1"],
+  benchmark: ["Benchmark-384", "41123c864870403fb20d2f9e14c38a35b889a71b4223e3f8848868f4b06ca855"],
+  regularBenchmark: ["hq-baseline", "c7cf51e7c0c516d4c253f23f4123f0628123dd266ac3519780f76adecd7a4802"],
+  blind: ["Blind-384", "76a9ff26ca0efa557856ce9041880aac943717fadb62ed048b1fa76593bc96a4"],
+  blindBenchmark: ["Blind-Benchmark-384", "348e0798e8e4ed3a1bd2d6f6229de46271ada9583d8730bab71d88f81c073eb1"],
+  fish48: ["JEPAfish-384-48k", "2b06d5953216dbaae0aa63ed55ed95861f37fb7648843f3dbc3b042dd26a99a0"],
+  blind48: ["Blind-384-48k", "bf4413c3e5c00aaa02db2401e29b51f3c101ed02b930e8dd34880c2edcf47738"],
+  benchmark48: ["Benchmark-384-48k", "7a5a296e88375c13905ad8dd06213f99516af2bd0fecb0c20b5e99636d4f8612"],
+  large: ["JEPAfish-1040", "58eaa5332b0aa76ab2366b9fb2c02ba6359ec26ebcbc4efe703e9cf853b5c305"],
+  largeBenchmark: ["Benchmark-1040", "3982c37d4847840b87285079a4dfca736295422918afb8392227ed9db238bc14"],
+};
+const pending = new Map();
+const forecastSha = "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8";
+const size = 384, hidden = 64;
+const inputBias = hidden * size, outputMatrix = inputBias + hidden;
+const outputBias = outputMatrix + size * hidden;
+const predictorSize = outputBias + size;
+
+// The last 12 channels of each perspective use identical supervision and units
+// at both widths. Pack just those columns for the shared dashboard decoder.
+function conceptWeights(key, values, width) {
+  if (key.startsWith("blind") || key === "regularBenchmark") return null;
+  if (width === 192) return values;
+  const compact = new Float32Array(787 * 192 + 9);
+  for (let i = 1; i <= 769; i++) {
+    compact.set(values.subarray(i * width - 12, i * width), i * 192 - 12);
+  }
+  return compact;
+}
+
+async function checkpoint(file, sha, count, optional = false) {
+  const url = (import.meta.env?.BASE_URL ?? "/") + file;
+  const response = await fetch(url);
+  if (optional && (response.status === 404 || response.headers.get("content-type")?.includes("text/html"))) return null;
+  if (!response.ok) throw new Error(`Could not load ${file} (HTTP ${response.status}).`);
+  const bytes = await response.arrayBuffer();
+  if (bytes.byteLength !== count * 4) throw new Error(`Invalid size for ${file}.`);
+  if (globalThis.crypto?.subtle) {
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    if (Array.from(hash, b => b.toString(16).padStart(2, "0")).join("") !== sha) {
+      throw new Error(`Checkpoint mismatch for ${file}.`);
+    }
+  }
+  const values = new Float32Array(bytes);
+  if (!values.every(Number.isFinite)) throw new Error(`Invalid weights for ${file}.`);
+  return values;
+}
+
+async function fetchWeights(key) {
+  const [file, sha] = assets[key];
+  const regular = key === "regularBenchmark";
+  const width = regular ? 256 : key.startsWith("large") ? 520 : 192;
+  const folder = regular ? "opponents/" : "engine/";
+  const values = await checkpoint(folder + file + ".nnue", sha, 787 * width + 9, key === "large");
+  return values && { key, width, values, regular, named: conceptWeights(key, values, width) };
+}
+
+/** Share a single verified download per checkpoint. Retry missing files on later calls. */
+async function cached(key, load) {
+  if (!pending.has(key)) pending.set(key, load());
+  const request = pending.get(key);
+  let result;
+  try {
+    result = await request;
+    return result;
+  } finally {
+    if (!result && pending.get(key) === request) pending.delete(key);
+  }
+}
+
+export async function loadMatchWeights(key) {
+  if (!Object.hasOwn(assets, key)) return null;
+  return cached(key, () => fetchWeights(key));
+}
+
+/** Load the fixed four-ply predictor paired with loadMatchWeights("fish"). */
+export async function loadForecastWeights() {
+  return cached("forecast", () => checkpoint("engine/JEPAfish-live.pred", forecastSha, predictorSize));
+}
+
+// Acc::score and readout in engine/nnue.hpp use the same eight-lane reduction.
+function dot(values, embedding, offset, sums = new Float32Array(8)) {
+  sums.fill(0);
+  for (let j = 0; j < embedding.length; j++) {
+    sums[j % 8] += embedding[j] * values[offset + j];
+  }
+  for (let stride = 4; stride; stride >>= 1) {
+    for (let i = 0; i < stride; i++) sums[i] += sums[i + stride];
+  }
+  return sums[0];
+}
+
+function output(values, embedding, row) {
+  const start = 769 * (embedding.length / 2);
+  const result = dot(values, embedding, start + row * embedding.length);
+  return Math.fround(result + values[start + 9 * embedding.length + row]);
+}
+
+function whiteCp(values, embedding, turn) {
+  const value = output(values, embedding, 0);
+  const cp = Math.min(20000, Math.round(Math.abs(Math.fround(value * 100))));
+  return (turn ? -1 : 1) * Math.sign(value) * cp || 0;
+}
+
+// This checkpoint learns eight dense concept readouts in mover/opponent
+// order. Match the native tenth-unit display and return White/Black pairs.
+function regularConcepts(values, embedding, turn) {
+  return reportConcepts([40, 100, 100, 100].map((scale, i) =>
+    [0, 1].map(side => {
+      const raw = output(values, embedding, 1 + 2 * i + (turn ^ side));
+      const clipped = Math.max(0, Math.min(100, Math.fround(raw * scale)));
+      return Math.round(Math.fround(clipped * 10)) / 10;
+    }),
+  ));
+}
+
+// Acc::reset visits occupied squares in increasing bit order. Keep both
+// accumulators unclipped until after any feature masking, as in web.cpp.
+function encode(fen, pieces, { width, values }) {
+  const turn = Number(fen.trim().split(/\s+/)[1] === "b");
+  const occupied = pieces.map(item => {
+    const p = "PNBRQKpnbrqk".indexOf(item.piece);
+    const s = (Number(item.square[1]) - 1) * 8 + item.square.charCodeAt(0) - 97;
+    const rows = [turn, turn ^ 1].map(view =>
+      (((p + view * 6) % 12) * 64 + (s ^ (view * 56))) * width);
+    return { item, s, rows };
+  }).sort((a, b) => a.s - b.s);
+  const head = 769 * width;
+  const sums = [0, 1].map(v => {
+    const acc = values.slice(768 * width, head);
+    for (const { rows } of occupied) {
+      const row = rows[v];
+      for (let j = 0; j < width; j++) acc[j] += values[row + j];
+    }
+    return acc;
+  });
+  const embedding = new Float32Array(width * 2);
+  function embed(mask) {
+    for (let v = 0; v < 2; v++) {
+      const acc = sums[v];
+      for (let j = 0; j < width; j++) {
+        const x = mask ? acc[j] - values[mask[v] + j] : acc[j];
+        embedding[v * width + j] = Math.max(0, Math.min(1, x));
+      }
+    }
+    return embedding;
+  }
+  const evaluate = mask => whiteCp(values, embed(mask), turn);
+  return { occupied, embedding, turn, evaluate, embed };
+}
+
+/**
+ * Reconstruct JEPAfish's root forecast from the matching million-game weights.
+ * Only driftMse feeds search. The White-oriented neuralCp and twelve concept
+ * pairs decode that prediction for inspection. It implies no board or rule score.
+ */
+export function readForecast(fen, weights, predictor) {
+  if (weights?.key !== "fish" || predictor?.length !== predictorSize) return null;
+  const { turn, embed } = encode(fen, ruleScore(fen).pieces, weights);
+  const x = embed();
+  const h = new Float32Array(hidden);
+  const y = new Float32Array(size);
+  const sums = new Float32Array(8);
+  // engine/nnue.hpp::forecast, fixed head with no distance conditioning.
+  for (let i = 0; i < hidden; i++) {
+    h[i] = Math.max(0, dot(predictor, x, i * size, sums) + predictor[inputBias + i]);
+  }
+  let drift = 0;
+  for (let i = 0; i < size; i++) {
+    const residual = dot(predictor, h, outputMatrix + i * hidden, sums);
+    y[i] = Math.min(1, Math.max(0, Math.fround(x[i] + residual) + predictor[outputBias + i]));
+    drift += (y[i] - x[i]) ** 2;
+  }
+  return {
+    neuralCp: whiteCp(weights.values, y, turn),
+    concepts: forecastConcepts(y, turn),
+    driftMse: drift / size,
+  };
+}
+
+const blend = (neural, rules) => Math.trunc((neural + rules) / 2) || 0;
+
+/** Mirror Acc::reset and Acc::score in engine/nnue.hpp for one static position. */
+export function readMatchWeights(fen, weights) {
+  if (!weights) return null;
+  const { values, named, regular } = weights;
+  const { pieces, total: ruleCp } = ruleScore(fen);
+  const { embedding, turn, evaluate } = encode(fen, pieces, weights);
+  const neuralCp = evaluate();
+  return {
+    blendCp: [neuralCp, ruleCp, blend(neuralCp, ruleCp)],
+    concepts: regular ? regularConcepts(values, embedding, turn) : named ? displayedConcepts(fen, named) : null,
+  };
+}
+
+// Diagnostic only. Mask one piece in both views without changing the board,
+// side to move or phase used for king placement. The engine truncates each
+// static score to whole cp before we take the difference. Effects can overlap.
+export function pieceImpacts(fen, weights, score = ruleScore(fen)) {
+  if (!weights) return null;
+  const { occupied, evaluate } = encode(fen, score.pieces, weights);
+  const full = evaluate();
+  const current = blend(full, score.total);
+  return occupied.map(({ item, rows }) => {
+    const hidden = evaluate(rows);
+    const classical = item.material + item.placement;
+    return {
+      ...item,
+      neural: full - hidden,
+      classical,
+      combined: current - blend(hidden, score.total - classical),
+    };
+  });
+}

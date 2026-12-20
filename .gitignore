@@ -7,7 +7,7 @@ feed.json
 __pycache__/
 data/
 runs/
-models/*.pt
+models/**/*.pt
 *.tmp
 training/.teacher/
 .rivals/
@@ -17,4 +17,5 @@ training/.teacher/
 .env*
 release/*
 !release/JEPAfish-v1.zip
-
+tmp/
+output/

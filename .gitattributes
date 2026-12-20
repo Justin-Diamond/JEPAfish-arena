@@ -11,3 +11,5 @@
 *.wasm binary
 engine/vendor/chess.hpp -text
 bench/*.txt -text
+*.docx binary
+*.predictor binary

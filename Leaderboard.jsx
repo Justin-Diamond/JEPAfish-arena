@@ -1,3 +1,5 @@
+import { trainingGames } from "./training-games.js";
+import {profileKey} from "./engine-profiles.js";
 import React from "react";
 import {
   ArrowDown,
@@ -16,6 +18,7 @@ import {
 } from "./games.js";
 import "./leaderboard.css";
 
+const archiveLabel = name => name==="JEPAfish"?"Classic JEPAfish":name==="Benchmark NNUE"?"NNUE Benchmark":engineName(name);
 const integer = new Intl.NumberFormat("en-US");
 const number = (value, places = 0) =>
   Number.isFinite(value) ? value.toFixed(places) : "—";
@@ -54,7 +57,7 @@ function MoveStats({ row, subject, name, metric }) {
 
 function EngineRow({ row, subject, filterGames, official, setField }) {
   const featured = row.name === "JEPAfish";
-  const name = engineName(row.name);
+  const name = archiveLabel(row.name);
   const logo = logoFor(row.name);
   const unrated = row.rank === null;
   const eloNote = unrated
@@ -99,9 +102,9 @@ function EngineRow({ row, subject, filterGames, official, setField }) {
           <button
             className="lb-engine"
             type="button"
-            title={subject ? replayLabel : name + " head-to-head results"}
+            title={"View "+name+" profile"}
             onClick={() =>
-              subject ? filterGames(row.replay) : setField(row.key)
+              location.assign("?leaderboard=all&profile="+profileKey(name))
             }
           >
             {identity}
@@ -139,8 +142,9 @@ function EngineRow({ row, subject, filterGames, official, setField }) {
       </td>
       <td className="lb-size">{number(row.mb, 2)}</td>
       <td className="lb-params">
-        {Number.isFinite(row.parameters) ? integer.format(row.parameters) : "—"}
+        {row.name==="Weiss 2"?"Classical":Number.isFinite(row.parameters) ? integer.format(row.parameters) : "—"}
       </td>
+      <td title={trainingGames(name).note}>{trainingGames(name).label}</td>
       <td className="lb-replay">
         {row.replay && (Number.isInteger(row.replay) || official) && (
           <button
@@ -166,7 +170,7 @@ export default function Leaderboard({
 }) {
   const standings = leaderboardRows(data, field);
   const summary = standings.find((row) => row.summary);
-  const subject = summary ? engineName(summary.name) : null;
+  const subject = summary ? archiveLabel(summary.name) : null;
   return (
     <section className="lb-panel" aria-labelledby="leaderboard-heading">
       <div className="lb-top">
@@ -187,7 +191,7 @@ export default function Leaderboard({
               onClick={() => setField("fish")}
             >
               <img src={logoFor("JEPAfish")} width="18" height="18" alt="" />
-              JEPAfish vs field
+              Classic JEPAfish vs field
             </button>
             <button
               type="button"
@@ -220,11 +224,11 @@ export default function Leaderboard({
           >
             CSV
           </a>
-          <a href="./Championship.html" target="_blank" rel="noreferrer">
+          <a href="./JEPAfish-Study.html" target="_blank" rel="noreferrer">
             Full report <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           {hasPaper && (
-            <a href="./JEPAfish.pdf" target="_blank" rel="noreferrer">
+            <a href="./JEPAfish-Study.pdf" target="_blank" rel="noreferrer">
               <FileText size={14} aria-hidden="true" /> Paper (PDF)
             </a>
           )}
@@ -318,8 +322,9 @@ export default function Leaderboard({
                 Size (MB)
               </th>
               <th scope="col" className="lb-params">
-                Parameters
+                Neural params
               </th>
+              <th scope="col">Training games</th>
               <th scope="col" className="lb-replay">
                 Replays
               </th>

@@ -1,0 +1,65 @@
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Link2, Check } from "lucide-react";
+
+export function ReplayBar({g,max,back,replay,busy}){
+  const [status,change]=useState("");
+  useEffect(()=>{
+    if(!status)return;
+    const timer=setTimeout(()=>change(""),2000);
+    return ()=>clearTimeout(timer);
+  },[status]);
+  async function share(){
+    try {
+      await navigator.clipboard.writeText(location.href);
+      change("Link copied");
+    } catch {
+      window.prompt("Copy this position link",location.href);
+    }
+  }
+  const num=+g.gameNumber;
+  const next=step=>replay(g.testId+"-"+(num+step));
+  return <div className="replay-bar" role="group" aria-label="Review game">
+    <button className="replay-back" onClick={back}><ArrowLeft size={16}/>Games</button>
+    <div className="replay-page">
+      <button aria-label="Previous game" title="Previous game" disabled={busy||num<=1||!max} onClick={()=>next(-1)}><ChevronLeft size={17}/></button>
+      <span aria-live="polite">{busy ? "Loading…" : <>Game {num}{max ? <small> / {max}</small> : null}</>}</span>
+      <button aria-label="Next game" title="Next game" disabled={busy||!max||num>=max} onClick={()=>next(1)}><ChevronRight size={17}/></button>
+    </div>
+    <div className="replay-details">
+      <small>Match #{g.testId}</small>
+      <span title={g.opening}>{g.opening || "Unknown opening"}</span>
+      {g.result!=="*" && <b title={g.termination}>{g.result}</b>}
+    </div>
+    <button className="replay-share" aria-label="Copy position link" title={status||"Copy position link"} onClick={share}>
+      {status ? <Check size={16}/> : <Link2 size={16}/>} <span aria-live="polite">{status||"Copy position link"}</span>
+    </button>
+  </div>
+}
+
+export function MoveList({game,pos,seek}) {
+  const view=useRef(null);
+  useEffect(()=>{
+    const el=view.current;
+    const active=el.querySelector('[aria-current="step"]');
+    if(!active){el.scrollTop=0;return;}
+    const top=active.offsetTop;
+    if(top<el.scrollTop || top+active.offsetHeight>el.scrollTop+el.clientHeight)
+      el.scrollTop=Math.max(0,top-(el.clientHeight-active.offsetHeight)/2);
+  },[game,pos]);
+  return <div ref={view} className="replay-notation" aria-label="Move list">
+    {game.moves.map((move,k)=>{
+      const num=move.before.split(" ")[5];
+      const prefix=num+(move.color==="b"?"... ":". ");
+      const last=game.moves[k+1];
+      if(k && move.color==="b")return null;
+      const link=(m,i,pfx)=><button className={pos===i?"on":""} aria-current={pos===i?"step":undefined}
+        aria-label={"Go to "+pfx+m.san} onClick={()=>seek(i)}>{m.san}</button>;
+      return <div className="notation-pair" key={k}>
+        <small>{num}.</small>
+        {move.color==="w" ? link(move,k+1,prefix) : <span>…</span>}
+        {move.color==="b" ? link(move,k+1,prefix) : last && link(last,k+2,num+"... ")}
+      </div>;
+    })}
+    <strong>{game.result}</strong>
+  </div>
+}

@@ -33,6 +33,18 @@ function play(fen, moves, uci) {
   }
 }
 
+// Use only the search result. A malformed PV must never turn into a plausible
+// but unrelated board. After a live move the main board already includes it.
+export function principalFrames(fen, result, played = false) {
+  if (!fen || !result?.move || !Array.isArray(result.info?.pv)) return [];
+  const line = result.info.pv;
+  if (line.length && line[0] !== result.move) return [];
+  if (played && result.after !== fen) return [];
+  if (!played && result.before !== fen) return [];
+  const moves = played ? line.slice(1) : line.length ? line : [result.move];
+  return play(fen, moves, true);
+}
+
 export function searchLine(fen, pv) {
   if (typeof pv !== "string" || !fen) return [];
   const moves = pv

@@ -1,0 +1,249 @@
+import React, { useState } from "react";
+import "./evaluation-history.css";
+import { ChevronDown, ChevronRight, PanelTopClose, PanelTopOpen } from "lucide-react";
+
+export function usePreference(key, fallback) {
+  const [value, setValue] = useState(() => {
+    try {
+      const saved = localStorage.getItem(key);
+      return saved == null ? fallback : saved === "true";
+    } catch {
+      return fallback;
+    }
+  });
+  return [value, (next) => {
+    setValue(next);
+    try {
+      localStorage.setItem(key, String(next));
+    } catch {
+      // Preferences still work when storage is disabled.
+    }
+  }];
+}
+
+export function FoldPanel({ title, className, extra, children }) {
+  const [open, setOpen] = usePreference("jepafish.panel." + className, true);
+  const Icon = open ? ChevronDown : ChevronRight;
+  return (
+    <article className={className + " fold-panel" + (open ? "" : " folded")}>
+      <h2>
+        <button className="fold-title" type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {title} <Icon size={16} aria-hidden="true" />
+        </button>
+        {extra}
+      </h2>
+      {open && children}
+    </article>
+  );
+}
+
+export function BoardToggle({ open, change }) {
+  const Icon = open ? PanelTopClose : PanelTopOpen;
+  const label = open ? "Minimize board" : "Restore board";
+  return (
+    <button type="button" className="board-toggle" title={label} aria-label={label}
+      aria-expanded={open} onClick={() => change(!open)}>
+      <Icon size={17} aria-hidden="true" />
+    </button>
+  );
+}
+
+export function EvaluationHistory({ points, names, i, seek }) {
+  const [preview, setPreview] = useState(null);
+  const help = React.useId();
+  const last = points.length - 1;
+  const clamp = (ply) => Math.max(0, Math.min(last, ply));
+  const current = clamp(i);
+  // Preserve source gaps. A disabled engine must not contribute to the scale,
+  // the labels, or the screen reader's description of the selected position.
+  const sides = ["White", "Black"];
+  const visible = [0, 1].filter((j) => names[j] && points.some((p) => Number.isFinite(p?.[j])));
+  const focus = preview?.current === current && preview.last === last ? preview.ply : current;
+  const score = (n) =>
+    !Number.isFinite(n)
+      ? "—"
+      : (n >= 0.005 ? "+" : n <= -0.005 ? "−" : "") + Math.abs(n).toFixed(2);
+  const peak = points.reduce(
+    (high, p) =>
+      visible.reduce((v, j) => (Number.isFinite(p?.[j]) ? Math.max(v, Math.abs(p[j])) : v), high),
+    0,
+  );
+  const max = [1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 15].find((v) => v >= peak) ?? 15;
+  const x = (k) => (100 * k) / (last || 1);
+  const y = (v) => 50 - (50 * Math.max(-max, Math.min(max, v))) / max;
+  const at = (ply) => ({ left: x(ply) + "%" });
+  const intervals = Math.min(4, last);
+  const ticks = Array.from({ length: intervals + 1 }, (_, n) =>
+    Math.round((last * n) / (intervals || 1)),
+  );
+  const describe = [
+    "Ply " + focus + " of " + last,
+    ...visible.map((j) => {
+      const value = points[focus]?.[j];
+      return (
+        sides[j] +
+        ", " +
+        names[j] +
+        ", " +
+        (Number.isFinite(value) ? score(value) + " pawns" : "no evaluation")
+      );
+    }),
+  ].join(". ");
+  const path = (j) =>
+    points
+      .map((p, k) => {
+        if (!Number.isFinite(p?.[j])) return "";
+        const start = !Number.isFinite(points[k - 1]?.[j]);
+        const isolated = start && !Number.isFinite(points[k + 1]?.[j]);
+        return (
+          (start ? "M" : "L") +
+          (x(k) * 10).toFixed(2) +
+          " " +
+          y(p[j]).toFixed(2) +
+          (isolated ? "h0.01" : "")
+        );
+      })
+      .join("");
+
+  function pointAt(event) {
+    const box = event.currentTarget.getBoundingClientRect();
+    return box.width
+      ? clamp(Math.round(((event.clientX - box.left) / box.width) * last))
+      : current;
+  }
+  function inspect(ply) {
+    setPreview((old) =>
+      old?.ply === ply && old.current === current && old.last === last
+        ? old
+        : { ply, current, last },
+    );
+  }
+  function select(ply) {
+    if (!seek) return inspect(ply);
+    setPreview(null);
+    seek(ply);
+  }
+  function key(event) {
+    const targets = {
+      ArrowLeft: focus - 1,
+      ArrowDown: focus - 1,
+      ArrowRight: focus + 1,
+      ArrowUp: focus + 1,
+      PageDown: focus - 10,
+      PageUp: focus + 10,
+      Home: 0,
+      End: last,
+      Enter: focus,
+      " ": focus,
+      Escape: current,
+    };
+    if (!Object.hasOwn(targets, event.key)) return;
+    // The Arena also has page-wide arrow keys. Handle each press just once.
+    event.stopPropagation();
+    event.preventDefault();
+    if (event.key === "Escape") setPreview(null);
+    else select(clamp(targets[event.key]));
+  }
+  const badge = visible.length ? (
+    <span className="eh-ply" data-preview={focus !== current || undefined}>
+      <span className="eh-units">Pawns · White’s view</span>
+      Ply <b>{focus}</b> / {last}
+    </span>
+  ) : null;
+
+  return (
+    <FoldPanel title="Evaluation history" className="history" extra={badge}>
+      {!visible.length ? (
+        <p>
+          {!names.some(Boolean)
+            ? "Choose a player to show evaluations."
+            : seek
+              ? "No recorded evaluations for this game."
+              : "Waiting for the first engine evaluation…"}
+        </p>
+      ) : (
+        <div className="eh">
+          <div className="eh-legend">
+            {visible.map((j) => (
+              <div
+                key={j}
+                className={"eh-side eh-" + j}
+                title={sides[j] + " · " + names[j] + " · Pawns from White’s perspective"}
+              >
+                <span className="eh-color">{sides[j]}</span>
+                <span className="eh-name">{names[j]}</span>
+                <b>{score(points[focus]?.[j])}</b>
+              </div>
+            ))}
+          </div>
+          <div
+            className="graph eh-plot"
+            role={last ? "slider" : "img"}
+            aria-label={last ? "Evaluation history by ply" : describe}
+            aria-valuemin={last ? 0 : undefined}
+            aria-valuemax={last || undefined}
+            aria-valuenow={last ? focus : undefined}
+            aria-valuetext={last ? describe : undefined}
+            aria-describedby={help}
+            tabIndex={last ? 0 : undefined}
+            onKeyDown={last ? key : undefined}
+            onPointerMove={(e) => inspect(pointAt(e))}
+            onPointerDown={(e) => {
+              if (e.isPrimary) inspect(pointAt(e));
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType !== "touch") setPreview(null);
+            }}
+            onPointerCancel={() => setPreview(null)}
+            onBlur={() => setPreview(null)}
+            onClick={(e) => select(e.detail ? pointAt(e) : focus)}
+          >
+            <div className="eh-axis" aria-hidden="true">
+              <span>+{max}</span>
+              <span>0</span>
+              <span>−{max}</span>
+            </div>
+            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+              {ticks.map((k) => (
+                <path key={k} className="eh-grid" d={"M" + x(k) * 10 + " 0v100"} />
+              ))}
+              <path className="eh-grid" d="M0 0H1000M0 25H1000M0 75H1000M0 100H1000" />
+              <path className="eh-zero" d="M0 50H1000" />
+              {visible.map((j) => (
+                <path key={j} className={"eh-line eh-" + j} d={path(j)} />
+              ))}
+            </svg>
+            {focus !== current && <span className="eh-marker eh-selection" style={at(current)} />}
+            <span className="eh-marker" style={at(focus)} />
+            {visible.map(
+              (j) =>
+                Number.isFinite(points[focus]?.[j]) && (
+                  <span
+                    key={j}
+                    className={"eh-dot eh-" + j}
+                    style={{ ...at(focus), top: y(points[focus][j]) + "%" }}
+                  />
+                ),
+            )}
+            <div className="eh-ticks" aria-hidden="true">
+              {ticks.map((k) => (
+                <span key={k} style={at(k)}>
+                  {k}
+                </span>
+              ))}
+            </div>
+          </div>
+          <span id={help} className="eh-help">
+            Latest scores in pawns from White’s perspective. A dash means no evaluation.
+            {peak > max &&
+              " The chart clips scores beyond 15 pawns. The labels show the full scores."}
+            {last > 0 &&
+              (seek
+                ? " Click or tap to select a ply. Use arrow keys to step, or Home and End to jump."
+                : " Use the arrow keys or touch the chart to inspect a ply without moving the board.")}
+          </span>
+        </div>
+      )}
+    </FoldPanel>
+  );
+}

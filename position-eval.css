@@ -1,18 +1,80 @@
 .position-eval {
   container-type: inline-size;
+  align-self: stretch;
 }
 .position-eval h2 {
-  margin: 0 0 12px;
+  margin: 0;
+}
+.pe-title {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 5px 9px;
+  width: 100%;
+  padding: 4px 0;
+  text-align: left;
+  line-height: 1.25;
+  letter-spacing: inherit;
 }
 .position-eval h2 small {
+  color: #bfb5a7;
+  margin: 0;
+  text-align: right;
   font-weight: 450;
   font-size: 12px;
-  color: #bfb5a7;
+}
+.pe-title svg {
+  color: var(--mint);
+}
+.pe-title[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.pe-options {
+  display: flex;
+  gap: 2px 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 4px 0 9px;
+}
+.pe-options button {
+  gap: 6px;
+  padding: 6px 0;
+  min-height: 30px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d2c8bc;
+}
+.pe-options i {
+  width: 25px;
+  height: 15px;
+  padding: 2px;
+  border-radius: 9px;
+  background: #60584d;
+}
+.pe-options i::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: #eee7dc;
+  border-radius: 50%;
+}
+.pe-options [aria-checked="true"] {
+  color: #f8e9d8;
+}
+.pe-options [aria-checked="true"] i {
+  background: var(--mint);
+}
+.pe-options [aria-checked="true"] i::before {
+  background: #30251a;
+  margin-left: 10px;
 }
 .pe-evals {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+.pe-evals.pe-single {
+  grid-template-columns: 1fr;
 }
 .pe-static {
   border: 1px solid var(--line);
@@ -21,27 +83,18 @@
   background: #181613;
 }
 .pe-static div,
-.pe-key,
-.pe-forecast,
-.pe-pair div,
-.pe-target {
+.pe-key {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 5px;
-}
-.pe-static div {
   flex-wrap: wrap;
+  gap: 5px;
 }
 .pe-static strong {
   font-size: 13px;
 }
-.pe-static b,
-.pe-forecast b,
-.pe-focus {
-  color: var(--mint);
-}
 .pe-static b {
+  color: var(--mint);
   font-size: 18px;
 }
 .pe-static small {
@@ -53,83 +106,37 @@
 .pe-key {
   font-size: 11px;
   color: #bfb6a9;
-  margin: 12px 0;
+  margin: 11px 0;
 }
-.pe-key b,
-.pe-pair b {
+.pe-key b {
   color: var(--mint);
   font-weight: 550;
 }
-.pe-key b + b,
-.pe-pair b + b {
+.pe-key b + b {
   color: var(--purple);
-}
-.pe-grid {
-  font-size: 13px;
-  display: grid;
-  grid-template-columns: minmax(72px, 0.87fr) repeat(3, minmax(0, 1fr));
-  align-items: center;
-  column-gap: clamp(8px, 4cqw, 30px);
-  row-gap: 13px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-}
-.pe-grid > span {
-  font-size: 12px;
-  color: #d3cabe;
-  line-height: 1.35;
-  text-align: center;
-  font-weight: 550;
-}
-.pe-grid > span:first-child {
-  text-align: left;
-  font-weight: 450;
-}
-.pe-grid > span.pe-focus {
-  color: var(--mint);
-}
-.pe-grid > strong {
-  font-weight: 500;
-}
-.pe-pair span {
-  display: block;
-  margin-top: 4px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--purple);
-  overflow: hidden;
-}
-.pe-pair i {
-  display: block;
-  height: 100%;
-  background: var(--mint);
-  border-right: 1px solid #1a1816;
-}
-.pe-forecast {
-  background: #332a1f;
-  border-radius: 6px;
-  padding: 9px 11px;
-  font-size: 12px;
-  margin: 14px 0 4px;
-  flex-wrap: wrap;
-}
-.pe-target {
-  font-size: 12px;
-  line-height: 1.8;
-  max-width: 220px;
 }
 .position-eval details a {
   padding: 10px 0;
   color: var(--mint);
 }
 @container (max-width: 440px) {
-  .pe-grid {
-    column-gap: 10px;
-    grid-template-columns: 65px repeat(3, minmax(0, 1fr));
+  .pe-title {
+    grid-template-columns: 1fr auto;
+    row-gap: 2px;
+  }
+  .position-eval h2 small {
+    grid-column: 1;
+    text-align: left;
     font-size: 11px;
   }
-  .pe-grid > span {
-    font-size: 10px;
+  .pe-title svg {
+    grid-area: 1 / 2 / span 2;
+  }
+  .pe-options {
+    column-gap: 8px;
+  }
+  .pe-options button {
+    font-size: 11px;
   }
   .pe-evals {
     gap: 6px;
@@ -150,14 +157,27 @@
   .pe-static div {
     gap: 3px;
   }
-  .pe-forecast {
-    font-size: 11px;
-  }
 }
-@container (max-width:315px) {
-  .pe-grid {
-    column-gap: 6px;
-    font-size: 10px;
-    grid-template-columns: 55px repeat(3, minmax(0, 1fr));
-  }
+.pv-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: 6px 0;
+  font-size: 12px;
+}
+.pv-values b {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.pv-forecast h2 small {
+  font-size: 12px;
+  font-weight: 450;
+  color: #c3baac;
+}
+.pv-forecast h2 {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pv-forecast .preview-progress button {
+  display: flex;
 }

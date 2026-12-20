@@ -1,19 +1,26 @@
+import arenaNames from "./arena-names.json" with { type: "json" };
 import { Chess } from "chess.js";
 
 // Keep PGNs, match presets and OpenBench labels unchanged for historical lookups.
 const displayNames = new Map([
+  ...Object.entries(arenaNames),
   ["HQ flex6 foresight", "JEPAfish"],
   ["JEPAfish v1", "JEPAfish"],
-  ["Benchmark NNUE (lab)", "Benchmark NNUE"],
   ["JEPAfish (supplement)", "JEPAfish"],
-  ["Benchmark NNUE (supplement)", "Benchmark NNUE"],
-  ["HQ supervised", "Benchmark NNUE"],
   ["HQ guided", "JEPA move ordering (4 plies)"],
   ["HQ flex6 guided", "JEPA move ordering (4/6/8 plies)"],
   ["Lc0 0.32.1", "Leela Chess Zero 0.32.1"],
   ["ChessJEPA Difference", "Antix5 ChessJEPA Difference"],
 ]);
 export const engineName = (name) => displayNames.get(name) ?? name;
+// Preserve the requested UCI level separately from a fitted Arena rating.
+// Raw engine IDs stay unchanged for replay lookups and score aggregation.
+export function ratedLabel(name) {
+  if (/^Stockfish (16|19)$/.test(name)) return name + " · No Elo cap";
+  if (name === "Stockfish 19 (2400)") return "Stockfish 19 · 2,400 setting";
+  const limited=/^Stockfish 19 \((\d+)\)$/.exec(name);
+  return limited ? "Stockfish 19 · "+Number(limited[1]).toLocaleString("en-US")+" limit" : engineName(name);
+}
 export function playerKey(name) {
   if (name === "JEPAfish") return "fish";
   if (name === "Benchmark NNUE") return "benchmark";
@@ -124,11 +131,14 @@ export function leaderboardCsv(rows) {
   return lines.join("\r\n");
 }
 
+// Prefer the main engine's match ID. Tiny, Latent and Classic have separate records.
+const mainEntrant = "Super JEPAfish";
 export function archivePlayers(tests) {
   const names = new Set(tests.flatMap((t) => [t.dev, t.base]));
   return new Map(
     [...names]
-      .sort((a, b) => engineName(a).localeCompare(engineName(b)))
+      .sort((a, b) => Number(b === mainEntrant) - Number(a === mainEntrant)
+        || engineName(a).localeCompare(engineName(b)))
       .map((name) => [playerKey(name), name]),
   );
 }
@@ -151,6 +161,9 @@ export function archivePage({ tests, games }, filter, offset, outcome = "") {
     const win = (g.result === "1-0") === (side === 0);
     return outcome.endsWith(win ? "-w" : "-l");
   });
+  // Keep the archive order within each group, across both colors and all pages.
+  if (!filter)
+    rows.sort((a,b) => Number(b.names.includes(mainEntrant)) - Number(a.names.includes(mainEntrant)));
   return { total: rows.length, rows: rows.slice(offset, offset + 30) };
 }
 

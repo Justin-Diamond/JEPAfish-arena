@@ -6,6 +6,11 @@ import { initialsFor, logoFor } from "./badges.js";
 const file = (name) => readFileSync(new URL(name, import.meta.url));
 const json = (name) => JSON.parse(file(name).toString("utf8"));
 
+test("Super Blind JEPAfish shares the fish logo and stays distinct from Smallbrain", () => {
+  assert.equal(logoFor("Super Blind JEPAfish"), "./jepafish.png");
+  assert.equal(initialsFor("Super Blind JEPAfish"), "JF");
+});
+
 test("each external player has a distinct local image or readable monogram", () => {
   const field = json("./bench/field.json");
   const expectedFallbacks = new Set(["BE", "PC", "SB", "SP", "WE"]);
@@ -102,4 +107,12 @@ test("live, historical and public engine labels agree", () => {
   assert.equal(logoFor("https://example.com/x.png"), null);
   assert.equal(initialsFor("Unknown Player"), "UP");
   assert.equal(initialsFor(undefined), "?");
+});
+
+test("renamed engines preserve the correct family marks",()=>{
+  for(const name of ["Tiny JEPAfish","Latent JEPAfish","Tiny Latent JEPAfish","Tiny Searchless JEPAfish"])
+    assert.equal(logoFor(name),logoFor("JEPAfish"));
+  for(const name of ["NNUE Benchmark","Tiny Latent NNUE Benchmark","Tiny NNUE Benchmark","Oracle NNUE Benchmark"])
+    assert.equal(logoFor(name),logoFor("Benchmark NNUE"));
+  assert.equal(initialsFor("Classical Eval Benchmark"),"CB");
 });

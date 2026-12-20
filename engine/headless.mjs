@@ -8,9 +8,11 @@ const usage = `JEPAfish • offline position analysis
   node engine/headless.mjs [--nodes N | --ms N | --evaluate | --explain] --fen "FEN"
 
 Moves use UCI coordinates from the initial board. Omit them for the initial board.
-Search defaults to 8,000 nodes. Use --evaluate for the current and forecast
-concepts without searching. Use --explain to compare searches with and without
-forecast scoring and inspect the model’s sensitivity to each piece. Output is JSON.`;
+Search defaults to 8,000 nodes. Choose --model jepafish for live prediction,
+--model benchmark for the 201k NNUE Benchmark, --model fixed384 for the archived
+148k fixed-window control, --model 384 or --model benchmark384 for
+the Tiny players, or --model classic for the legacy default. Use --evaluate for a static reading. The classic model also supports
+--explain for forecast scoring and piece sensitivity. Output is JSON.`;
 
 function limit(name, raw, min, max) {
   if (!/^\d+$/.test(raw) || Number(raw) < min || Number(raw) > max) {
@@ -24,6 +26,7 @@ async function main() {
     allowPositionals: true,
     options: {
       help: { type: "boolean", short: "h" },
+      model: { type: "string", default: "classic" },
       evaluate: { type: "boolean" },
       explain: { type: "boolean" },
       fen: { type: "string" },
@@ -32,6 +35,10 @@ async function main() {
     },
   });
   if (values.help) return console.log(usage);
+  if (!["jepafish","benchmark","fixed384","classic","384","benchmark384"].includes(values.model))
+    throw Error("Choose --model jepafish, benchmark, fixed384, classic, 384 or benchmark384.");
+  if (values.model !== "classic" && values.explain)
+    throw Error("--explain requires the classic model's live predictor.");
   if (values.fen !== undefined && (!values.fen.trim() || moves.length)) {
     throw Error("Supply a nonempty FEN or a sequence of moves.");
   }
@@ -46,9 +53,14 @@ async function main() {
 
   // Supply the worker's two browser APIs locally. All assets are siblings
   // of the worker and the engine never makes a network request.
-  const location = new URL("../public/engine/worker.js", import.meta.url);
+  const worker = new URL("../public/engine/worker.js", import.meta.url);
+  const regular = values.model === "benchmark";
+  const location = regular ? new URL("../opponents/worker.js?engine=baseline",worker) : worker;
+  if (!regular && values.model !== "classic")
+    location.searchParams.set("model", values.model === "fixed384" ? "benchmark" : values.model);
   let response;
   globalThis.self = { location, postMessage: (msg) => { response = msg; } };
+  if (regular) self.jepaOpponent = "baseline";
   // The worker only needs these two fields. Skip Node's HTTP stack and avoid
   // copying the larger network buffers on machines with limited RAM.
   globalThis.fetch = async (url) => ({
@@ -58,7 +70,7 @@ async function main() {
       return byteLength === buffer.byteLength ? buffer : buffer.slice(byteOffset, byteOffset + byteLength);
     },
   });
-  await import(location.href);
+  await import(worker.href);
   await self.onmessage({ data: request });
   if (response.type === "error") throw Error(response.message);
   console.log(JSON.stringify(response, null, 2));

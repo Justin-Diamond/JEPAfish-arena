@@ -136,8 +136,9 @@ class LocalTest:
                     fields[prefix + "_time_control"] = args.tc
                     info["supported"].append(engine_name)
                     continue
+                native = getattr(args,"dev_native",args.engine) if prefix=="dev" else args.engine
                 fields[prefix], _ = Engine.objects.get_or_create(
-                    name=label, source="local/engine/" + args.engine.name, sha=digest(args.engine)
+                    name=label, source="local/engine/" + native.name, sha=digest(native)
                 )
                 fields[prefix + "_engine"] = "JEPAChess"
                 fields[prefix + "_options"] = f"Threads=1 Hash={args.hash} Mode={mode} Model={model.name}"

@@ -1,7 +1,7 @@
 """Cross-check the native UCI evaluator against independent NumPy formulas.
 
 Run .venv/Scripts/python.exe engine/test_engine.py after building the engine.
-If models/*.nnue exists the same equivalence tests cover each real model.
+The separate JEPA-first binary and its readouts are covered by test_first.py.
 """
 import json
 import os
@@ -17,6 +17,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / os.environ.get("JEPA_TEST_ENGINE","jepa.exe")
+RESEARCH_MODELS = sorted(p for p in (HERE.parent / "models").glob("*.nnue")
+                         if p.name.lower() != "jepa-first.nnue")
 HORIZONS = {
     "flex.nnue": (2, 4, 8),
     "flex6.nnue": (4, 6, 8),
@@ -252,7 +254,7 @@ class TestEngine(unittest.TestCase):
                     self.assertAlmostEqual(p["mse"],np.mean((embed(b,weights,view)-target)**2),delta=1e-7)
 
     def test_network_parity(self):
-        for model in [self.model,self.additive,*self.special,*self.structural,*sorted((HERE.parent/"models").glob("*.nnue"))]:
+        for model in [self.model,self.additive,*self.special,*self.structural,*RESEARCH_MODELS]:
             with self.subTest(model=model.name):
                 weights=unpack(model,[(768,256),(256,),(9,512),(9,)])
                 add=Path(str(model)+".add")
@@ -361,7 +363,7 @@ class TestEngine(unittest.TestCase):
                 self.assertIn("projection null",result.stdout)
 
     def test_additive_breakdown(self):
-        for model in [*self.structural,self.additive,*sorted((HERE.parent/"models").glob("*.nnue"))]:
+        for model in [*self.structural,self.additive,*RESEARCH_MODELS]:
             add=Path(str(model)+".add")
             if model.name.lower()=="structural-jepa.nnue" or not add.exists():
                 continue
@@ -489,6 +491,48 @@ class TestEngine(unittest.TestCase):
                     b.push(rng.choice(list(b.legal_moves)))
                     if b.is_game_over():
                         break
+
+    def test_frontier_scoring(self):
+        model=HERE.parent/"models/flex6.nnue"
+        weights=unpack(model,[(768,256),(256,),(9,512),(9,)])
+        heads=unpack(str(model)+".pred",PREDICTOR*3)
+        horizons=HORIZONS[model.name]
+        for mode in ("leaf","rootleaf","jepaonly","both"):
+            self.configure(model,mode)
+            direct=mode in ("jepaonly","both")
+            root=mode in ("both","rootleaf")
+            for fen in CASES:
+                b=chess.Board(fen)
+                if fen==CASES[-1]:
+                    b.push_san("g4")
+                h=flex_horizon(b,horizons)
+                j=horizons.index(h)*4
+                z=embed(b,weights,b.turn)
+                future=round(100*score(forecast(z,heads[j:j+4]),weights)[0])
+                with self.subTest(mode=mode,fen=fen):
+                    lines=self.command(f"position fen {b.fen()}\neval","eval")
+                    got=int(lines[-1].split()[1])
+                    move,d,info=self.play(b,2000)
+                    self.assertEqual(d["horizon"],h)
+                    self.assertEqual(d["evalCp"],got)
+                    self.assertEqual(d["rootForecasts"],b.legal_moves.count() if root else 0)
+                    self.assertEqual(d["predictions"],sum(d[k] for k in
+                        ("rootForecasts","leafForecasts","internalForecasts")))
+                    self.assertGreater(d["leafForecasts"],0)
+                    self.assertEqual("forecastBiasCp" in d,root)
+                    if direct:
+                        self.assertAlmostEqual(got,future,delta=1)
+                    else:
+                        self.assertEqual(d["internalForecasts"],0)
+                        self.configure(model,"tuned")
+                        base=int(self.command("eval","eval")[-1].split()[1])
+                        self.configure(model,mode)
+                        now=round(100*score(z,weights)[0])
+                        self.assertAlmostEqual(got,base+max(-16,min(16,int((future-now)/12))),delta=1)
+                    if fen==CASES[-1]:
+                        self.assertEqual(move.uci(),"d8h4")
+                        self.assertIn("mate",info)
+                        self.assertEqual(d.get("forecastBiasCp",0),0)
 
     def test_structural_telemetry(self):
         for mode in MODES:

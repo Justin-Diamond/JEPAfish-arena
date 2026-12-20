@@ -1,0 +1,208 @@
+"""Render the compact model study. The final label requires a full audit and complete pilots."""
+import argparse
+from pathlib import Path
+from html import escape
+import json
+import time
+import flagship_architecture as architecture
+from statistics import median
+from study384_tables import table_field,table_opponents,write_csv,display,FISH
+from study384_evidence import compact_rank
+from flagship_figure import training_study, chart_file
+from best_games import report_games
+
+ROOT=Path(__file__).resolve().parents[1]
+WEB=ROOT/"public"
+OUTPUT=WEB/"JEPAfish-Study.html"
+def read(name):
+    path=ROOT/name
+    return json.loads(path.read_bytes()) if path.is_file() else {}
+def put(path,raw):
+    tmp=path.with_suffix(".part")
+    for i in range(25):
+        try:
+            tmp.write_text(raw,encoding="utf8",newline="\n")
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if i==24:raise
+            time.sleep(.2)
+def table(headers,body):
+    return ("<div class=scroll><table><thead><tr>"+"".join(f"<th>{x}</th>" for x in headers)+"</tr></thead><tbody>"+
+            "".join("<tr>"+"".join(f"<td>{x}</td>" for x in row)+"</tr>" for row in body)+"</tbody></table></div>")
+def replay(k,label):
+    return f'<a href="./?games={int(k)}">{escape(label)}</a>'
+def signed(n):
+    return f"{n:+.1f}" if n is not None else "—"
+def barred(pairs):
+    maximum=max(v for _,v in pairs)
+    return '<div class="bars">'+"".join(f'<div><span>{label}</span><i class="{"ours" if "JEPAfish" in label else ""}" style="width:{100*v/maximum:.2f}%"></i><strong>{v:,}</strong></div>' for label,v in pairs)+'</div>'
+def leading(data):
+    return max((r for r in data["rows"] if "JEPAfish" in r["name"] and r["elo"] is not None),key=lambda r:r["elo"])
+
+def footprint(data):
+    row=leading(data)
+    sample=read("runs/single/flagship-memory.json")["models"].get(row["name"])
+    if not sample:
+        return "<p>The highest-ranked JEPAfish variant has no verified hardware probe yet.</p>"
+    name=display(row["name"])
+    assert round(sample["package_bytes"]/1e6,5)==row["mb"]
+    web = read("public/study-data/portable-memory.json")
+    assert web["engine"] == name and web["parameters"] == row["parameters"]
+    cache = read("public/study-data/flagship-cache.json")
+    assert cache["engine"] == name and cache["sha256"] == sample["sha256"]
+    assert cache["sameMoves"] == cache["sameWindows"] == cache["sameDepths"] == cache["positions"] == 8
+    normal, late, compact = [r["memory"] for r in cache["probes"]]
+    return f"""<h3>How small can JEPAfish run?</h3>
+    <p>The Windows x64 engine and weights occupy {sample['package_bytes']:,} bytes. It uses one Haswell-class CPU thread and no GPU. The <a href="./JEPAfish-Windows-x64.zip">standalone Windows release</a> embeds the same weights in a 1.46 MB executable. It reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
+    <p><b>The search cache accounts for most of the native footprint.</b> With the standard 16 MiB cache, the median peak was {normal["medianPeakMiB"]:.2f} MiB. Changing to 1 MiB after startup still peaked at {late["medianPeakMiB"]:.2f} MiB. Allocating 1 MiB from startup cut that to <b>{compact["medianPeakMiB"]:.2f} MiB</b> (range {compact["rangeMiB"][0]:.2f}–{compact["rangeMiB"][1]:.2f}). Across <a href="./study-data/flagship-cache.json">five launches per setting</a>, all eight 8,000-node searches kept the same move, depth and window. Playing strength at 1 MiB remains untested.</p>
+    <p>These process peaks exclude the OS and Arena. The <a href="https://wiki.friendlyelec.com/wiki/index.php/NanoPi_NEO2">40 × 40 mm NanoPi NEO2</a> could host the portable engine under <a href="https://armbian.com/boards/nanopineo2">Linux</a> with ARM64 SIMD. The <a href="https://docs.m5stack.com/en/core/Stamp-P4">29.8 × 22 mm Stamp-P4</a> has a <a href="https://documentation.espressif.com/esp32-p4_datasheet_en.pdf">10 × 10 mm chip with 32 MB RAM</a> and needs a RISC-V port. Neither board has been tested. The hardware minimum is unknown.</p>"""
+
+
+def diagram():
+    paths=[
+        ("1 · Training","Current board|Two 192-unit views","*Masked input|Hide about 12%","*JEPA predictor|Estimate all 384 units","*Compare at +4|Update encoder and predictor"),
+        ("2 · Live JEPA","Root board|Encode once per turn","*JEPA predictor|Forecast four plies","*Expected change|Mean squared difference","+Initial window|±20, ±40 or ±60 cp"),
+        ("Static evaluation","Searched board|Update changed pieces","Two parallel scores|NNUE and classical rules","+Equal weighting|Average in centipawns","+Static score|From the mover’s side"),
+        ("Move selection","+Alpha-beta|Search legal replies","+Evaluate|Score frontier positions","+Check bounds|Retry if outside window","+Choose move|Last completed iteration")]
+    s='<figure><div class="diagram">'
+    for name,*steps in paths:
+        s+=f"<strong>{name}</strong>"
+        for i,step in enumerate(steps):
+            tag="learn" if step.startswith("*") else "rules" if step.startswith("+") else ""
+            title,desc=step.lstrip("*+").split("|")
+            if i:s+="<i>→</i>"
+            s+=f'<div class="{tag}"><b>{title}</b>{desc}</div>'
+    return s+"""</div><figcaption><b>Figure 1. Decision process in the main JEPAfish.</b> Gold marks the JEPA training task and live prediction. Slate marks the incremental NNUE representation and value. Green marks deterministic rules and alpha-beta search. The predicted representation sets a search window. It contributes no extra centipawns, generates no moves and adds no plies to the search.</figcaption></figure>"""
+
+def mechanism():
+    return """<section class="mechanism"><h2>Two roles for prediction</h2><div class="methods">
+    <div><h3>1 · Learn what to notice</h3><p>The NNUE turns a board into 384 numbers. I train a predictor to estimate those numbers four plies later. Its errors update the same encoder that scores positions. Twelve concepts per side give 24 of the numbers a chess meaning.</p></div>
+    <div><h3>2 · Decide where to start the search</h3><p>Once per turn, the predictor estimates how much the representation will change. From depth four, small changes suggest a narrow range around the previous score. Large changes widen it. Alpha-beta searches legal replies and retries if the score falls outside that range. It chooses the move.</p></div>
+    </div></section>"""
+def attribution():
+    trained=read("runs/single/controls384_four.json")["boards"]
+    live=read("runs/super384/quality.json")["boards"]
+    assert len(trained)==len(live)==500
+    rows=[]
+    for title,a,b,field in [
+        ("Training · Tiny pair, full window",[r["players"]["million384"] for r in trained],
+         [r["players"]["benchmark384"] for r in trained],"blend_cp"),
+        ("Play · live vs fixed window",[r["players"]["super"] for r in live],
+         [r["players"]["fixed"] for r in live],"blendCp")]:
+        assert all(x[field][1]==y[field][1] for x,y in zip(a,b))
+        delta=[abs(x[field][2]-y[field][2]) for x,y in zip(a,b)]
+        neural=sum(x[field][0]!=y[field][0] for x,y in zip(a,b))
+        moves=sum(x["move"]!=y["move"] for x,y in zip(a,b))
+        rows.append([title,neural,sum(d!=0 for d in delta),f"{median(delta):.0f} cp",moves])
+    stats=read("runs/super384/training-work.json")["stats"]
+    rows.insert(1,["Training · both at ±40 cp",*rows[0][1:-1],stats["training"]["moves"]])
+    for r,t in zip(trained,live,strict=True):
+        assert r["fen"]==t["fen"]
+        assert r["players"]["million384"]["blend_cp"]==t["players"]["super"]["blendCp"]==t["players"]["fixed"]["blendCp"]
+    return """<h3>Does JEPA change the evaluation?</h3>"""+table(
+        ["Comparison on 500 boards","Neural scores changed","Static scores changed","Median |Δ static|","Moves changed"],rows)+"""
+        <p class=caption>On H1715, the same −10 cp rule score combined with +40 cp from JEPAfish and +2 cp from the supervised 148k control, yielding +15 and −4 cp. Both chose Nc3. With both windows fixed at ±40 cp, predictive training changed 150 moves. Stockfish judged 71 better, 70 worse and nine tied. The change in mean loss was +0.24 cp [−4.84, +5.45].</p>"""
+
+def search(data):
+    c=read("runs/super384/confirmation.json")
+    trials=[]
+    for key,label in (("nodes","8,000 nodes"),("time","20 ms")):
+        if key not in c.get("results",{}):continue
+        r=c["results"][key]["combined"]
+        lo,hi=r["scorePct95"]
+        a,b=r["devStats"],r["baseStats"]
+        trials.append([label,r["games"],f'{r["wins"]}/{r["draws"]}/{r["losses"]}',f'{r["scorePct"]:.1f}% [{lo:.1f}, {hi:.1f}]',
+                       *[f'{a[k]:.3f} / {b[k]:.3f}' for k in ("retries","depth","ms")]])
+    return table(["Budget","Games","JEPAfish W/D/L","JEPAfish score [95%]","Retries / move","Depth","Wall ms / move"],trials)
+def report(data,final):
+    rows = {r["name"]: r for r in data["rows"]}
+    interaction = read("public/study-data/concept-interaction.json")
+    assert interaction["full"]["engines"] == len(rows)
+    omitted = next(item for item in interaction["sensitivity"] if set(item["omitted"]) == {"RubiChess 20240817","Weiss 2"})
+    fish=next(r for r in data["rows"] if r["name"]==FISH)
+    c=data["counts"]
+    gap=data["poolGaps"].get("superVsRegularBenchmark")
+    pool=(f'{"Final" if final else "Provisional"} · {c["pairings"]} of {c["expectedPairings"]} pairings. JEPAfish ranked {fish["rank"]} of {len(data["rows"])} at {fish["elo"]:,} local Elo ({fish["w"]:,} wins, {fish["d"]:,} draws, {fish["l"]:,} losses). Its estimated difference from NNUE Benchmark was {signed(gap["delta"])} Elo (95% interval {signed(gap["lo"])} to {signed(gap["hi"])}).' if gap else
+          f'The round robin has completed {c["pairings"]} of {c["expectedPairings"]} pairings.')
+    complete = read("public/study-data/flagship-mae.json").get("complete") and read("public/study-data/flagship-ladder.json").get("complete")
+    status=("Final results" if complete else "Final tournament · Training study in progress") if final else "Interim results · testing in progress"
+    download='<a href="./JEPAfish-Study.pdf" download>PDF</a><a href="./JEPAfish-Study.docx" download>Word</a>' if final else ''
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Justin Diamond"><title>JEPAfish · Predictive representations for chess evaluation and search</title>
+<link rel="icon" href="./jepafish.png"><link rel="stylesheet" href="./study384.css">
+<nav><a href="./">JEPAfish Arena</a><a href="./?play=1">Challenge JEPAfish</a><a href="./?watch=1">Watch</a><a href="./?leaderboard=all">Leaderboard</a><a href="./?games=">Games</a><a href="./?games=best">Best Games</a>{download}</nav>
+<main><header><img src="./jepafish-paper.png" alt=""><h1>Predictive learning for evaluation<br> and search in JEPAfish</h1>
+{architecture.BYLINE}
+<p class="edition">JEPAfish Arena · {status} · {c["games"]:,} round-robin games</p></header>
+{compact_rank(data,fish)}
+<section class=abstract><h2>Abstract</h2>
+<p><b>With only ~198k parameters, JEPAfish is one of the smallest models over 2,400 Elo in the Arena.</b> I built a JEPA-boosted hybrid that uses a Joint-Embedding Predictive Architecture (JEPA) to train an incremental neural evaluator (NNUE) and guide alpha-beta search. Trained on one million games, the 1.57 MB engine reached {fish["elo"]:,} local Elo and ranked {fish["rank"]} of {len(data["rows"])} in a {c["games"]:,}-game OpenBench round robin.</p>
+<p>My hypothesis was that prediction could help a compact engine spend less time searching while preserving strength. In 500 timed games, the live predictor reduced full-window retries by 19.4% and scored 50.5% against the same evaluator with a fixed window. It added 49,600 parameters and changed 7 of 500 moves in a separate equal-node test. Retries rose in fixed-depth tests. I found no statistically clear gain in speed or strength.</p>
+<p>I retained classical evaluation and search. The blend scored 58.5% against its neural component alone. JEPAfish <a href="./?games=632">won 38, drew 37 and lost 25</a> against a similarly sized NNUE Benchmark. Its 56.5% score suggests a modest advantage for the complete engine. Matched tests could not establish a gain from JEPA training alone.</p></section>
+{mechanism()}
+{diagram()}
+<div class="paper-links"><a href="./?play=1">Play JEPAfish</a><a href="./?window=H0887">Inspect seven changed moves</a><a href="./?games=best">Best Games</a><a href="{architecture.REPO}">Source on GitHub</a></div>
+{architecture.training()}
+{architecture.evaluation()}
+{architecture.search_path(fish)}
+{architecture.choices(table,data,interaction,omitted)}
+{architecture.effects(attribution(),search(data),data["poolGaps"])}
+{training_study(table,fish["elo"],rows["Stockfish 19 (2400)"]["elo"])}
+{architecture.size(table,barred([("Tiny Latent JEPAfish",148033),("Tiny NNUE Benchmark",148033),("JEPAfish",197633),("NNUE Benchmark",201481),("Smallbrain 7",394753),("ChessDux",424512),("TinyPawn David",880538)]),footprint(data),rows)}
+{architecture.discussion()}
+{architecture.references()}
+<section class="full standings"><h2>Appendix A · Arena standings</h2>
+<p>{pool}</p><div class=scroll>{table_field(data)}</div>
+{architecture.arena_details(data,rows,omitted)}</section>
+<section class=full><h2>Appendix B · JEPAfish against each opponent</h2>
+<p class=caption>Paired metrics list JEPAfish first. ΔElo is the direct match estimate. Choose any opponent to inspect the games. The {fish["games"]:,} games in this table are part of the round robin.</p>
+<div class=scroll>{table_opponents(data).replace("href='?games=","href='./?games=")}</div>{report_games()}</section>
+</main></html>"""
+def build(final=False):
+    data=read("public/arena384/field.json")
+    pilots=read("public/arena384/profiles.json")
+    rated={m["id"] for m in data["matches"]}
+    pilots["matches"]=[m for m in pilots["matches"] if m["id"] not in rated and "Stockfish 16" not in (m["dev"],m["base"])]
+    for m in pilots["matches"]:
+        for side in ("dev","base"):
+            if m[side]=="JEPAfish":m[side]="JEPAfish 384 (1M)"
+            if m[side]=="Benchmark NNUE":m[side]="Classic Benchmark NNUE"
+    if final:
+        assert leading(data)["name"] in read("runs/single/flagship-memory.json")["models"]
+        assert read("runs/super384/rules-panel.json")
+        n = len(data["rows"])
+        names = {r["name"] for r in data["rows"]}
+        assert "Stockfish 16" not in names and "Stockfish 19" in names
+        assert n == 26 + int("Stockfish 19 (2400)" in names)
+        assert data["dashboardComplete"] and data["counts"]["games"]==50*n*(n-1)
+        assert len({m["id"] for m in data["matches"]})==n*(n-1)//2
+        assert all(r["games"]==100*(n-1) and r["acplComplete"] for r in data["rows"])
+        assert read("runs/super384/confirmation.json")["complete"]
+        assert read("runs/grid384/results.json")["final"] and read("runs/single/grid384_quality.json")
+        assert {650,656,664,675} <= {m["id"] for m in pilots["matches"] if m["dev"]=="Super Blind JEPAfish"}
+        for name in names:
+            assert sum(name in (m["dev"],m["base"]) for m in data["matches"])==n-1
+        frozen=read("public/arena384/legacy.json")
+        active={r["name"] for r in data["rows"]}
+        assert not active.intersection({"Super Benchmark NNUE","Classic JEPAfish","JEPAfish Large"})
+        assert active.intersection(r["name"] for r in frozen["rows"])=={"Classic Benchmark NNUE"}
+        assert rated.intersection(m["id"] for m in frozen["matches"])=={m["id"] for m in frozen["matches"] if {m["dev"],m["base"]}<=active}
+        assert len({frozenset((m["dev"],m["base"])) for m in data["matches"]})==n*(n-1)//2
+        assert {808,812,816,819,827}<={m["id"] for m in pilots["matches"]}
+        assert read("runs/super384/oracle-quality.json") and read("runs/single/large_quality.json")
+        assert {"Oracle Benchmark NNUE","Benchmark NNUE Large"}<={r["base"] for r in pilots["matches"]}
+    out=WEB/"study-data"
+    write_csv(data,out)
+    put(out/"conv-pilot.md",(ROOT/"bench/conv-pilot.md").read_text(encoding="utf8"))
+    export=dict(matches=[{**m,"dev":display(m["dev"]),"base":display(m["base"])} for m in pilots["matches"]],
+                states={display(k):v for k,v in pilots.get("states",{}).items()})
+    put(out/"trials.json",json.dumps(export,ensure_ascii=False,indent=2))
+    put(out/"flagship-mae.svg", chart_file(read("public/study-data/flagship-mae.json")))
+    put(OUTPUT,report(data,final))
+    print(OUTPUT,data["counts"]["games"],len(pilots["matches"]),"final",final,flush=True)
+if __name__=="__main__":
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--final",action="store_true")
+    args=cli.parse_args()
+    build(args.final)

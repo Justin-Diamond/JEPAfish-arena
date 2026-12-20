@@ -1,0 +1,104 @@
+[
+  {
+    "test": 635,
+    "game": 87,
+    "ply": 82,
+    "opponent": "Berserk 14",
+    "title": "Two queens from the same square",
+    "note": "The push f5+ uncovers a rook check and attacks the bishop on e6. JEPAfish gives up the rook to promote on e8. Eleven moves later a second pawn promotes there and protects the first queen as it delivers mate.",
+    "color": "White",
+    "fen": "8/2p4p/4b3/p3Pk2/3R1P2/r4N2/5K2/8 w - - 0 42",
+    "move": "f3h4",
+    "line": "42. Nh4+ Kg4 43. f5+ Kg5 44. fxe6 c5 45. e7 cxd4 46. e8=Q   …   56. e7 a3 57. e8=Q a2 58. Qge4#",
+    "record": [
+      3,
+      4,
+      93
+    ]
+  },
+  {
+    "test": 632,
+    "game": 44,
+    "ply": 75,
+    "opponent": "NNUE Benchmark",
+    "title": "One queen, two duties",
+    "note": "White’s queen guards both d4 and f1. JEPAfish sacrifices its queen on d4 to draw the defender away from f1, where the rook enters with check. The knight on c4 covers b2.",
+    "color": "Black",
+    "fen": "5r2/1pp4k/3pB1p1/p2Pq1Pp/2nNP3/3Q4/P7/K7 b - - 7 38",
+    "move": "e5d4",
+    "line": "38…Qxd4+ 39. Qxd4 Rf1+ 40. Qd1 Rxd1#",
+    "record": [
+      38,
+      37,
+      25
+    ]
+  },
+  {
+    "test": 637,
+    "game": 68,
+    "ply": 51,
+    "opponent": "Smallbrain 7",
+    "title": "The bishop clears the h-file",
+    "note": "The bishop checks on h2, then steps to g3. That opens the h-file for the queen and guards f2, the mating square. White has just one legal reply to each check.",
+    "color": "Black",
+    "fen": "6k1/rpp3p1/2nbp2p/1Q1N4/p1RP4/P6q/1P1B1P2/4R1K1 b - - 0 26",
+    "move": "d6h2",
+    "line": "26…Bh2+ 27. Kh1 Bg3+ 28. Kg1 Qh2+ 29. Kf1 Qxf2#",
+    "record": [
+      7,
+      8,
+      85
+    ]
+  },
+  {
+    "test": 652,
+    "game": 65,
+    "ply": 68,
+    "opponent": "Weiss 2",
+    "title": "A pawn delivers mate",
+    "note": "Pushing the e-pawn opens the queen’s diagonal. If Black takes the rook on f8, the pawn promotes with mate. The king runs instead, and a two-square pawn push ends the chase.",
+    "color": "White",
+    "fen": "4r1k1/7p/4P3/pp1Q4/8/4q2P/6P1/5R1K w - - 4 35",
+    "move": "e6e7",
+    "line": "35. e7+ Kh8 36. Rf8+ Kg7 37. Qf7+ Kh6 38. Qf6+ Kh5 39. g4#",
+    "record": [
+      75,
+      13,
+      12
+    ]
+  },
+  {
+    "test": 639,
+    "game": 91,
+    "ply": 22,
+    "opponent": "TinyPawn Goliath",
+    "title": "A queen sacrifice on move twelve",
+    "note": "The queen draws the king onto h7. The rook swings across from e5, the knight on e7 covers g8 and g6, and Black’s own pawn blocks g7.",
+    "color": "White",
+    "fen": "r1bq1r1k/ppp1Nppp/3p4/1n2R2Q/8/8/PPPP1PPP/R1B3K1 w - - 0 12",
+    "move": "h5h7",
+    "line": "12. Qxh7+ Kxh7 13. Rh5#",
+    "record": [
+      43,
+      23,
+      34
+    ]
+  },
+  {
+    "test": 634,
+    "game": 37,
+    "ply": 28,
+    "opponent": "Arasan 26.1",
+    "title": "Two pins save both bishops",
+    "note": "With both bishops attacked, JEPAfish plays Qg6. The f7 pawn is pinned by the bishop on c4. The queen now pins g7, protecting the bishop on h6. Taking the other bishop allows Qxg7 mate.",
+    "color": "White",
+    "fen": "r1bqr1k1/p4pp1/2pb1n1B/1p6/2BP4/5N1P/PPQ2PP1/R4RK1 w - - 0 15",
+    "move": "c2g6",
+    "line": "15. Qg6 Bh2+ 16. Nxh2 Nh5 17. Bxf7+ Kf8 18. Qxh5",
+    "record": [
+      1,
+      5,
+      94
+    ]
+  }
+]

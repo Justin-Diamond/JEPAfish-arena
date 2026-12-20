@@ -1,13 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import {
   buildGame,
   outcome,
+  playWorkers,
   playerNames,
   previewMoves,
   whiteScore,
 } from "./play-game.js";
 import { parse } from "./games.js";
+
+test("Watch starts the million-game 512 NNUE on either side, Play loads only JEPAfish", () => {
+  for (const side of ["w", "b"]) {
+    const fish = { [side]: "engine/worker.js?model=jepafish" };
+    assert.deepEqual(playWorkers(side, false), fish);
+    assert.deepEqual(playWorkers(side, true), {
+      ...fish,
+      [side === "w" ? "b" : "w"]: "opponents/worker.js?engine=baseline",
+    });
+  }
+  const weights = readFileSync(new URL("./public/opponents/hq-baseline.nnue", import.meta.url));
+  assert.equal(weights.length, 201481 * 4);
+  assert.equal(
+    createHash("sha256").update(weights).digest("hex"),
+    "c7cf51e7c0c516d4c253f23f4123f0628123dd266ac3519780f76adecd7a4802",
+  );
+});
 
 test("watch exports a legal unranked PGN with Benchmark NNUE on either side", () => {
   const opponent = "Benchmark NNUE";

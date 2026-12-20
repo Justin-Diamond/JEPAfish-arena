@@ -12,12 +12,13 @@ import {
   tournamentMatches,
 } from "./games.js";
 import { projectedLine } from "./preview.js";
+import { arenaCatalogue } from "./replay-archive.js";
 
 // Only the official batches referenced below belong in the published site.
 const assets = new Set();
 function read(name, root = "official") {
   const file = root + "/" + name + ".bin";
-  assets.add(file);
+  if (!root.startsWith("public/")) assets.add(file);
   return JSON.parse(gunzipSync(readFileSync(file)));
 }
 const { tests, weights } = read("index");
@@ -158,6 +159,67 @@ function verifyReplays(tests, games, matches, root) {
   assert.equal(ids.size, 0);
 }
 verifyReplays(tests, games, matches, "official");
+// The historical and current events share matches. Use the live catalogue
+// rules and the verified field to decide which records count toward Elo.
+const current = JSON.parse(readFileSync("public/arena384/field.json", "utf8"));
+const arena = "public/arena384";
+const batches = read("index", arena);
+const pilots = read("pilots", arena);
+const ladders = read("calibrations", arena);
+const referenceGames = read("reference", arena);
+const supplement = JSON.parse(readFileSync("supplement/index.json", "utf8"));
+const catalogue = arenaCatalogue(tests, supplement.tests, batches, [...pilots, ...ladders, ...referenceGames], current.matches);
+assert(current.dashboardComplete && current.poolComplete);
+assert.equal(current.rows.length, 27);
+const topFish = current.rows.find(row => row.name === "Super JEPAfish");
+const homepage = JSON.parse(readFileSync("arena-summary.json", "utf8"));
+assert.deepEqual(homepage, {elo: topFish.elo, rank: topFish.rank, games: current.counts.games,
+  players: current.rows.length, stockfish2400: true});
+assert.equal(catalogue.tests.length, pairs(current.rows.length));
+assert.equal(current.matches.length, catalogue.tests.length);
+const currentIds = new Set(current.matches.map(m => m.id));
+assert.equal(currentIds.size, 351);
+assert.deepEqual(new Set(catalogue.tests.map(t => t.id)), currentIds);
+for (const match of current.matches) {
+  const t = catalogue.entries.get(match.id).test;
+  assert(match.verified && !t.pending && match.games === 100);
+  assert.deepEqual([t.wins, t.draws, t.losses], [match.w, match.d, match.l]);
+}
+for (const {test:t, games:rows} of [...batches, ...pilots, ...ladders, ...referenceGames]) {
+  verifyReplays([t], rows, [{ id:t.id, dev:t.dev, name:t.base, games:t.games,
+    verified:true, w:t.wins, d:t.draws, l:t.losses }], arena);
+}
+assert.equal(current.counts.games, 35100);
+const limited = "Stockfish 19 (2400)";
+const limitedTests = current.matches.filter(m => [m.dev, m.base].includes(limited));
+assert.equal(limitedTests.length, 26);
+assert(limitedTests.some(m => m.id === 840 && m.dev === "Super JEPAfish"));
+assert.deepEqual(new Set(limitedTests.map(m => m.id)), new Set(referenceGames.map(({test}) => test.id)));
+assert(current.rows.every(r => r.games === 2600 && r.acplComplete && r.name !== "Stockfish 16"));
+assert.equal(ladders.reduce((n, item) => n + item.games.length, 0), 1200);
+assert(ladders.every(item => !currentIds.has(item.test.id)));
+const curve = JSON.parse(readFileSync("public/study-data/flagship-mae.json","utf8"));
+assert.equal(curve.complete, true);
+assert.deepEqual(curve.points.map(p => p.games), Array.from({length:20}, (_, i) => (i + 1) * 50000));
+const reportHtml = readFileSync("public/JEPAfish-Study.html", "utf8");
+for (const label of ["35,100 round-robin games", "2,400 setting", "MAE · centipawns",
+                     "950,000", "120.44", "120.51", "145.50", "?games=840"]) {
+  assert(reportHtml.includes(label), "Missing current report metric " + label);
+}
+assert(!reportHtml.includes("Stockfish 16"));
+for (const file of ["Championship.xlsx", "JEPAfish-Study.pdf", "JEPAfish-Study.docx",
+                    "JEPAfish-source.zip", "JEPAfish-Engine-Source.zip", "JEPAfish-OpenBench-PGN.zip"]) {
+  assert(existsSync("public/" + file), "Missing public artifact " + file);
+}
+const flagship = curve.points.find(row => row.games === 1000000);
+for (const [path, hash] of [
+  ["engine/JEPAfish-384.nnue",flagship.sha256],
+  ["engine/JEPAfish-live.pred",flagship.predictorSha256],
+  ["JEPAfish-Windows-x64.zip",readFileSync("public/JEPAfish-Windows-x64.sha256","utf8").split(/\s+/)[0]],
+]) {
+  assert.equal(createHash("sha256").update(readFileSync("public/" + path)).digest("hex"),hash,path);
+}
+console.log("Verified 351 current pairings, 35,100 games, 1,200 independent ladder games, replays and release weights.");
 if (existsSync("calibration/index.json")) {
   const t = JSON.parse(readFileSync("calibration/index.json", "utf8"));
   assets.add("calibration/index.json");
@@ -256,20 +318,21 @@ console.log(
     " replay IDs, both sets of deployment weights and the archived Stockfish win.",
 );
 process.env.VITE_OFFICIAL = "1";
-await build({ base: "./" });
+await build({ base: "./", build: {copyPublicDir: false} });
+const omitted = new Set(["public/dozen.nnue", "public/dozen.nnue.pred", "public/arena384/standings.json",
+  "public/arena384/legacy.json", "public/arena384/profiles.json"]);
+cpSync("public","dist",{recursive:true,filter:path=>!omitted.has(path.replaceAll("\\","/"))});
 for (const file of assets) cpSync(file, "dist/" + file);
-for (const name of [
-  "championship.json",
-  "Championship.html",
-  "JEPAfish.pdf",
-  "JEPAfish-source.zip",
-  "Championship.xlsx",
-  "Championship-Games.zip",
-  "release/JEPAfish-v1.zip",
-  "LICENSE",
-]) {
-  cpSync(name, "dist/" + name.split("/").at(-1), { recursive: true });
-}
+cpSync("LICENSE", "dist/LICENSE");
+// Maintain historical Pages URLs with the current public artifacts. The root
+// files on the source branch are inputs to verification of the first event.
+for (const [alias, active] of Object.entries({
+  "championship.json": "arena384/field.json",
+  "Championship.html": "JEPAfish-Study.html",
+  "JEPAfish.pdf": "JEPAfish-Study.pdf",
+  "Championship-Games.zip": "JEPAfish-OpenBench-PGN.zip",
+  "JEPAfish-v1.zip": "JEPAfish-Windows-x64.zip",
+})) cpSync("dist/" + active, "dist/" + alias);
 const components = [
   "react",
   "react-dom",

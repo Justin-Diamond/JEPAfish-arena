@@ -23,6 +23,7 @@ import {
   leaderboardRows,
   leaderboardCsv,
   archivePage,
+  archivePlayers,
   playerKey,
   parse,
   frame,
@@ -56,7 +57,7 @@ test("supplemental filters use the original PGN labels independently of official
     { testId: 8, names: [base, control], result: "0-1" },
   ];
   assert.equal(engineName(dev), "JEPAfish");
-  assert.equal(engineName(control), "Benchmark NNUE");
+  assert.equal(engineName(control), "NNUE Benchmark");
   assert.equal(adaptiveEngine(dev), true);
   assert.equal(adaptiveEngine(control), false);
   assert.notEqual(playerKey(dev), "fish");
@@ -273,6 +274,21 @@ test("move time and depth use each matchup, reverse with player choice and prese
   assert.equal(full.length, 4);
   assert.match(full[0], /msPerMove,depthPlies,/);
   assert.match(full[1], /,25,6\.3,1,/);
+});
+
+test("All engines puts JEPAfish first across pages and colors without mixing in variants", () => {
+  const dev = "Super JEPAfish", base = "Arena rival", tiny = "JEPAfish 384 (1M)";
+  const tests = [{id: 1, dev: tiny, base}, {id: 2, dev, base}];
+  const other = {testId: 1, names: [tiny,base], result: "1-0"};
+  const featured = Array.from({length:31}, (_,i) => ({
+    testId: 2, names: i%2 ? [base,dev] : [dev,base], result: "1-0", i,
+  }));
+  const games = [other,...featured];
+  assert.equal([...archivePlayers(tests).values()][0], dev);
+  assert.deepEqual(archivePage({tests,games}, "", 30).rows,[featured[30],other]);
+  assert.deepEqual(archivePage({tests,games}, "", 0,"white").rows,featured.slice(0,30));
+  assert.deepEqual(archivePage({tests,games}, playerKey(base), 0).rows,games.slice(0,30));
+  assert.equal(games[0],other);
 });
 
 test("games follow each player across colors and both sides of a match, including two external engines", () => {
@@ -1228,7 +1244,7 @@ test("lab matches require the million-game weights and keep distinct manifest la
   assert.notEqual(dev, "JEPAfish");
   assert.notEqual(base, "Benchmark NNUE");
   assert.equal(engineName(dev), "JEPAfish");
-  assert.equal(engineName(base), "Benchmark NNUE");
+  assert.equal(engineName(base), "NNUE Benchmark");
   for (const missing of files) {
     const enabled = availablePresets((p) => p !== missing).map(([k]) => k);
     assert.ok(!enabled.includes("benchmark"));

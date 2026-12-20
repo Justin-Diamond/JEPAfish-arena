@@ -1,11 +1,13 @@
 // Prefer the official artwork listed in public/logos/README.md. Never build
 // a file path from an engine label supplied by a replay or imported PGN.
 const marks = [
+  [/^Classical (?:Eval )?Benchmark$/i, null, "CB"],
   [
-    /^(?:benchmark NNUE|HQ supervised|baseline|NNUE baseline)\b/i,
+    /^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*benchmark NNUE|HQ supervised|baseline|NNUE baseline)\b/i,
     "benchmark-nnue.svg",
     "BN",
   ],
+  [/^(?:(?:Tiny |Latent |Classic |Searchless |Oracle |Large |48k )*NNUE Benchmark)\b/i, "benchmark-nnue.svg", "BN"],
   [/^stock[ -]?fish\b|^stockfish\d|^sf\s*\d/i, "stockfish.png", "SF"],
   [/^arasan\b/i, "arasan.gif", "AR"],
   [/^koivisto\b/i, "koivisto.png", "KO"],
@@ -26,7 +28,7 @@ const marks = [
 ];
 
 const own =
-  /^(?:JEPAfish|HQ|JEPA|one ply|structural|residual|concepts only|refined|future concepts|frozen JEPA|latent only|multi[- ]horizon|multi \+ handcrafted|S73)\b/i;
+  /^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*JEPAfish|HQ|JEPA|one ply|structural|residual|concepts only|refined|future concepts|frozen JEPA|latent only|multi[- ]horizon|multi \+ handcrafted|S73)\b/i;
 const clean = (name) =>
   String(name ?? "")
     .trim()
@@ -43,7 +45,7 @@ export function initialsFor(name) {
   const label = clean(name);
   const hit = marks.find(([match]) => match.test(label));
   if (hit) return hit[2];
-  if (/^(?:JEPAfish|HQ flex6 foresight)\b/i.test(label)) return "JF";
+  if (/^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*JEPAfish|HQ flex6 foresight)\b/i.test(label)) return "JF";
   const words = label.match(/[\p{L}\p{N}]+/gu) ?? [];
   return (
     words.length > 1 ? words[0][0] + words[1][0] : words[0]?.slice(0, 2) || "?"
