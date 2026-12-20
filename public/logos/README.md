@@ -4,7 +4,7 @@
 
 All three PNGs use the same 1,254 × 1,254 artwork. The Arena uses cream and the whitepaper uses the transparent original. The engine downloads contain no logo files.
 
-**Share JEPAfish** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepafish-share.png?v=6) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepafish-story.png?v=6) · [Captions](https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/public/logos/social-posts.md)
+**Share JEPAfish** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepafish-share.png?v=7) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepafish-story.png?v=7) · [Captions](https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/public/logos/social-posts.md)
 
 Link to [jepafish.com](https://jepafish.com/) when posting. Both graphics include a QR code to the Arena. The record covers [100 games against Stockfish 19 at its 2,400 setting](https://jepafish.com/?games=840).
 
