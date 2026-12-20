@@ -89,7 +89,7 @@ function CommunitySignup({dialog, base}) {
       <div className="community-intro">
         <img src={base+"jepafish-320.webp"} width="68" height="68" alt=""/>
         <h2 id="community-title">Join the JEPA<em>fish</em> community</h2>
-        {status !== "joined" && <p>Get updates from Justin on new JEPAfish releases, experiments and standout games.</p>}
+        {status !== "joined" && <p>Get updates on new JEPAfish releases, experiments and standout games.</p>}
       </div>
       {status === "joined" ? <p role="status" className="community-success">
         <CircleCheck size={26} aria-hidden="true"/> You’re on the list. Welcome to JEPAfish!
