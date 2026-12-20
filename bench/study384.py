@@ -198,7 +198,12 @@ def report(data,final):
 {architecture.arena_details(data,rows,omitted)}</section>
 <section class=full><h2>Appendix B · JEPAfish against each opponent</h2>
 <p class=caption>Paired metrics list JEPAfish first. ΔElo is the direct match estimate. Choose any opponent to inspect the games. The {fish["games"]:,} games in this table are part of the round robin.</p>
-<div class=scroll>{table_opponents(data).replace("href='?games=","href='./?games=")}</div>{report_games(rows["Stockfish 19 (2400)"]["elo"])}</section>
+<div class=scroll>{table_opponents(data).replace("href='?games=","href='./?games=")}</div>
+<h3>Reading the match scores</h3>
+<p>A win earns one point and a draw earns half a point. JEPAfish scored 3.5% against Arasan 26.1 with one win, five draws and 94 losses. Its only win, <a href="./?test=634&amp;game=37&amp;ply=28">game 37</a>, opens the collection on the next page. The two pinned pawns explain why 15.Qg6!! works.</p>
+<p>Against Berserk 14, JEPAfish scored 5% with three wins and four draws. In <a href="./?test=635&amp;game=87&amp;ply=82">game 87</a>, the static evaluation put White 1.24 pawns behind before 42.Nh4+. Searching ten plies gave White a 4.83-pawn advantage. At depth 24, Stockfish 19 scored 42.Nh4+ at +8.41 and its next choice at 0.00.</p>
+<p>Stockfish 19 at its 2,400 setting earned {rows["Stockfish 19 (2400)"]["elo"]:,} local Elo. JEPAfish scored 67.5% against that setting. Unrestricted Stockfish 19 won all 100 games.</p></section>
+{report_games()}
 </main>{contact}</html>"""
 def build(final=False):
     data=read("public/arena384/field.json")

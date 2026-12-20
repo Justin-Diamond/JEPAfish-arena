@@ -1,5 +1,22 @@
 [
   {
+    "test": 634,
+    "game": 37,
+    "ply": 28,
+    "opponent": "Arasan 26.1",
+    "title": "Two pins save both bishops",
+    "note": "With both bishops attacked, JEPAfish plays 15.Qg6!! The f7 pawn is pinned by the bishop on c4. The queen now pins g7, protecting the bishop on h6. Taking the other bishop allows Qxg7 mate.",
+    "color": "White",
+    "fen": "r1bqr1k1/p4pp1/2pb1n1B/1p6/2BP4/5N1P/PPQ2PP1/R4RK1 w - - 0 15",
+    "move": "c2g6",
+    "line": "15. Qg6!! Bh2+ 16. Nxh2 Nh5 17. Bxf7+ Kf8 18. Qxh5",
+    "record": [
+      1,
+      5,
+      94
+    ]
+  },
+  {
     "test": 635,
     "game": 87,
     "ply": 82,
@@ -82,23 +99,6 @@
       43,
       23,
       34
-    ]
-  },
-  {
-    "test": 634,
-    "game": 37,
-    "ply": 28,
-    "opponent": "Arasan 26.1",
-    "title": "Two pins save both bishops",
-    "note": "With both bishops attacked, JEPAfish plays Qg6. The f7 pawn is pinned by the bishop on c4. The queen now pins g7, protecting the bishop on h6. Taking the other bishop allows Qxg7 mate.",
-    "color": "White",
-    "fen": "r1bqr1k1/p4pp1/2pb1n1B/1p6/2BP4/5N1P/PPQ2PP1/R4RK1 w - - 0 15",
-    "move": "c2g6",
-    "line": "15. Qg6 Bh2+ 16. Nxh2 Nh5 17. Bxf7+ Kf8 18. Qxh5",
-    "record": [
-      1,
-      5,
-      94
     ]
   },
   {

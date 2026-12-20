@@ -227,9 +227,8 @@ class Paper:
 
     def board(self,e,width):
         gallery=width==COLUMN
-        closeup=e.getparent().get("id")=="finishes"
         install="install" in e.get("class").split()
-        side=36 if closeup else 32 if gallery or install else 46 if "tactic" in e.get("class") else 60
+        side=32 if gallery or install else 46 if "tactic" in e.get("class") else 60
         gap=3 if gallery else 5
         table=frame(self.doc,1,[side,gap,width-side-gap],0)
         left,right=table.cell(0,0),table.cell(0,2)
@@ -245,8 +244,6 @@ class Paper:
             else:
                 byline=item.get("class")=="byline"
                 size=(8 if byline else 9) if gallery or install else (9 if byline else 11)
-                if closeup:
-                    size+=.5
                 p=para(right,after=1.5 if gallery else 3,spacing=1)
                 text(p,item,size,byline or item.get('class')=="big",GOLD if byline else INK)
         self.links(words,right,8 if gallery else 9)
@@ -366,8 +363,6 @@ class Paper:
                 self.section(2)
                 for item in node[2:]:
                     self.render(item,width=COLUMN)
-            elif "quick-finishes" in classes:
-                self.render(node,width=COLUMN)
                 self.section()
             elif classes & {"first-section","start-page","full"}:
                 self.section(newpage=True)

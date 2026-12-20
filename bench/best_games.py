@@ -14,6 +14,8 @@ OUTPUT = ROOT / "best-games.json"
 PUZZLE = (639, 91, 22, "TinyPawn Goliath", "A queen sacrifice on move twelve",
      "The queen draws the king onto h7. The rook swings across from e5, the knight on e7 covers g8 and g6, and Black’s own pawn blocks g7.")
 GAMES = [
+    (634, 37, 28, "Arasan 26.1", "Two pins save both bishops",
+     "With both bishops attacked, JEPAfish plays 15.Qg6!! The f7 pawn is pinned by the bishop on c4. The queen now pins g7, protecting the bishop on h6. Taking the other bishop allows Qxg7 mate."),
     (635, 87, 82, "Berserk 14", "Two queens from the same square",
      "The push f5+ uncovers a rook check and attacks the bishop on e6. JEPAfish gives up the rook to promote on e8. Eleven moves later a second pawn promotes there and protects the first queen as it delivers mate."),
     (632, 44, 75, "NNUE Benchmark", "One queen, two duties",
@@ -24,8 +26,6 @@ GAMES = [
      "Pushing the e-pawn opens the queen’s diagonal. If Black takes the rook on f8, the pawn promotes with mate. The king runs instead, and a two-square pawn push ends the chase."),
     (639, 58, 111, "TinyPawn Goliath", "Three promotions in 70 moves",
      "In check, Black has two moves. After 56…Kf2? 57.Rxd2+ Kg3 58.Rxg2+, White wins the rook. JEPAfish plays 56…Ke2!, attacking the rook and guarding d1. The d-pawn promotes first, then the b- and h-pawns. Two queens finish the game."),
-    (634, 37, 28, "Arasan 26.1", "Two pins save both bishops",
-     "With both bishops attacked, JEPAfish plays Qg6. The f7 pawn is pinned by the bishop on c4. The queen now pins g7, protecting the bishop on h6. Taking the other bishop allows Qxg7 mate."),
     (840, 34, 51, "Stockfish 19 (2400)", "Only a knight gives mate",
      "After 26…Bd5+, White has two legal replies. JEPAfish expected 27.Kf1 Qe1#. Stockfish played 27.Kh2 instead. Only 27…f1=N# mates immediately. Promoting to a queen would not even give check."),
     (684, 41, 15, "LeWM-Chess", "Mate on move nine",
@@ -101,6 +101,8 @@ def collect():
                 branch.push_san(san)
             line = board.variation_san(moves[ply:116]).replace("... ", "…") + "  …  70…Qa5#"
         if test == 634:
+            assert line.startswith("15. Qg6 ")
+            line = line.replace("15. Qg6 ", "15. Qg6!! ", 1)
             fork = board.copy()
             fork.push_san("Qg6")
             assert all(fork.is_pinned(chess.BLACK,sq) for sq in (chess.F7, chess.G7))
@@ -117,7 +119,7 @@ def collect():
     return data
 
 
-def panel(v, feature=False):
+def panel(v):
     board = chess.Board(v["fen"])
     m = chess.Move.from_uci(v["move"])
     picture = chess.svg.board(board,arrows=[(m.from_square,m.to_square)],size=270,
@@ -126,36 +128,32 @@ def panel(v, feature=False):
     opp = "Stockfish 19 (2,400 setting)" if v["test"]==840 else escape(v["opponent"])
     summary = "–".join(str(x) for x in v["record"])
     prefix = f'{opp} · JEPAfish as {v["color"]}'
-    info = ""
-    if feature:
-        info = """<p>Before 42.Nh4+, the evaluator put White 1.24 pawns behind. A depth-ten search gave White a 4.83-pawn advantage. Stockfish 19, analyzing three candidates at depth 24, scored 42.Nh4+ at +8.41 and its next choice at 0.00.</p>"""
     return f"""<figure class="boards highlight">{picture}<div><h3>{escape(v['title'])}</h3>
     <p class="byline">{prefix} · {summary}</p>
-    <p>{escape(v['note'])}</p><p class="big">{escape(v['line'])}</p>{info}
+    <p>{escape(v['note'])}</p><p class="big">{escape(v['line'])}</p>
     <a href="{start}">Replay game {v['game']}</a> · <a href="./?games={v['test']}">All 100 games</a></div></figure>"""
 
 
-def report_games(limited_elo):
+def report_games():
     data = json.loads(OUTPUT.read_text(encoding="utf-8"))
-    assert [r['test'] for r in data] == [r[0] for r in GAMES]
+    assert [r["test"] for r in data] == [r[0] for r in GAMES]
+    assert (data[0]["test"], data[0]["game"], data[0]["ply"]) == (634, 37, 28)
     highlights = json.loads((ROOT / "home-copy.json").read_bytes())["highlights"]
-    details = {
-        635: "The push f5+ uncovers a rook check and attacks the bishop on e6. The second queen protects the first as it delivers mate.",
+    notes = {
+        634: "The c4 bishop pins f7. The queen pins g7 and protects h6. If 15…bxc4, then 16.Qxg7#.",
+        635: "The push f5+ uncovers a rook check. The second queen guards the first as it delivers mate.",
         632: "White’s queen takes on d4, leaving f1 open for the rook. The knight on c4 covers b2.",
         637: "After checking on h2, the bishop steps to g3, opening the h-file for the queen and guarding f2.",
+        652: "The e-pawn opens the queen’s diagonal. Taking the rook allows promotion with mate. The king runs into a pawn check instead.",
+        639: "After 56…Kf2? 57.Rxd2+ Kg3 58.Rxg2+, White wins the rook. Instead, 56…Ke2! guards d1. The d-, b- and h-pawns all promote.",
+        840: "After 27.Kh2, Black’s bishop guards g2 and h1. Promoting clears the queen’s diagonal. Only a knight on f1 checks the king.",
+        684: "JEPAfish expected 9.O-O. Moving the knight instead leaves d1 undefended. The bishop on g4 prevents the king from taking the rook.",
     }
-    for game, headline in zip(data[:3], highlights, strict=True):
-        game["note"] = f"{headline} {details[game['test']]}"
-    return panel(data[0],True) + """</section><section class="full best-gallery" id="best-games">
-    <h2>Best Games</h2><p class=caption>Each diagram faces JEPAfish, with the arrow marking its next move. Records give wins, draws and losses from JEPAfish’s side. These are selected wins. They cannot isolate the effect of the predictor. <a href="./?games=best">Open the library</a></p>""" + "".join(panel(r) for r in data[1:6]) + """
-    </section><section class="full quick-finishes" id="finishes">
-    <h2>Best Games · Two mating patterns</h2>
-    <p>In both games JEPAfish played Black. The arrow shows the next move. The recorded search line gives one expected reply. Each opponent chose a different one.</p>""" + panel(data[6]) + """
-    <h3>How the underpromotion works</h3>
-    <p>After the pawn leaves f2, the queen on e3 covers g1, g3 and h3. The bishop on d5 covers g2 and h1. That leaves the king on h2 with no escape. Of the four promotions, only a knight on f1 attacks h2.</p>""" + panel(data[7]) + """
-    <h3>Where LeWM could have escaped</h3>
-    <p>The book supplied the first 11 plies. JEPAfish castled long, exchanged queens and took on e5. Its depth-seven search anticipated 9.O-O, moving the king away from the open file. LeWM played 9.Nxe5, allowing the only mate in one. The next shortest JEPAfish win in this pairing took 27 plies.</p>
-    <p class=caption>Game 34 used the 2,400 setting, rated """ + f"{limited_elo:,}" + """ here. Unrestricted Stockfish 19 won all 100 games against JEPAfish.</p>"""
+    for game in data:
+        key = game["test"]
+        game["note"] = (highlights.get(str(key), "") + " " + notes[key]).strip()
+    return """<section class="full best-gallery" id="best-games">
+    <h2>Best Games</h2><p class="caption">The arrow shows JEPAfish’s next move. Each record gives its wins, draws and losses against that opponent. These selected wins cannot isolate the predictor’s effect. <a href="./?games=best">Open the library</a></p>""" + "".join(panel(r) for r in data) + "</section>"
 
 
 if __name__ == "__main__":

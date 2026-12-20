@@ -21,18 +21,24 @@
 @media(max-width:955px) {
   .home .arena-header:has(.home-community-link) .arena-play-links {order:2;width:100%}
   .home .arena-header:has(.home-community-link) .arena-play-links a {flex:auto}
+  .home .arena-header .home-community-link,
+  .home .home-community-link + a.dashboard-report {
+    flex:1 1 0;margin-left:0;min-height:42px;max-width:none;
+    padding-inline:3px;white-space:nowrap;font-size:14px;
+    background:#24211d;box-shadow:inset 0 0 0 1px #403a32
+  }
+  .home .arena-header .home-community-link:hover,
+  .home .home-community-link + a.dashboard-report:hover {background:#3b352e}
 }
-@media(max-width:655px) {
-  .home .arena-header .home-community-link {padding-inline:6px;font-size:12px}
+@media(max-width:580px) {
+  .home .arena-header .home-community-link,
+  .home .home-community-link + a.dashboard-report {font-size:clamp(12px,2.65vw,14px)}
   .home-community-link svg {display:none}
 }
 @media(max-width:475px) {
   .home .arena-header:has(.home-community-link) a.arena-brand {font-size:0;gap:0}
-}
-@media(max-width:365px) {
-  .home .arena-header .home-community-link,.home .home-community-link + a.dashboard-report {
-    padding-inline:2px;max-width:none;white-space:nowrap;font-size:11.5px
-  }
+  .home .arena-header .home-community-link,
+  .home .home-community-link + a.dashboard-report {font-size:clamp(11.5px,3.65vw,14px)}
 }
 .home-quick-links+.home-facts {margin-top:16px}
 body:has(.home-community[open]) {overflow:hidden}

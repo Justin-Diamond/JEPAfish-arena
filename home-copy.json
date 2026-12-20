@@ -18,11 +18,12 @@
   "inside": "What does JEPAfish see?",
   "run": "Bring the engine to your board",
   "puzzle": "White to move. Can you find the win?",
-  "highlights": [
-    "White gives up a rook, then promotes twice on e8.",
-    "Black lures the defender away from the back rank.",
-    "A discovered check sets up a forced mate in four."
-  ],
+  "highlights": {
+    "634": "With both bishops under attack, White plays 15.Qg6!!",
+    "635": "White gives up a rook, then promotes twice on e8.",
+    "632": "Black lures the defender away from the back rank.",
+    "637": "A discovered check sets up a forced mate in four."
+  },
   "map": "The 12 larger cells at the bottom of each side’s grid track the explicit heuristics. The other 360 features are latent, learned without individual labels.",
   "color": "Gold shows increases and violet shows decreases. Brighter cells changed more.",
   "brightness": "Brighter cells have higher values.",
