@@ -24,7 +24,7 @@ def abstract(fish, count, games):
 <p>The theory is that JEPA can train an NNUE to use latent and heuristic concepts to help predict how a position will develop, to assist traditional chess search in exploiting that development. Alpha-beta searches for attacks using scores that reflect king safety. The forecast sets the search window’s width.</p>
 <p>JEPAfish reached {fish["elo"]:,} local Elo in {games:,} OpenBench games at a flexible target of 20 ms per move.</p>
 <p>{rank} {c["record"]}</p>
-<p><b>JEPA trains the NNUE evaluator</b> to understand both latent and heuristic concepts, and guides alpha-beta search{c["finding"]} {c["nextTests"]}</p></section>"""
+<p><b>JEPA trains the NNUE evaluator to understand both latent and heuristic concepts, and guides alpha-beta search,</b>{c["finding"].removeprefix(",")} {c["nextTests"]}</p></section>"""
 
 
 def board(position):
