@@ -132,3 +132,15 @@
   font-size:14px;font-weight:600;color:var(--gold);
 }
 .home-quick-links+.home-facts {margin-top:16px}
+@media(max-width:815px) {
+  .home-quick-links {margin-top:8px;gap:0 14px}
+  .home-quick-links .home-mobile-explore {margin:0}
+  .home-quick-links+.home-facts {margin-top:6px}
+}
+@media(max-width:460px) {
+  .home-quick-links .home-mobile-explore {font-size:13px;gap:4px}
+}
+@media(max-width:395px) {
+  .home-quick-links {justify-content:space-between;gap:0 6px}
+  .home-quick-links .home-mobile-explore svg {display:none}
+}
