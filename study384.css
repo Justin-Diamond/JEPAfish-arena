@@ -289,6 +289,7 @@ main section>h2 {letter-spacing:-.01em}
   main .full>h2:first-child {border-bottom:.7pt solid #49423a;padding-bottom:1.6mm;margin:0 0 2.7mm;font-size:15pt}
   main .full>p:not(.caption) {text-align:justify}
   main :is(.architecture,.experiments) {font-size:11pt;line-height:1.29}
+  main #effects {font-size:10.5pt;line-height:1.24}
   main #size {font-size:10.4pt;line-height:1.2}
   main #size .methods {font-size:10.3pt;line-height:1.2}
   main #size .prose {margin:1.8mm 0}
