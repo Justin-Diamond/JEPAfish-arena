@@ -1,0 +1,24 @@
+{
+  "tests": [
+    {
+      "id": 307,
+      "dev": "JEPAfish (supplement)",
+      "base": "LeWM-Chess",
+      "games": 100,
+      "tc": "MT=20",
+      "wins": 100,
+      "draws": 0,
+      "losses": 0
+    },
+    {
+      "id": 308,
+      "dev": "Benchmark NNUE (supplement)",
+      "base": "LeWM-Chess",
+      "games": 100,
+      "tc": "MT=20",
+      "wins": 100,
+      "draws": 0,
+      "losses": 0
+    }
+  ]
+}

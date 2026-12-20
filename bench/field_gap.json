@@ -1,0 +1,8 @@
+{
+  "dev": "JEPAfish",
+  "base": "Benchmark NNUE",
+  "delta": -18.61,
+  "lo": -46.45,
+  "hi": 8.5,
+  "resamples": 5000
+}

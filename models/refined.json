@@ -1,0 +1,17 @@
+{
+  "source": "jepa",
+  "frozen_evaluator": true,
+  "predictor_epochs": 4,
+  "metrics": {
+    "mae_pawns": 1.425020694732666,
+    "sigmoid_mse": 0.01850471831858158,
+    "material_mae": 0.235014870762825,
+    "space_mae": 3.1602303981781006,
+    "activity_mae": 3.9511001110076904,
+    "safety_mae": 5.876171112060547,
+    "copy_latent_mse": 0.013271091505885124,
+    "predicted_latent_mse": 0.012853184714913368,
+    "copy_concept_mae": 0.07852086424827576,
+    "predicted_concept_mae": 0.07501772046089172
+  }
+}

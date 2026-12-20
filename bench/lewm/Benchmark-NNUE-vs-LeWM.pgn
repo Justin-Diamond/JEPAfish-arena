@@ -1,0 +1,1299 @@
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "1"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1516 French"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Bd3 c6 5. Nf3 Bd6 6. O-O h6 7. Ne5 Nf6 8. Qf3 O-O 9. Qg3 {-0.04/5 0.010s, n=13126, sd=13} c5 {unknown/? 0.102s, n=1} 10. Bxh6 {+0.90/4 0.008s, n=4579, sd=12} cxd4 {unknown/? 0.087s, n=1} 11. Qxg7# {M1/1 0.000s, n=52, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "2"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1516 French"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Bd3 c6 5. Nf3 Bd6 6. O-O h6 7. Ne5 Nf6 8. Qf3 O-O 9. Re1 {unknown/? 0.091s, n=1} Nbd7 {+0.18/4 0.018s, n=23936, sd=17} 10. Bf4 {unknown/? 0.090s, n=1} Re8 {-0.09/5 0.017s, n=18536, sd=14} 11. c4 {unknown/? 0.088s, n=1} Nxe5 {+0.59/4 0.008s, n=8541, sd=15} 12. dxe5 {unknown/? 0.089s, n=1} Ng4 {+0.07/4 0.018s, n=23168, sd=15} 13. exd6 {unknown/? 0.076s, n=1} Rxe1+ {+4.76/7 0.012s, n=16577, sd=19} 14. Bf1 {unknown/? 0.094s, n=1} Qb6 {+5.66/6 0.014s, n=18823, sd=23} 15. h3 {unknown/? 0.088s, n=1} Qxb2 {+6.94/8 0.014s, n=21400, sd=19} 16. Nd2 {unknown/? 0.091s, n=1} Qxa1 {+6.53/7 0.014s, n=18505, sd=16} 17. cxd5 {unknown/? 0.086s, n=1} Ne5 {+7.40/6 0.011s, n=13975, sd=17} 18. Qe3 {unknown/? 0.068s, n=1} Rxe3 {+12.67/7 0.011s, n=15858, sd=13} 19. Bxe5 {unknown/? 0.076s, n=1} Rxe5 {+15.17/7 0.012s, n=16104, sd=15} 20. dxc6 {unknown/? 0.075s, n=1} bxc6 {+15.42/7 0.010s, n=14883, sd=16} 21. Nb3 {unknown/? 0.078s, n=1} Qxa2 {+15.43/6 0.018s, n=24320, sd=15} 22. d7 {unknown/? 0.082s, n=1} Bxd7 {+16.00/7 0.011s, n=14453, sd=16} 23. Nd4 {unknown/? 0.079s, n=1} Re1 {+17.26/6 0.018s, n=27776, sd=14} 24. Nxc6 {unknown/? 0.095s, n=1} Bxc6 {+19.19/6 0.010s, n=11917, sd=14} 25. h4 {unknown/? 0.081s, n=1} Qe2 {+20.13/6 0.018s, n=30592, sd=14} 26. h5 {unknown/? 0.087s, n=1} Qxf1+ {M2/1 0.000s, n=68, sd=6} 27. Kh2 {unknown/? 0.085s, n=1} Qxg2# {M1/1 0.000s, n=60, sd=6} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "3"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0313 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. Bb5+ Bd7 4. Bxd7+ Nxd7 5. d4 cxd4 6. Qxd4 Ngf6 {unknown/? 0.086s, n=1} 7. Nc3 {+0.05/5 0.018s, n=21888, sd=12} e5 {unknown/? 0.095s, n=1} 8. Qb4 {+0.17/5 0.009s, n=12040, sd=16} Be7 {unknown/? 0.072s, n=1} 9. Qxb7 {+0.69/6 0.012s, n=17971, sd=16} O-O {unknown/? 0.081s, n=1} 10. O-O {+0.51/5 0.011s, n=11501, sd=11} Rc8 {unknown/? 0.085s, n=1} 11. Qxa7 {+0.93/5 0.013s, n=16620, sd=12} Qb6 {unknown/? 0.079s, n=1} 12. Qxb6 {+2.36/8 0.016s, n=24637, sd=17} Nxb6 {unknown/? 0.078s, n=1} 13. a4 {+2.36/7 0.018s, n=20608, sd=18} Nc4 {unknown/? 0.088s, n=1} 14. a5 {+2.31/7 0.015s, n=16808, sd=18} Ng4 {unknown/? 0.079s, n=1} 15. Nd5 {+3.35/7 0.013s, n=20677, sd=15} f5 {unknown/? 0.090s, n=1} 16. Nxe7+ {+9.23/7 0.011s, n=14619, sd=16} Kh8 {unknown/? 0.089s, n=1} 17. Nxc8 {+9.23/7 0.009s, n=9840, sd=13} fxe4 {unknown/? 0.096s, n=1} 18. Nb6 {+9.89/6 0.018s, n=22528, sd=16} Nf6 {unknown/? 0.114s, n=1} 19. Nxc4 {+12.11/7 0.009s, n=8929, sd=11} exf3 {unknown/? 0.105s, n=1} 20. gxf3 {+12.30/6 0.018s, n=16768, sd=12} d5 {unknown/? 0.095s, n=1} 21. Nxe5 {+12.93/6 0.018s, n=25088, sd=11} Re8 {unknown/? 0.098s, n=1} 22. Re1 {+13.19/7 0.013s, n=16681, sd=13} Rxe5 {unknown/? 0.091s, n=1} 23. Rxe5 {+15.01/7 0.012s, n=16143, sd=13} Ng4 {unknown/? 0.101s, n=1} 24. Re8# {M1/1 0.000s, n=42, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "4"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0313 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. Bb5+ Bd7 4. Bxd7+ Nxd7 5. d4 cxd4 6. Qxd4 Ngf6 {-0.12/5 0.013s, n=10999, sd=11} 7. Nc3 {unknown/? 0.115s, n=1} e5 {-0.06/6 0.014s, n=18196, sd=15} 8. Qd3 {unknown/? 0.086s, n=1} Nc5 {-0.07/6 0.012s, n=12390, sd=15} 9. Qe2 {unknown/? 0.103s, n=1} Be7 {-0.17/5 0.013s, n=10932, sd=17} 10. O-O {unknown/? 0.089s, n=1} O-O {-0.08/5 0.012s, n=11666, sd=17} 11. Rd1 {unknown/? 0.084s, n=1} Qc7 {-0.18/5 0.015s, n=20741, sd=16} 12. Be3 {unknown/? 0.084s, n=1} Ncxe4 {+0.68/7 0.012s, n=16813, sd=12} 13. Nxe4 {unknown/? 0.086s, n=1} Nxe4 {+0.92/6 0.010s, n=10722, sd=13} 14. Bg5 {unknown/? 0.110s, n=1} Nxg5 {+4.57/7 0.016s, n=14763, sd=11} 15. Qxe5 {unknown/? 0.105s, n=1} Nxf3+ {+13.75/7 0.014s, n=11955, sd=15} 16. gxf3 {unknown/? 0.098s, n=1} dxe5 {+13.46/6 0.014s, n=15122, sd=12} 17. Rd7 {unknown/? 0.081s, n=1} Qxd7 {+15.99/6 0.011s, n=13991, sd=12} 18. f4 {unknown/? 0.088s, n=1} exf4 {+17.17/5 0.018s, n=20352, sd=12} 19. Rd1 {unknown/? 0.087s, n=1} Qxd1+ {+20.20/7 0.013s, n=21014, sd=14} 20. Kg2 {unknown/? 0.093s, n=1} Rfd8 {+20.54/5 0.008s, n=12204, sd=13} 21. Kh3 {unknown/? 0.085s, n=1} Qf3# {M1/1 0.000s, n=68, sd=6} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "5"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1279 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. Nf3 g6 3. Bg5 e6 4. Ne5 Bg7 5. f4 d6 6. Nd3 {-0.02/5 0.012s, n=7223, sd=14} h6 {unknown/? 0.095s, n=1} 7. Bxf6 {+0.01/7 0.014s, n=16835, sd=15} Bxf6 {unknown/? 0.106s, n=1} 8. c3 {+0.04/6 0.010s, n=14076, sd=19} g5 {unknown/? 0.102s, n=1} 9. e3 {+0.34/5 0.009s, n=6579, sd=14} gxf4 {unknown/? 0.096s, n=1} 10. exf4 {+0.27/5 0.020s, n=11520, sd=13} d5 {unknown/? 0.130s, n=1} 11. Qh5 {+0.58/6 0.016s, n=20327, sd=12} Nc6 {unknown/? 0.101s, n=1} 12. Nd2 {+0.47/5 0.018s, n=22656, sd=16} Kf8 {unknown/? 0.098s, n=1} 13. g3 {+0.63/5 0.009s, n=9795, sd=12} Ne7 {unknown/? 0.084s, n=1} 14. Ne5 {+1.20/6 0.018s, n=26112, sd=13} Nf5 {unknown/? 0.085s, n=1} 15. Qxf7# {M1/1 0.000s, n=61, sd=4} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "6"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1279 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. Nf3 g6 3. Bg5 e6 4. Ne5 Bg7 5. f4 d6 6. Nc3 {unknown/? 0.108s, n=1} c5 {+0.21/5 0.018s, n=22144, sd=15} 7. e4 {unknown/? 0.099s, n=1} cxd4 {+0.84/5 0.009s, n=7995, sd=15} 8. Qxd4 {unknown/? 0.086s, n=1} dxe5 {+1.75/4 0.018s, n=23424, sd=19} 9. fxe5 {unknown/? 0.084s, n=1} Qxd4 {+9.05/8 0.011s, n=14660, sd=12} 10. exf6 {unknown/? 0.091s, n=1} Bxf6 {+9.07/8 0.012s, n=14826, sd=11} 11. Bxf6 {unknown/? 0.100s, n=1} Qxf6 {+10.15/6 0.018s, n=19200, sd=12} 12. Bc4 {unknown/? 0.097s, n=1} a6 {+10.18/5 0.011s, n=15931, sd=13} 13. Bd5 {unknown/? 0.096s, n=1} exd5 {+12.31/7 0.013s, n=14093, sd=12} 14. exd5 {unknown/? 0.088s, n=1} Qe7+ {+12.50/6 0.012s, n=17986, sd=12} 15. Ne4 {unknown/? 0.075s, n=1} Qxe4+ {+15.07/6 0.011s, n=11942, sd=14} 16. Kd2 {unknown/? 0.072s, n=1} Qxd5+ {+16.12/5 0.018s, n=25984, sd=14} 17. Kc3 {unknown/? 0.083s, n=1} Qc6+ {+16.14/5 0.018s, n=27648, sd=15} 18. Kb3 {unknown/? 0.076s, n=1} Be6+ {+15.52/4 0.010s, n=10605, sd=12} 19. Kb4 {unknown/? 0.090s, n=1} Qb6+ {+16.45/3 0.018s, n=14592, sd=14} 20. Ka3 {unknown/? 0.107s, n=1} Qa5# {M1/1 0.000s, n=64, sd=5} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "7"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1902 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nc3 d6 3. f4 Nf6 4. Nf3 e6 5. Bb5+ Nc6 6. O-O {+0.25/5 0.011s, n=10863, sd=19} a6 {unknown/? 0.103s, n=1} 7. Bxc6+ {+0.34/6 0.009s, n=5918, sd=14} bxc6 {unknown/? 0.117s, n=1} 8. e5 {+0.30/6 0.015s, n=18279, sd=14} dxe5 {unknown/? 0.103s, n=1} 9. fxe5 {+0.56/6 0.009s, n=8865, sd=14} Nd5 {unknown/? 0.093s, n=1} 10. Ne4 {+0.69/6 0.009s, n=10942, sd=12} Qc7 {unknown/? 0.087s, n=1} 11. c4 {+1.02/5 0.018s, n=20096, sd=14} Nb4 {unknown/? 0.088s, n=1} 12. d4 {+2.05/6 0.008s, n=11393, sd=13} cxd4 {unknown/? 0.094s, n=1} 13. a3 {+2.49/7 0.017s, n=21618, sd=16} d3 {unknown/? 0.083s, n=1} 14. axb4 {+3.81/7 0.016s, n=23723, sd=15} c5 {unknown/? 0.074s, n=1} 15. Qxd3 {+4.79/5 0.009s, n=9059, sd=13} cxb4 {unknown/? 0.089s, n=1} 16. Nfg5 {+5.32/5 0.009s, n=6885, sd=14} Qxc4 {unknown/? 0.089s, n=1} 17. Qxc4 {+13.28/6 0.011s, n=11431, sd=17} Bb7 {unknown/? 0.085s, n=1} 18. Rxf7 {+13.92/5 0.012s, n=14062, sd=21} Bxe4 {unknown/? 0.083s, n=1} 19. Qxe6+ {M2/3 0.002s, n=2790, sd=13} Be7 {unknown/? 0.081s, n=1} 20. Qxe7# {M1/1 0.000s, n=98, sd=7} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "8"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1902 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nc3 d6 3. f4 Nf6 4. Nf3 e6 5. Bb5+ Nc6 6. O-O {unknown/? 0.081s, n=1} Bd7 {-0.20/6 0.011s, n=11458, sd=19} 7. d3 {unknown/? 0.097s, n=1} a6 {-0.15/6 0.009s, n=8971, sd=14} 8. Bxc6 {unknown/? 0.090s, n=1} Bxc6 {-0.08/6 0.016s, n=18646, sd=18} 9. Qe2 {unknown/? 0.106s, n=1} Be7 {-0.14/5 0.010s, n=11185, sd=13} 10. f5 {unknown/? 0.102s, n=1} O-O {-0.01/5 0.018s, n=17792, sd=17} 11. Bf4 {unknown/? 0.096s, n=1} b5 {+0.22/5 0.009s, n=11414, sd=15} 12. Rae1 {unknown/? 0.096s, n=1} b4 {+0.62/6 0.018s, n=22272, sd=19} 13. Nd1 {unknown/? 0.090s, n=1} exf5 {+0.58/6 0.008s, n=10310, sd=14} 14. Nf2 {unknown/? 0.104s, n=1} fxe4 {+1.58/5 0.010s, n=9488, sd=14} 15. dxe4 {unknown/? 0.105s, n=1} Qa5 {+1.81/5 0.013s, n=15111, sd=15} 16. e5 {unknown/? 0.119s, n=1} Bb5 {+2.23/6 0.017s, n=14693, sd=13} 17. Bg5 {unknown/? 0.112s, n=1} Bxe2 {+7.39/8 0.015s, n=15707, sd=12} 18. Bxf6 {unknown/? 0.100s, n=1} Bxf6 {+9.73/7 0.012s, n=13335, sd=11} 19. Rxe2 {unknown/? 0.105s, n=1} Bxe5 {+9.77/7 0.018s, n=23424, sd=14} 20. Rd1 {unknown/? 0.090s, n=1} Bxb2 {+11.34/6 0.011s, n=10478, sd=10} 21. Re7 {unknown/? 0.088s, n=1} Rfe8 {+12.02/5 0.010s, n=10354, sd=11} 22. Rxd6 {unknown/? 0.088s, n=1} Rxe7 {+14.16/6 0.018s, n=21632, sd=18} 23. Rxa6 {unknown/? 0.084s, n=1} Qxa6 {+17.00/7 0.017s, n=19146, sd=15} 24. Ne4 {unknown/? 0.077s, n=1} Rxe4 {+18.38/6 0.011s, n=14354, sd=16} 25. Nd4 {unknown/? 0.090s, n=1} Bxd4+ {M2/3 0.001s, n=815, sd=7} 26. Kh1 {unknown/? 0.102s, n=1} Re1# {M1/1 0.000s, n=54, sd=1} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "9"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0773 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. Nf3 Nc6 3. e3 Bg4 4. Be2 Nf6 5. h3 Bh5 6. g4 Bg6 7. Ne5 {+0.13/5 0.012s, n=16575, sd=14} Nxe5 {unknown/? 0.081s, n=1} 8. dxe5 {-0.14/7 0.017s, n=18265, sd=14} Ne4 {unknown/? 0.095s, n=1} 9. Nd2 {-0.12/6 0.018s, n=20608, sd=18} Nxd2 {unknown/? 0.096s, n=1} 10. Bxd2 {+0.20/7 0.014s, n=16619, sd=14} e6 {unknown/? 0.090s, n=1} 11. h4 {+0.20/5 0.018s, n=20096, sd=14} Bc5 {unknown/? 0.089s, n=1} 12. h5 {+2.16/7 0.011s, n=12621, sd=14} Be4 {unknown/? 0.102s, n=1} 13. f3 {+2.28/6 0.018s, n=16256, sd=16} Bg6 {unknown/? 0.117s, n=1} 14. hxg6 {+3.35/5 0.010s, n=6164, sd=13} hxg6 {unknown/? 0.092s, n=1} 15. Rxh8+ {+12.01/8 0.009s, n=11174, sd=15} Ke7 {unknown/? 0.089s, n=1} 16. Rxd8 {+12.68/7 0.018s, n=23424, sd=18} Rxd8 {unknown/? 0.090s, n=1} 17. b4 {+12.77/6 0.018s, n=22656, sd=16} Bxb4 {unknown/? 0.097s, n=1} 18. Bxb4+ {+14.61/6 0.009s, n=6556, sd=14} Rd6 {unknown/? 0.114s, n=1} 19. exd6+ {+16.60/5 0.018s, n=17024, sd=18} cxd6 {unknown/? 0.104s, n=1} 20. Qd4 {+16.80/5 0.010s, n=9930, sd=16} Kd7 {unknown/? 0.099s, n=1} 21. Qxa7 {+17.60/5 0.016s, n=18667, sd=16} Kc8 {unknown/? 0.094s, n=1} 22. Bxd6 {+18.35/5 0.017s, n=18367, sd=14} Kd8 {unknown/? 0.100s, n=1} 23. Qb8+ {M2/3 0.001s, n=1078, sd=11} Kd7 {unknown/? 0.093s, n=1} 24. Bb5# {M1/1 0.000s, n=53, sd=4} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "10"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0773 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. Nf3 Nc6 3. e3 Bg4 4. Be2 Nf6 5. h3 Bh5 6. g4 Bg6 7. Nh4 {unknown/? 0.101s, n=1} e5 {+0.23/5 0.017s, n=7818, sd=15} 8. Nf5 {unknown/? 0.107s, n=1} h5 {+0.85/5 0.010s, n=11027, sd=17} 9. c3 {unknown/? 0.096s, n=1} hxg4 {+1.24/5 0.009s, n=11628, sd=16} 10. hxg4 {unknown/? 0.103s, n=1} Rxh1+ {+7.37/7 0.013s, n=16596, sd=15} 11. Kd2 {unknown/? 0.092s, n=1} Ne4+ {+12.22/7 0.009s, n=12646, sd=17} 12. Kd3 {unknown/? 0.084s, n=1} Nxf2+ {+13.88/6 0.010s, n=13314, sd=21} 13. Kc2 {unknown/? 0.083s, n=1} Nxd1 {+13.93/5 0.010s, n=11464, sd=20} 14. Kb3 {unknown/? 0.087s, n=1} Nf2 {+15.98/3 0.018s, n=23296, sd=22} 15. Bb5 {unknown/? 0.085s, n=1} Nxg4 {+17.04/5 0.010s, n=9918, sd=21} 16. Bxc6+ {unknown/? 0.081s, n=1} bxc6 {+17.67/6 0.018s, n=24448, sd=22} 17. dxe5 {unknown/? 0.087s, n=1} Bxf5 {+18.75/5 0.018s, n=24192, sd=19} 18. Na3 {unknown/? 0.091s, n=1} Nxe5 {+18.92/5 0.018s, n=23040, sd=17} 19. Nb5 {unknown/? 0.100s, n=1} cxb5 {+20.77/5 0.018s, n=19584, sd=18} 20. Rb1 {unknown/? 0.105s, n=1} Bxb1 {+23.52/6 0.013s, n=13951, sd=14} 21. e4 {unknown/? 0.110s, n=1} dxe4 {M3/3 0.001s, n=1922, sd=12} 22. c4 {unknown/? 0.105s, n=1} Qd3# {M1/1 0.000s, n=116, sd=10} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "11"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0634 Caro-Kann"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Bd3 e6 6. Nf3 {+0.24/6 0.013s, n=18427, sd=12} Nd7 {unknown/? 0.080s, n=1} 7. O-O {+0.28/6 0.010s, n=12930, sd=15} Ngf6 {unknown/? 0.076s, n=1} 8. Nxf6+ {+0.37/6 0.018s, n=23936, sd=17} Nxf6 {unknown/? 0.089s, n=1} 9. Bxf5 {+0.52/6 0.018s, n=13952, sd=16} exf5 {unknown/? 0.082s, n=1} 10. Qe2+ {+0.58/6 0.011s, n=12308, sd=14} Be7 {unknown/? 0.081s, n=1} 11. Qe5 {+0.26/5 0.012s, n=11822, sd=13} O-O {unknown/? 0.082s, n=1} 12. Re1 {+0.95/5 0.013s, n=15596, sd=11} Nd7 {unknown/? 0.093s, n=1} 13. Qxe7 {+4.01/8 0.016s, n=22702, sd=13} Qxe7 {unknown/? 0.092s, n=1} 14. Rxe7 {+4.19/7 0.017s, n=18171, sd=15} Rfe8 {unknown/? 0.079s, n=1} 15. Rxd7 {+8.45/6 0.009s, n=11898, sd=11} Re6 {unknown/? 0.089s, n=1} 16. Rxb7 {+9.28/5 0.018s, n=24576, sd=11} Re4 {unknown/? 0.094s, n=1} 17. Rc7 {+9.63/5 0.010s, n=13646, sd=9} Re2 {unknown/? 0.090s, n=1} 18. Rxc6 {+10.50/6 0.014s, n=22021, sd=11} Rc8 {unknown/? 0.091s, n=1} 19. Rxc8+ {M2/1 0.000s, n=39, sd=3} Re8 {unknown/? 0.095s, n=1} 20. Rxe8# {M1/1 0.000s, n=34, sd=1} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "12"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0634 Caro-Kann"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Bd3 e6 6. Ng3 {unknown/? 0.094s, n=1} Bxd3 {-0.06/6 0.017s, n=19148, sd=14} 7. Qxd3 {unknown/? 0.069s, n=1} Nf6 {-0.13/6 0.016s, n=20124, sd=14} 8. Nf3 {unknown/? 0.083s, n=1} Nbd7 {-0.11/6 0.013s, n=17927, sd=12} 9. O-O {unknown/? 0.085s, n=1} Bd6 {-0.15/5 0.009s, n=8254, sd=12} 10. c4 {unknown/? 0.100s, n=1} a5 {-0.11/5 0.014s, n=12899, sd=13} 11. a3 {unknown/? 0.090s, n=1} O-O {+0.03/5 0.011s, n=9940, sd=13} 12. b4 {unknown/? 0.099s, n=1} axb4 {+1.29/5 0.010s, n=13377, sd=16} 13. axb4 {unknown/? 0.088s, n=1} Rxa1 {+5.28/6 0.018s, n=26112, sd=13} 14. Qc3 {unknown/? 0.084s, n=1} Ra8 {+5.36/5 0.009s, n=11166, sd=10} 15. Qd3 {unknown/? 0.093s, n=1} Bxb4 {+6.30/5 0.010s, n=8868, sd=16} 16. Qc3 {unknown/? 0.094s, n=1} Bxc3 {+14.12/6 0.015s, n=15256, sd=12} 17. Ne2 {unknown/? 0.091s, n=1} Ba5 {+14.34/5 0.018s, n=20096, sd=14} 18. Nc3 {unknown/? 0.100s, n=1} Bxc3 {+16.09/5 0.018s, n=15488, sd=16} 19. Ng5 {unknown/? 0.105s, n=1} Bxd4 {+17.07/3 0.018s, n=8960, sd=13} 20. Ne4 {unknown/? 0.103s, n=1} Nxe4 {+18.88/6 0.015s, n=17834, sd=14} 21. Ba3 {unknown/? 0.101s, n=1} Rxa3 {+21.75/6 0.010s, n=14911, sd=14} 22. c5 {unknown/? 0.104s, n=1} Qa8 {+23.08/5 0.009s, n=8651, sd=12} 23. Ra1 {unknown/? 0.095s, n=1} Rxa1# {M1/1 0.000s, n=63, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "13"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0180 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Bc5 4. Bc4 d6 5. h3 Nf6 6. O-O {+0.06/5 0.016s, n=17286, sd=13} O-O {unknown/? 0.110s, n=1} 7. d3 {+0.05/4 0.018s, n=20096, sd=17} h6 {unknown/? 0.108s, n=1} 8. Be3 {+0.05/4 0.018s, n=20480, sd=14} Bb6 {unknown/? 0.128s, n=1} 9. a4 {+0.19/5 0.011s, n=9358, sd=14} Be6 {unknown/? 0.110s, n=1} 10. b3 {+0.14/5 0.011s, n=15697, sd=14} Kh8 {unknown/? 0.102s, n=1} 11. Nd5 {+0.17/4 0.018s, n=21632, sd=17} Nxd5 {unknown/? 0.119s, n=1} 12. exd5 {+2.83/6 0.012s, n=11803, sd=16} Bxd5 {unknown/? 0.102s, n=1} 13. Bxd5 {+2.72/6 0.010s, n=6553, sd=11} Ne7 {unknown/? 0.093s, n=1} 14. Bxb7 {+3.51/7 0.013s, n=18184, sd=12} Qc8 {unknown/? 0.094s, n=1} 15. Bxc8 {+10.56/7 0.017s, n=18532, sd=14} Ba5 {unknown/? 0.104s, n=1} 16. Bb7 {+13.11/4 0.018s, n=8576, sd=13} Bb4 {unknown/? 0.109s, n=1} 17. Bxa8 {+13.67/5 0.018s, n=20224, sd=14} Bc3 {unknown/? 0.087s, n=1} 18. Bb7 {+14.65/5 0.012s, n=10116, sd=17} Nc8 {unknown/? 0.091s, n=1} 19. Ra2 {+15.54/5 0.014s, n=16689, sd=15} c6 {unknown/? 0.115s, n=1} 20. Bxc8 {+15.94/5 0.018s, n=26368, sd=15} Bd2 {unknown/? 0.079s, n=1} 21. Bxd2 {+18.19/5 0.018s, n=21376, sd=19} Kh7 {unknown/? 0.075s, n=1} 22. Ba6 {+20.03/6 0.013s, n=17217, sd=13} Kg6 {unknown/? 0.078s, n=1} 23. Qa1 {+20.16/5 0.018s, n=22528, sd=15} Kh5 {unknown/? 0.079s, n=1} 24. g4+ {+20.72/6 0.009s, n=15065, sd=18} Kg6 {unknown/? 0.071s, n=1} 25. d4 {+20.73/6 0.012s, n=16563, sd=16} exd4 {unknown/? 0.082s, n=1} 26. Bd3+ {+21.70/5 0.015s, n=17633, sd=17} Kf6 {unknown/? 0.085s, n=1} 27. Re1 {M3/4 0.002s, n=3645, sd=14} c5 {unknown/? 0.077s, n=1} 28. g5+ {M2/1 0.000s, n=80, sd=5} hxg5 {unknown/? 0.078s, n=1} 29. Bxg5# {M1/1 0.000s, n=74, sd=7} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "14"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0180 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Bc5 4. Bc4 d6 5. h3 Nf6 6. d3 {unknown/? 0.072s, n=1} Be6 {-0.07/5 0.012s, n=16848, sd=16} 7. Bxe6 {unknown/? 0.072s, n=1} fxe6 {-0.02/6 0.013s, n=14579, sd=16} 8. O-O {unknown/? 0.072s, n=1} O-O {+0.02/5 0.018s, n=22272, sd=18} 9. Na4 {unknown/? 0.080s, n=1} b6 {+0.04/5 0.013s, n=14568, sd=15} 10. c3 {unknown/? 0.082s, n=1} a5 {+0.02/5 0.018s, n=21504, sd=18} 11. Nxb6 {unknown/? 0.096s, n=1} Bxb6 {+2.75/5 0.018s, n=26880, sd=17} 12. Qe2 {unknown/? 0.080s, n=1} a4 {+2.83/5 0.013s, n=16287, sd=16} 13. Be3 {unknown/? 0.074s, n=1} Bxe3 {+2.88/5 0.010s, n=16663, sd=15} 14. Qxe3 {unknown/? 0.082s, n=1} Qb8 {+3.12/6 0.017s, n=26963, sd=17} 15. d4 {unknown/? 0.075s, n=1} Qxb2 {+3.82/5 0.018s, n=24448, sd=16} 16. Rab1 {unknown/? 0.087s, n=1} Qxa2 {+4.79/5 0.018s, n=19072, sd=15} 17. dxe5 {unknown/? 0.097s, n=1} Nxe5 {+5.14/6 0.011s, n=13002, sd=14} 18. Nxe5 {unknown/? 0.091s, n=1} dxe5 {+5.17/6 0.012s, n=15081, sd=13} 19. Rb7 {unknown/? 0.081s, n=1} Rf7 {+5.07/5 0.011s, n=16170, sd=17} 20. Rxc7 {unknown/? 0.101s, n=1} Rxc7 {+11.01/5 0.018s, n=27904, sd=13} 21. Qg5 {unknown/? 0.091s, n=1} Rxc3 {+11.84/7 0.016s, n=21298, sd=15} 22. Qxf6 {unknown/? 0.099s, n=1} gxf6 {+15.48/7 0.015s, n=17370, sd=14} 23. Ra1 {unknown/? 0.082s, n=1} Qxa1+ {+18.55/7 0.010s, n=15515, sd=15} 24. Kh2 {unknown/? 0.078s, n=1} Qf1 {+20.96/6 0.017s, n=21954, sd=14} 25. h4 {unknown/? 0.093s, n=1} Qxf2 {M3/4 0.002s, n=2105, sd=10} 26. Kh1 {unknown/? 0.093s, n=1} Rc1+ {M2/1 0.000s, n=76, sd=5} 27. Kh2 {unknown/? 0.092s, n=1} Qxh4# {M1/1 0.000s, n=68, sd=5} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "15"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0165 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. e3 Nf6 3. Nf3 c6 4. Bd3 g6 5. c3 Nbd7 6. O-O Bg7 {unknown/? 0.067s, n=1} 7. Nbd2 {+0.23/6 0.010s, n=12953, sd=15} O-O {unknown/? 0.070s, n=1} 8. a4 {+0.17/6 0.013s, n=16191, sd=15} a5 {unknown/? 0.082s, n=1} 9. e4 {+0.18/5 0.010s, n=11728, sd=15} e5 {unknown/? 0.084s, n=1} 10. Nxe5 {+0.12/6 0.009s, n=11735, sd=15} Nxe5 {unknown/? 0.082s, n=1} 11. dxe5 {+0.09/7 0.018s, n=22784, sd=15} Ng4 {unknown/? 0.093s, n=1} 12. Nf3 {+0.07/6 0.018s, n=17920, sd=14} Bxe5 {unknown/? 0.095s, n=1} 13. exd5 {+0.80/6 0.011s, n=14132, sd=14} Bg7 {unknown/? 0.097s, n=1} 14. h3 {+1.16/5 0.018s, n=21888, sd=13} Qxd5 {unknown/? 0.093s, n=1} 15. hxg4 {+2.42/7 0.016s, n=20523, sd=12} Qe4 {unknown/? 0.094s, n=1} 16. Bxe4 {+12.19/6 0.010s, n=9006, sd=13} Bxc3 {unknown/? 0.104s, n=1} 17. bxc3 {+14.16/6 0.012s, n=15093, sd=13} Ra6 {unknown/? 0.085s, n=1} 18. Bb1 {+14.67/5 0.011s, n=14404, sd=14} Rb6 {unknown/? 0.082s, n=1} 19. Ne5 {+15.20/5 0.009s, n=12146, sd=16} Rb4 {unknown/? 0.071s, n=1} 20. cxb4 {+17.34/6 0.009s, n=10840, sd=13} axb4 {unknown/? 0.074s, n=1} 21. Bh6 {+17.23/5 0.018s, n=24192, sd=17} c5 {unknown/? 0.091s, n=1} 22. Bxf8 {+18.82/6 0.017s, n=24801, sd=19} Kxf8 {unknown/? 0.083s, n=1} 23. Qd8+ {+19.29/7 0.010s, n=12666, sd=15} Kg7 {unknown/? 0.091s, n=1} 24. Qxc8 {+19.60/6 0.018s, n=22656, sd=18} Kh6 {unknown/? 0.083s, n=1} 25. f4 {+21.35/5 0.013s, n=19748, sd=15} g5 {unknown/? 0.084s, n=1} 26. Qf8# {M1/1 0.000s, n=80, sd=7} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "16"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0165 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. e3 Nf6 3. Nf3 c6 4. Bd3 g6 5. c3 Nbd7 6. O-O Qc7 {-0.19/5 0.010s, n=12811, sd=14} 7. c4 {unknown/? 0.082s, n=1} e5 {-0.03/6 0.014s, n=16753, sd=13} 8. dxe5 {unknown/? 0.085s, n=1} dxc4 {-0.09/7 0.012s, n=18212, sd=13} 9. Be2 {unknown/? 0.084s, n=1} Nxe5 {+0.24/7 0.011s, n=15902, sd=16} 10. Nc3 {unknown/? 0.085s, n=1} Bd6 {+1.08/5 0.018s, n=24960, sd=14} 11. Nxe5 {unknown/? 0.084s, n=1} Bxe5 {+0.41/7 0.011s, n=14169, sd=13} 12. Bxc4 {unknown/? 0.086s, n=1} Bg4 {+1.32/5 0.018s, n=25728, sd=14} 13. h3 {unknown/? 0.076s, n=1} Bxd1 {+7.39/6 0.018s, n=26112, sd=15} 14. Rxd1 {unknown/? 0.071s, n=1} Bxc3 {+6.90/5 0.018s, n=26752, sd=13} 15. bxc3 {unknown/? 0.081s, n=1} Rd8 {+7.11/5 0.018s, n=19712, sd=15} 16. Rb1 {unknown/? 0.086s, n=1} Rxd1+ {+13.50/7 0.009s, n=10789, sd=15} 17. Bf1 {unknown/? 0.096s, n=1} Ne4 {+13.50/6 0.018s, n=25856, sd=18} 18. c4 {unknown/? 0.095s, n=1} Nc3 {+15.06/6 0.018s, n=20864, sd=18} 19. Rb2 {unknown/? 0.094s, n=1} Rxc1 {+14.98/5 0.015s, n=12400, sd=18} 20. Rxb7 {unknown/? 0.099s, n=1} Ne2+ {M2/1 0.000s, n=54, sd=3} 21. Kh1 {unknown/? 0.098s, n=1} Rxf1# {M1/1 0.000s, n=55, sd=6} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "17"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0894 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Bd2 Bxd2+ {unknown/? 0.092s, n=1} 8. Nbxd2 {+0.15/7 0.014s, n=14982, sd=14} d5 {unknown/? 0.087s, n=1} 9. exd5 {+0.24/7 0.017s, n=22658, sd=15} Nxd5 {unknown/? 0.097s, n=1} 10. Qb3 {+0.22/6 0.010s, n=13192, sd=14} O-O {unknown/? 0.085s, n=1} 11. Bxd5 {+0.93/6 0.018s, n=20736, sd=14} Qxd5 {unknown/? 0.098s, n=1} 12. Qxd5 {+9.60/6 0.018s, n=22272, sd=13} Nb4 {unknown/? 0.090s, n=1} 13. Qb3 {+10.27/5 0.009s, n=4644, sd=10} Nd3+ {unknown/? 0.100s, n=1} 14. Qxd3 {+13.27/6 0.017s, n=18302, sd=12} Bg4 {unknown/? 0.077s, n=1} 15. Ne5 {+13.47/6 0.014s, n=16806, sd=15} Bf3 {unknown/? 0.080s, n=1} 16. Qxf3 {+15.63/5 0.016s, n=19374, sd=13} Rfd8 {unknown/? 0.091s, n=1} 17. Qxf7+ {+16.11/5 0.010s, n=11698, sd=13} Kh8 {unknown/? 0.098s, n=1} 18. Qxc7 {+16.25/5 0.011s, n=15278, sd=13} Rxd4 {unknown/? 0.088s, n=1} 19. a3 {+15.80/4 0.011s, n=13343, sd=12} Rdd8 {unknown/? 0.084s, n=1} 20. Nf7+ {+19.01/8 0.017s, n=25435, sd=13} Kg8 {unknown/? 0.079s, n=1} 21. Nxd8 {+19.31/7 0.018s, n=20480, sd=15} Rxd8 {unknown/? 0.084s, n=1} 22. Qxd8+ {+19.61/6 0.013s, n=15377, sd=14} Kf7 {unknown/? 0.085s, n=1} 23. Nf3 {+20.15/5 0.011s, n=17839, sd=14} Ke6 {unknown/? 0.088s, n=1} 24. O-O-O {+20.87/5 0.015s, n=22617, sd=13} Kf5 {unknown/? 0.085s, n=1} 25. Rd7 {+20.42/4 0.018s, n=26752, sd=14} Ke4 {unknown/? 0.086s, n=1} 26. Qg5 {M2/3 0.002s, n=2555, sd=9} h6 {unknown/? 0.081s, n=1} 27. Re1# {M1/1 0.000s, n=87, sd=5} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "18"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0894 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Bd2 Nxe4 {+0.34/6 0.010s, n=13914, sd=13} 8. d5 {unknown/? 0.084s, n=1} Nxd2 {+0.36/6 0.009s, n=10132, sd=14} 9. Qxd2 {unknown/? 0.096s, n=1} Bxd2+ {+7.01/7 0.014s, n=16205, sd=14} 10. Kxd2 {unknown/? 0.088s, n=1} Qf6 {+7.87/6 0.015s, n=18047, sd=14} 11. Nc3 {unknown/? 0.083s, n=1} Qf4+ {+8.64/6 0.011s, n=16127, sd=11} 12. Ke2 {unknown/? 0.099s, n=1} Qxc4+ {+10.60/6 0.018s, n=24704, sd=16} 13. Ke3 {unknown/? 0.103s, n=1} Nb4 {+11.30/5 0.018s, n=22144, sd=13} 14. Ne4 {unknown/? 0.104s, n=1} Qd3+ {+13.21/6 0.011s, n=14499, sd=12} 15. Kf4 {unknown/? 0.103s, n=1} Qxd5 {+12.48/5 0.013s, n=13517, sd=13} 16. Nf6+ {unknown/? 0.108s, n=1} gxf6 {+14.56/4 0.018s, n=6272, sd=12} 17. Ng5 {unknown/? 0.096s, n=1} Qxg5+ {+17.20/5 0.011s, n=14962, sd=15} 18. Kf3 {unknown/? 0.100s, n=1} Nc6 {+16.82/4 0.018s, n=16640, sd=14} 19. Ke4 {unknown/? 0.109s, n=1} Qxg2+ {+17.83/5 0.011s, n=15140, sd=13} 20. Ke3 {unknown/? 0.102s, n=1} Qd5 {+17.12/4 0.014s, n=10702, sd=11} 21. Ke2 {unknown/? 0.121s, n=1} Kd8 {+17.62/4 0.011s, n=9790, sd=13} 22. Ke3 {unknown/? 0.102s, n=1} Ne7 {+17.63/4 0.018s, n=20480, sd=13} 23. Rhg1 {unknown/? 0.088s, n=1} f5 {+17.86/4 0.018s, n=23168, sd=15} 24. Kf4 {unknown/? 0.087s, n=1} Qd6+ {+18.31/5 0.016s, n=20253, sd=15} 25. Kf3 {unknown/? 0.097s, n=1} Qd5+ {+17.96/4 0.011s, n=9265, sd=14} 26. Kf4 {unknown/? 0.096s, n=1} b6 {+18.28/5 0.018s, n=15360, sd=17} 27. Kg5 {unknown/? 0.111s, n=1} Qd2+ {+18.62/5 0.013s, n=13852, sd=14} 28. Kf6 {unknown/? 0.098s, n=1} Qh6+ {M3/5 0.014s, n=8384, sd=13} 29. Kxf7 {unknown/? 0.109s, n=1} Rf8# {M1/1 0.000s, n=44, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "19"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0292 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e3 O-O 5. Nf3 d5 6. h3 Nc6 7. a3 Re8 8. Bd3 e5 9. dxe5 {-0.01/5 0.010s, n=12942, sd=17} Nxe5 {unknown/? 0.104s, n=1} 10. Nxe5 {+0.04/6 0.011s, n=9191, sd=16} Rxe5 {unknown/? 0.121s, n=1} 11. O-O {-0.07/5 0.009s, n=9306, sd=16} d4 {unknown/? 0.105s, n=1} 12. exd4 {+0.46/5 0.014s, n=8644, sd=13} Re8 {unknown/? 0.117s, n=1} 13. Be3 {+1.48/4 0.019s, n=9856, sd=12} c6 {unknown/? 0.110s, n=1} 14. b4 {+1.53/4 0.018s, n=16512, sd=13} Bf5 {unknown/? 0.125s, n=1} 15. Bxf5 {+1.70/4 0.016s, n=3127, sd=12} gxf5 {unknown/? 0.127s, n=1} 16. Qc2 {+1.70/4 0.014s, n=3554, sd=10} Ne4 {unknown/? 0.120s, n=1} 17. Nxe4 {+1.65/6 0.010s, n=11277, sd=14} Rxe4 {unknown/? 0.144s, n=1} 18. Rad1 {+1.75/4 0.019s, n=11264, sd=14} Qf6 {unknown/? 0.136s, n=1} 19. d5 {+1.85/4 0.010s, n=3953, sd=15} cxd5 {unknown/? 0.147s, n=1} 20. cxd5 {+1.76/5 0.011s, n=15118, sd=14} Rd8 {unknown/? 0.126s, n=1} 21. Qc7 {+2.55/4 0.009s, n=5051, sd=10} Rxd5 {unknown/? 0.085s, n=1} 22. Rxd5 {+8.26/6 0.012s, n=12653, sd=12} b6 {unknown/? 0.107s, n=1} 23. Qc8+ {+9.17/5 0.018s, n=17792, sd=14} Bf8 {unknown/? 0.129s, n=1} 24. Rxf5 {+8.94/5 0.018s, n=18816, sd=14} Rxb4 {unknown/? 0.102s, n=1} 25. Rxf6 {+15.19/5 0.018s, n=26880, sd=16} Re4 {unknown/? 0.088s, n=1} 26. Bh6 {M3/4 0.000s, n=840, sd=9} Rb4 {unknown/? 0.082s, n=1} 27. Qxf8# {M1/1 0.000s, n=58, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "20"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0292 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e3 O-O 5. Nf3 d5 6. h3 Nc6 7. a3 Re8 8. Bd3 e5 9. cxd5 {unknown/? 0.092s, n=1} Nxd5 {+0.49/6 0.013s, n=14329, sd=15} 10. O-O {unknown/? 0.092s, n=1} Nxc3 {+2.19/6 0.009s, n=9126, sd=17} 11. bxc3 {unknown/? 0.076s, n=1} e4 {+2.23/7 0.013s, n=18258, sd=13} 12. Bxe4 {unknown/? 0.095s, n=1} Rxe4 {+2.23/5 0.018s, n=19712, sd=13} 13. Qc2 {unknown/? 0.085s, n=1} Bf5 {+2.39/5 0.016s, n=16146, sd=14} 14. Ng5 {unknown/? 0.082s, n=1} Qxg5 {+6.07/5 0.009s, n=12202, sd=15} 15. Qxe4 {unknown/? 0.074s, n=1} Bxe4 {+10.59/6 0.018s, n=21120, sd=16} 16. c4 {unknown/? 0.077s, n=1} Qxg2# {M1/1 0.000s, n=59, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "21"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0499 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. h3 Nc6 4. g3 Nf6 5. Nc3 Qc7 6. Bg2 g6 {unknown/? 0.075s, n=1} 7. d4 {+0.20/6 0.009s, n=14721, sd=14} cxd4 {unknown/? 0.085s, n=1} 8. Nxd4 {+0.19/6 0.014s, n=18521, sd=17} Bd7 {unknown/? 0.093s, n=1} 9. Be3 {+0.29/5 0.016s, n=12630, sd=18} Bg7 {unknown/? 0.096s, n=1} 10. Qd2 {+0.30/5 0.012s, n=15637, sd=14} O-O {unknown/? 0.071s, n=1} 11. f4 {+0.29/4 0.009s, n=10265, sd=15} Rfc8 {unknown/? 0.089s, n=1} 12. O-O {+0.29/4 0.018s, n=22016, sd=18} a6 {unknown/? 0.076s, n=1} 13. Nxc6 {+0.37/4 0.018s, n=22656, sd=20} Bxc6 {unknown/? 0.087s, n=1} 14. g4 {+0.35/4 0.018s, n=21888, sd=20} Nd7 {unknown/? 0.077s, n=1} 15. f5 {+0.38/4 0.018s, n=28288, sd=19} Nc5 {unknown/? 0.062s, n=1} 16. Bd4 {+0.32/5 0.009s, n=14082, sd=17} Bxd4+ {unknown/? 0.066s, n=1} 17. Qxd4 {+0.33/6 0.010s, n=16477, sd=18} Nd7 {unknown/? 0.063s, n=1} 18. Rad1 {+0.33/4 0.018s, n=24320, sd=20} b5 {unknown/? 0.113s, n=1} 19. a3 {+0.22/5 0.016s, n=27116, sd=15} e5 {unknown/? 0.054s, n=1} 20. Qxd6 {+1.64/6 0.012s, n=23638, sd=21} Qxd6 {unknown/? 0.055s, n=1} 21. Rxd6 {+1.52/5 0.018s, n=31232, sd=17} Kf8 {unknown/? 0.070s, n=1} 22. Rfd1 {+1.99/4 0.018s, n=27776, sd=18} Nc5 {unknown/? 0.062s, n=1} 23. Rf6 {+2.00/5 0.017s, n=28857, sd=17} Nd7 {unknown/? 0.063s, n=1} 24. Rxc6 {+3.63/8 0.012s, n=16832, sd=16} Rxc6 {unknown/? 0.069s, n=1} 25. Rxd7 {+3.64/8 0.015s, n=20804, sd=15} Rb6 {unknown/? 0.063s, n=1} 26. g5 {+4.51/6 0.010s, n=13947, sd=13} Ke8 {unknown/? 0.092s, n=1} 27. Nd5 {+5.39/7 0.018s, n=22144, sd=14} gxf5 {unknown/? 0.072s, n=1} 28. Nxb6 {+9.10/8 0.011s, n=16356, sd=12} fxe4 {unknown/? 0.069s, n=1} 29. Nxa8 {+10.95/8 0.011s, n=19114, sd=13} Kxd7 {unknown/? 0.060s, n=1} 30. Bxe4 {+10.95/7 0.018s, n=30976, sd=18} Ke6 {unknown/? 0.063s, n=1} 31. Bxh7 {+11.82/7 0.017s, n=33074, sd=13} Kd6 {unknown/? 0.060s, n=1} 32. h4 {+12.15/7 0.011s, n=21188, sd=12} Ke7 {unknown/? 0.063s, n=1} 33. Nb6 {+12.41/7 0.014s, n=28514, sd=12} Kf8 {unknown/? 0.066s, n=1} 34. Nd5 {+12.83/7 0.009s, n=16507, sd=11} Ke8 {unknown/? 0.086s, n=1} 35. h5 {+13.40/6 0.018s, n=29952, sd=11} Kd7 {unknown/? 0.085s, n=1} 36. b4 {+13.51/7 0.014s, n=27200, sd=13} Kc6 {unknown/? 0.069s, n=1} 37. Be4 {+13.82/7 0.010s, n=15534, sd=12} Kb7 {unknown/? 0.083s, n=1} 38. h6 {+15.37/6 0.012s, n=20445, sd=16} Kc8 {unknown/? 0.064s, n=1} 39. h7 {+16.36/6 0.013s, n=22746, sd=15} Kb8 {unknown/? 0.068s, n=1} 40. h8=Q+ {+16.97/5 0.009s, n=11946, sd=14} Kb7 {unknown/? 0.063s, n=1} 41. Qd8 {M3/5 0.009s, n=15556, sd=13} Kc6 {unknown/? 0.053s, n=1} 42. Ne7# {M1/1 0.000s, n=69, sd=6} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "22"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0499 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 d6 3. h3 Nc6 4. g3 Nf6 5. Nc3 Qc7 6. Bg2 e5 {+0.04/6 0.012s, n=17636, sd=12} 7. d3 {unknown/? 0.062s, n=1} Be7 {+0.08/6 0.014s, n=23782, sd=19} 8. O-O {unknown/? 0.082s, n=1} Be6 {+0.01/5 0.019s, n=17792, sd=16} 9. a4 {unknown/? 0.079s, n=1} h6 {+0.11/5 0.018s, n=21504, sd=15} 10. Nd2 {unknown/? 0.076s, n=1} Qd7 {+0.11/6 0.014s, n=22137, sd=17} 11. Nd5 {unknown/? 0.074s, n=1} Bxd5 {+0.61/7 0.014s, n=22216, sd=14} 12. exd5 {unknown/? 0.058s, n=1} Nb4 {+0.64/6 0.010s, n=16258, sd=14} 13. Ne4 {unknown/? 0.061s, n=1} Nbxd5 {+0.57/6 0.014s, n=21138, sd=14} 14. Nxf6+ {unknown/? 0.057s, n=1} Nxf6 {+0.87/6 0.014s, n=24003, sd=12} 15. Re1 {unknown/? 0.057s, n=1} O-O {+0.81/5 0.018s, n=30848, sd=12} 16. Be3 {unknown/? 0.056s, n=1} d5 {+1.01/5 0.018s, n=31232, sd=14} 17. Bxd5 {unknown/? 0.053s, n=1} Nxd5 {+4.18/6 0.018s, n=28078, sd=13} 18. Qf3 {unknown/? 0.053s, n=1} Nb4 {+4.48/5 0.010s, n=17670, sd=16} 19. Qe2 {unknown/? 0.060s, n=1} Qxh3 {+5.18/6 0.016s, n=28633, sd=16} 20. Qh5 {unknown/? 0.049s, n=1} Qxh5 {+14.58/7 0.016s, n=32109, sd=18} 21. Bxc5 {unknown/? 0.050s, n=1} Bxc5 {+15.70/5 0.018s, n=30720, sd=19} 22. Rxe5 {unknown/? 0.057s, n=1} Qxe5 {+18.43/7 0.015s, n=21200, sd=15} 23. Ra3 {unknown/? 0.070s, n=1} Qxg3+ {M3/5 0.015s, n=25950, sd=14} 24. Kh1 {unknown/? 0.065s, n=1} Bxf2 {M2/3 0.000s, n=599, sd=9} 25. d4 {unknown/? 0.068s, n=1} Qg1# {M1/1 0.000s, n=65, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "23"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1887 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 dxc4 5. e3 Be7 6. Bxc4 O-O 7. O-O b6 8. Bd2 Bb7 9. Qe2 {+0.31/6 0.017s, n=26516, sd=16} Nbd7 {unknown/? 0.064s, n=1} 10. Rad1 {+0.18/5 0.015s, n=20314, sd=18} c5 {unknown/? 0.090s, n=1} 11. e4 {+0.19/4 0.018s, n=14336, sd=16} cxd4 {unknown/? 0.092s, n=1} 12. Nxd4 {-0.48/6 0.011s, n=11076, sd=16} a6 {unknown/? 0.091s, n=1} 13. e5 {+0.50/5 0.011s, n=17217, sd=19} Nxe5 {unknown/? 0.066s, n=1} 14. Qxe5 {+1.78/6 0.016s, n=25888, sd=15} Qxd4 {unknown/? 0.062s, n=1} 15. Qxd4 {+6.49/7 0.011s, n=19622, sd=15} Rad8 {unknown/? 0.071s, n=1} 16. Qxb6 {+10.48/6 0.016s, n=23375, sd=15} Bc5 {unknown/? 0.068s, n=1} 17. Qxc5 {+12.85/6 0.009s, n=14242, sd=12} Be4 {unknown/? 0.069s, n=1} 18. Nxe4 {+13.19/5 0.018s, n=23552, sd=14} Rd3 {unknown/? 0.055s, n=1} 19. Nxf6+ {+18.17/7 0.018s, n=30336, sd=16} gxf6 {unknown/? 0.052s, n=1} 20. Bxd3 {+18.25/7 0.017s, n=29723, sd=16} Rd8 {unknown/? 0.055s, n=1} 21. Bh6 {+18.30/6 0.010s, n=20019, sd=15} Rxd3 {unknown/? 0.058s, n=1} 22. Qf8# {M1/1 0.000s, n=58, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "24"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1887 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 dxc4 5. e3 Be7 6. Bxc4 O-O 7. O-O b6 8. Bd2 Bb7 9. Qe2 {unknown/? 0.049s, n=1} c5 {-0.31/5 0.011s, n=17298, sd=16} 10. Rfd1 {unknown/? 0.057s, n=1} Nbd7 {-0.28/5 0.018s, n=28800, sd=17} 11. d5 {unknown/? 0.053s, n=1} exd5 {+1.16/7 0.008s, n=12385, sd=14} 12. Bxd5 {unknown/? 0.063s, n=1} Nxd5 {+3.53/6 0.018s, n=24704, sd=16} 13. Nxd5 {unknown/? 0.062s, n=1} Bxd5 {+3.38/7 0.016s, n=26100, sd=15} 14. Qb5 {unknown/? 0.054s, n=1} Bxf3 {+4.36/7 0.010s, n=15154, sd=13} 15. gxf3 {unknown/? 0.050s, n=1} Ne5 {+4.29/8 0.014s, n=24958, sd=13} 16. Qc4 {unknown/? 0.055s, n=1} Nxc4 {+13.41/7 0.015s, n=24524, sd=15} 17. Bc3 {unknown/? 0.056s, n=1} Qc7 {+13.42/5 0.018s, n=28544, sd=15} 18. Rd5 {unknown/? 0.053s, n=1} f6 {+13.62/5 0.014s, n=21844, sd=13} 19. Bb4 {unknown/? 0.055s, n=1} cxb4 {+14.81/6 0.015s, n=25676, sd=13} 20. e4 {unknown/? 0.051s, n=1} Ne5 {+15.47/5 0.011s, n=16271, sd=12} 21. f4 {unknown/? 0.046s, n=1} Nf3+ {+16.45/8 0.016s, n=28810, sd=16} 22. Kg2 {unknown/? 0.045s, n=1} Qxf4 {+16.62/7 0.008s, n=14499, sd=14} 23. Kh3 {unknown/? 0.057s, n=1} Ng5+ {+17.79/6 0.016s, n=29033, sd=15} 24. Rxg5 {unknown/? 0.054s, n=1} fxg5 {+18.08/6 0.018s, n=33152, sd=15} 25. e5 {unknown/? 0.045s, n=1} Qf3# {M1/1 0.000s, n=88, sd=7} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "25"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0996 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 4. Nc3 O-O 5. e4 d6 6. Bd3 Bg4 7. h3 Bxf3 {unknown/? 0.047s, n=1} 8. gxf3 {+0.22/7 0.012s, n=22568, sd=15} e5 {unknown/? 0.053s, n=1} 9. d5 {+0.27/7 0.015s, n=26745, sd=13} Nh5 {unknown/? 0.046s, n=1} 10. h4 {+0.36/6 0.011s, n=20239, sd=14} f5 {unknown/? 0.059s, n=1} 11. exf5 {+0.68/6 0.018s, n=31744, sd=16} gxf5 {unknown/? 0.053s, n=1} 12. Bg5 {+0.43/6 0.018s, n=36480, sd=14} Qxg5 {unknown/? 0.053s, n=1} 13. hxg5 {+7.51/8 0.009s, n=16388, sd=12} Nd7 {unknown/? 0.051s, n=1} 14. Rxh5 {+10.19/7 0.014s, n=32401, sd=17} Bh6 {unknown/? 0.053s, n=1} 15. gxh6 {+13.04/6 0.011s, n=18582, sd=15} Rf6 {unknown/? 0.049s, n=1} 16. Bxf5 {+13.61/6 0.013s, n=21650, sd=15} Re6 {unknown/? 0.054s, n=1} 17. Bxe6+ {+18.28/7 0.013s, n=23742, sd=13} Kh8 {unknown/? 0.047s, n=1} 18. Bxd7 {+18.69/7 0.017s, n=28482, sd=13} c6 {unknown/? 0.049s, n=1} 19. dxc6 {+19.99/6 0.018s, n=32384, sd=17} bxc6 {unknown/? 0.053s, n=1} 20. Qxd6 {M3/5 0.001s, n=1684, sd=9} Rd8 {unknown/? 0.050s, n=1} 21. Qf6+ {M2/3 0.000s, n=769, sd=7} Kg8 {unknown/? 0.049s, n=1} 22. Be6# {M1/1 0.000s, n=79, sd=5} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "26"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0996 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 4. Nc3 O-O 5. e4 d6 6. Bd3 Bg4 7. h3 Bxf3 {-0.23/7 0.009s, n=15589, sd=16} 8. gxf3 {unknown/? 0.057s, n=1} Nh5 {-0.22/6 0.018s, n=30336, sd=19} 9. Be3 {unknown/? 0.058s, n=1} Nd7 {-0.13/7 0.016s, n=29383, sd=16} 10. d5 {unknown/? 0.059s, n=1} Bxc3+ {-0.02/6 0.018s, n=29056, sd=17} 11. bxc3 {unknown/? 0.056s, n=1} e5 {-0.01/6 0.018s, n=29952, sd=16} 12. Qd2 {unknown/? 0.053s, n=1} Qf6 {+0.14/7 0.016s, n=28612, sd=18} 13. O-O-O {unknown/? 0.048s, n=1} Qxf3 {+0.57/6 0.011s, n=20555, sd=13} 14. Be2 {unknown/? 0.051s, n=1} Qxe4 {+0.79/8 0.014s, n=24841, sd=15} 15. Bf3 {unknown/? 0.055s, n=1} Qxf3 {+6.57/5 0.018s, n=31872, sd=14} 16. Bh6 {unknown/? 0.058s, n=1} Rfc8 {+6.96/6 0.017s, n=28281, sd=12} 17. Qg5 {unknown/? 0.060s, n=1} Qxc3+ {+9.49/6 0.018s, n=28672, sd=14} 18. Kb1 {unknown/? 0.051s, n=1} Qb4+ {+9.72/6 0.018s, n=32512, sd=14} 19. Ka1 {unknown/? 0.049s, n=1} Nb6 {+9.14/6 0.018s, n=32512, sd=14} 20. Qe7 {unknown/? 0.058s, n=1} Qc3+ {+10.85/6 0.012s, n=17222, sd=13} 21. Kb1 {unknown/? 0.051s, n=1} Qxc4 {+11.45/7 0.013s, n=23256, sd=13} 22. Rhe1 {unknown/? 0.057s, n=1} Nxd5 {+11.89/7 0.013s, n=20536, sd=16} 23. Rxd5 {unknown/? 0.052s, n=1} Qb4+ {+12.33/8 0.016s, n=29421, sd=17} 24. Kc1 {unknown/? 0.053s, n=1} Qxe1+ {+12.76/7 0.014s, n=26259, sd=16} 25. Kc2 {unknown/? 0.065s, n=1} Qxf2+ {+13.03/6 0.013s, n=18150, sd=12} 26. Kb3 {unknown/? 0.081s, n=1} Qf3+ {+14.06/4 0.018s, n=7680, sd=13} 27. Rd3 {unknown/? 0.083s, n=1} Qxd3+ {+16.34/7 0.014s, n=17480, sd=11} 28. Ka4 {unknown/? 0.068s, n=1} a5 {M3/5 0.007s, n=9658, sd=10} 29. Qf6 {unknown/? 0.053s, n=1} b5# {M1/1 0.000s, n=61, sd=5} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "27"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1425 Larsen"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. b3 Nf6 2. Bb2 d6 3. e3 g6 4. Nf3 Bg7 5. d4 O-O 6. c4 Nbd7 {unknown/? 0.085s, n=1} 7. Nc3 {+0.14/6 0.010s, n=13937, sd=11} e5 {unknown/? 0.078s, n=1} 8. Be2 {+0.14/6 0.010s, n=12469, sd=13} Re8 {unknown/? 0.073s, n=1} 9. O-O {+0.14/6 0.015s, n=19389, sd=14} exd4 {unknown/? 0.071s, n=1} 10. Nxd4 {+0.23/6 0.016s, n=20311, sd=18} Ne5 {unknown/? 0.113s, n=1} 11. h3 {+0.24/5 0.016s, n=18165, sd=17} c6 {unknown/? 0.096s, n=1} 12. e4 {+0.31/4 0.018s, n=13824, sd=18} Bd7 {unknown/? 0.088s, n=1} 13. f4 {+1.29/6 0.013s, n=10610, sd=15} Neg4 {unknown/? 0.088s, n=1} 14. Bxg4 {+2.69/6 0.018s, n=26752, sd=20} Be6 {unknown/? 0.074s, n=1} 15. f5 {+4.27/5 0.012s, n=17667, sd=18} Bxc4 {unknown/? 0.098s, n=1} 16. bxc4 {+6.44/6 0.014s, n=16743, sd=14} Re5 {unknown/? 0.088s, n=1} 17. Bf3 {+7.21/5 0.009s, n=10596, sd=14} Qb6 {unknown/? 0.078s, n=1} 18. Rf2 {+7.36/5 0.015s, n=21651, sd=14} Qxb2 {unknown/? 0.078s, n=1} 19. Rxb2 {+12.51/6 0.015s, n=21494, sd=17} gxf5 {unknown/? 0.092s, n=1} 20. Nxf5 {+12.70/6 0.018s, n=20352, sd=19} Rxf5 {unknown/? 0.121s, n=1} 21. exf5 {+13.16/6 0.018s, n=17920, sd=17} Rf8 {unknown/? 0.094s, n=1} 22. Rxb7 {+14.22/6 0.015s, n=15471, sd=16} Ne4 {unknown/? 0.082s, n=1} 23. Nxe4 {+15.79/7 0.014s, n=19927, sd=15} Bf6 {unknown/? 0.076s, n=1} 24. Nxf6+ {+20.10/7 0.018s, n=27392, sd=16} Kg7 {unknown/? 0.079s, n=1} 25. Qxd6 {+20.46/6 0.018s, n=25984, sd=15} Kh6 {unknown/? 0.076s, n=1} 26. Nh5+ {M2/3 0.002s, n=2674, sd=14} Kg5 {unknown/? 0.092s, n=1} 27. Qf6# {M1/1 0.000s, n=106, sd=7} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "28"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1425 Larsen"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. b3 Nf6 2. Bb2 d6 3. e3 g6 4. Nf3 Bg7 5. d4 O-O 6. c4 c5 {-0.13/5 0.018s, n=22656, sd=14} 7. Be2 {unknown/? 0.070s, n=1} Ne4 {-0.08/5 0.009s, n=13997, sd=15} 8. O-O {unknown/? 0.076s, n=1} Nc6 {-0.02/6 0.015s, n=21421, sd=17} 9. Nbd2 {unknown/? 0.085s, n=1} f5 {-0.01/5 0.009s, n=8065, sd=15} 10. Rc1 {unknown/? 0.095s, n=1} Qa5 {+0.25/5 0.015s, n=18958, sd=21} 11. Qc2 {unknown/? 0.094s, n=1} Nxd2 {+0.97/6 0.015s, n=19219, sd=16} 12. Nxd2 {unknown/? 0.070s, n=1} cxd4 {+1.16/7 0.017s, n=26102, sd=14} 13. exd4 {unknown/? 0.084s, n=1} Bxd4 {+1.06/6 0.015s, n=13404, sd=14} 14. Bxd4 {unknown/? 0.087s, n=1} Nxd4 {+1.33/7 0.010s, n=12951, sd=12} 15. b4 {unknown/? 0.093s, n=1} Nxe2+ {+5.64/7 0.011s, n=9716, sd=11} 16. Kh1 {unknown/? 0.089s, n=1} Qxb4 {+5.71/7 0.012s, n=21869, sd=13} 17. Qd3 {unknown/? 0.060s, n=1} Nxc1 {+8.04/6 0.018s, n=29952, sd=12} 18. Qc3 {unknown/? 0.070s, n=1} Qxc3 {+18.04/8 0.017s, n=25270, sd=15} 19. Nb3 {unknown/? 0.086s, n=1} Nxa2 {+19.14/7 0.014s, n=19990, sd=14} 20. Nd4 {unknown/? 0.084s, n=1} Qxd4 {+20.03/6 0.016s, n=15421, sd=12} 21. Ra1 {unknown/? 0.089s, n=1} Qxa1# {M1/1 0.000s, n=46, sd=2} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "29"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0469 Knight Opening"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. Nf3 c5 2. g3 d5 3. Bg2 Nc6 4. d3 e5 5. O-O Bd6 6. Nc3 {-0.22/5 0.018s, n=21248, sd=15} Nge7 {unknown/? 0.107s, n=1} 7. Nb5 {-0.30/5 0.013s, n=9803, sd=13} O-O {unknown/? 0.100s, n=1} 8. e4 {-0.30/5 0.010s, n=10622, sd=15} Bc7 {unknown/? 0.093s, n=1} 9. Nxc7 {-0.12/5 0.011s, n=10486, sd=14} d4 {unknown/? 0.101s, n=1} 10. Nxa8 {+5.27/7 0.009s, n=9424, sd=13} Qd7 {unknown/? 0.118s, n=1} 11. c3 {+8.07/4 0.018s, n=11136, sd=11} Qh3 {unknown/? 0.112s, n=1} 12. Bxh3 {+12.28/7 0.013s, n=16562, sd=15} Nd8 {unknown/? 0.113s, n=1} 13. Bxc8 {+16.27/6 0.018s, n=25344, sd=16} Nec6 {unknown/? 0.131s, n=1} 14. cxd4 {+17.56/5 0.018s, n=18688, sd=14} cxd4 {unknown/? 0.115s, n=1} 15. Qb3 {+17.28/5 0.018s, n=25216, sd=14} Nb4 {unknown/? 0.094s, n=1} 16. Qxb4 {+19.74/6 0.011s, n=10944, sd=13} Ne6 {unknown/? 0.101s, n=1} 17. Bxb7 {+20.31/7 0.017s, n=24427, sd=13} Nc7 {unknown/? 0.103s, n=1} 18. Nxc7 {+22.75/6 0.018s, n=20224, sd=17} Rd8 {unknown/? 0.119s, n=1} 19. Nxe5 {+23.30/5 0.011s, n=5983, sd=9} Rd6 {unknown/? 0.125s, n=1} 20. Qxd6 {+27.58/6 0.017s, n=19619, sd=13} f6 {unknown/? 0.112s, n=1} 21. Qd8# {M1/1 0.000s, n=59, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "30"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0469 Knight Opening"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. Nf3 c5 2. g3 d5 3. Bg2 Nc6 4. d3 e5 5. O-O Bd6 6. a3 {unknown/? 0.092s, n=1} Nge7 {+0.38/5 0.010s, n=13219, sd=11} 7. e4 {unknown/? 0.109s, n=1} d4 {+0.35/5 0.012s, n=5993, sd=12} 8. c3 {unknown/? 0.106s, n=1} f6 {+0.31/4 0.011s, n=4236, sd=12} 9. Nbd2 {unknown/? 0.096s, n=1} Bg4 {+0.25/5 0.011s, n=13880, sd=13} 10. Nc4 {unknown/? 0.094s, n=1} b5 {+0.32/6 0.013s, n=16918, sd=15} 11. Ne3 {unknown/? 0.100s, n=1} dxe3 {+2.45/6 0.012s, n=10325, sd=15} 12. Bxe3 {unknown/? 0.118s, n=1} a6 {+2.45/4 0.018s, n=7808, sd=17} 13. Qc2 {unknown/? 0.117s, n=1} Qd7 {+2.66/4 0.011s, n=6079, sd=14} 14. Nd2 {unknown/? 0.173s, n=1} h5 {+2.52/5 0.015s, n=17923, sd=14} 15. Nc4 {unknown/? 0.100s, n=1} bxc4 {+5.75/5 0.013s, n=3788, sd=9} 16. dxc4 {unknown/? 0.103s, n=1} a5 {+5.84/4 0.014s, n=7190, sd=12} 17. Bh3 {unknown/? 0.136s, n=1} Bxh3 {+10.03/6 0.018s, n=16000, sd=13} 18. Qa4 {unknown/? 0.107s, n=1} Bxf1 {+11.82/5 0.018s, n=11776, sd=20} 19. Bxc5 {unknown/? 0.111s, n=1} Bxc5 {+13.74/5 0.013s, n=11944, sd=15} 20. Qb5 {unknown/? 0.102s, n=1} Bxf2+ {+14.66/5 0.012s, n=14003, sd=18} 21. Kxf2 {unknown/? 0.103s, n=1} Bh3 {+14.59/4 0.018s, n=21248, sd=19} 22. Qxc6 {unknown/? 0.101s, n=1} Qxc6 {+18.04/5 0.010s, n=6498, sd=13} 23. Ke3 {unknown/? 0.111s, n=1} Qxc4 {+18.54/5 0.011s, n=15944, sd=15} 24. g4 {unknown/? 0.114s, n=1} hxg4 {+19.60/5 0.013s, n=11821, sd=14} 25. Kf2 {unknown/? 0.103s, n=1} Qxe4 {+20.86/5 0.009s, n=10612, sd=13} 26. Kg3 {unknown/? 0.104s, n=1} Qg2# {M1/1 0.000s, n=54, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "31"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1379 English"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. c4 c5 2. g3 e5 3. Bg2 Bd6 4. Nc3 Nf6 5. a3 Nc6 6. e4 {+0.12/5 0.018s, n=18816, sd=14} Be7 {unknown/? 0.102s, n=1} 7. Nge2 {+0.14/6 0.011s, n=13720, sd=14} d6 {unknown/? 0.083s, n=1} 8. d3 {+0.14/5 0.018s, n=17280, sd=14} Rb8 {unknown/? 0.082s, n=1} 9. Nd5 {+0.19/5 0.018s, n=16256, sd=16} O-O {unknown/? 0.077s, n=1} 10. Ne3 {+0.14/5 0.018s, n=16640, sd=16} b6 {unknown/? 0.073s, n=1} 11. O-O {+0.29/5 0.011s, n=13474, sd=17} Be6 {unknown/? 0.088s, n=1} 12. f4 {+0.48/5 0.012s, n=12062, sd=18} exf4 {unknown/? 0.103s, n=1} 13. gxf4 {+0.60/5 0.008s, n=10319, sd=18} d5 {unknown/? 0.090s, n=1} 14. cxd5 {+3.92/7 0.014s, n=14636, sd=12} Nd4 {unknown/? 0.094s, n=1} 15. dxe6 {+4.54/6 0.011s, n=10632, sd=14} fxe6 {unknown/? 0.114s, n=1} 16. e5 {+4.61/6 0.012s, n=8867, sd=14} Ng4 {unknown/? 0.105s, n=1} 17. Nxg4 {+7.75/5 0.018s, n=14720, sd=15} Nf3+ {unknown/? 0.098s, n=1} 18. Rxf3 {+11.82/5 0.018s, n=20096, sd=14} Qd4+ {unknown/? 0.106s, n=1} 19. Nxd4 {+15.89/6 0.013s, n=11983, sd=16} cxd4 {unknown/? 0.128s, n=1} 20. Nf2 {+15.69/4 0.018s, n=14720, sd=13} Bh4 {unknown/? 0.102s, n=1} 21. Nh3 {+15.86/4 0.018s, n=17152, sd=13} Rf5 {unknown/? 0.097s, n=1} 22. Qb3 {+15.96/4 0.009s, n=8577, sd=15} Rf7 {unknown/? 0.094s, n=1} 23. Qxe6 {+16.72/5 0.012s, n=13451, sd=13} Rc8 {unknown/? 0.107s, n=1} 24. Qxc8+ {+19.73/8 0.017s, n=22954, sd=15} Rf8 {unknown/? 0.110s, n=1} 25. Qe6+ {+19.71/7 0.017s, n=17921, sd=16} Kh8 {unknown/? 0.107s, n=1} 26. Qa2 {+19.77/5 0.018s, n=13312, sd=14} Rxf4 {unknown/? 0.098s, n=1} 27. Rxf4 {+21.67/7 0.011s, n=12748, sd=13} Bg3 {unknown/? 0.127s, n=1} 28. Rf8# {M1/1 0.000s, n=43, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "32"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1379 English"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. c4 c5 2. g3 e5 3. Bg2 Bd6 4. Nc3 Nf6 5. a3 Nc6 6. d3 {unknown/? 0.110s, n=1} Be7 {-0.10/6 0.017s, n=17629, sd=14} 7. Nf3 {unknown/? 0.088s, n=1} a5 {-0.09/5 0.018s, n=23552, sd=15} 8. O-O {unknown/? 0.112s, n=1} O-O {-0.02/5 0.018s, n=14080, sd=13} 9. e3 {unknown/? 0.081s, n=1} d5 {-0.13/5 0.009s, n=9117, sd=13} 10. cxd5 {unknown/? 0.091s, n=1} Nxd5 {-0.34/6 0.009s, n=7799, sd=13} 11. Nxd5 {unknown/? 0.117s, n=1} Qxd5 {+0.11/5 0.013s, n=4874, sd=11} 12. Nd2 {unknown/? 0.119s, n=1} Qxd3 {+1.02/5 0.008s, n=5910, sd=12} 13. Qa4 {unknown/? 0.112s, n=1} Qa6 {+1.35/4 0.010s, n=10421, sd=13} 14. Bxc6 {unknown/? 0.115s, n=1} bxc6 {+1.51/5 0.018s, n=20608, sd=14} 15. Nc4 {unknown/? 0.127s, n=1} f6 {+1.47/5 0.015s, n=8165, sd=11} 16. Nxe5 {unknown/? 0.118s, n=1} fxe5 {+4.41/5 0.018s, n=16896, sd=13} 17. Qxc6 {unknown/? 0.107s, n=1} Qxc6 {+13.30/5 0.018s, n=12032, sd=14} 18. b4 {unknown/? 0.125s, n=1} Bh3 {+14.82/6 0.014s, n=14522, sd=17} 19. bxc5 {unknown/? 0.117s, n=1} Qg2# {M1/1 0.000s, n=62, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "33"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1453 Knight Opening"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. Nf3 Nc6 2. g3 d5 3. Bg2 e5 4. O-O e4 5. Ne1 f5 6. d3 {-0.50/5 0.009s, n=6771, sd=14} Nf6 {unknown/? 0.108s, n=1} 7. dxe4 {-0.36/4 0.018s, n=22400, sd=17} fxe4 {unknown/? 0.115s, n=1} 8. Bg5 {-0.38/5 0.008s, n=11089, sd=14} Be7 {unknown/? 0.109s, n=1} 9. Nc3 {-0.43/5 0.018s, n=14208, sd=14} Qd6 {unknown/? 0.114s, n=1} 10. Bxf6 {+1.04/6 0.014s, n=12692, sd=16} Bxf6 {unknown/? 0.123s, n=1} 11. Nxd5 {+0.74/6 0.010s, n=8725, sd=12} O-O {unknown/? 0.121s, n=1} 12. Nxf6+ {+1.65/5 0.011s, n=6684, sd=12} gxf6 {unknown/? 0.095s, n=1} 13. Bxe4 {+2.18/6 0.011s, n=12339, sd=12} Bf5 {unknown/? 0.080s, n=1} 14. Bxf5 {+6.07/6 0.013s, n=21498, sd=10} Qc5 {unknown/? 0.078s, n=1} 15. e4 {+6.68/6 0.009s, n=12423, sd=12} Ne5 {unknown/? 0.092s, n=1} 16. Nd3 {+7.11/6 0.011s, n=14274, sd=11} Rae8 {unknown/? 0.073s, n=1} 17. Nxc5 {+15.07/5 0.011s, n=5774, sd=13} Nf3+ {unknown/? 0.099s, n=1} 18. Qxf3 {+17.48/5 0.018s, n=18176, sd=16} Re5 {unknown/? 0.103s, n=1} 19. Qa3 {+17.82/5 0.018s, n=17192, sd=17} Rxf5 {unknown/? 0.095s, n=1} 20. exf5 {+18.23/6 0.010s, n=8640, sd=13} Rd8 {unknown/? 0.114s, n=1} 21. c4 {+18.50/5 0.016s, n=10903, sd=13} Rd4 {unknown/? 0.121s, n=1} 22. Ne6 {+18.68/6 0.013s, n=11500, sd=12} Rd8 {unknown/? 0.120s, n=1} 23. Qe7 {M2/5 0.004s, n=5124, sd=11} Rd4 {unknown/? 0.099s, n=1} 24. Qg7# {M1/1 0.000s, n=51, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "34"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1453 Knight Opening"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. Nf3 Nc6 2. g3 d5 3. Bg2 e5 4. O-O e4 5. Ne1 f5 6. d3 {unknown/? 0.106s, n=1} Nf6 {+0.36/5 0.018s, n=19328, sd=16} 7. d4 {unknown/? 0.116s, n=1} Be7 {+0.67/5 0.010s, n=10744, sd=12} 8. c3 {unknown/? 0.115s, n=1} h6 {+0.68/5 0.013s, n=15797, sd=13} 9. b4 {unknown/? 0.103s, n=1} Be6 {+0.67/5 0.009s, n=10294, sd=10} 10. b5 {unknown/? 0.101s, n=1} Na5 {+0.99/6 0.014s, n=14868, sd=16} 11. Nd2 {unknown/? 0.123s, n=1} Qd7 {+1.08/6 0.014s, n=13052, sd=12} 12. Nd3 {unknown/? 0.107s, n=1} exd3 {+3.23/6 0.018s, n=15744, sd=14} 13. exd3 {unknown/? 0.110s, n=1} Qxb5 {+3.30/6 0.011s, n=11735, sd=11} 14. Re1 {unknown/? 0.101s, n=1} Qd7 {+3.16/5 0.014s, n=8679, sd=12} 15. Nf3 {unknown/? 0.097s, n=1} Ng4 {+2.95/5 0.014s, n=15361, sd=14} 16. Ne5 {unknown/? 0.084s, n=1} Nxe5 {+3.54/6 0.010s, n=12610, sd=15} 17. dxe5 {unknown/? 0.095s, n=1} O-O {+3.52/5 0.013s, n=15495, sd=11} 18. f4 {unknown/? 0.089s, n=1} b6 {+3.84/4 0.018s, n=21760, sd=13} 19. Qh5 {unknown/? 0.086s, n=1} c5 {+4.03/4 0.018s, n=14720, sd=12} 20. Bd2 {unknown/? 0.131s, n=1} Kh7 {+4.06/4 0.018s, n=23040, sd=14} 21. c4 {unknown/? 0.116s, n=1} g6 {+3.41/4 0.018s, n=14848, sd=16} 22. cxd5 {unknown/? 0.108s, n=1} gxh5 {+8.24/7 0.011s, n=10019, sd=11} 23. dxe6 {unknown/? 0.121s, n=1} Qxe6 {+8.24/5 0.018s, n=15744, sd=14} 24. Bb7 {unknown/? 0.106s, n=1} Nxb7 {+13.35/5 0.018s, n=14720, sd=14} 25. Re2 {unknown/? 0.130s, n=1} Rfd8 {+13.78/5 0.009s, n=10520, sd=12} 26. Re4 {unknown/? 0.136s, n=1} fxe4 {+16.85/6 0.010s, n=9016, sd=13} 27. dxe4 {unknown/? 0.116s, n=1} Rxd2 {+17.70/5 0.008s, n=5005, sd=15} 28. g4 {unknown/? 0.128s, n=1} Qxg4+ {M3/5 0.015s, n=20663, sd=16} 29. Kh1 {unknown/? 0.116s, n=1} Qg2# {M1/1 0.000s, n=80, sd=5} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "35"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0393 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. d3 b5 6. Bb3 Be7 7. O-O d6 {unknown/? 0.150s, n=1} 8. a4 {+0.09/5 0.011s, n=8221, sd=12} Bd7 {unknown/? 0.121s, n=1} 9. axb5 {+0.02/4 0.015s, n=6944, sd=16} axb5 {unknown/? 0.123s, n=1} 10. Rxa8 {+0.16/6 0.010s, n=8392, sd=14} Qxa8 {unknown/? 0.120s, n=1} 11. Nc3 {+0.16/5 0.018s, n=16640, sd=15} b4 {unknown/? 0.097s, n=1} 12. Nd5 {+0.29/4 0.018s, n=5120, sd=13} O-O {unknown/? 0.112s, n=1} 13. Nxc7 {+0.78/5 0.009s, n=6878, sd=13} Rb8 {unknown/? 0.112s, n=1} 14. Nxa8 {+7.63/6 0.018s, n=17664, sd=16} Bc8 {unknown/? 0.133s, n=1} 15. Nc7 {+11.18/6 0.018s, n=19712, sd=15} Rb6 {unknown/? 0.089s, n=1} 16. Be3 {+11.42/5 0.018s, n=12416, sd=13} Ba6 {unknown/? 0.113s, n=1} 17. Bxb6 {+14.72/6 0.016s, n=12842, sd=18} Bb5 {unknown/? 0.100s, n=1} 18. Nxb5 {+15.77/5 0.018s, n=22400, sd=20} Nxe4 {unknown/? 0.138s, n=1} 19. dxe4 {+18.07/5 0.018s, n=17280, sd=17} Na5 {unknown/? 0.118s, n=1} 20. Bxa5 {+20.21/5 0.013s, n=4234, sd=15} Bd8 {unknown/? 0.116s, n=1} 21. Qxd6 {+23.31/6 0.011s, n=13588, sd=15} Bb6 {unknown/? 0.123s, n=1} 22. Qb8+ {M2/1 0.002s, n=109, sd=9} Bd8 {unknown/? 0.105s, n=1} 23. Qxd8# {M1/1 0.000s, n=57, sd=7} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "36"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0393 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. d3 b5 6. Bb3 Be7 7. O-O Rb8 {-0.04/5 0.015s, n=15374, sd=21} 8. a4 {unknown/? 0.117s, n=1} O-O {-0.12/5 0.009s, n=5866, sd=13} 9. Nc3 {unknown/? 0.119s, n=1} b4 {-0.00/6 0.017s, n=15900, sd=15} 10. Nd5 {unknown/? 0.110s, n=1} d6 {-0.06/5 0.018s, n=19456, sd=17} 11. a5 {unknown/? 0.130s, n=1} h6 {-0.03/2 0.004s, n=533, sd=11} 12. h3 {unknown/? 0.098s, n=1} Re8 {-0.18/4 0.009s, n=7928, sd=16} 13. Be3 {unknown/? 0.102s, n=1} Bd7 {-0.25/4 0.018s, n=17408, sd=17} 14. Nd2 {unknown/? 0.121s, n=1} Nxd5 {-0.25/4 0.018s, n=21888, sd=15} 15. exd5 {unknown/? 0.110s, n=1} Nd4 {-0.18/6 0.009s, n=5696, sd=12} 16. Bxd4 {unknown/? 0.123s, n=1} exd4 {-0.18/6 0.011s, n=11833, sd=15} 17. Qf3 {unknown/? 0.140s, n=1} Bf8 {-0.23/5 0.010s, n=11616, sd=13} 18. Rfe1 {unknown/? 0.129s, n=1} Rxe1+ {-0.12/4 0.018s, n=7552, sd=14} 19. Rxe1 {unknown/? 0.134s, n=1} Qg5 {-0.12/4 0.018s, n=12160, sd=13} 20. Nc4 {unknown/? 0.128s, n=1} Bb5 {-0.11/4 0.018s, n=17920, sd=13} 21. Qf5 {unknown/? 0.108s, n=1} Qxf5 {+10.20/6 0.010s, n=8823, sd=10} 22. Ne3 {unknown/? 0.101s, n=1} dxe3 {+12.97/7 0.012s, n=14470, sd=15} 23. fxe3 {unknown/? 0.081s, n=1} Qe5 {+13.14/7 0.014s, n=25430, sd=14} 24. Ba2 {unknown/? 0.086s, n=1} Qxb2 {+13.45/6 0.016s, n=11298, sd=12} 25. Re2 {unknown/? 0.109s, n=1} Qxa2 {+15.75/6 0.010s, n=11873, sd=12} 26. d4 {unknown/? 0.099s, n=1} Bxe2 {+18.55/6 0.018s, n=22528, sd=17} 27. h4 {unknown/? 0.124s, n=1} Qxc2 {+19.55/5 0.011s, n=13611, sd=16} 28. e4 {unknown/? 0.112s, n=1} b3 {+22.04/4 0.017s, n=4937, sd=13} 29. e5 {unknown/? 0.111s, n=1} b2 {+22.60/4 0.018s, n=25216, sd=16} 30. exd6 {unknown/? 0.093s, n=1} Bf3 {M2/2 0.000s, n=580, sd=9} 31. gxf3 {unknown/? 0.110s, n=1} b1=Q# {M1/1 0.000s, n=130, sd=7} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "37"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1517 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. e3 Nf6 3. Nf3 Nc6 4. Bd3 e6 5. Nbd2 Bd6 6. O-O e5 7. c4 {+0.15/6 0.016s, n=18406, sd=16} O-O {unknown/? 0.121s, n=1} 8. cxd5 {+0.36/6 0.013s, n=15146, sd=16} Nxd5 {unknown/? 0.122s, n=1} 9. dxe5 {+0.24/5 0.010s, n=9262, sd=12} Bxe5 {unknown/? 0.110s, n=1} 10. Nxe5 {+0.76/5 0.013s, n=8425, sd=12} Nxe5 {unknown/? 0.120s, n=1} 11. Bxh7+ {+0.76/4 0.009s, n=1464, sd=6} Kh8 {unknown/? 0.117s, n=1} 12. Be4 {+0.96/6 0.012s, n=14564, sd=15} Nf3+ {unknown/? 0.128s, n=1} 13. Qxf3 {+5.85/8 0.014s, n=18511, sd=12} Nf4 {unknown/? 0.137s, n=1} 14. exf4 {+9.43/5 0.009s, n=5376, sd=10} Qd4 {unknown/? 0.128s, n=1} 15. Qh5+ {M2/3 0.000s, n=450, sd=7} Kg8 {unknown/? 0.122s, n=1} 16. Qh7# {M1/1 0.000s, n=52, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "38"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1517 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. e3 Nf6 3. Nf3 Nc6 4. Bd3 e6 5. Nbd2 Bd6 6. O-O e5 7. dxe5 {unknown/? 0.101s, n=1} Nxe5 {-0.05/6 0.009s, n=9929, sd=16} 8. Nxe5 {unknown/? 0.087s, n=1} Bxe5 {-0.13/6 0.013s, n=12152, sd=12} 9. Nf3 {unknown/? 0.093s, n=1} Bg4 {+0.05/6 0.011s, n=11510, sd=13} 10. Nxe5 {unknown/? 0.112s, n=1} Bxd1 {+2.94/6 0.018s, n=24576, sd=16} 11. Be2 {unknown/? 0.093s, n=1} Bxe2 {+10.57/8 0.017s, n=17345, sd=13} 12. Nd3 {unknown/? 0.111s, n=1} Bxf1 {+11.91/6 0.016s, n=8465, sd=15} 13. Ne1 {unknown/? 0.123s, n=1} Be2 {+13.99/4 0.018s, n=7936, sd=9} 14. Nd3 {unknown/? 0.123s, n=1} Bxd3 {+14.40/5 0.013s, n=14104, sd=11} 15. cxd3 {unknown/? 0.108s, n=1} Nd7 {+14.21/5 0.018s, n=20864, sd=12} 16. e4 {unknown/? 0.119s, n=1} dxe4 {+14.62/5 0.018s, n=22656, sd=16} 17. dxe4 {unknown/? 0.171s, n=1} Qe7 {+14.60/5 0.013s, n=7746, sd=12} 18. e5 {unknown/? 0.128s, n=1} Qxe5 {+15.31/4 0.018s, n=14336, sd=15} 19. Bg5 {unknown/? 0.116s, n=1} Qxg5 {+15.93/6 0.010s, n=8917, sd=11} 20. Re1+ {unknown/? 0.125s, n=1} Kf8 {+16.27/5 0.009s, n=6652, sd=10} 21. Re7 {unknown/? 0.143s, n=1} Qc1+ {M2/1 0.000s, n=51, sd=3} 22. Re1 {unknown/? 0.125s, n=1} Qxe1# {M1/1 0.000s, n=39, sd=1} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "39"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0888 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. f4 e6 3. Nf3 Nc6 4. Be2 d5 5. e5 Nge7 6. O-O Ng6 7. d3 {-0.13/4 0.013s, n=5140, sd=13} Be7 {unknown/? 0.132s, n=1} 8. c3 {-0.04/5 0.009s, n=7375, sd=14} f6 {unknown/? 0.116s, n=1} 9. d4 {-0.10/5 0.011s, n=9948, sd=18} O-O {unknown/? 0.111s, n=1} 10. g3 {-0.12/5 0.012s, n=16133, sd=16} Bd7 {unknown/? 0.129s, n=1} 11. Nbd2 {-0.01/5 0.008s, n=10097, sd=15} Kh8 {unknown/? 0.095s, n=1} 12. Bd3 {+0.33/4 0.010s, n=4670, sd=13} b5 {unknown/? 0.107s, n=1} 13. Bxg6 {+0.90/4 0.018s, n=19072, sd=21} cxd4 {unknown/? 0.093s, n=1} 14. Bb1 {+2.26/6 0.016s, n=16023, sd=13} dxc3 {unknown/? 0.096s, n=1} 15. Qc2 {+1.91/5 0.018s, n=22784, sd=15} d4 {unknown/? 0.097s, n=1} 16. Qxh7# {M1/1 0.000s, n=33, sd=1} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "40"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0888 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. f4 e6 3. Nf3 Nc6 4. Be2 d5 5. e5 Nge7 6. O-O Ng6 7. c3 {unknown/? 0.095s, n=1} Nxf4 {+1.02/7 0.010s, n=11448, sd=14} 8. Bd3 {unknown/? 0.133s, n=1} Nxd3 {+5.98/6 0.009s, n=9848, sd=14} 9. Qe2 {unknown/? 0.095s, n=1} c4 {+5.77/5 0.018s, n=16384, sd=14} 10. Qxd3 {unknown/? 0.111s, n=1} cxd3 {+11.46/6 0.009s, n=8275, sd=17} 11. Rd1 {unknown/? 0.123s, n=1} f6 {+12.01/5 0.014s, n=4548, sd=10} 12. exf6 {unknown/? 0.128s, n=1} gxf6 {+12.17/5 0.018s, n=15872, sd=13} 13. Ne1 {unknown/? 0.111s, n=1} Ne5 {+12.33/5 0.018s, n=20992, sd=15} 14. Nxd3 {unknown/? 0.096s, n=1} Nxd3 {+14.22/6 0.015s, n=14347, sd=15} 15. c4 {unknown/? 0.102s, n=1} Qb6+ {+16.70/7 0.009s, n=7631, sd=12} 16. c5 {unknown/? 0.104s, n=1} Qxc5+ {+19.40/7 0.015s, n=4143, sd=14} 17. Kh1 {unknown/? 0.104s, n=1} Nf2+ {+19.33/6 0.018s, n=15360, sd=14} 18. Kg1 {unknown/? 0.113s, n=1} Nh3+ {M3/5 0.005s, n=1307, sd=10} 19. Kh1 {unknown/? 0.099s, n=1} Qg1+ {M2/3 0.000s, n=314, sd=6} 20. Rxg1 {unknown/? 0.107s, n=1} Nf2# {M1/1 0.000s, n=28, sd=1} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "41"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1151 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. c3 d5 4. exd5 Qxd5 5. d4 Bg4 6. Be2 O-O-O {unknown/? 0.101s, n=1} 7. Be3 {-0.24/3 0.010s, n=3194, sd=14} Nf6 {unknown/? 0.111s, n=1} 8. O-O {-0.14/3 0.011s, n=3618, sd=15} exd4 {unknown/? 0.096s, n=1} 9. cxd4 {+0.19/4 0.009s, n=4090, sd=11} Bd6 {unknown/? 0.107s, n=1} 10. h3 {+0.36/5 0.009s, n=10570, sd=13} Bh5 {unknown/? 0.102s, n=1} 11. Nc3 {+0.47/5 0.018s, n=18048, sd=17} Rhe8 {unknown/? 0.100s, n=1} 12. Nxd5 {+6.27/1 0.009s, n=44, sd=2} Nxd5 {unknown/? 0.130s, n=1} 13. Qb3 {+6.09/3 0.010s, n=2974, sd=14} Rxe3 {unknown/? 0.087s, n=1} 14. fxe3 {+8.11/5 0.022s, n=22144, sd=15} Bg6 {unknown/? 0.078s, n=1} 15. Ng5 {+8.96/5 0.012s, n=14829, sd=16} Nde7 {unknown/? 0.090s, n=1} 16. Nxf7 {+11.11/6 0.018s, n=17536, sd=13} Re8 {unknown/? 0.082s, n=1} 17. d5 {+11.14/5 0.014s, n=8101, sd=11} Bc2 {unknown/? 0.081s, n=1} 18. Qxc2 {+13.96/7 0.013s, n=17286, sd=15} Nf5 {unknown/? 0.096s, n=1} 19. Qxf5+ {+16.30/5 0.018s, n=12160, sd=18} Re6 {unknown/? 0.101s, n=1} 20. Qxe6+ {M3/3 0.001s, n=954, sd=11} Kb8 {unknown/? 0.096s, n=1} 21. Qe8+ {M2/1 0.000s, n=63, sd=5} Nd8 {unknown/? 0.075s, n=1} 22. Qxd8# {M1/1 0.000s, n=53, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "42"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1151 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. c3 d5 4. exd5 Qxd5 5. d4 Bg4 6. Be2 O-O-O {+0.24/4 0.009s, n=8970, sd=15} 7. dxe5 {unknown/? 0.089s, n=1} Qxd1+ {+0.53/6 0.010s, n=11543, sd=13} 8. Bxd1 {unknown/? 0.090s, n=1} Nxe5 {+0.52/5 0.015s, n=2792, sd=11} 9. Nxe5 {unknown/? 0.082s, n=1} Rxd1# {M1/1 0.000s, n=38, sd=1} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "43"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1694 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Be3 Nc6 {unknown/? 0.090s, n=1} 7. Nge2 {+0.40/5 0.012s, n=13078, sd=12} e5 {unknown/? 0.082s, n=1} 8. d5 {+0.57/6 0.014s, n=13750, sd=11} Ne7 {unknown/? 0.098s, n=1} 9. g4 {+0.68/5 0.018s, n=19968, sd=15} a5 {unknown/? 0.085s, n=1} 10. Qd2 {+0.75/5 0.018s, n=20352, sd=17} c6 {unknown/? 0.088s, n=1} 11. h4 {+0.85/5 0.018s, n=20736, sd=16} cxd5 {unknown/? 0.082s, n=1} 12. cxd5 {+0.82/6 0.016s, n=19934, sd=14} h5 {unknown/? 0.091s, n=1} 13. g5 {+0.76/6 0.014s, n=17536, sd=14} Ne8 {unknown/? 0.079s, n=1} 14. Na4 {+0.73/5 0.014s, n=14439, sd=12} f5 {unknown/? 0.077s, n=1} 15. gxf6 {+1.01/6 0.010s, n=14439, sd=16} Nxf6 {unknown/? 0.090s, n=1} 16. Nb6 {+0.68/5 0.018s, n=16256, sd=16} Bd7 {unknown/? 0.096s, n=1} 17. Nxa8 {+1.81/5 0.010s, n=9305, sd=12} Bb5 {unknown/? 0.101s, n=1} 18. Nb6 {+5.75/6 0.018s, n=16751, sd=14} Qd7 {unknown/? 0.097s, n=1} 19. Nxd7 {+12.57/6 0.012s, n=12116, sd=14} Nxd7 {unknown/? 0.105s, n=1} 20. Bg5 {+12.39/5 0.018s, n=18688, sd=13} Bc4 {unknown/? 0.091s, n=1} 21. Bxe7 {+14.06/6 0.018s, n=22784, sd=15} Nb6 {unknown/? 0.123s, n=1} 22. Qxa5 {+15.21/6 0.012s, n=10645, sd=10} Bf6 {unknown/? 0.108s, n=1} 23. Bxf8 {+17.29/6 0.018s, n=23936, sd=16} Bd8 {unknown/? 0.096s, n=1} 24. Bxd6 {+18.65/7 0.016s, n=22833, sd=18} Bd3 {unknown/? 0.090s, n=1} 25. O-O-O {+19.38/6 0.012s, n=9451, sd=14} Nd7 {unknown/? 0.084s, n=1} 26. Qxd8+ {+23.91/6 0.018s, n=21504, sd=15} Kg7 {unknown/? 0.088s, n=1} 27. Qxd7+ {+25.64/6 0.018s, n=24320, sd=15} Kh6 {unknown/? 0.089s, n=1} 28. Bf8# {M1/1 0.000s, n=52, sd=5} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "44"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1694 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. f3 O-O 6. Be3 e5 {-0.48/5 0.009s, n=9273, sd=12} 7. d5 {unknown/? 0.102s, n=1} Nh5 {-0.39/5 0.018s, n=23424, sd=16} 8. Qd2 {unknown/? 0.095s, n=1} f5 {-0.36/5 0.018s, n=12160, sd=14} 9. O-O-O {unknown/? 0.135s, n=1} Nf6 {-0.26/5 0.013s, n=14957, sd=13} 10. Bh6 {unknown/? 0.119s, n=1} Bxh6 {+0.21/7 0.017s, n=12554, sd=12} 11. exf5 {unknown/? 0.096s, n=1} Bxd2+ {+10.04/7 0.018s, n=21376, sd=18} 12. Rxd2 {unknown/? 0.093s, n=1} gxf5 {+10.25/6 0.011s, n=10332, sd=11} 13. Nge2 {unknown/? 0.126s, n=1} Na6 {+10.12/5 0.018s, n=20992, sd=15} 14. Nb5 {unknown/? 0.103s, n=1} Bd7 {+10.51/4 0.018s, n=18176, sd=12} 15. Nxc7 {unknown/? 0.119s, n=1} Qxc7 {+12.31/5 0.010s, n=2752, sd=9} 16. Nc3 {unknown/? 0.084s, n=1} Qb6 {+12.46/5 0.009s, n=11023, sd=13} 17. Nb5 {unknown/? 0.081s, n=1} Bxb5 {+13.68/6 0.013s, n=16905, sd=17} 18. cxb5 {unknown/? 0.062s, n=1} Nc7 {+13.75/5 0.018s, n=27904, sd=16} 19. Rd4 {unknown/? 0.085s, n=1} Qxd4 {+16.32/5 0.018s, n=23680, sd=18} 20. f4 {unknown/? 0.094s, n=1} Qxf4+ {+17.58/6 0.016s, n=18894, sd=13} 21. Kd1 {unknown/? 0.090s, n=1} Qa4+ {+17.58/5 0.018s, n=19968, sd=15} 22. Ke2 {unknown/? 0.081s, n=1} Qxa2 {+17.99/4 0.009s, n=6622, sd=12} 23. Kd3 {unknown/? 0.084s, n=1} Kh8 {+18.33/4 0.010s, n=15271, sd=15} 24. Be2 {unknown/? 0.072s, n=1} Qxd5+ {+18.79/5 0.018s, n=26864, sd=17} 25. Kc3 {unknown/? 0.069s, n=1} Qxg2 {+19.07/5 0.018s, n=22272, sd=14} 26. Rg1 {unknown/? 0.089s, n=1} Qxg1 {+21.91/5 0.015s, n=16964, sd=13} 27. Kb4 {unknown/? 0.071s, n=1} Qe1+ {+22.78/6 0.014s, n=23517, sd=12} 28. Ka3 {unknown/? 0.070s, n=1} Qxe2 {+23.33/5 0.018s, n=21760, sd=12} 29. Kb4 {unknown/? 0.096s, n=1} Qxb2+ {+24.70/5 0.016s, n=22177, sd=10} 30. Kc4 {unknown/? 0.089s, n=1} Qa3 {M2/4 0.006s, n=4907, sd=8} 31. b6 {unknown/? 0.101s, n=1} d5# {M1/1 0.000s, n=71, sd=4} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "45"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1272 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 4. c3 Nf6 5. d3 d6 6. h3 Be7 7. Na3 O-O 8. O-O a6 9. Re1 {-0.08/5 0.012s, n=15530, sd=17} Re8 {unknown/? 0.093s, n=1} 10. d4 {+0.01/5 0.016s, n=18345, sd=15} Bf8 {unknown/? 0.084s, n=1} 11. Bd3 {+0.14/5 0.016s, n=15306, sd=16} b5 {unknown/? 0.096s, n=1} 12. d5 {+0.16/5 0.010s, n=13723, sd=17} Nb8 {unknown/? 0.107s, n=1} 13. c4 {+0.19/5 0.011s, n=11319, sd=14} Nbd7 {unknown/? 0.086s, n=1} 14. cxb5 {+0.96/7 0.013s, n=16512, sd=14} axb5 {unknown/? 0.090s, n=1} 15. Bxb5 {+1.05/5 0.010s, n=10498, sd=15} Nb6 {unknown/? 0.092s, n=1} 16. Bxe8 {+2.43/5 0.011s, n=14385, sd=15} Bd7 {unknown/? 0.093s, n=1} 17. Bxd7 {+6.76/6 0.015s, n=17038, sd=13} Qxd7 {unknown/? 0.098s, n=1} 18. Qd3 {+6.79/4 0.018s, n=24576, sd=14} Be7 {unknown/? 0.073s, n=1} 19. b4 {+7.04/4 0.013s, n=19395, sd=13} Ra6 {unknown/? 0.059s, n=1} 20. Qxa6 {+12.17/6 0.013s, n=21997, sd=12} Qc8 {unknown/? 0.064s, n=1} 21. Qxc8+ {+12.63/6 0.018s, n=31232, sd=14} Nxc8 {unknown/? 0.073s, n=1} 22. Nb5 {+12.15/5 0.018s, n=23040, sd=14} Nxe4 {unknown/? 0.077s, n=1} 23. Rxe4 {+13.52/7 0.016s, n=15438, sd=14} c6 {unknown/? 0.089s, n=1} 24. dxc6 {+13.81/6 0.013s, n=20615, sd=16} Bf8 {unknown/? 0.077s, n=1} 25. c7 {+14.40/5 0.018s, n=24704, sd=17} d5 {unknown/? 0.082s, n=1} 26. Rxe5 {+16.25/6 0.018s, n=22400, sd=18} Bxb4 {unknown/? 0.091s, n=1} 27. Re8+ {+18.02/6 0.009s, n=8177, sd=13} Bf8 {unknown/? 0.090s, n=1} 28. Rxc8 {+20.12/6 0.018s, n=22528, sd=18} d4 {unknown/? 0.077s, n=1} 29. Ra8 {+21.68/6 0.018s, n=26880, sd=17} d3 {unknown/? 0.076s, n=1} 30. c8=Q {+22.92/6 0.018s, n=18688, sd=15} d2 {unknown/? 0.091s, n=1} 31. Qxf8+ {+24.24/7 0.013s, n=11305, sd=16} Kh7 {unknown/? 0.096s, n=1} 32. Bxd2 {M4/6 0.013s, n=21470, sd=13} Kg6 {unknown/? 0.073s, n=1} 33. Nh4+ {M3/4 0.002s, n=2337, sd=10} Kh5 {unknown/? 0.067s, n=1} 34. Qxg7 {M2/2 0.000s, n=168, sd=5} f6 {unknown/? 0.075s, n=1} 35. Qxh6# {M1/1 0.000s, n=88, sd=6} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "46"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1272 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 h6 4. c3 Nf6 5. d3 d6 6. h3 Be7 7. Na3 O-O 8. O-O a6 9. Nc2 {unknown/? 0.073s, n=1} Na5 {+0.08/6 0.013s, n=17553, sd=15} 10. Bb3 {unknown/? 0.077s, n=1} c5 {+0.07/6 0.018s, n=26112, sd=15} 11. d4 {unknown/? 0.071s, n=1} exd4 {+1.34/6 0.016s, n=25564, sd=17} 12. cxd4 {unknown/? 0.071s, n=1} c4 {+1.52/6 0.009s, n=9642, sd=13} 13. Bxc4 {unknown/? 0.080s, n=1} Nxc4 {+2.13/7 0.016s, n=22898, sd=17} 14. Qe2 {unknown/? 0.081s, n=1} d5 {+2.64/6 0.015s, n=20536, sd=15} 15. e5 {unknown/? 0.100s, n=1} Ne4 {+2.44/5 0.018s, n=23424, sd=14} 16. Qd3 {unknown/? 0.084s, n=1} Bf5 {+3.13/4 0.018s, n=22656, sd=13} 17. Qxe4 {unknown/? 0.078s, n=1} Bxe4 {+9.45/6 0.010s, n=15569, sd=14} 18. Bd2 {unknown/? 0.067s, n=1} Nxd2 {+12.27/6 0.015s, n=23178, sd=16} 19. Ne3 {unknown/? 0.093s, n=1} Bxf3 {+13.49/5 0.018s, n=21248, sd=19} 20. gxf3 {unknown/? 0.091s, n=1} Nxf3+ {+13.51/5 0.018s, n=18432, sd=22} 21. Kg2 {unknown/? 0.082s, n=1} Nxd4 {+13.61/5 0.018s, n=20096, sd=18} 22. Nxd5 {unknown/? 0.088s, n=1} Qxd5+ {+15.84/6 0.015s, n=19783, sd=15} 23. f3 {unknown/? 0.084s, n=1} Nc2 {+16.11/4 0.018s, n=21760, sd=15} 24. e6 {unknown/? 0.094s, n=1} fxe6 {+16.83/5 0.009s, n=10584, sd=15} 25. h4 {unknown/? 0.092s, n=1} Nxa1 {+17.76/5 0.013s, n=16120, sd=14} 26. Kh3 {unknown/? 0.084s, n=1} Rxf3+ {+19.35/6 0.009s, n=10427, sd=13} 27. Kg4 {unknown/? 0.084s, n=1} h5# {M1/1 0.000s, n=95, sd=5} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "47"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1141 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. d4 cxd4 3. c3 e6 4. cxd4 d5 5. e5 Ne7 6. Nc3 Nbc6 {unknown/? 0.074s, n=1} 7. Nf3 {+0.26/5 0.018s, n=22272, sd=14} Nf5 {unknown/? 0.073s, n=1} 8. a3 {+0.19/5 0.011s, n=14301, sd=17} Be7 {unknown/? 0.072s, n=1} 9. g4 {+0.30/6 0.009s, n=14552, sd=11} Nh4 {unknown/? 0.065s, n=1} 10. Be3 {+0.28/6 0.018s, n=25088, sd=16} f6 {unknown/? 0.072s, n=1} 11. Nxh4 {+2.45/8 0.014s, n=18978, sd=14} fxe5 {unknown/? 0.075s, n=1} 12. Nf3 {+2.31/7 0.009s, n=13549, sd=15} exd4 {unknown/? 0.063s, n=1} 13. Nxd4 {+2.54/6 0.016s, n=24215, sd=14} Nxd4 {unknown/? 0.065s, n=1} 14. Qxd4 {+2.78/6 0.009s, n=15411, sd=13} O-O {unknown/? 0.076s, n=1} 15. Be2 {+2.78/4 0.018s, n=23424, sd=16} Bf6 {unknown/? 0.074s, n=1} 16. Qc5 {+2.07/5 0.014s, n=20669, sd=17} Bd4 {unknown/? 0.063s, n=1} 17. Qxd4 {+6.82/5 0.018s, n=30080, sd=17} Qf6 {unknown/? 0.066s, n=1} 18. Qxf6 {+7.57/4 0.018s, n=26368, sd=14} gxf6 {unknown/? 0.072s, n=1} 19. h4 {+7.33/5 0.011s, n=17118, sd=12} d4 {unknown/? 0.065s, n=1} 20. Bxd4 {+8.49/7 0.014s, n=22146, sd=14} Kg7 {unknown/? 0.070s, n=1} 21. g5 {+9.40/8 0.012s, n=21572, sd=12} e5 {unknown/? 0.076s, n=1} 22. gxf6+ {+9.79/7 0.009s, n=10439, sd=12} Kxf6 {unknown/? 0.084s, n=1} 23. Nd5+ {+9.56/7 0.010s, n=12346, sd=12} Ke6 {unknown/? 0.078s, n=1} 24. Nc7+ {+10.29/7 0.012s, n=15109, sd=12} Kf5 {unknown/? 0.089s, n=1} 25. Bxe5 {+10.37/6 0.018s, n=17792, sd=14} Ke4 {unknown/? 0.102s, n=1} 26. Bd6 {+11.67/5 0.011s, n=8195, sd=12} Rf4 {unknown/? 0.109s, n=1} 27. Bxf4 {+14.47/6 0.009s, n=8590, sd=9} Kxf4 {unknown/? 0.129s, n=1} 28. Nxa8 {+14.54/6 0.018s, n=15104, sd=11} Bh3 {unknown/? 0.106s, n=1} 29. Rxh3 {+16.45/6 0.018s, n=24064, sd=12} Ke4 {unknown/? 0.080s, n=1} 30. Re3+ {+17.02/5 0.009s, n=7013, sd=9} Kd5 {unknown/? 0.083s, n=1} 31. O-O-O+ {M2/3 0.001s, n=560, sd=5} Kc6 {unknown/? 0.078s, n=1} 32. Rc3# {M1/1 0.000s, n=47, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "48"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1141 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. d4 cxd4 3. c3 e6 4. cxd4 d5 5. e5 Ne7 6. Nc3 Nbc6 {-0.26/6 0.009s, n=14009, sd=12} 7. Nf3 {unknown/? 0.070s, n=1} Nf5 {-0.19/6 0.016s, n=23169, sd=18} 8. Bd3 {unknown/? 0.066s, n=1} Nfxd4 {+0.87/7 0.009s, n=14404, sd=14} 9. Nxd4 {unknown/? 0.078s, n=1} Nxd4 {+0.89/6 0.013s, n=18544, sd=12} 10. O-O {unknown/? 0.072s, n=1} Nc6 {+0.95/6 0.013s, n=17550, sd=16} 11. f4 {unknown/? 0.070s, n=1} Bd7 {+0.86/5 0.011s, n=11886, sd=12} 12. Bg6 {unknown/? 0.065s, n=1} Bc5+ {+5.29/7 0.010s, n=16286, sd=16} 13. Be3 {unknown/? 0.061s, n=1} Bxe3+ {+9.07/7 0.018s, n=24960, sd=16} 14. Kh1 {unknown/? 0.069s, n=1} hxg6 {+9.32/6 0.018s, n=27264, sd=15} 15. Qd2 {unknown/? 0.062s, n=1} Rxh2+ {M2/3 0.001s, n=1585, sd=12} 16. Kxh2 {unknown/? 0.060s, n=1} Qh4# {M1/1 0.000s, n=40, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "49"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0779 Knight Opening"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. Nf3 d5 2. d4 Nf6 3. h3 e6 4. a3 Ne4 5. Bd2 Bd6 6. Nc3 {-0.13/6 0.013s, n=20230, sd=14} Nxc3 {unknown/? 0.064s, n=1} 7. Bxc3 {+0.00/7 0.009s, n=13974, sd=13} O-O {unknown/? 0.069s, n=1} 8. e3 {+0.03/6 0.018s, n=26880, sd=17} c5 {unknown/? 0.068s, n=1} 9. dxc5 {+0.18/6 0.009s, n=13842, sd=11} Nc6 {unknown/? 0.081s, n=1} 10. cxd6 {+3.75/6 0.018s, n=24192, sd=14} Qf6 {unknown/? 0.082s, n=1} 11. Bxf6 {+11.79/8 0.014s, n=20267, sd=13} gxf6 {unknown/? 0.086s, n=1} 12. c4 {+11.90/7 0.012s, n=15001, sd=14} dxc4 {unknown/? 0.087s, n=1} 13. Bxc4 {+11.86/6 0.018s, n=24960, sd=14} Rd8 {unknown/? 0.083s, n=1} 14. b4 {+11.93/6 0.013s, n=16706, sd=12} Rxd6 {unknown/? 0.084s, n=1} 15. Qxd6 {+13.90/6 0.010s, n=11875, sd=13} Na5 {unknown/? 0.080s, n=1} 16. bxa5 {+16.22/6 0.012s, n=13972, sd=15} Rb8 {unknown/? 0.076s, n=1} 17. Qxb8 {+19.56/6 0.009s, n=4857, sd=14} Kf8 {unknown/? 0.070s, n=1} 18. Qxc8+ {+21.27/6 0.011s, n=18907, sd=15} Ke7 {unknown/? 0.078s, n=1} 19. O-O-O {M2/4 0.001s, n=2182, sd=12} e5 {unknown/? 0.074s, n=1} 20. Rd7# {M1/1 0.000s, n=104, sd=8} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "50"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0779 Knight Opening"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. Nf3 d5 2. d4 Nf6 3. h3 e6 4. a3 Ne4 5. Bd2 Bd6 6. Bf4 {unknown/? 0.072s, n=1} Bxf4 {+3.47/7 0.012s, n=14911, sd=15} 7. e3 {unknown/? 0.068s, n=1} Bd6 {+3.50/6 0.018s, n=25728, sd=17} 8. c4 {unknown/? 0.069s, n=1} c5 {+3.61/6 0.011s, n=16668, sd=15} 9. dxc5 {unknown/? 0.066s, n=1} Bxc5 {+3.66/6 0.013s, n=20010, sd=14} 10. cxd5 {unknown/? 0.066s, n=1} exd5 {+3.62/5 0.010s, n=12688, sd=15} 11. Qxd5 {unknown/? 0.073s, n=1} Qxd5 {+11.67/6 0.010s, n=15144, sd=15} 12. Bc4 {unknown/? 0.069s, n=1} Qxc4 {+14.62/7 0.011s, n=18973, sd=15} 13. Ne5 {unknown/? 0.064s, n=1} Qc1+ {+17.09/6 0.018s, n=29696, sd=20} 14. Ke2 {unknown/? 0.085s, n=1} Qxb2+ {+17.75/5 0.018s, n=24064, sd=20} 15. Kd3 {unknown/? 0.077s, n=1} Nxf2+ {+18.51/4 0.018s, n=27136, sd=15} 16. Kc4 {unknown/? 0.066s, n=1} Be6+ {M2/3 0.001s, n=1466, sd=9} 17. Kxc5 {unknown/? 0.073s, n=1} Ne4# {M1/1 0.000s, n=153, sd=7} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "51"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0017 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nc3 a6 3. Nf3 Nc6 4. a3 e6 5. d3 Qc7 6. d4 {+0.11/6 0.009s, n=16268, sd=13} cxd4 {unknown/? 0.067s, n=1} 7. Nxd4 {-0.01/7 0.017s, n=25837, sd=15} h5 {unknown/? 0.064s, n=1} 8. Be3 {+0.21/5 0.009s, n=13138, sd=13} Qg3 {unknown/? 0.068s, n=1} 9. hxg3 {+10.63/6 0.010s, n=15842, sd=15} Nxd4 {unknown/? 0.067s, n=1} 10. Bxd4 {+11.38/6 0.018s, n=27648, sd=22} Ne7 {unknown/? 0.062s, n=1} 11. Rxh5 {+11.90/7 0.018s, n=29312, sd=19} Ng6 {unknown/? 0.065s, n=1} 12. Bb6 {+12.58/6 0.013s, n=18062, sd=15} Bc5 {unknown/? 0.069s, n=1} 13. Rxh8+ {+14.30/5 0.018s, n=26368, sd=17} Ke7 {unknown/? 0.084s, n=1} 14. Bd8# {M1/1 0.000s, n=319, sd=20} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "52"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0017 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nc3 a6 3. Nf3 Nc6 4. a3 e6 5. d3 Qc7 6. g3 {unknown/? 0.079s, n=1} Nf6 {-0.05/6 0.014s, n=22554, sd=15} 7. Bg2 {unknown/? 0.064s, n=1} b5 {-0.00/6 0.011s, n=18228, sd=17} 8. O-O {unknown/? 0.064s, n=1} d6 {-0.00/6 0.011s, n=16272, sd=15} 9. h3 {unknown/? 0.061s, n=1} Be7 {+0.04/5 0.018s, n=26368, sd=13} 10. Re1 {unknown/? 0.062s, n=1} O-O {+0.11/5 0.009s, n=13238, sd=15} 11. Be3 {unknown/? 0.062s, n=1} Bb7 {+0.18/6 0.014s, n=19622, sd=16} 12. Ne2 {unknown/? 0.064s, n=1} d5 {+0.32/5 0.016s, n=20657, sd=15} 13. exd5 {unknown/? 0.070s, n=1} Nxd5 {+0.41/6 0.015s, n=23726, sd=15} 14. Qd2 {unknown/? 0.080s, n=1} Rfd8 {+0.35/5 0.017s, n=24279, sd=17} 15. Rac1 {unknown/? 0.074s, n=1} e5 {+0.66/4 0.009s, n=12667, sd=20} 16. Bg5 {unknown/? 0.064s, n=1} f6 {+0.66/5 0.009s, n=14976, sd=19} 17. Bh6 {unknown/? 0.062s, n=1} gxh6 {+2.84/6 0.013s, n=15259, sd=13} 18. Qxh6 {unknown/? 0.064s, n=1} Bf8 {+2.79/6 0.012s, n=20218, sd=12} 19. Nh2 {unknown/? 0.061s, n=1} Bxh6 {+12.32/7 0.017s, n=26854, sd=17} 20. Be4 {unknown/? 0.063s, n=1} Bxc1 {+13.36/6 0.018s, n=28288, sd=15} 21. Nxc1 {unknown/? 0.067s, n=1} f5 {+13.53/5 0.010s, n=13040, sd=14} 22. Bxd5+ {unknown/? 0.072s, n=1} Rxd5 {+13.72/6 0.013s, n=17076, sd=20} 23. Ng4 {unknown/? 0.062s, n=1} fxg4 {+15.61/6 0.009s, n=13630, sd=18} 24. Rxe5 {unknown/? 0.061s, n=1} Qxe5 {+18.82/6 0.015s, n=26110, sd=17} 25. hxg4 {unknown/? 0.062s, n=1} Qe1+ {+19.17/6 0.018s, n=33920, sd=19} 26. Kg2 {unknown/? 0.060s, n=1} Qxc1 {+19.58/6 0.010s, n=18917, sd=17} 27. Kh3 {unknown/? 0.055s, n=1} Qh1# {M1/1 0.000s, n=62, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "53"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1103 French"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nd2 dxe4 4. Nxe4 Nd7 5. Nf3 Ngf6 6. Ng3 c6 7. Bd3 c5 8. O-O Be7 {unknown/? 0.059s, n=1} 9. c3 {+0.26/6 0.016s, n=24178, sd=15} O-O {unknown/? 0.059s, n=1} 10. Re1 {+0.20/5 0.018s, n=30208, sd=17} b6 {unknown/? 0.056s, n=1} 11. a4 {+0.07/5 0.015s, n=24755, sd=17} cxd4 {unknown/? 0.060s, n=1} 12. Nxd4 {+0.10/5 0.009s, n=12111, sd=17} Bb7 {unknown/? 0.061s, n=1} 13. Qe2 {+0.07/5 0.012s, n=19660, sd=14} Nc5 {unknown/? 0.056s, n=1} 14. Bc2 {+0.03/5 0.011s, n=18600, sd=15} Re8 {unknown/? 0.061s, n=1} 15. b4 {+0.27/5 0.014s, n=22789, sd=17} Ncd7 {unknown/? 0.054s, n=1} 16. Nh5 {+0.27/4 0.018s, n=36480, sd=18} Bd6 {unknown/? 0.055s, n=1} 17. Bg5 {+0.72/4 0.009s, n=17848, sd=17} Be5 {unknown/? 0.052s, n=1} 18. Rad1 {+1.02/4 0.010s, n=17809, sd=19} Qc7 {unknown/? 0.052s, n=1} 19. Bxf6 {+0.84/5 0.011s, n=19110, sd=19} gxf6 {unknown/? 0.056s, n=1} 20. Qg4+ {+2.36/6 0.010s, n=17280, sd=20} Kh8 {unknown/? 0.049s, n=1} 21. Qg7# {M1/1 0.000s, n=71, sd=7} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "54"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1103 French"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. Nd2 dxe4 4. Nxe4 Nd7 5. Nf3 Ngf6 6. Ng3 c6 7. Bd3 c5 8. O-O cxd4 {-0.16/6 0.016s, n=34262, sd=19} 9. Nxd4 {unknown/? 0.055s, n=1} Be7 {-0.24/5 0.009s, n=14134, sd=15} 10. Bf4 {unknown/? 0.055s, n=1} e5 {+0.98/6 0.018s, n=27520, sd=17} 11. Ndf5 {unknown/? 0.056s, n=1} exf4 {+2.16/7 0.011s, n=17156, sd=14} 12. Nd6+ {unknown/? 0.054s, n=1} Bxd6 {+6.52/7 0.014s, n=23383, sd=14} 13. Nf5 {unknown/? 0.065s, n=1} Bc7 {+6.88/6 0.018s, n=29056, sd=14} 14. Ne7 {unknown/? 0.058s, n=1} Qxe7 {+11.58/6 0.012s, n=19042, sd=12} 15. Qf3 {unknown/? 0.078s, n=1} O-O {+11.87/6 0.016s, n=26014, sd=13} 16. Bf5 {unknown/? 0.067s, n=1} Ne5 {+12.55/6 0.016s, n=21734, sd=13} 17. Qxf4 {unknown/? 0.070s, n=1} Ng6 {+13.10/6 0.013s, n=19073, sd=14} 18. Qd6 {unknown/? 0.063s, n=1} Qxd6 {+18.45/6 0.018s, n=25600, sd=15} 19. Be6 {unknown/? 0.056s, n=1} Qxh2# {M1/1 0.000s, n=48, sd=1} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "55"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1345 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 a6 5. Ba4 d6 6. O-O Be7 {unknown/? 0.056s, n=1} 7. Bxc6+ {+0.24/7 0.009s, n=16851, sd=18} bxc6 {unknown/? 0.056s, n=1} 8. d4 {+0.19/8 0.017s, n=30567, sd=15} exd4 {unknown/? 0.050s, n=1} 9. Nxd4 {+0.19/7 0.009s, n=14529, sd=14} O-O {unknown/? 0.046s, n=1} 10. Nxc6 {+1.40/8 0.016s, n=29143, sd=15} Qe8 {unknown/? 0.057s, n=1} 11. Nd5 {+1.51/8 0.015s, n=25178, sd=16} Nxd5 {unknown/? 0.065s, n=1} 12. exd5 {+1.18/7 0.012s, n=14974, sd=15} Bb7 {unknown/? 0.059s, n=1} 13. Re1 {+1.64/8 0.016s, n=26619, sd=14} Bxc6 {unknown/? 0.055s, n=1} 14. dxc6 {+1.28/7 0.013s, n=25287, sd=14} Bf6 {unknown/? 0.057s, n=1} 15. Rxe8 {+6.18/7 0.015s, n=27337, sd=14} Rfxe8 {unknown/? 0.052s, n=1} 16. c3 {+6.18/5 0.018s, n=31360, sd=12} Rab8 {unknown/? 0.067s, n=1} 17. Be3 {+6.04/6 0.016s, n=23000, sd=12} Bg5 {unknown/? 0.068s, n=1} 18. Bxg5 {+9.82/7 0.015s, n=22193, sd=11} Rxb2 {unknown/? 0.070s, n=1} 19. Qa4 {+10.03/6 0.016s, n=27068, sd=11} Ree2 {unknown/? 0.064s, n=1} 20. Qxa6 {+10.94/6 0.018s, n=18944, sd=11} Rbc2 {unknown/? 0.093s, n=1} 21. Qa8+ {M2/1 0.000s, n=43, sd=3} Re8 {unknown/? 0.073s, n=1} 22. Qxe8# {M1/1 0.000s, n=36, sd=1} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "56"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1345 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 a6 5. Ba4 d6 6. O-O b5 {+0.07/7 0.010s, n=16563, sd=17} 7. Bb3 {unknown/? 0.058s, n=1} b4 {+0.07/5 0.018s, n=30080, sd=19} 8. Nd5 {unknown/? 0.071s, n=1} Nxe4 {-0.12/6 0.009s, n=13882, sd=18} 9. Re1 {unknown/? 0.063s, n=1} Nc5 {-0.07/7 0.013s, n=22242, sd=20} 10. c3 {unknown/? 0.058s, n=1} Nxb3 {+0.55/5 0.018s, n=26368, sd=18} 11. axb3 {unknown/? 0.071s, n=1} Be6 {+0.40/5 0.018s, n=21376, sd=18} 12. Nb6 {unknown/? 0.073s, n=1} cxb6 {+3.97/7 0.015s, n=19101, sd=20} 13. Ng5 {unknown/? 0.065s, n=1} Qxg5 {+7.98/7 0.009s, n=12783, sd=18} 14. Qf3 {unknown/? 0.067s, n=1} d5 {+8.40/7 0.009s, n=13348, sd=11} 15. d3 {unknown/? 0.063s, n=1} Qf6 {+9.08/6 0.014s, n=20679, sd=18} 16. cxb4 {unknown/? 0.069s, n=1} Qxf3 {+10.46/7 0.009s, n=10513, sd=13} 17. gxf3 {unknown/? 0.074s, n=1} Bxb4 {+10.66/7 0.010s, n=15178, sd=13} 18. Ra3 {unknown/? 0.063s, n=1} Bxe1 {+14.17/7 0.012s, n=20891, sd=15} 19. Kg2 {unknown/? 0.061s, n=1} Nb4 {+14.39/5 0.018s, n=31360, sd=13} 20. Be3 {unknown/? 0.062s, n=1} d4 {+15.17/7 0.014s, n=26961, sd=15} 21. Bf4 {unknown/? 0.054s, n=1} exf4 {+16.51/7 0.016s, n=30460, sd=14} 22. Ra4 {unknown/? 0.057s, n=1} Nc2 {+16.90/6 0.013s, n=24163, sd=13} 23. b4 {unknown/? 0.057s, n=1} b5 {+17.42/7 0.010s, n=17028, sd=13} 24. Ra5 {unknown/? 0.058s, n=1} Bxb4 {+17.73/7 0.018s, n=30848, sd=14} 25. Rxb5 {unknown/? 0.060s, n=1} axb5 {+19.11/7 0.010s, n=18216, sd=12} 26. Kf1 {unknown/? 0.054s, n=1} Bh3+ {M3/5 0.006s, n=11894, sd=12} 27. Ke2 {unknown/? 0.053s, n=1} Ra1 {M2/3 0.000s, n=272, sd=5} 28. b3 {unknown/? 0.048s, n=1} Re1# {M1/1 0.000s, n=47, sd=1} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "57"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1039 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 e6 3. Bc4 d5 4. exd5 exd5 5. Bb5+ Nc6 6. d4 c4 {unknown/? 0.055s, n=1} 7. O-O {+0.20/5 0.010s, n=14004, sd=17} Bd6 {unknown/? 0.056s, n=1} 8. b3 {+0.30/6 0.017s, n=23606, sd=16} cxb3 {unknown/? 0.048s, n=1} 9. axb3 {+0.26/6 0.011s, n=23347, sd=18} Ne7 {unknown/? 0.051s, n=1} 10. c4 {+0.28/6 0.012s, n=25034, sd=15} O-O {unknown/? 0.057s, n=1} 11. Nc3 {+0.25/6 0.011s, n=17997, sd=16} dxc4 {unknown/? 0.057s, n=1} 12. bxc4 {+0.40/6 0.013s, n=22234, sd=15} Bg4 {unknown/? 0.061s, n=1} 13. c5 {+0.51/6 0.013s, n=24121, sd=16} Bc7 {unknown/? 0.064s, n=1} 14. d5 {+1.09/6 0.012s, n=17870, sd=17} Na5 {unknown/? 0.056s, n=1} 15. d6 {+2.83/6 0.010s, n=15736, sd=16} Nac6 {unknown/? 0.057s, n=1} 16. dxc7 {+3.42/6 0.013s, n=18626, sd=14} Nd4 {unknown/? 0.049s, n=1} 17. cxd8=Q {+11.76/7 0.011s, n=19542, sd=15} Raxd8 {unknown/? 0.054s, n=1} 18. Qe1 {+12.41/6 0.014s, n=22482, sd=17} Nxf3+ {unknown/? 0.054s, n=1} 19. gxf3 {+13.46/8 0.015s, n=29172, sd=17} Rd3 {unknown/? 0.051s, n=1} 20. Bxd3 {+16.27/7 0.013s, n=21400, sd=17} Bxf3 {unknown/? 0.059s, n=1} 21. Qxe7 {+17.51/6 0.017s, n=27218, sd=15} Be2 {unknown/? 0.054s, n=1} 22. Bxe2 {+19.17/5 0.018s, n=27648, sd=15} Rd8 {unknown/? 0.054s, n=1} 23. Qxd8# {M1/1 0.000s, n=60, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "58"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1039 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 e6 3. Bc4 d5 4. exd5 exd5 5. Bb5+ Nc6 6. d4 Bg4 {+0.06/5 0.012s, n=19557, sd=15} 7. O-O {unknown/? 0.052s, n=1} Bxf3 {-0.00/7 0.016s, n=27576, sd=16} 8. Qxf3 {unknown/? 0.048s, n=1} cxd4 {-0.05/7 0.016s, n=29135, sd=15} 9. Re1+ {unknown/? 0.054s, n=1} Be7 {+0.02/7 0.015s, n=25751, sd=17} 10. Bxc6+ {unknown/? 0.051s, n=1} bxc6 {+0.02/8 0.016s, n=27387, sd=15} 11. Bf4 {unknown/? 0.061s, n=1} Nf6 {+0.42/6 0.015s, n=25736, sd=14} 12. h3 {unknown/? 0.058s, n=1} O-O {+1.15/6 0.016s, n=25807, sd=16} 13. b3 {unknown/? 0.065s, n=1} Ne4 {+1.71/6 0.015s, n=24302, sd=14} 14. Rxe4 {unknown/? 0.059s, n=1} dxe4 {+1.94/8 0.016s, n=26166, sd=12} 15. Qxe4 {unknown/? 0.060s, n=1} Bd6 {+1.94/6 0.018s, n=29312, sd=14} 16. Be3 {unknown/? 0.054s, n=1} dxe3 {+5.86/7 0.009s, n=14283, sd=12} 17. Nd2 {unknown/? 0.053s, n=1} exd2 {+10.82/5 0.018s, n=33536, sd=15} 18. Rb1 {unknown/? 0.056s, n=1} Re8 {+14.03/8 0.013s, n=23383, sd=16} 19. Qxc6 {unknown/? 0.055s, n=1} Re1+ {M2/1 0.000s, n=62, sd=3} 20. Rxe1 {unknown/? 0.057s, n=1} dxe1=Q# {M1/1 0.000s, n=53, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "59"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0968 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 h6 5. Be3 Bb6 6. Bxb6 axb6 7. c3 d6 8. Qb3 {+0.15/5 0.018s, n=27520, sd=16} Qf6 {unknown/? 0.058s, n=1} 9. Nbd2 {+0.12/5 0.018s, n=27392, sd=16} Be6 {unknown/? 0.047s, n=1} 10. a4 {+0.29/5 0.010s, n=17380, sd=20} Na5 {unknown/? 0.056s, n=1} 11. Qb4 {+0.20/6 0.012s, n=26286, sd=15} Bxc4 {unknown/? 0.053s, n=1} 12. Nxc4 {+0.42/7 0.015s, n=24865, sd=16} c6 {unknown/? 0.042s, n=1} 13. Nxd6+ {+2.61/6 0.009s, n=18725, sd=15} Qxd6 {unknown/? 0.042s, n=1} 14. Qxd6 {+9.12/7 0.011s, n=21365, sd=18} f6 {unknown/? 0.058s, n=1} 15. b4 {+10.25/7 0.009s, n=11642, sd=11} Ra6 {unknown/? 0.078s, n=1} 16. bxa5 {+11.69/6 0.018s, n=20480, sd=15} bxa5 {unknown/? 0.069s, n=1} 17. Qb8+ {+14.49/8 0.010s, n=17142, sd=19} Kd7 {unknown/? 0.067s, n=1} 18. Qxb7+ {+15.02/7 0.016s, n=23753, sd=16} Kd6 {unknown/? 0.052s, n=1} 19. Qxg7 {+15.13/6 0.012s, n=21801, sd=16} Kc5 {unknown/? 0.067s, n=1} 20. d4+ {+15.41/6 0.012s, n=14568, sd=15} exd4 {unknown/? 0.061s, n=1} 21. Qxh8 {+15.36/6 0.010s, n=17064, sd=15} Ne7 {unknown/? 0.059s, n=1} 22. Qxf6 {+17.29/7 0.011s, n=18798, sd=14} Nf5 {unknown/? 0.061s, n=1} 23. exf5 {+18.39/6 0.018s, n=29696, sd=14} dxc3 {unknown/? 0.067s, n=1} 24. Qd4# {M1/1 0.000s, n=53, sd=4} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "60"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0968 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d3 h6 5. Be3 Bb6 6. Bxb6 axb6 7. c3 d6 8. Nbd2 {unknown/? 0.080s, n=1} Nf6 {-0.13/6 0.015s, n=19622, sd=14} 9. O-O {unknown/? 0.073s, n=1} O-O {-0.13/6 0.014s, n=20412, sd=15} 10. a4 {unknown/? 0.052s, n=1} d5 {+0.03/6 0.011s, n=17044, sd=17} 11. exd5 {unknown/? 0.063s, n=1} Nxd5 {-0.07/6 0.009s, n=13082, sd=16} 12. Re1 {unknown/? 0.112s, n=1} Nf4 {-0.00/5 0.013s, n=18003, sd=15} 13. b4 {unknown/? 0.092s, n=1} Nxd3 {+0.16/6 0.012s, n=14050, sd=14} 14. Rxe5 {unknown/? 0.073s, n=1} Ndxe5 {+5.56/6 0.012s, n=15358, sd=13} 15. Nxe5 {unknown/? 0.112s, n=1} Nxe5 {+5.57/5 0.018s, n=17408, sd=13} 16. Qh5 {unknown/? 0.094s, n=1} Nxc4 {+7.65/7 0.012s, n=18022, sd=13} 17. Nxc4 {unknown/? 0.109s, n=1} Qd3 {+8.18/8 0.016s, n=23213, sd=13} 18. Nd6 {unknown/? 0.093s, n=1} Qxc3 {+10.62/7 0.009s, n=12458, sd=12} 19. Re1 {unknown/? 0.102s, n=1} Qxe1# {M1/1 0.000s, n=43, sd=1} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "61"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1987 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nxc6 bxc6 6. Bd3 Qh4 {unknown/? 0.093s, n=1} 7. Qe2 {+0.24/5 0.014s, n=20265, sd=15} Nf6 {unknown/? 0.096s, n=1} 8. g3 {+0.17/5 0.012s, n=13582, sd=14} d6 {unknown/? 0.122s, n=1} 9. gxh4 {+9.92/6 0.013s, n=10567, sd=13} Ng4 {unknown/? 0.117s, n=1} 10. Be3 {+9.94/5 0.018s, n=16128, sd=12} Bxe3 {unknown/? 0.120s, n=1} 11. fxe3 {+10.08/7 0.012s, n=12717, sd=14} Nxe3 {unknown/? 0.100s, n=1} 12. Qxe3 {+12.80/6 0.018s, n=21120, sd=16} Bg4 {unknown/? 0.103s, n=1} 13. Rg1 {+13.38/6 0.018s, n=16640, sd=16} Bf3 {unknown/? 0.119s, n=1} 14. Qxf3 {+15.35/5 0.009s, n=12719, sd=16} Kd7 {unknown/? 0.101s, n=1} 15. Qxf7+ {M3/5 0.013s, n=15379, sd=17} Kc8 {unknown/? 0.113s, n=1} 16. Rxg7 {M2/3 0.001s, n=1223, sd=14} Rf8 {unknown/? 0.106s, n=1} 17. Qxc7# {M1/1 0.000s, n=84, sd=6} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "62"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1987 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Nxc6 bxc6 6. Bd3 Nf6 {-0.07/6 0.016s, n=20060, sd=15} 7. Qe2 {unknown/? 0.101s, n=1} O-O {+0.10/5 0.009s, n=8732, sd=15} 8. Nc3 {unknown/? 0.106s, n=1} d5 {+0.26/6 0.014s, n=20298, sd=18} 9. Bg5 {unknown/? 0.119s, n=1} h6 {+0.31/5 0.013s, n=9445, sd=16} 10. Bh4 {unknown/? 0.117s, n=1} g5 {+0.31/5 0.011s, n=11637, sd=15} 11. Bg3 {unknown/? 0.117s, n=1} Bg4 {+0.30/5 0.013s, n=10105, sd=12} 12. f3 {unknown/? 0.100s, n=1} dxe4 {-0.22/6 0.014s, n=13687, sd=13} 13. Bxe4 {unknown/? 0.119s, n=1} Nxe4 {-0.22/4 0.018s, n=17408, sd=16} 14. fxe4 {unknown/? 0.104s, n=1} Bxe2 {+7.95/5 0.018s, n=14464, sd=12} 15. Kxe2 {unknown/? 0.128s, n=1} f5 {+8.37/5 0.018s, n=18688, sd=14} 16. e5 {unknown/? 0.119s, n=1} f4 {+10.00/6 0.010s, n=14555, sd=16} 17. Bxf4 {unknown/? 0.106s, n=1} Rxf4 {+11.02/6 0.018s, n=19968, sd=16} 18. Ne4 {unknown/? 0.102s, n=1} Rxe4+ {+15.03/6 0.018s, n=21888, sd=18} 19. Kf3 {unknown/? 0.118s, n=1} Rf4+ {M3/5 0.001s, n=1750, sd=14} 20. Ke2 {unknown/? 0.117s, n=1} Rf2+ {M2/3 0.001s, n=604, sd=6} 21. Ke1 {unknown/? 0.115s, n=1} Qd2# {M1/1 0.000s, n=50, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "63"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1096 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nc3 d6 3. Nf3 Nc6 4. d4 cxd4 5. Nxd4 Nf6 6. Nxc6 bxc6 7. Qd4 e5 8. Qa4 {-0.23/5 0.016s, n=17170, sd=13} Be7 {unknown/? 0.112s, n=1} 9. Qxc6+ {+0.47/5 0.015s, n=6387, sd=11} Kf8 {unknown/? 0.112s, n=1} 10. Qxa8 {+6.71/6 0.009s, n=9424, sd=10} Nd7 {unknown/? 0.101s, n=1} 11. Qxa7 {+8.05/6 0.016s, n=22165, sd=12} Qb6 {unknown/? 0.093s, n=1} 12. Qxb6 {+8.29/7 0.011s, n=12288, sd=12} Nxb6 {unknown/? 0.106s, n=1} 13. Be3 {+8.66/6 0.018s, n=19456, sd=12} Be6 {unknown/? 0.110s, n=1} 14. Bxb6 {+11.59/7 0.013s, n=20557, sd=14} Bf6 {unknown/? 0.126s, n=1} 15. a4 {+12.07/5 0.018s, n=14720, sd=9} d5 {unknown/? 0.148s, n=1} 16. exd5 {+13.50/6 0.011s, n=7307, sd=11} Bg5 {unknown/? 0.140s, n=1} 17. dxe6 {+14.74/6 0.015s, n=11904, sd=13} fxe6 {unknown/? 0.167s, n=1} 18. Ne4 {+14.96/6 0.015s, n=17372, sd=13} Bf4 {unknown/? 0.124s, n=1} 19. g3 {+15.35/5 0.007s, n=6790, sd=10} Be3 {unknown/? 0.120s, n=1} 20. fxe3 {+17.23/5 0.009s, n=4638, sd=13} Ke8 {unknown/? 0.108s, n=1} 21. a5 {+17.38/5 0.013s, n=9992, sd=11} Kd7 {unknown/? 0.121s, n=1} 22. Bc4 {+16.87/4 0.018s, n=15232, sd=11} Rf8 {unknown/? 0.165s, n=1} 23. Bb5+ {+18.27/5 0.013s, n=13991, sd=12} Ke7 {unknown/? 0.167s, n=1} 24. Bc5+ {+19.40/5 0.022s, n=8576, sd=9} Kd8 {unknown/? 0.135s, n=1} 25. Bxf8 {+19.54/6 0.015s, n=13722, sd=12} Kc8 {unknown/? 0.148s, n=1} 26. Bxg7 {+20.09/5 0.012s, n=15699, sd=12} Kd8 {unknown/? 0.145s, n=1} 27. O-O {+20.27/4 0.020s, n=11904, sd=10} Ke7 {unknown/? 0.118s, n=1} 28. Rad1 {M2/4 0.005s, n=4006, sd=8} h5 {unknown/? 0.138s, n=1} 29. Bf8# {M1/1 0.000s, n=58, sd=4} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "64"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1096 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nc3 d6 3. Nf3 Nc6 4. d4 cxd4 5. Nxd4 Nf6 6. Nxc6 bxc6 7. Qd4 e5 8. Qd3 {unknown/? 0.131s, n=1} Be7 {+0.24/5 0.011s, n=7648, sd=12} 9. Bg5 {unknown/? 0.141s, n=1} Rb8 {+0.31/5 0.017s, n=9991, sd=14} 10. O-O-O {unknown/? 0.133s, n=1} Qb6 {+0.69/5 0.010s, n=6770, sd=14} 11. f4 {unknown/? 0.137s, n=1} Qxb2+ {+2.39/4 0.013s, n=2081, sd=11} 12. Kd2 {unknown/? 0.106s, n=1} Qb4 {+2.27/4 0.018s, n=15488, sd=17} 13. fxe5 {unknown/? 0.144s, n=1} Nxe4+ {+6.34/7 0.012s, n=9648, sd=15} 14. Qxe4 {unknown/? 0.131s, n=1} Bxg5+ {+5.95/7 0.010s, n=11267, sd=16} 15. Ke2 {unknown/? 0.124s, n=1} Qxc3 {+6.58/6 0.018s, n=20992, sd=17} 16. exd6+ {unknown/? 0.117s, n=1} Kd8 {+7.22/6 0.018s, n=14080, sd=17} 17. Qe3 {unknown/? 0.109s, n=1} Qxe3# {M1/1 0.000s, n=126, sd=9} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "65"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0126 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. h3 c5 8. Nf3 O-O {unknown/? 0.136s, n=1} 9. Qb3 {+0.17/4 0.013s, n=5267, sd=12} Nc6 {unknown/? 0.135s, n=1} 10. d5 {+0.03/3 0.018s, n=6400, sd=14} Ne5 {unknown/? 0.107s, n=1} 11. Nxe5 {+0.27/6 0.010s, n=9950, sd=13} Bxe5 {unknown/? 0.136s, n=1} 12. Be2 {+0.28/5 0.013s, n=14421, sd=19} Be6 {unknown/? 0.116s, n=1} 13. dxe6 {+4.31/6 0.010s, n=11003, sd=18} fxe6 {unknown/? 0.119s, n=1} 14. Qxe6+ {+8.28/7 0.018s, n=18048, sd=13} Kh8 {unknown/? 0.142s, n=1} 15. Qxe5+ {+9.64/7 0.012s, n=9710, sd=11} Rf6 {unknown/? 0.107s, n=1} 16. Bg5 {+10.01/7 0.017s, n=17864, sd=14} Qd7 {unknown/? 0.111s, n=1} 17. Bxf6+ {+10.95/6 0.009s, n=4481, sd=10} exf6 {unknown/? 0.138s, n=1} 18. Qxf6+ {+11.30/9 0.014s, n=20478, sd=13} Qg7 {unknown/? 0.106s, n=1} 19. Qxg7+ {+11.45/8 0.011s, n=8444, sd=11} Kxg7 {unknown/? 0.105s, n=1} 20. Rd1 {+11.31/7 0.018s, n=18432, sd=12} Kf6 {unknown/? 0.108s, n=1} 21. Rd7 {+11.86/6 0.010s, n=9642, sd=10} Ke5 {unknown/? 0.147s, n=1} 22. Re7+ {+12.42/6 0.012s, n=12199, sd=11} Kf4 {unknown/? 0.116s, n=1} 23. h4 {M2/6 0.009s, n=10425, sd=10} Rf8 {unknown/? 0.116s, n=1} 24. g3# {M1/1 0.000s, n=36, sd=2} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "66"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0126 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 d5 4. cxd5 Nxd5 5. e4 Nxc3 6. bxc3 Bg7 7. h3 c5 8. Nf3 Nc6 {-0.10/4 0.008s, n=3502, sd=14} 9. Be3 {unknown/? 0.146s, n=1} Qa5 {+0.16/4 0.018s, n=16512, sd=14} 10. Qd2 {unknown/? 0.120s, n=1} O-O {+0.12/4 0.013s, n=7549, sd=15} 11. Rb1 {unknown/? 0.111s, n=1} a6 {+0.04/4 0.011s, n=11364, sd=17} 12. e5 {unknown/? 0.129s, n=1} Be6 {+0.19/4 0.018s, n=16512, sd=16} 13. Be2 {unknown/? 0.120s, n=1} Bxa2 {+0.42/4 0.010s, n=4606, sd=14} 14. O-O {unknown/? 0.128s, n=1} Bxb1 {+2.62/6 0.018s, n=17152, sd=15} 15. Qb2 {unknown/? 0.133s, n=1} cxd4 {+5.52/4 0.018s, n=10368, sd=14} 16. cxd4 {unknown/? 0.164s, n=1} Be4 {+5.59/5 0.010s, n=8152, sd=12} 17. d5 {unknown/? 0.105s, n=1} Bxd5 {+7.81/5 0.011s, n=10655, sd=13} 18. Bc5 {unknown/? 0.134s, n=1} Qxc5 {+11.75/5 0.018s, n=18944, sd=16} 19. Qa3 {unknown/? 0.133s, n=1} Qxa3 {+16.82/5 0.018s, n=18304, sd=16} 20. Bxa6 {unknown/? 0.123s, n=1} Qxa6 {+19.21/6 0.010s, n=11065, sd=14} 21. Ng5 {unknown/? 0.145s, n=1} Bc4 {+19.76/5 0.015s, n=16174, sd=12} 22. Ne4 {unknown/? 0.126s, n=1} Bxf1 {+20.90/5 0.018s, n=19072, sd=16} 23. Nf6+ {unknown/? 0.129s, n=1} exf6 {+23.52/7 0.016s, n=21012, sd=13} 24. exf6 {unknown/? 0.112s, n=1} Bxf6 {+23.52/5 0.018s, n=18432, sd=12} 25. h4 {unknown/? 0.133s, n=1} Be2 {+24.05/5 0.017s, n=15222, sd=11} 26. h5 {unknown/? 0.125s, n=1} Bxh5 {+24.52/5 0.014s, n=19759, sd=11} 27. g4 {unknown/? 0.126s, n=1} Bxg4 {+25.54/5 0.015s, n=12905, sd=10} 28. f3 {unknown/? 0.114s, n=1} Qe2 {M2/4 0.008s, n=4069, sd=6} 29. f4 {unknown/? 0.125s, n=1} Ra1# {M1/1 0.000s, n=79, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "67"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1740 French"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. c4 dxc4 5. Bxc4 Nf6 6. Nf3 Bd6 7. O-O O-O 8. Nc3 Nc6 {unknown/? 0.100s, n=1} 9. h3 {+0.40/4 0.018s, n=12288, sd=13} Bf5 {unknown/? 0.138s, n=1} 10. Re1 {+0.29/5 0.016s, n=20510, sd=11} Ne7 {unknown/? 0.122s, n=1} 11. Qb3 {+0.83/4 0.014s, n=8421, sd=13} Bg6 {unknown/? 0.142s, n=1} 12. Qxb7 {+1.49/4 0.009s, n=9862, sd=15} Qd7 {unknown/? 0.136s, n=1} 13. Ne5 {+2.06/4 0.013s, n=8796, sd=15} Bxe5 {unknown/? 0.137s, n=1} 14. dxe5 {+2.42/6 0.014s, n=12300, sd=12} Qd2 {unknown/? 0.131s, n=1} 15. Bxd2 {+12.43/5 0.009s, n=7014, sd=13} Nd7 {unknown/? 0.123s, n=1} 16. e6 {+12.43/3 0.018s, n=7680, sd=16} fxe6 {unknown/? 0.131s, n=1} 17. Bxe6+ {+14.20/5 0.009s, n=5334, sd=14} Rf7 {unknown/? 0.125s, n=1} 18. Qxa8+ {+16.48/6 0.013s, n=13921, sd=15} Nb8 {unknown/? 0.140s, n=1} 19. Qxb8+ {M2/1 0.000s, n=99, sd=8} Nc8 {unknown/? 0.130s, n=1} 20. Qxc8# {M1/1 0.000s, n=77, sd=6} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "68"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1740 French"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. c4 dxc4 5. Bxc4 Nf6 6. Nf3 Bd6 7. O-O O-O 8. Nc3 Nc6 {-0.40/5 0.013s, n=11375, sd=14} 9. Bg5 {unknown/? 0.129s, n=1} Bg4 {-0.05/5 0.010s, n=10115, sd=16} 10. Re1 {unknown/? 0.123s, n=1} Bxf3 {+0.16/5 0.009s, n=9364, sd=14} 11. Qxf3 {unknown/? 0.129s, n=1} Nxd4 {+0.66/5 0.018s, n=16896, sd=16} 12. Qxb7 {unknown/? 0.119s, n=1} Bxh2+ {+0.81/5 0.009s, n=9498, sd=16} 13. Kf1 {unknown/? 0.124s, n=1} Rb8 {+1.17/5 0.018s, n=19712, sd=16} 14. Ne4 {unknown/? 0.126s, n=1} Rxb7 {+10.95/6 0.013s, n=13812, sd=15} 15. Nxf6+ {unknown/? 0.136s, n=1} gxf6 {+11.43/7 0.013s, n=11028, sd=13} 16. Bxf6 {unknown/? 0.130s, n=1} Qxf6 {+13.32/5 0.018s, n=17792, sd=16} 17. Re7 {unknown/? 0.109s, n=1} Qxe7 {+15.98/5 0.009s, n=6556, sd=12} 18. Bb5 {unknown/? 0.099s, n=1} Rxb5 {+17.77/5 0.018s, n=21504, sd=13} 19. Re1 {unknown/? 0.096s, n=1} Qf6 {+18.18/6 0.014s, n=15049, sd=14} 20. Re4 {unknown/? 0.128s, n=1} Rxb2 {+19.22/6 0.013s, n=15076, sd=14} 21. Re8 {unknown/? 0.125s, n=1} Qxf2# {M1/1 0.000s, n=83, sd=6} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "69"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1155 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. Bg5 e6 5. Nf3 Be7 6. e3 h6 {unknown/? 0.103s, n=1} 7. Bxf6 {+0.26/6 0.012s, n=10861, sd=13} Bxf6 {unknown/? 0.121s, n=1} 8. Bd3 {+0.23/5 0.009s, n=8282, sd=12} O-O {unknown/? 0.128s, n=1} 9. Qc2 {+0.24/5 0.010s, n=9994, sd=10} dxc4 {unknown/? 0.134s, n=1} 10. Bxc4 {+0.29/6 0.016s, n=15112, sd=14} Nd7 {unknown/? 0.152s, n=1} 11. O-O {+0.31/5 0.018s, n=13184, sd=13} b5 {unknown/? 0.128s, n=1} 12. Bd3 {+0.47/6 0.016s, n=14819, sd=15} Bb7 {unknown/? 0.127s, n=1} 13. a4 {+0.44/5 0.018s, n=20608, sd=17} a5 {unknown/? 0.151s, n=1} 14. axb5 {+1.03/5 0.008s, n=5444, sd=14} cxb5 {unknown/? 0.134s, n=1} 15. Bxb5 {+1.16/5 0.013s, n=7403, sd=12} Rc8 {unknown/? 0.128s, n=1} 16. Bxd7 {+1.32/4 0.018s, n=15744, sd=14} Qxd7 {unknown/? 0.125s, n=1} 17. Rxa5 {+1.78/6 0.013s, n=14713, sd=13} Rfd8 {unknown/? 0.136s, n=1} 18. Qe2 {+2.12/4 0.018s, n=14464, sd=12} Rc4 {unknown/? 0.127s, n=1} 19. Qxc4 {+7.37/5 0.018s, n=16256, sd=12} Ba6 {unknown/? 0.111s, n=1} 20. Qxa6 {+11.79/5 0.018s, n=11392, sd=13} Qc6 {unknown/? 0.125s, n=1} 21. Qxc6 {+16.75/5 0.018s, n=18816, sd=16} Rc8 {unknown/? 0.108s, n=1} 22. Qxc8+ {+20.30/6 0.009s, n=8667, sd=14} Bd8 {unknown/? 0.151s, n=1} 23. Qxd8+ {+22.79/6 0.015s, n=15286, sd=14} Kh7 {unknown/? 0.115s, n=1} 24. Ra7 {+23.43/5 0.015s, n=13736, sd=12} e5 {unknown/? 0.156s, n=1} 25. Nxe5 {+24.55/4 0.010s, n=8312, sd=12} f6 {unknown/? 0.135s, n=1} 26. Qc7 {M2/2 0.000s, n=147, sd=4} fxe5 {unknown/? 0.129s, n=1} 27. Qxg7# {M1/1 0.000s, n=50, sd=1} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "70"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1155 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 c6 3. Nc3 Nf6 4. Bg5 e6 5. Nf3 Be7 6. e3 Nbd7 {-0.21/5 0.018s, n=18688, sd=14} 7. Bd3 {unknown/? 0.138s, n=1} dxc4 {-0.14/6 0.013s, n=12840, sd=13} 8. Bxc4 {unknown/? 0.159s, n=1} b5 {-0.16/5 0.018s, n=14976, sd=13} 9. Bd3 {unknown/? 0.122s, n=1} a5 {-0.19/5 0.018s, n=14976, sd=15} 10. O-O {unknown/? 0.129s, n=1} O-O {-0.23/5 0.017s, n=9532, sd=18} 11. a3 {unknown/? 0.146s, n=1} Bb7 {-0.17/4 0.018s, n=16512, sd=18} 12. Rc1 {unknown/? 0.138s, n=1} b4 {-0.15/5 0.013s, n=13220, sd=18} 13. axb4 {unknown/? 0.135s, n=1} axb4 {-0.16/5 0.010s, n=7042, sd=15} 14. Na4 {unknown/? 0.133s, n=1} h6 {+0.04/4 0.018s, n=14976, sd=21} 15. Bh4 {unknown/? 0.135s, n=1} Qa5 {-0.01/4 0.018s, n=12288, sd=21} 16. Bg3 {unknown/? 0.141s, n=1} Qxa4 {+3.49/6 0.013s, n=7754, sd=13} 17. Bc4 {unknown/? 0.180s, n=1} Qxd1 {+3.89/5 0.011s, n=7227, sd=13} 18. Rfxd1 {unknown/? 0.132s, n=1} c5 {+3.96/5 0.013s, n=10447, sd=13} 19. dxc5 {unknown/? 0.140s, n=1} Nxc5 {+4.06/5 0.012s, n=9923, sd=11} 20. Bc7 {unknown/? 0.118s, n=1} Be4 {+4.38/4 0.018s, n=20480, sd=13} 21. Bd6 {unknown/? 0.125s, n=1} Bxd6 {+4.97/6 0.013s, n=14384, sd=15} 22. Rxd6 {unknown/? 0.133s, n=1} Rfc8 {+4.97/4 0.018s, n=12032, sd=12} 23. Bd3 {unknown/? 0.153s, n=1} Nxd3 {+10.52/8 0.015s, n=13458, sd=16} 24. Rc4 {unknown/? 0.129s, n=1} Ra1+ {M3/1 0.000s, n=107, sd=6} 25. Ne1 {unknown/? 0.121s, n=1} Rxe1# {M1/1 0.000s, n=58, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "71"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0944 French"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. Nf3 Nc6 5. dxc5 Bxc5 6. Bd3 {-0.22/4 0.011s, n=4516, sd=13} f6 {unknown/? 0.133s, n=1} 7. Qe2 {-0.39/5 0.015s, n=16361, sd=14} Bd6 {unknown/? 0.132s, n=1} 8. exd6 {+2.58/5 0.009s, n=4704, sd=10} Qxd6 {unknown/? 0.146s, n=1} 9. O-O {+2.79/4 0.018s, n=17664, sd=10} Nge7 {unknown/? 0.136s, n=1} 10. c4 {+2.69/4 0.018s, n=13056, sd=11} Nb4 {unknown/? 0.129s, n=1} 11. Nc3 {+3.10/5 0.012s, n=9855, sd=15} O-O {unknown/? 0.137s, n=1} 12. cxd5 {+3.12/4 0.018s, n=20608, sd=13} exd5 {unknown/? 0.124s, n=1} 13. Bb1 {+3.11/4 0.010s, n=4801, sd=10} Nbc6 {unknown/? 0.142s, n=1} 14. Re1 {+2.95/4 0.011s, n=6689, sd=13} Na5 {unknown/? 0.125s, n=1} 15. Qxe7 {+7.49/6 0.008s, n=6955, sd=11} Qc5 {unknown/? 0.134s, n=1} 16. Qxc5 {+16.18/5 0.009s, n=8690, sd=14} Nc4 {unknown/? 0.132s, n=1} 17. Qxd5+ {+17.15/6 0.018s, n=18816, sd=17} Be6 {unknown/? 0.154s, n=1} 18. Qxe6+ {+18.64/6 0.017s, n=12016, sd=13} Rf7 {unknown/? 0.130s, n=1} 19. Qxc4 {+18.76/4 0.018s, n=12544, sd=17} Rf8 {unknown/? 0.165s, n=1} 20. Qh4 {+19.10/4 0.014s, n=18559, sd=13} Rd8 {unknown/? 0.097s, n=1} 21. Qxh7+ {M2/3 0.001s, n=1351, sd=11} Kf8 {unknown/? 0.104s, n=1} 22. Qh8# {M1/1 0.000s, n=57, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "72"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0944 French"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. Nf3 Nc6 5. dxc5 Bxc5 6. Bd3 {unknown/? 0.097s, n=1} Qc7 {+0.39/5 0.015s, n=13078, sd=12} 7. O-O {unknown/? 0.109s, n=1} Nxe5 {+0.80/6 0.012s, n=13898, sd=16} 8. Nxe5 {unknown/? 0.118s, n=1} Qxe5 {+0.99/6 0.016s, n=17575, sd=13} 9. Qh5 {unknown/? 0.106s, n=1} Qxh5 {+10.73/5 0.009s, n=5909, sd=12} 10. Nc3 {unknown/? 0.130s, n=1} Bd6 {+11.42/4 0.018s, n=20608, sd=11} 11. Nxd5 {unknown/? 0.128s, n=1} Qxh2# {M1/1 0.000s, n=54, sd=4} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "73"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0933 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 e5 5. Nb3 Nf6 6. Bg5 {-0.03/5 0.012s, n=11676, sd=13} h6 {unknown/? 0.128s, n=1} 7. Bxf6 {+0.14/6 0.010s, n=9300, sd=13} Qxf6 {unknown/? 0.132s, n=1} 8. a3 {+0.09/5 0.009s, n=5422, sd=11} Qg6 {unknown/? 0.133s, n=1} 9. Nc3 {+0.16/4 0.007s, n=2430, sd=10} a6 {unknown/? 0.121s, n=1} 10. Nd2 {+0.51/5 0.011s, n=11303, sd=12} Bc5 {unknown/? 0.126s, n=1} 11. Nd5 {+0.23/5 0.015s, n=11988, sd=16} d6 {unknown/? 0.133s, n=1} 12. Nc7+ {+3.56/6 0.018s, n=18048, sd=17} Kf8 {unknown/? 0.109s, n=1} 13. Nxa8 {+4.01/5 0.018s, n=15872, sd=14} Nd4 {unknown/? 0.125s, n=1} 14. Nc7 {+4.83/5 0.011s, n=10345, sd=17} Qf6 {unknown/? 0.150s, n=1} 15. Nd5 {+5.49/4 0.016s, n=3857, sd=13} Qe7 {unknown/? 0.142s, n=1} 16. Nxe7 {+12.03/7 0.011s, n=11669, sd=12} Nf5 {unknown/? 0.136s, n=1} 17. Nxc8 {+15.78/6 0.013s, n=9213, sd=14} Rh7 {unknown/? 0.145s, n=1} 18. exf5 {+18.37/4 0.018s, n=9856, sd=15} Bxf2+ {unknown/? 0.131s, n=1} 19. Kxf2 {+19.29/6 0.018s, n=14336, sd=16} Rh8 {unknown/? 0.134s, n=1} 20. Ne4 {+20.51/5 0.015s, n=15935, sd=18} Rh7 {unknown/? 0.115s, n=1} 21. Qxd6+ {M2/3 0.001s, n=1026, sd=12} Ke8 {unknown/? 0.123s, n=1} 22. Qe7# {M1/1 0.000s, n=88, sd=8} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "74"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0933 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 e5 5. Nb3 Nf6 6. Nc3 {unknown/? 0.125s, n=1} Bb4 {+0.21/6 0.014s, n=14046, sd=15} 7. a3 {unknown/? 0.142s, n=1} Bxc3+ {+0.34/7 0.015s, n=15678, sd=14} 8. bxc3 {unknown/? 0.147s, n=1} h6 {+0.34/5 0.018s, n=19328, sd=15} 9. Be2 {unknown/? 0.133s, n=1} Nxe4 {+1.38/6 0.015s, n=11528, sd=13} 10. Qd5 {unknown/? 0.127s, n=1} Nxc3 {+2.67/6 0.011s, n=9679, sd=13} 11. Qxe5+ {unknown/? 0.128s, n=1} Nxe5 {+11.26/7 0.013s, n=11564, sd=14} 12. Nc5 {unknown/? 0.144s, n=1} Qc7 {+12.26/5 0.014s, n=15703, sd=15} 13. Be3 {unknown/? 0.129s, n=1} Nxe2 {+12.63/5 0.010s, n=6674, sd=15} 14. Kxe2 {unknown/? 0.136s, n=1} b6 {+12.78/6 0.016s, n=13805, sd=13} 15. Rad1 {unknown/? 0.158s, n=1} bxc5 {+14.37/4 0.018s, n=13056, sd=13} 16. Bxc5 {unknown/? 0.145s, n=1} Qxc5 {+15.52/4 0.018s, n=11904, sd=14} 17. Rd5 {unknown/? 0.122s, n=1} Ba6+ {+18.48/5 0.009s, n=7259, sd=12} 18. Kd2 {unknown/? 0.131s, n=1} Nc4+ {+18.26/5 0.018s, n=13568, sd=14} 19. Kd3 {unknown/? 0.148s, n=1} Qxd5+ {+19.49/5 0.012s, n=10772, sd=16} 20. Kc3 {unknown/? 0.131s, n=1} Qa5+ {+21.51/6 0.008s, n=8289, sd=16} 21. Kd4 {unknown/? 0.132s, n=1} Qd2+ {+21.51/4 0.018s, n=11136, sd=15} 22. Kc5 {unknown/? 0.169s, n=1} Rc8# {M1/1 0.000s, n=68, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "75"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1395 Larsen"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. b3 e5 2. Bb2 Nc6 3. e3 Nf6 4. Bb5 d6 5. Nf3 Bg4 6. d3 {+0.09/5 0.012s, n=11683, sd=12} Bxf3 {unknown/? 0.105s, n=1} 7. Qxf3 {+0.23/7 0.010s, n=12099, sd=14} Qd7 {unknown/? 0.114s, n=1} 8. Nd2 {+0.23/6 0.018s, n=19584, sd=15} g6 {unknown/? 0.129s, n=1} 9. Qxf6 {+4.47/6 0.013s, n=14878, sd=16} Nd8 {unknown/? 0.125s, n=1} 10. Bxd7+ {+13.92/6 0.018s, n=13824, sd=17} Kxd7 {unknown/? 0.129s, n=1} 11. Qxh8 {+14.32/6 0.009s, n=10846, sd=18} Ne6 {unknown/? 0.147s, n=1} 12. Qxh7 {+14.34/5 0.014s, n=9933, sd=14} Kc6 {unknown/? 0.132s, n=1} 13. Qxf7 {+15.35/4 0.016s, n=6376, sd=15} Kd5 {unknown/? 0.157s, n=1} 14. Qf3+ {+17.79/6 0.010s, n=12267, sd=17} Kc5 {unknown/? 0.147s, n=1} 15. Qxb7 {+18.46/4 0.018s, n=12928, sd=13} Rd8 {unknown/? 0.144s, n=1} 16. Ne4# {M1/1 0.000s, n=153, sd=11} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "76"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1395 Larsen"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. b3 e5 2. Bb2 Nc6 3. e3 Nf6 4. Bb5 d6 5. Nf3 Bg4 6. d3 {unknown/? 0.133s, n=1} Bd7 {-0.09/4 0.020s, n=10112, sd=13} 7. c4 {unknown/? 0.154s, n=1} a6 {-0.22/4 0.018s, n=11904, sd=19} 8. Ba4 {unknown/? 0.133s, n=1} g6 {-0.17/5 0.014s, n=11362, sd=15} 9. h3 {unknown/? 0.129s, n=1} Bg7 {-0.12/5 0.012s, n=6953, sd=12} 10. Nc3 {unknown/? 0.131s, n=1} O-O {-0.11/5 0.014s, n=5089, sd=12} 11. O-O {unknown/? 0.167s, n=1} Ne7 {-0.15/5 0.011s, n=12225, sd=18} 12. d4 {unknown/? 0.143s, n=1} exd4 {+0.04/6 0.013s, n=17451, sd=14} 13. exd4 {unknown/? 0.137s, n=1} c6 {+0.18/6 0.015s, n=15111, sd=13} 14. Re1 {unknown/? 0.117s, n=1} b5 {+1.07/6 0.011s, n=10278, sd=15} 15. Qd2 {unknown/? 0.106s, n=1} bxa4 {+2.27/6 0.015s, n=20396, sd=15} 16. Nxa4 {unknown/? 0.125s, n=1} Nf5 {+2.09/5 0.013s, n=14942, sd=15} 17. Nc5 {unknown/? 0.125s, n=1} dxc5 {+4.87/5 0.011s, n=7316, sd=15} 18. dxc5 {unknown/? 0.105s, n=1} Be6 {+4.95/5 0.013s, n=15432, sd=15} 19. Qxd8 {unknown/? 0.112s, n=1} Raxd8 {+5.13/6 0.017s, n=15963, sd=14} 20. Be5 {unknown/? 0.112s, n=1} Nd7 {+5.32/5 0.009s, n=9632, sd=13} 21. Bf6 {unknown/? 0.119s, n=1} Bxf6 {+10.28/7 0.009s, n=14240, sd=13} 22. Rxe6 {unknown/? 0.106s, n=1} fxe6 {+11.91/7 0.011s, n=8165, sd=12} 23. Ng5 {unknown/? 0.133s, n=1} Bxg5 {+13.44/6 0.011s, n=9920, sd=13} 24. h4 {unknown/? 0.120s, n=1} Nxh4 {+14.31/6 0.016s, n=16960, sd=16} 25. b4 {unknown/? 0.123s, n=1} Ne5 {+14.31/4 0.012s, n=2313, sd=13} 26. b5 {unknown/? 0.119s, n=1} cxb5 {+14.69/5 0.010s, n=6517, sd=11} 27. cxb5 {unknown/? 0.124s, n=1} axb5 {+15.13/5 0.009s, n=10026, sd=13} 28. c6 {unknown/? 0.123s, n=1} Nxc6 {+15.99/5 0.011s, n=12725, sd=12} 29. Rd1 {unknown/? 0.104s, n=1} Rxd1+ {+19.29/6 0.018s, n=23808, sd=13} 30. Kh2 {unknown/? 0.085s, n=1} Rxf2 {M3/3 0.000s, n=553, sd=8} 31. Kg3 {unknown/? 0.095s, n=1} Rxg2+ {M2/3 0.000s, n=882, sd=8} 32. Kh3 {unknown/? 0.091s, n=1} Rh1# {M1/1 0.000s, n=53, sd=2} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "77"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1662 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 c6 3. Nc3 e6 4. Nf3 Bb4 5. cxd5 cxd5 6. e3 Nc6 7. a3 Be7 {unknown/? 0.109s, n=1} 8. Ne5 {+0.29/5 0.009s, n=9839, sd=11} Bd6 {unknown/? 0.105s, n=1} 9. f4 {+0.44/5 0.018s, n=24192, sd=16} Nge7 {unknown/? 0.099s, n=1} 10. Bd3 {+0.35/5 0.009s, n=8148, sd=15} O-O {unknown/? 0.098s, n=1} 11. h4 {+0.36/4 0.018s, n=21120, sd=15} f6 {unknown/? 0.122s, n=1} 12. Qh5 {+0.16/5 0.011s, n=10043, sd=13} Bxe5 {unknown/? 0.109s, n=1} 13. Qxh7+ {+2.84/4 0.018s, n=19584, sd=17} Kf7 {unknown/? 0.102s, n=1} 14. Qh5+ {+1.71/6 0.016s, n=12659, sd=15} g6 {unknown/? 0.106s, n=1} 15. Qh7+ {+1.71/7 0.014s, n=13801, sd=15} Ke8 {unknown/? 0.141s, n=1} 16. Bxg6+ {+1.71/6 0.015s, n=10969, sd=17} Kd7 {unknown/? 0.126s, n=1} 17. dxe5 {+2.03/5 0.010s, n=5942, sd=14} fxe5 {unknown/? 0.117s, n=1} 18. h5 {+2.03/4 0.018s, n=16640, sd=13} Nd4 {unknown/? 0.107s, n=1} 19. exd4 {+6.54/6 0.009s, n=11448, sd=16} exd4 {unknown/? 0.118s, n=1} 20. Ne2 {+5.54/6 0.009s, n=9693, sd=12} e5 {unknown/? 0.114s, n=1} 21. fxe5 {+8.75/6 0.010s, n=11281, sd=16} Rf5 {unknown/? 0.098s, n=1} 22. Bxf5+ {+13.01/6 0.009s, n=9615, sd=13} Kc6 {unknown/? 0.113s, n=1} 23. Nxd4+ {+13.18/5 0.010s, n=6730, sd=13} Kb6 {unknown/? 0.117s, n=1} 24. Qh6+ {+13.70/5 0.018s, n=19072, sd=16} Qd6 {unknown/? 0.117s, n=1} 25. Qxd6+ {+18.81/6 0.011s, n=11151, sd=16} Ka5 {unknown/? 0.122s, n=1} 26. Bd2+ {M2/3 0.002s, n=1643, sd=10} Ka4 {unknown/? 0.118s, n=1} 27. Bc2# {M1/1 0.000s, n=86, sd=7} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "78"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1662 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. c4 c6 3. Nc3 e6 4. Nf3 Bb4 5. cxd5 cxd5 6. e3 Nc6 7. a3 Bxc3+ {-0.18/6 0.018s, n=17408, sd=13} 8. bxc3 {unknown/? 0.114s, n=1} Nf6 {-0.21/6 0.012s, n=8078, sd=12} 9. Bd3 {unknown/? 0.120s, n=1} O-O {-0.21/5 0.008s, n=9809, sd=11} 10. a4 {unknown/? 0.106s, n=1} Qa5 {-0.10/5 0.011s, n=10569, sd=15} 11. O-O {unknown/? 0.111s, n=1} Qxc3 {+0.45/6 0.013s, n=15191, sd=13} 12. Qc2 {unknown/? 0.111s, n=1} Qxa1 {+4.92/5 0.009s, n=6467, sd=11} 13. Ba3 {unknown/? 0.108s, n=1} Qxa3 {+9.99/5 0.018s, n=16512, sd=11} 14. Qc3 {unknown/? 0.119s, n=1} Qxc3 {+15.89/6 0.010s, n=13253, sd=14} 15. Ng5 {unknown/? 0.102s, n=1} Qxd3 {+18.53/6 0.018s, n=21632, sd=14} 16. e4 {unknown/? 0.086s, n=1} Nxd4 {+19.42/5 0.010s, n=15688, sd=14} 17. exd5 {unknown/? 0.112s, n=1} Ne2+ {+20.39/8 0.016s, n=18219, sd=15} 18. Kh1 {unknown/? 0.114s, n=1} Ng3+ {+20.56/8 0.012s, n=17989, sd=13} 19. hxg3 {unknown/? 0.097s, n=1} Qxf1+ {+21.02/7 0.018s, n=22272, sd=16} 20. Kh2 {unknown/? 0.111s, n=1} exd5 {+20.67/6 0.009s, n=9702, sd=16} 21. Nxf7 {unknown/? 0.132s, n=1} Ng4+ {M2/3 0.000s, n=584, sd=8} 22. Kh3 {unknown/? 0.108s, n=1} Qh1# {M1/1 0.000s, n=81, sd=5} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "79"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0287 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. e3 Nf6 3. c4 e6 4. cxd5 Nxd5 5. Nc3 Bb4 6. Bd2 O-O 7. Bd3 c5 8. Nxd5 {+0.24/5 0.016s, n=10676, sd=13} exd5 {unknown/? 0.116s, n=1} 9. dxc5 {+0.54/5 0.018s, n=13312, sd=14} Bxc5 {unknown/? 0.118s, n=1} 10. Qc2 {+0.84/7 0.017s, n=19185, sd=13} Nc6 {unknown/? 0.105s, n=1} 11. Qxc5 {+3.11/5 0.018s, n=17536, sd=13} Qd6 {unknown/? 0.106s, n=1} 12. Qxd6 {+12.82/6 0.010s, n=11896, sd=13} Nb4 {unknown/? 0.104s, n=1} 13. Bxb4 {+15.58/5 0.011s, n=9314, sd=14} Bh3 {unknown/? 0.110s, n=1} 14. Nxh3 {+16.78/5 0.014s, n=15875, sd=18} Rfe8 {unknown/? 0.125s, n=1} 15. Bc5 {+17.02/3 0.018s, n=18048, sd=13} Re4 {unknown/? 0.113s, n=1} 16. Bxe4 {+19.42/5 0.018s, n=18944, sd=14} dxe4 {unknown/? 0.110s, n=1} 17. Rd1 {+18.44/4 0.018s, n=17664, sd=13} Rd8 {unknown/? 0.105s, n=1} 18. Qxd8# {M1/1 0.000s, n=53, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "80"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0287 Queen's Pawn"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 d5 2. e3 Nf6 3. c4 e6 4. cxd5 Nxd5 5. Nc3 Bb4 6. Bd2 O-O 7. Bd3 c5 8. Nge2 {unknown/? 0.099s, n=1} Nc6 {-0.06/4 0.009s, n=6534, sd=14} 9. O-O {unknown/? 0.095s, n=1} Nf6 {-0.04/5 0.013s, n=16995, sd=16} 10. a3 {unknown/? 0.120s, n=1} Ba5 {-0.04/6 0.017s, n=20277, sd=14} 11. dxc5 {unknown/? 0.098s, n=1} Qxd3 {+2.49/5 0.018s, n=15232, sd=14} 12. Nf4 {unknown/? 0.108s, n=1} Qf5 {+2.51/5 0.012s, n=12326, sd=12} 13. b4 {unknown/? 0.148s, n=1} Bc7 {+2.59/5 0.016s, n=11003, sd=15} 14. Rc1 {unknown/? 0.113s, n=1} Rd8 {+2.92/4 0.009s, n=7056, sd=13} 15. Ng6 {unknown/? 0.137s, n=1} hxg6 {+6.81/4 0.014s, n=12996, sd=13} 16. Nb5 {unknown/? 0.110s, n=1} Bb8 {+7.01/4 0.009s, n=8591, sd=13} 17. Nd4 {unknown/? 0.103s, n=1} Nxd4 {+7.47/5 0.010s, n=5979, sd=13} 18. exd4 {unknown/? 0.101s, n=1} Rxd4 {+7.85/5 0.011s, n=9594, sd=13} 19. Rc3 {unknown/? 0.100s, n=1} Qd5 {+10.29/5 0.017s, n=21774, sd=15} 20. Rc2 {unknown/? 0.109s, n=1} Ne4 {+11.46/6 0.012s, n=16754, sd=14} 21. Bc3 {unknown/? 0.093s, n=1} Rxd1 {+15.46/6 0.011s, n=13505, sd=15} 22. Bf6 {unknown/? 0.129s, n=1} Rxf1+ {M2/3 0.004s, n=2282, sd=10} 23. Kxf1 {unknown/? 0.101s, n=1} Qd1# {M1/1 0.000s, n=73, sd=5} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "81"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1172 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 d6 6. Nc3 Nf6 7. Bd3 Be7 8. f3 O-O 9. O-O {+0.19/4 0.018s, n=18176, sd=14} Be6 {unknown/? 0.106s, n=1} 10. a4 {+0.17/4 0.010s, n=4836, sd=12} Nd7 {unknown/? 0.113s, n=1} 11. Nd5 {+0.19/6 0.011s, n=15386, sd=12} Bxd5 {unknown/? 0.104s, n=1} 12. exd5 {+0.25/5 0.018s, n=22400, sd=14} Nc5 {unknown/? 0.100s, n=1} 13. Qc4 {-0.05/5 0.017s, n=15902, sd=12} b6 {unknown/? 0.110s, n=1} 14. Ra2 {+0.26/5 0.012s, n=12280, sd=12} Bf6 {unknown/? 0.116s, n=1} 15. b4 {+0.35/6 0.008s, n=7678, sd=13} Qd7 {unknown/? 0.111s, n=1} 16. bxc5 {+3.15/6 0.009s, n=9984, sd=14} dxc5 {unknown/? 0.090s, n=1} 17. a5 {+3.09/5 0.012s, n=17100, sd=13} Rfe8 {unknown/? 0.095s, n=1} 18. h4 {+3.06/4 0.018s, n=26112, sd=15} Re2 {unknown/? 0.099s, n=1} 19. Bxe2 {+8.58/6 0.015s, n=21966, sd=12} Qa4 {unknown/? 0.081s, n=1} 20. Rxa4 {+14.67/5 0.018s, n=19712, sd=14} Be5 {unknown/? 0.105s, n=1} 21. Qd3 {+14.83/4 0.018s, n=18944, sd=17} Bd4+ {unknown/? 0.091s, n=1} 22. Be3 {+15.21/5 0.009s, n=11877, sd=13} Bxe3+ {unknown/? 0.098s, n=1} 23. Qxe3 {+15.63/5 0.018s, n=24064, sd=18} bxa5 {unknown/? 0.076s, n=1} 24. Qxc5 {+16.89/6 0.013s, n=17596, sd=14} c6 {unknown/? 0.092s, n=1} 25. dxc6 {+17.80/6 0.009s, n=11040, sd=14} Rc8 {unknown/? 0.099s, n=1} 26. Ba6 {+18.41/5 0.010s, n=13858, sd=14} Rxc6 {unknown/? 0.090s, n=1} 27. Qxc6 {+18.98/6 0.009s, n=11968, sd=14} f6 {unknown/? 0.100s, n=1} 28. Qe8# {M1/1 0.000s, n=67, sd=5} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "82"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1172 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 d6 6. Nc3 Nf6 7. Bd3 Be7 8. f3 O-O 9. O-O {unknown/? 0.107s, n=1} Be6 {-0.17/5 0.009s, n=11328, sd=13} 10. Nd5 {unknown/? 0.111s, n=1} Bxd5 {-0.08/7 0.013s, n=17619, sd=14} 11. exd5 {unknown/? 0.090s, n=1} c6 {-0.04/6 0.014s, n=18113, sd=17} 12. dxc6 {unknown/? 0.078s, n=1} bxc6 {-0.06/5 0.018s, n=18944, sd=13} 13. b3 {unknown/? 0.087s, n=1} Nd5 {+0.11/5 0.011s, n=16154, sd=13} 14. Bd2 {unknown/? 0.098s, n=1} Bf6 {+0.24/6 0.010s, n=10099, sd=12} 15. Qf4 {unknown/? 0.111s, n=1} Nxf4 {+9.71/7 0.018s, n=16512, sd=12} 16. Bxf4 {unknown/? 0.107s, n=1} Bxa1 {+11.29/7 0.018s, n=22656, sd=13} 17. Rxa1 {unknown/? 0.114s, n=1} Qf6 {+11.63/7 0.014s, n=15455, sd=13} 18. Be3 {unknown/? 0.108s, n=1} Qxa1+ {+13.35/7 0.010s, n=12799, sd=14} 19. Bc1 {unknown/? 0.119s, n=1} Qxc1+ {+15.24/7 0.014s, n=15794, sd=17} 20. Kf2 {unknown/? 0.115s, n=1} Rfe8 {+15.59/5 0.018s, n=21120, sd=17} 21. f4 {unknown/? 0.107s, n=1} Qe3+ {M2/3 0.001s, n=764, sd=11} 22. Kf1 {unknown/? 0.109s, n=1} Qe1# {M1/1 0.000s, n=58, sd=6} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "83"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1298 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 g6 3. Bc4 Bg7 4. Nc3 Nc6 5. d3 Nf6 6. O-O O-O 7. Be3 d6 8. h3 {+0.06/5 0.012s, n=15200, sd=15} e5 {unknown/? 0.092s, n=1} 9. a4 {+0.27/4 0.018s, n=22272, sd=21} Nd4 {unknown/? 0.098s, n=1} 10. Nd2 {+0.23/4 0.018s, n=21888, sd=18} a6 {unknown/? 0.097s, n=1} 11. Nd5 {+0.15/4 0.018s, n=21888, sd=16} Nxd5 {unknown/? 0.097s, n=1} 12. Bxd5 {+0.34/6 0.009s, n=12838, sd=16} Kh8 {unknown/? 0.088s, n=1} 13. c3 {+0.46/5 0.018s, n=20864, sd=17} Ne6 {unknown/? 0.100s, n=1} 14. a5 {+0.31/5 0.017s, n=21733, sd=16} f5 {unknown/? 0.086s, n=1} 15. exf5 {+0.24/4 0.018s, n=23296, sd=16} gxf5 {unknown/? 0.094s, n=1} 16. Nc4 {-0.14/5 0.018s, n=18663, sd=15} Rf6 {unknown/? 0.105s, n=1} 17. Bxe6 {+0.47/4 0.018s, n=18944, sd=15} Rxe6 {unknown/? 0.108s, n=1} 18. f4 {+0.55/5 0.018s, n=14848, sd=13} exf4 {unknown/? 0.114s, n=1} 19. Bxf4 {+0.69/5 0.018s, n=19840, sd=17} Rg6 {unknown/? 0.105s, n=1} 20. Qf3 {+1.00/6 0.017s, n=16940, sd=15} Be6 {unknown/? 0.131s, n=1} 21. Nxd6 {+1.81/5 0.018s, n=12672, sd=16} Bf6 {unknown/? 0.118s, n=1} 22. Qxb7 {+3.39/4 0.018s, n=16256, sd=15} Rc8 {unknown/? 0.131s, n=1} 23. Nxc8 {+4.92/4 0.018s, n=14976, sd=13} Qd5 {unknown/? 0.129s, n=1} 24. Qxd5 {+8.52/6 0.010s, n=8964, sd=10} Bxd5 {unknown/? 0.121s, n=1} 25. Rf2 {+8.48/5 0.018s, n=13824, sd=12} c4 {unknown/? 0.111s, n=1} 26. Nb6 {+9.89/6 0.013s, n=17534, sd=15} cxd3 {unknown/? 0.127s, n=1} 27. Nxd5 {+11.96/7 0.018s, n=22016, sd=13} d2 {unknown/? 0.103s, n=1} 28. Nxf6 {+13.09/8 0.017s, n=24078, sd=14} Rg3 {unknown/? 0.089s, n=1} 29. Bxg3 {+16.54/7 0.018s, n=24064, sd=14} Kg7 {unknown/? 0.082s, n=1} 30. Be5 {+16.83/7 0.016s, n=18898, sd=13} Kh8 {unknown/? 0.090s, n=1} 31. Rxd2 {+17.43/5 0.010s, n=14166, sd=9} Kg7 {unknown/? 0.101s, n=1} 32. Rd6 {+17.56/4 0.018s, n=8576, sd=10} Kh6 {unknown/? 0.112s, n=1} 33. Nd5+ {M3/5 0.011s, n=14367, sd=11} Kg5 {unknown/? 0.084s, n=1} 34. Bf4+ {M2/3 0.001s, n=419, sd=7} Kh4 {unknown/? 0.100s, n=1} 35. Rh6# {M1/1 0.000s, n=47, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "84"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1298 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Nf3 g6 3. Bc4 Bg7 4. Nc3 Nc6 5. d3 Nf6 6. O-O O-O 7. Be3 d6 8. h3 {unknown/? 0.080s, n=1} a6 {-0.07/5 0.013s, n=15830, sd=16} 9. Qd2 {unknown/? 0.088s, n=1} b5 {+0.17/6 0.013s, n=17864, sd=15} 10. Bxb5 {unknown/? 0.087s, n=1} axb5 {+1.79/6 0.009s, n=14932, sd=17} 11. Bh6 {unknown/? 0.079s, n=1} b4 {+3.08/6 0.013s, n=15309, sd=14} 12. Ne2 {unknown/? 0.089s, n=1} Ne5 {+3.16/5 0.018s, n=24960, sd=15} 13. Ng3 {unknown/? 0.080s, n=1} Nxf3+ {+4.20/7 0.012s, n=17292, sd=12} 14. gxf3 {unknown/? 0.080s, n=1} Bxh3 {+4.30/6 0.018s, n=26752, sd=14} 15. Qe2 {unknown/? 0.076s, n=1} Bxf1 {+9.50/7 0.011s, n=16547, sd=14} 16. Nxf1 {unknown/? 0.082s, n=1} Bxh6 {+10.08/5 0.018s, n=29312, sd=15} 17. Ne3 {unknown/? 0.076s, n=1} Nh5 {+10.29/5 0.010s, n=13739, sd=11} 18. Nd5 {unknown/? 0.092s, n=1} e6 {+11.14/7 0.010s, n=13328, sd=14} 19. Nf6+ {unknown/? 0.105s, n=1} Qxf6 {+14.28/6 0.013s, n=13398, sd=15} 20. f4 {unknown/? 0.094s, n=1} Qxb2 {+15.18/6 0.014s, n=15296, sd=14} 21. Qf3 {unknown/? 0.108s, n=1} Qxa1+ {+18.69/7 0.013s, n=18120, sd=14} 22. Qd1 {unknown/? 0.089s, n=1} Qxd1+ {+24.76/7 0.016s, n=28418, sd=18} 23. Kg2 {unknown/? 0.078s, n=1} Nxf4+ {+24.76/5 0.018s, n=23552, sd=15} 24. Kg3 {unknown/? 0.110s, n=1} Rxa2 {+26.14/5 0.016s, n=20752, sd=16} 25. Kh4 {unknown/? 0.090s, n=1} Qf3 {M2/3 0.001s, n=986, sd=10} 26. d4 {unknown/? 0.113s, n=1} g5# {M1/1 0.000s, n=71, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "85"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1990 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Bc4 e6 3. d4 cxd4 4. Qxd4 Nc6 5. Qd1 a6 6. Nf3 b5 {unknown/? 0.094s, n=1} 7. Bd3 {-0.03/6 0.017s, n=15948, sd=17} Bb7 {unknown/? 0.117s, n=1} 8. O-O {+0.02/5 0.011s, n=12030, sd=17} b4 {unknown/? 0.095s, n=1} 9. Nbd2 {+0.27/5 0.018s, n=24832, sd=16} Bc5 {unknown/? 0.085s, n=1} 10. e5 {+0.35/5 0.010s, n=18990, sd=15} Nge7 {unknown/? 0.095s, n=1} 11. Ne4 {+0.63/5 0.012s, n=10749, sd=15} Bxf2+ {unknown/? 0.107s, n=1} 12. Rxf2 {+4.31/6 0.012s, n=15574, sd=18} Ng6 {unknown/? 0.090s, n=1} 13. Nd6+ {+7.01/7 0.012s, n=16650, sd=19} Ke7 {unknown/? 0.080s, n=1} 14. Bg5+ {+7.91/5 0.018s, n=18432, sd=18} f6 {unknown/? 0.074s, n=1} 15. Nxb7 {+8.49/6 0.018s, n=19712, sd=16} Ncxe5 {unknown/? 0.087s, n=1} 16. Nxd8 {+11.90/6 0.012s, n=18342, sd=16} fxg5 {unknown/? 0.091s, n=1} 17. Bxg6 {+12.23/6 0.012s, n=12774, sd=15} hxg6 {unknown/? 0.078s, n=1} 18. Nxe5 {+15.02/6 0.013s, n=17407, sd=20} Rhxd8 {unknown/? 0.084s, n=1} 19. Nxg6+ {M2/3 0.000s, n=293, sd=8} Ke8 {unknown/? 0.075s, n=1} 20. Rf8# {M1/1 0.000s, n=44, sd=2} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "86"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1990 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. Bc4 e6 3. d4 cxd4 4. Qxd4 Nc6 5. Qd1 a6 6. Nf3 Nf6 {+0.12/5 0.012s, n=14546, sd=13} 7. O-O {unknown/? 0.093s, n=1} Nxe4 {+1.06/6 0.010s, n=12280, sd=13} 8. Nc3 {unknown/? 0.113s, n=1} Nxc3 {+1.22/6 0.010s, n=7481, sd=12} 9. bxc3 {unknown/? 0.097s, n=1} d5 {+1.25/6 0.012s, n=14699, sd=14} 10. Bxd5 {unknown/? 0.101s, n=1} Qxd5 {+3.73/7 0.009s, n=8892, sd=11} 11. Qxd5 {unknown/? 0.100s, n=1} exd5 {+3.75/7 0.018s, n=26112, sd=13} 12. Rd1 {unknown/? 0.080s, n=1} Be6 {+3.98/6 0.009s, n=12741, sd=13} 13. Nd4 {unknown/? 0.081s, n=1} Nxd4 {+4.37/7 0.014s, n=14816, sd=14} 14. cxd4 {unknown/? 0.114s, n=1} Rc8 {+4.59/6 0.018s, n=17408, sd=13} 15. Be3 {unknown/? 0.100s, n=1} Rxc2 {+5.03/6 0.011s, n=16002, sd=11} 16. Rab1 {unknown/? 0.093s, n=1} b5 {+5.50/7 0.012s, n=17873, sd=12} 17. Rdc1 {unknown/? 0.081s, n=1} Rxa2 {+6.52/6 0.013s, n=20048, sd=12} 18. Rc6 {unknown/? 0.081s, n=1} Kd7 {+6.99/7 0.010s, n=14740, sd=10} 19. Rb6 {unknown/? 0.078s, n=1} Kc7 {+9.53/8 0.016s, n=23440, sd=14} 20. R1xb5 {unknown/? 0.088s, n=1} axb5 {+15.35/7 0.012s, n=12868, sd=12} 21. Rc6+ {unknown/? 0.095s, n=1} Kxc6 {+14.98/6 0.018s, n=23040, sd=15} 22. Bh6 {unknown/? 0.081s, n=1} Ra1+ {M2/1 0.000s, n=40, sd=3} 23. Bc1 {unknown/? 0.071s, n=1} Rxc1# {M1/1 0.000s, n=33, sd=1} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "87"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1382 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. h3 Nf6 5. d3 Be7 6. O-O O-O {unknown/? 0.090s, n=1} 7. Nc3 {+0.10/5 0.009s, n=11918, sd=14} a6 {unknown/? 0.083s, n=1} 8. Bxc6 {+0.22/7 0.011s, n=14959, sd=15} bxc6 {unknown/? 0.095s, n=1} 9. d4 {+0.12/6 0.017s, n=23084, sd=18} exd4 {unknown/? 0.111s, n=1} 10. Nxd4 {+0.13/7 0.017s, n=19892, sd=17} c5 {unknown/? 0.110s, n=1} 11. Nc6 {+0.26/7 0.009s, n=10466, sd=12} Qe8 {unknown/? 0.095s, n=1} 12. Nxe7+ {+0.40/7 0.009s, n=11360, sd=15} Qxe7 {unknown/? 0.090s, n=1} 13. Bg5 {+0.39/6 0.013s, n=17436, sd=14} h6 {unknown/? 0.083s, n=1} 14. Nd5 {+1.59/7 0.011s, n=12206, sd=12} hxg5 {unknown/? 0.085s, n=1} 15. Nxe7+ {+7.80/7 0.017s, n=21750, sd=13} Kh8 {unknown/? 0.106s, n=1} 16. f4 {+8.23/7 0.010s, n=12470, sd=13} Nh5 {unknown/? 0.109s, n=1} 17. Qxh5# {M1/1 0.000s, n=54, sd=5} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "88"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1382 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. h3 Nf6 5. d3 Be7 6. O-O Bd7 {-0.13/6 0.010s, n=13062, sd=12} 7. c3 {unknown/? 0.099s, n=1} a6 {-0.01/6 0.018s, n=24192, sd=15} 8. Ba4 {unknown/? 0.089s, n=1} b5 {-0.02/6 0.010s, n=12255, sd=18} 9. Bc2 {unknown/? 0.093s, n=1} O-O {-0.05/5 0.018s, n=20608, sd=24} 10. Re1 {unknown/? 0.077s, n=1} Re8 {-0.15/6 0.015s, n=22059, sd=23} 11. Nbd2 {unknown/? 0.071s, n=1} d5 {-0.17/6 0.012s, n=19984, sd=22} 12. Nf1 {unknown/? 0.088s, n=1} dxe4 {-0.02/5 0.017s, n=23255, sd=21} 13. dxe4 {unknown/? 0.099s, n=1} Be6 {-0.00/5 0.010s, n=11875, sd=15} 14. Ng3 {unknown/? 0.085s, n=1} Qxd1 {+0.24/5 0.010s, n=16054, sd=16} 15. Rxd1 {unknown/? 0.076s, n=1} Red8 {+0.18/5 0.009s, n=10895, sd=12} 16. Nh2 {unknown/? 0.077s, n=1} Rxd1+ {+0.67/6 0.018s, n=25088, sd=16} 17. Bxd1 {unknown/? 0.105s, n=1} h6 {+0.48/5 0.018s, n=28416, sd=14} 18. f4 {unknown/? 0.087s, n=1} Bc5+ {+1.11/6 0.016s, n=28261, sd=16} 19. Kh1 {unknown/? 0.077s, n=1} Rd8 {+0.86/6 0.012s, n=16173, sd=14} 20. Be2 {unknown/? 0.095s, n=1} Bc4 {+0.80/5 0.010s, n=12312, sd=12} 21. Bf3 {unknown/? 0.101s, n=1} Rd3 {+0.96/5 0.013s, n=17772, sd=14} 22. Ne2 {unknown/? 0.080s, n=1} Rd1+ {+7.23/8 0.018s, n=29696, sd=15} 23. Nf1 {unknown/? 0.101s, n=1} Rxf1+ {+6.88/8 0.018s, n=24064, sd=19} 24. Kh2 {unknown/? 0.098s, n=1} exf4 {+7.17/6 0.012s, n=13322, sd=15} 25. Bxf4 {unknown/? 0.113s, n=1} Rxa1 {+10.47/7 0.016s, n=19127, sd=15} 26. Bd6 {unknown/? 0.101s, n=1} Bxd6+ {+14.35/6 0.009s, n=9998, sd=16} 27. Nf4 {unknown/? 0.108s, n=1} Bxf4+ {+16.39/7 0.017s, n=17145, sd=14} 28. g3 {unknown/? 0.094s, n=1} Bc1 {+16.39/5 0.019s, n=7040, sd=13} 29. e5 {unknown/? 0.120s, n=1} Nxe5 {+17.68/6 0.011s, n=9719, sd=13} 30. Be2 {unknown/? 0.105s, n=1} Bxe2 {+18.70/6 0.015s, n=18487, sd=15} 31. h4 {unknown/? 0.100s, n=1} Nfg4+ {+19.41/5 0.009s, n=13464, sd=13} 32. Kg2 {unknown/? 0.108s, n=1} Bxb2 {M3/5 0.011s, n=9331, sd=11} 33. Kh3 {unknown/? 0.109s, n=1} Bf1# {M1/1 0.000s, n=45, sd=3} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "89"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1835 English"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 d6 4. d4 exd4 5. Nxd4 Nc6 6. e3 Be7 {unknown/? 0.111s, n=1} 7. Be2 {+0.37/5 0.011s, n=7656, sd=10} O-O {unknown/? 0.115s, n=1} 8. O-O {+0.34/6 0.015s, n=15881, sd=14} Re8 {unknown/? 0.097s, n=1} 9. h3 {+0.34/6 0.017s, n=20346, sd=14} a6 {unknown/? 0.116s, n=1} 10. Nxc6 {+0.36/6 0.010s, n=12618, sd=17} bxc6 {unknown/? 0.106s, n=1} 11. e4 {+0.36/5 0.018s, n=13952, sd=13} Bb7 {unknown/? 0.107s, n=1} 12. Be3 {+0.43/5 0.017s, n=15656, sd=15} Bf8 {unknown/? 0.096s, n=1} 13. Qb3 {+0.45/5 0.010s, n=12892, sd=15} g6 {unknown/? 0.080s, n=1} 14. Qxb7 {+4.33/6 0.015s, n=21331, sd=12} Nd7 {unknown/? 0.090s, n=1} 15. Qxc6 {+4.94/5 0.010s, n=9296, sd=11} Re6 {unknown/? 0.088s, n=1} 16. Nd5 {+5.53/5 0.017s, n=20512, sd=14} Bg7 {unknown/? 0.101s, n=1} 17. Nxc7 {+8.43/6 0.010s, n=8629, sd=10} Re8 {unknown/? 0.104s, n=1} 18. Nxa8 {+9.56/6 0.011s, n=12671, sd=10} Re6 {unknown/? 0.092s, n=1} 19. Nc7 {+12.08/5 0.011s, n=16216, sd=14} Qc8 {unknown/? 0.109s, n=1} 20. Bg4 {+12.52/6 0.014s, n=12703, sd=13} Rxe4 {unknown/? 0.110s, n=1} 21. Bxd7 {+13.82/6 0.011s, n=10982, sd=13} Qxd7 {unknown/? 0.114s, n=1} 22. Qxd7 {+16.76/6 0.011s, n=10749, sd=13} Rd4 {unknown/? 0.136s, n=1} 23. Qd8+ {+20.84/7 0.012s, n=12028, sd=16} Bf8 {unknown/? 0.129s, n=1} 24. Bxd4 {+20.73/6 0.010s, n=7969, sd=14} d5 {unknown/? 0.135s, n=1} 25. Bc5 {+21.97/5 0.012s, n=6242, sd=13} dxc4 {unknown/? 0.110s, n=1} 26. Qxf8# {M1/1 0.000s, n=51, sd=1} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "90"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1835 English"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 d6 4. d4 exd4 5. Nxd4 Nc6 6. e3 g6 {-0.35/5 0.018s, n=20352, sd=15} 7. Nxc6 {unknown/? 0.099s, n=1} bxc6 {-0.20/6 0.018s, n=18944, sd=14} 8. Be2 {unknown/? 0.093s, n=1} Bg7 {-0.15/6 0.010s, n=9537, sd=13} 9. O-O {unknown/? 0.087s, n=1} O-O {-0.08/6 0.011s, n=15029, sd=14} 10. b3 {unknown/? 0.086s, n=1} Ne4 {+1.25/7 0.009s, n=10790, sd=12} 11. Nxe4 {unknown/? 0.089s, n=1} Bxa1 {+1.30/6 0.010s, n=10346, sd=12} 12. Bb2 {unknown/? 0.112s, n=1} Bxb2 {+4.94/5 0.018s, n=22528, sd=11} 13. Bf3 {unknown/? 0.106s, n=1} f5 {+5.47/6 0.014s, n=19798, sd=13} 14. Be2 {unknown/? 0.078s, n=1} fxe4 {+8.09/7 0.015s, n=19095, sd=14} 15. Qd2 {unknown/? 0.090s, n=1} Bg7 {+9.18/5 0.011s, n=14466, sd=12} 16. Qd5+ {unknown/? 0.101s, n=1} cxd5 {+15.57/5 0.018s, n=13312, sd=19} 17. cxd5 {unknown/? 0.095s, n=1} Qe7 {+15.45/5 0.015s, n=14183, sd=14} 18. Bb5 {unknown/? 0.091s, n=1} a5 {+15.49/5 0.015s, n=18763, sd=17} 19. Bd7 {unknown/? 0.090s, n=1} Bxd7 {+17.26/5 0.010s, n=12265, sd=16} 20. Ra1 {unknown/? 0.088s, n=1} Bxa1 {+20.59/6 0.018s, n=25984, sd=17} 21. b4 {unknown/? 0.084s, n=1} axb4 {+22.09/5 0.010s, n=16699, sd=14} 22. h4 {unknown/? 0.093s, n=1} Bc3 {+22.67/5 0.014s, n=19011, sd=14} 23. h5 {unknown/? 0.093s, n=1} Qf7 {+22.49/4 0.018s, n=26368, sd=14} 24. hxg6 {unknown/? 0.079s, n=1} Qxf2+ {M4/5 0.004s, n=6853, sd=12} 25. Kh1 {unknown/? 0.076s, n=1} Qf1+ {M3/3 0.000s, n=578, sd=8} 26. Kh2 {unknown/? 0.092s, n=1} Be5+ {M2/1 0.000s, n=89, sd=5} 27. g3 {unknown/? 0.076s, n=1} Rxa2# {M1/1 0.000s, n=114, sd=5} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "91"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1758 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Nxe5 7. Rxe5+ Be7 8. Nc3 O-O {unknown/? 0.087s, n=1} 9. Bf1 {+0.12/6 0.011s, n=14293, sd=10} Ne8 {unknown/? 0.084s, n=1} 10. Re1 {+0.01/5 0.011s, n=15337, sd=12} Bf6 {unknown/? 0.089s, n=1} 11. d4 {+0.38/6 0.015s, n=21492, sd=13} d6 {unknown/? 0.077s, n=1} 12. a4 {+0.47/5 0.009s, n=13446, sd=14} Bh4 {unknown/? 0.087s, n=1} 13. a5 {+0.77/4 0.018s, n=19840, sd=17} c6 {unknown/? 0.083s, n=1} 14. g3 {+0.65/5 0.012s, n=18840, sd=11} Bxg3 {unknown/? 0.083s, n=1} 15. hxg3 {+3.53/6 0.016s, n=21835, sd=17} Qh4 {unknown/? 0.080s, n=1} 16. gxh4 {+12.70/6 0.009s, n=9992, sd=15} Nf6 {unknown/? 0.084s, n=1} 17. Bg5 {+13.18/5 0.009s, n=13431, sd=11} Bh3 {unknown/? 0.088s, n=1} 18. Bxh3 {+14.98/5 0.011s, n=15772, sd=17} Ng4 {unknown/? 0.099s, n=1} 19. Qxg4 {+16.88/5 0.010s, n=12446, sd=15} d5 {unknown/? 0.100s, n=1} 20. Bh6 {+17.50/6 0.015s, n=24267, sd=14} Rfe8 {unknown/? 0.079s, n=1} 21. Qxg7# {M1/1 0.000s, n=66, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "92"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1758 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Nxe5 7. Rxe5+ Be7 8. Nc3 c6 {-0.14/5 0.018s, n=23168, sd=13} 9. Bf1 {unknown/? 0.072s, n=1} O-O {-0.17/6 0.009s, n=13021, sd=12} 10. d4 {unknown/? 0.083s, n=1} Bf6 {-0.19/6 0.013s, n=15861, sd=13} 11. Re1 {unknown/? 0.085s, n=1} Re8 {-0.12/6 0.011s, n=15390, sd=15} 12. Rxe8+ {unknown/? 0.085s, n=1} Nxe8 {-0.16/6 0.018s, n=22272, sd=16} 13. d5 {unknown/? 0.079s, n=1} d6 {-0.18/6 0.009s, n=15160, sd=12} 14. Bd2 {unknown/? 0.074s, n=1} cxd5 {+0.35/7 0.014s, n=21636, sd=13} 15. Nxd5 {unknown/? 0.082s, n=1} Bxb2 {+0.49/7 0.011s, n=14180, sd=13} 16. Rb1 {unknown/? 0.079s, n=1} Be5 {+0.49/5 0.018s, n=26368, sd=17} 17. Bc4 {unknown/? 0.077s, n=1} Bxh2+ {+0.71/5 0.009s, n=12521, sd=16} 18. Kxh2 {unknown/? 0.087s, n=1} Qh4+ {+1.08/7 0.018s, n=18432, sd=15} 19. Kg1 {unknown/? 0.103s, n=1} Qxc4 {+1.24/7 0.010s, n=11514, sd=15} 20. Nb6 {unknown/? 0.102s, n=1} axb6 {+6.09/6 0.010s, n=15195, sd=15} 21. Rb3 {unknown/? 0.089s, n=1} Rxa2 {+6.39/5 0.010s, n=13802, sd=13} 22. c3 {unknown/? 0.092s, n=1} Rxd2 {+10.93/7 0.010s, n=11170, sd=13} 23. Qxd2 {unknown/? 0.101s, n=1} Qxb3 {+11.20/6 0.013s, n=13964, sd=10} 24. Qd3 {unknown/? 0.093s, n=1} Kf8 {+11.30/7 0.011s, n=13842, sd=11} 25. Qd5 {unknown/? 0.103s, n=1} Qxd5 {+17.34/6 0.018s, n=19712, sd=14} 26. c4 {unknown/? 0.116s, n=1} Qxc4 {+18.03/6 0.009s, n=10361, sd=10} 27. g4 {unknown/? 0.120s, n=1} Qxg4+ {+18.78/5 0.009s, n=10440, sd=10} 28. Kh1 {unknown/? 0.101s, n=1} d5 {+19.30/5 0.018s, n=20480, sd=8} 29. f3 {unknown/? 0.112s, n=1} Qxf3+ {M3/6 0.008s, n=12986, sd=8} 30. Kg1 {unknown/? 0.102s, n=1} Bh3 {M2/3 0.000s, n=259, sd=4} 31. Kh2 {unknown/? 0.100s, n=1} Qg2# {M1/1 0.000s, n=44, sd=2} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "93"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1152 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. d4 cxd4 3. Qxd4 Nc6 4. Qa4 e5 5. Nf3 Bc5 6. Nc3 {+0.03/4 0.018s, n=16768, sd=18} d6 {unknown/? 0.102s, n=1} 7. Be3 {+0.12/5 0.017s, n=19517, sd=16} Be6 {unknown/? 0.119s, n=1} 8. Bxc5 {+1.39/6 0.011s, n=11493, sd=15} dxc5 {unknown/? 0.105s, n=1} 9. Nxe5 {+1.39/5 0.018s, n=10880, sd=16} Nf6 {unknown/? 0.110s, n=1} 10. Nxc6 {+2.71/6 0.011s, n=9727, sd=12} bxc6 {unknown/? 0.100s, n=1} 11. Qxc6+ {+2.30/6 0.012s, n=10222, sd=10} Kf8 {unknown/? 0.102s, n=1} 12. Qxc5+ {+3.33/5 0.010s, n=9974, sd=10} Qe7 {unknown/? 0.102s, n=1} 13. Qa5 {+3.46/5 0.018s, n=17792, sd=12} Rc8 {unknown/? 0.097s, n=1} 14. O-O-O {+3.62/4 0.009s, n=9634, sd=13} a6 {unknown/? 0.105s, n=1} 15. Bxa6 {+4.54/5 0.009s, n=10412, sd=12} Qd6 {unknown/? 0.114s, n=1} 16. Rxd6 {+14.09/6 0.008s, n=10657, sd=12} Rc7 {unknown/? 0.124s, n=1} 17. Rd8+ {+17.57/6 0.010s, n=9803, sd=15} Ke7 {unknown/? 0.113s, n=1} 18. Qxc7+ {+19.43/6 0.009s, n=12634, sd=16} Nd7 {unknown/? 0.112s, n=1} 19. Rxh8 {+19.64/6 0.013s, n=17526, sd=16} Kf6 {unknown/? 0.117s, n=1} 20. Qa5 {+20.02/5 0.014s, n=17805, sd=15} Nc5 {unknown/? 0.118s, n=1} 21. Qxc5 {+21.69/5 0.015s, n=10655, sd=13} Bc4 {unknown/? 0.115s, n=1} 22. Bxc4 {+24.51/4 0.018s, n=20736, sd=12} g6 {unknown/? 0.118s, n=1} 23. Rxh7 {M2/3 0.000s, n=658, sd=9} g5 {unknown/? 0.113s, n=1} 24. Qd6# {M1/1 0.000s, n=108, sd=6} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "94"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1152 Sicilian"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 c5 2. d4 cxd4 3. Qxd4 Nc6 4. Qa4 e5 5. Nf3 Bc5 6. Bc4 {unknown/? 0.102s, n=1} Nf6 {+0.23/4 0.009s, n=10080, sd=15} 7. Bd2 {unknown/? 0.107s, n=1} Qb6 {+0.52/4 0.009s, n=10448, sd=14} 8. Nc3 {unknown/? 0.122s, n=1} Bxf2+ {+1.00/5 0.013s, n=13548, sd=19} 9. Kd1 {unknown/? 0.107s, n=1} O-O {+1.28/4 0.013s, n=10196, sd=17} 10. Nxe5 {unknown/? 0.115s, n=1} Nxe5 {+4.80/5 0.009s, n=6759, sd=13} 11. Be3 {unknown/? 0.105s, n=1} Bxe3 {+10.04/5 0.012s, n=14434, sd=21} 12. Bd5 {unknown/? 0.135s, n=1} Qxb2 {+13.56/7 0.015s, n=14354, sd=20} 13. Bxb7 {unknown/? 0.119s, n=1} Qxc3 {+15.77/3 0.011s, n=1516, sd=14} 14. Qb5 {unknown/? 0.120s, n=1} Qd2# {M1/1 0.000s, n=136, sd=9} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "95"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H0454 King's Fianchetto"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. g3 e5 2. Bg2 d5 3. b3 Nf6 4. Bb2 Bd6 5. c4 c6 6. cxd5 cxd5 7. Nc3 O-O {unknown/? 0.106s, n=1} 8. Nxd5 {+0.68/6 0.011s, n=10780, sd=17} Nxd5 {unknown/? 0.125s, n=1} 9. Bxd5 {+0.66/6 0.016s, n=18258, sd=15} Bb4 {unknown/? 0.113s, n=1} 10. Bg2 {+0.83/5 0.018s, n=14976, sd=14} Nc6 {unknown/? 0.109s, n=1} 11. Bxc6 {+1.18/6 0.013s, n=11823, sd=13} bxc6 {unknown/? 0.120s, n=1} 12. Bxe5 {+0.83/5 0.009s, n=7614, sd=13} c5 {unknown/? 0.094s, n=1} 13. Nf3 {+1.37/6 0.015s, n=16390, sd=12} Bb7 {unknown/? 0.102s, n=1} 14. O-O {+1.09/5 0.010s, n=6056, sd=15} Bd5 {unknown/? 0.108s, n=1} 15. a3 {+1.94/6 0.011s, n=13324, sd=13} Be4 {unknown/? 0.108s, n=1} 16. axb4 {+4.51/6 0.018s, n=19840, sd=15} cxb4 {unknown/? 0.096s, n=1} 17. d3 {+4.38/5 0.010s, n=14802, sd=12} Bxd3 {unknown/? 0.105s, n=1} 18. exd3 {+8.00/6 0.015s, n=21062, sd=12} Qxd3 {unknown/? 0.115s, n=1} 19. Qxd3 {+14.50/5 0.018s, n=21632, sd=14} f6 {unknown/? 0.100s, n=1} 20. Bd6 {+14.71/6 0.012s, n=17175, sd=12} Rfe8 {unknown/? 0.101s, n=1} 21. Qc4+ {+15.23/5 0.009s, n=6429, sd=10} Re6 {unknown/? 0.108s, n=1} 22. Qxe6+ {+19.17/8 0.015s, n=21166, sd=15} Kh8 {unknown/? 0.103s, n=1} 23. Rxa7 {+19.17/6 0.018s, n=24704, sd=14} Rxa7 {unknown/? 0.095s, n=1} 24. Qc8# {M1/1 0.000s, n=44, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "96"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H0454 King's Fianchetto"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. g3 e5 2. Bg2 d5 3. b3 Nf6 4. Bb2 Bd6 5. c4 c6 6. cxd5 cxd5 7. Nc3 d4 {+0.50/6 0.015s, n=14256, sd=15} 8. e3 {unknown/? 0.110s, n=1} dxc3 {+2.64/6 0.014s, n=14057, sd=12} 9. Bxc3 {unknown/? 0.122s, n=1} Nc6 {+2.46/5 0.012s, n=8774, sd=15} 10. Nf3 {unknown/? 0.145s, n=1} O-O {+2.69/4 0.018s, n=15872, sd=14} 11. O-O {unknown/? 0.108s, n=1} Be6 {+2.72/4 0.009s, n=8490, sd=12} 12. Qe2 {unknown/? 0.118s, n=1} Re8 {+2.91/4 0.017s, n=15388, sd=16} 13. Rfd1 {unknown/? 0.105s, n=1} Rc8 {+3.00/4 0.009s, n=7567, sd=13} 14. d3 {unknown/? 0.119s, n=1} Qd7 {+3.19/4 0.014s, n=15009, sd=15} 15. Nd2 {unknown/? 0.127s, n=1} b5 {+3.15/4 0.018s, n=14720, sd=17} 16. Rac1 {unknown/? 0.111s, n=1} Ba3 {+3.30/5 0.013s, n=12833, sd=13} 17. Nb1 {unknown/? 0.102s, n=1} Bg4 {+5.21/6 0.015s, n=17956, sd=15} 18. Nxa3 {unknown/? 0.108s, n=1} Bxe2 {+9.29/7 0.017s, n=17602, sd=15} 19. Rc2 {unknown/? 0.109s, n=1} Bxd1 {+13.10/6 0.018s, n=15744, sd=14} 20. Nxb5 {unknown/? 0.110s, n=1} Bxc2 {+16.03/6 0.014s, n=13203, sd=14} 21. Nd6 {unknown/? 0.101s, n=1} Qxd6 {+17.75/6 0.017s, n=13280, sd=15} 22. Bxc6 {unknown/? 0.090s, n=1} Rxc6 {+18.89/5 0.009s, n=9329, sd=13} 23. Bd4 {unknown/? 0.111s, n=1} exd4 {+20.27/5 0.009s, n=7867, sd=15} 24. exd4 {unknown/? 0.099s, n=1} Qxd4 {+20.33/4 0.018s, n=28544, sd=14} 25. b4 {unknown/? 0.106s, n=1} Rc3 {+21.08/4 0.018s, n=24576, sd=14} 26. g4 {unknown/? 0.113s, n=1} Re1+ {M2/1 0.000s, n=109, sd=7} 27. Kg2 {unknown/? 0.093s, n=1} Qxg4# {M1/1 0.000s, n=121, sd=9} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "97"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1351 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. e3 Bb4+ 5. Nbd2 O-O 6. Bd3 b6 {unknown/? 0.111s, n=1} 7. O-O {+0.28/5 0.009s, n=10998, sd=15} Bb7 {unknown/? 0.090s, n=1} 8. cxd5 {+0.38/6 0.012s, n=15946, sd=17} exd5 {unknown/? 0.089s, n=1} 9. a3 {+0.31/6 0.014s, n=15332, sd=16} Bd6 {unknown/? 0.088s, n=1} 10. b4 {+0.20/5 0.009s, n=11346, sd=14} a5 {unknown/? 0.090s, n=1} 11. bxa5 {+0.25/5 0.018s, n=17408, sd=17} bxa5 {unknown/? 0.088s, n=1} 12. Ne5 {+0.35/5 0.010s, n=14606, sd=13} Bxe5 {unknown/? 0.107s, n=1} 13. dxe5 {+0.49/7 0.012s, n=12855, sd=13} Ne4 {unknown/? 0.096s, n=1} 14. Qc2 {+0.85/5 0.009s, n=5988, sd=11} Nd7 {unknown/? 0.086s, n=1} 15. Nxe4 {+0.87/7 0.015s, n=20612, sd=13} dxe4 {unknown/? 0.103s, n=1} 16. Bxe4 {+0.95/8 0.014s, n=19503, sd=13} Bxe4 {unknown/? 0.091s, n=1} 17. Qxe4 {+0.97/6 0.018s, n=14720, sd=16} Nxe5 {unknown/? 0.114s, n=1} 18. Qxe5 {+3.73/6 0.013s, n=15534, sd=11} Qd5 {unknown/? 0.117s, n=1} 19. Qxd5 {+12.86/6 0.011s, n=10674, sd=10} Ra6 {unknown/? 0.107s, n=1} 20. e4 {+13.20/5 0.018s, n=19328, sd=10} Rf6 {unknown/? 0.112s, n=1} 21. Qxa5 {+13.91/6 0.012s, n=13666, sd=12} Rd8 {unknown/? 0.104s, n=1} 22. Bg5 {+14.91/6 0.018s, n=18176, sd=12} Rd4 {unknown/? 0.117s, n=1} 23. Qa8+ {M2/1 0.000s, n=47, sd=5} Rd8 {unknown/? 0.128s, n=1} 24. Qxd8# {M1/1 0.000s, n=36, sd=1} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "98"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1351 Indian Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. e3 Bb4+ 5. Nbd2 O-O 6. Bd3 dxc4 {-0.23/5 0.009s, n=9361, sd=14} 7. Bxc4 {unknown/? 0.102s, n=1} c5 {-0.23/5 0.009s, n=6424, sd=11} 8. O-O {unknown/? 0.101s, n=1} cxd4 {-0.07/5 0.008s, n=9063, sd=14} 9. Nb3 {unknown/? 0.096s, n=1} dxe3 {+0.89/6 0.012s, n=14777, sd=12} 10. Qxd8 {unknown/? 0.111s, n=1} exf2+ {+2.11/7 0.012s, n=10192, sd=13} 11. Kh1 {unknown/? 0.120s, n=1} Rxd8 {+2.33/7 0.017s, n=21471, sd=14} 12. Nfd4 {unknown/? 0.119s, n=1} e5 {+2.90/4 0.008s, n=2786, sd=8} 13. Bg5 {unknown/? 0.107s, n=1} exd4 {+5.16/5 0.009s, n=5257, sd=15} 14. Nxd4 {unknown/? 0.108s, n=1} Rxd4 {+8.80/7 0.015s, n=14464, sd=14} 15. Bd5 {unknown/? 0.104s, n=1} Nxd5 {+12.75/7 0.017s, n=19272, sd=12} 16. Be7 {unknown/? 0.091s, n=1} Bxe7 {+14.90/5 0.018s, n=21120, sd=12} 17. Rxf2 {unknown/? 0.099s, n=1} Nc6 {+14.90/5 0.010s, n=14265, sd=10} 18. Rf6 {unknown/? 0.078s, n=1} Bxf6 {+18.28/5 0.018s, n=25088, sd=11} 19. Kg1 {unknown/? 0.087s, n=1} g5 {+18.70/5 0.008s, n=11676, sd=10} 20. Kh1 {unknown/? 0.081s, n=1} a5 {+18.61/5 0.010s, n=12093, sd=11} 21. Kg1 {unknown/? 0.073s, n=1} Be5 {+18.96/5 0.015s, n=21258, sd=11} 22. Kf1 {unknown/? 0.072s, n=1} Bxh2 {+19.25/5 0.011s, n=18474, sd=11} 23. Kf2 {unknown/? 0.083s, n=1} Be5 {+19.45/5 0.010s, n=14926, sd=11} 24. Ke2 {unknown/? 0.081s, n=1} h5 {+19.68/5 0.011s, n=16907, sd=11} 25. Kf2 {unknown/? 0.074s, n=1} f6 {+19.97/5 0.013s, n=17982, sd=11} 26. Ke2 {unknown/? 0.069s, n=1} Kf7 {+20.10/5 0.012s, n=19653, sd=11} 27. Kf2 {unknown/? 0.068s, n=1} h4 {+20.13/5 0.014s, n=22304, sd=11} 28. Ke2 {unknown/? 0.072s, n=1} Bg4+ {+20.22/5 0.018s, n=25472, sd=11} 29. Kf2 {unknown/? 0.058s, n=1} Rh8 {+20.50/5 0.009s, n=13715, sd=11} 30. Ke1 {unknown/? 0.062s, n=1} Bc8 {+20.46/5 0.018s, n=25600, sd=11} 31. Ke2 {unknown/? 0.070s, n=1} Bg3 {+20.60/5 0.012s, n=18318, sd=12} 32. Kf3 {unknown/? 0.064s, n=1} Bg4# {M1/1 0.000s, n=60, sd=2} 0-1
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "99"]
+[White "Benchmark NNUE (supplement)"]
+[Black "LeWM-Chess"]
+[Result "1-0"]
+[Opening "H1165 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 a6 5. a3 d6 6. d3 Nge7 {unknown/? 0.078s, n=1} 7. b4 {+0.13/4 0.018s, n=24576, sd=13} Bb6 {unknown/? 0.095s, n=1} 8. O-O {+0.10/4 0.018s, n=19712, sd=19} O-O {unknown/? 0.100s, n=1} 9. h3 {+0.10/5 0.015s, n=19227, sd=17} Be6 {unknown/? 0.092s, n=1} 10. Bxe6 {+0.09/4 0.018s, n=17792, sd=15} fxe6 {unknown/? 0.104s, n=1} 11. Ne2 {+0.02/5 0.010s, n=10132, sd=15} a5 {unknown/? 0.123s, n=1} 12. bxa5 {+0.03/4 0.018s, n=17280, sd=16} Bxa5 {unknown/? 0.091s, n=1} 13. Be3 {+0.15/4 0.018s, n=20992, sd=14} Bb6 {unknown/? 0.091s, n=1} 14. Bxb6 {+0.22/7 0.016s, n=23463, sd=16} cxb6 {unknown/? 0.086s, n=1} 15. d4 {+0.18/6 0.011s, n=16562, sd=16} exd4 {unknown/? 0.075s, n=1} 16. Nexd4 {+0.21/6 0.013s, n=19225, sd=16} Nxd4 {unknown/? 0.070s, n=1} 17. Nxd4 {+0.37/6 0.010s, n=15592, sd=14} e5 {unknown/? 0.082s, n=1} 18. Ne6 {+2.66/8 0.013s, n=15485, sd=15} Qd7 {unknown/? 0.074s, n=1} 19. Nxf8 {+2.76/8 0.014s, n=20966, sd=16} Rxf8 {unknown/? 0.069s, n=1} 20. Qd3 {+2.69/7 0.018s, n=31232, sd=19} Qc6 {unknown/? 0.065s, n=1} 21. Rfd1 {+2.69/6 0.018s, n=29184, sd=15} d5 {unknown/? 0.061s, n=1} 22. exd5 {+3.52/6 0.009s, n=16799, sd=12} Nxd5 {unknown/? 0.061s, n=1} 23. Qxd5+ {+7.19/8 0.014s, n=19809, sd=12} Qxd5 {unknown/? 0.065s, n=1} 24. Rxd5 {+7.78/8 0.013s, n=24677, sd=13} Rc8 {unknown/? 0.055s, n=1} 25. Rxe5 {+7.78/7 0.018s, n=36096, sd=14} Rxc2 {unknown/? 0.057s, n=1} 26. Re7 {+8.55/7 0.018s, n=31872, sd=13} h5 {unknown/? 0.062s, n=1} 27. Rxb7 {+9.30/8 0.013s, n=20448, sd=13} Rc4 {unknown/? 0.055s, n=1} 28. Rxb6 {+9.83/8 0.013s, n=24217, sd=11} Re4 {unknown/? 0.065s, n=1} 29. a4 {+11.00/8 0.009s, n=15314, sd=12} Rb4 {unknown/? 0.055s, n=1} 30. Rxb4 {+13.78/7 0.018s, n=34560, sd=13} h4 {unknown/? 0.053s, n=1} 31. a5 {+16.90/7 0.016s, n=31547, sd=12} g5 {unknown/? 0.053s, n=1} 32. Rb7 {M3/7 0.017s, n=37573, sd=13} g4 {unknown/? 0.054s, n=1} 33. Rd1 {M2/3 0.000s, n=363, sd=6} gxh3 {unknown/? 0.044s, n=1} 34. Rd8# {M1/1 0.000s, n=40, sd=3} 1-0
+
+[Event "OpenBench 308"]
+[Site "Local"]
+[Date "2026.12.19"]
+[Round "100"]
+[White "LeWM-Chess"]
+[Black "Benchmark NNUE (supplement)"]
+[Result "0-1"]
+[Opening "H1165 Open Game"]
+[SearchLimit "MT=20"]
+[Termination "checkmate"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Nc3 a6 5. a3 d6 6. d3 b5 {-0.09/6 0.014s, n=25012, sd=16} 7. Ba2 {unknown/? 0.060s, n=1} Nge7 {-0.23/5 0.015s, n=21978, sd=16} 8. Be3 {unknown/? 0.054s, n=1} O-O {-0.11/5 0.015s, n=24450, sd=20} 9. h3 {unknown/? 0.050s, n=1} Be6 {+0.04/7 0.015s, n=26333, sd=20} 10. O-O {unknown/? 0.049s, n=1} Bxa2 {+0.09/6 0.018s, n=29568, sd=19} 11. Bxc5 {unknown/? 0.046s, n=1} dxc5 {+0.33/7 0.009s, n=19018, sd=14} 12. Qe2 {unknown/? 0.049s, n=1} Be6 {+4.01/6 0.014s, n=24884, sd=16} 13. Ng5 {unknown/? 0.054s, n=1} Qd6 {+4.18/6 0.012s, n=23614, sd=19} 14. f4 {unknown/? 0.054s, n=1} exf4 {+4.94/5 0.018s, n=38272, sd=18} 15. Rxf4 {unknown/? 0.060s, n=1} Qxf4 {+9.19/7 0.012s, n=20918, sd=12} 16. Nxe6 {unknown/? 0.067s, n=1} fxe6 {+10.49/6 0.010s, n=9415, sd=12} 17. Qh5 {unknown/? 0.083s, n=1} Qf2+ {+11.24/6 0.018s, n=26624, sd=14} 18. Kh1 {unknown/? 0.068s, n=1} Qxc2 {+11.36/6 0.018s, n=26880, sd=15} 19. Qg6 {unknown/? 0.082s, n=1} Nxg6 {+18.13/6 0.014s, n=21166, sd=18} 20. Nd5 {unknown/? 0.073s, n=1} exd5 {+19.51/6 0.015s, n=23010, sd=15} 21. exd5 {unknown/? 0.069s, n=1} Nf4 {+19.87/7 0.010s, n=17667, sd=11} 22. dxc6 {unknown/? 0.074s, n=1} Qxg2# {M1/1 0.000s, n=55, sd=3} 0-1

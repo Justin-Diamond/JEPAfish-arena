@@ -1,0 +1,292 @@
+// Publish only the portable client and public, pre-verified results.
+import { build } from "vite";
+import { readFileSync, cpSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
+import assert from "node:assert/strict";
+import {
+  archivePage,
+  archivePlayers,
+  leaderboardRows,
+  parse,
+  tournamentMatches,
+} from "./games.js";
+import { projectedLine } from "./preview.js";
+
+// Only the official batches referenced below belong in the published site.
+const assets = new Set();
+function read(name, root = "official") {
+  const file = root + "/" + name + ".bin";
+  assets.add(file);
+  return JSON.parse(gunzipSync(readFileSync(file)));
+}
+const { tests, weights } = read("index");
+const games = read("games");
+const data = JSON.parse(readFileSync("championship.json", "utf8"));
+const field = new Set(
+  Object.keys(JSON.parse(readFileSync("bench/field.json", "utf8"))),
+);
+const roster = new Set(["JEPAfish", "Benchmark NNUE", ...field]);
+const pairs = (n) => (n * (n - 1)) / 2;
+assert(data.final && data.rows.length === roster.size);
+assert.deepEqual(new Set(data.rows.map((r) => r.name)), roster);
+assert.equal(data.matches.length, roster.size - 1);
+assert.equal(data.benchmarkMatches.length, field.size);
+assert.equal(data.rivalMatches.length, pairs(field.size));
+assert(data.matches.every((m) => m.dev === "JEPAfish"));
+assert(
+  data.benchmarkMatches.every(
+    (m) => m.dev === "Benchmark NNUE" && field.has(m.name),
+  ),
+);
+assert(data.rivalMatches.every((m) => field.has(m.dev) && field.has(m.name)));
+const matches = tournamentMatches(data);
+const ids = new Set(matches.map((m) => m.id));
+assert.equal(ids.size, matches.length);
+assert(!ids.has(82));
+assert.equal(tests.length, matches.length);
+assert.equal(games.length, pairs(roster.size) * 100);
+assert.equal(
+  new Set(matches.map((m) => JSON.stringify([m.dev, m.name].sort()))).size,
+  pairs(roster.size),
+);
+assert.equal(
+  games.length,
+  matches.reduce((n, m) => n + m.games, 0),
+);
+assert(
+  ["large-fish.nnue", "JEPAfish-v1.nnue"].includes(
+    read("benchmark")["24/chosen"].model,
+  ),
+);
+const historic = read("historic");
+assert.equal(historic.testId, 82);
+assert.equal(historic.gameNumber, 81);
+assert(historic.pgn.includes('[White "JEPAfish"]'));
+assert(historic.pgn.includes('[Black "Stockfish 19"]'));
+assert(historic.pgn.includes('[Result "1-0"]'));
+assert(historic.changes.length > 62);
+assert.equal(read("examples")["62/chosen"].model, "flex6.nnue");
+for (const path of [
+  "engine/JEPAfish-v1.nnue",
+  "engine/JEPAfish-v1.nnue.pred",
+  "opponents/hq-baseline.nnue",
+]) {
+  const bytes = readFileSync("public/" + path);
+  assert.equal(
+    createHash("sha256").update(bytes).digest("hex"),
+    weights[path],
+    path,
+  );
+}
+const seen = new Set();
+const players = archivePlayers(tests);
+assert.deepEqual(new Set(players.values()), roster);
+for (const [key, player] of players) {
+  const [summary, ...rows] = leaderboardRows(data, key);
+  assert.equal(rows.length, roster.size - 1);
+  assert(summary.summary && summary.name === player);
+  assert.equal(summary.games, (roster.size - 1) * 100);
+  assert.equal(archivePage({ tests, games }, key, 0).total, summary.games);
+  for (const key of ["games", "w", "d", "l"])
+    assert.equal(
+      summary[key],
+      rows.reduce((sum, m) => sum + m[key], 0),
+    );
+  for (const row of rows) {
+    assert(ids.has(row.replay));
+    assert.equal(row.games, 100);
+    seen.add(row.replay);
+  }
+}
+assert.deepEqual(seen, ids);
+
+function verifyReplays(tests, games, matches, root) {
+  const ids = new Set(matches.map((m) => m.id));
+  assert.equal(ids.size, matches.length);
+  const byId = new Map(games.map((game) => [game.id, game]));
+  assert.equal(byId.size, games.length);
+  for (const t of tests) {
+    assert(ids.delete(t.id));
+    const m = matches.find((match) => match.id === t.id);
+    assert(
+      m.verified && t.games === m.games && t.base === m.name && t.dev === m.dev,
+    );
+    const results = { w: 0, d: 0, l: 0 };
+    const pgns = [];
+    for (let n = 0; n < t.games; n += 10) {
+      const chunk = read(t.id + "-" + n / 10, root);
+      assert.equal(chunk.length, 10);
+      for (const { testId, gameNumber, pgn, changes } of chunk) {
+        const key = testId + "-" + gameNumber,
+          game = byId.get(key);
+        assert(
+          game && testId === t.id && gameNumber > n && gameNumber <= n + 10,
+        );
+        assert(
+          pgn.includes('[Result "' + game.result + '"]') && changes.length > 0,
+        );
+        assert.equal(game.names[(gameNumber - 1) % 2], t.dev);
+        assert.equal(game.names[gameNumber % 2], t.base);
+        assert(pgn.includes('[White "' + game.names[0] + '"]'));
+        assert(pgn.includes('[Black "' + game.names[1] + '"]'));
+        pgns.push(pgn.trim());
+        results[
+          game.result === "1/2-1/2"
+            ? "d"
+            : (game.result === "1-0") === (gameNumber % 2 === 1)
+              ? "w"
+              : "l"
+        ]++;
+        byId.delete(key);
+      }
+    }
+    for (const k of ["w", "d", "l"]) assert.equal(results[k], m[k]);
+    if (m.pgnSha256)
+      assert.equal(
+        createHash("sha256")
+          .update(pgns.join("\n\n") + "\n")
+          .digest("hex"),
+        m.pgnSha256,
+      );
+  }
+  assert.equal(byId.size, 0);
+  assert.equal(ids.size, 0);
+}
+verifyReplays(tests, games, matches, "official");
+if (existsSync("calibration/index.json")) {
+  const t = JSON.parse(readFileSync("calibration/index.json", "utf8"));
+  assets.add("calibration/index.json");
+  const match = data.calibrations.find((m) => m.id === t.id);
+  assert(
+    match?.verified &&
+      match.dev === "JEPAfish" &&
+      match.name === "Stockfish 19 (2800)",
+  );
+  assert(!ids.has(t.id) && t.id !== 82 && t.games === 100);
+  assert.deepEqual([t.wins, t.draws, t.losses], [match.w, match.d, match.l]);
+  const listings = read("games", "calibration");
+  assert.equal(listings.length, t.games);
+  verifyReplays([t], listings, [match], "calibration");
+  const feature = read(
+    t.id + "-" + Math.floor((t.gameNumber - 1) / 10),
+    "calibration",
+  ).find((g) => g.gameNumber === t.gameNumber);
+  const game = parse(feature.pgn);
+  const side = (t.gameNumber - 1) % 2;
+  assert.equal(game.names[side], "JEPAfish");
+  assert.equal(game.result, side ? "0-1" : "1-0");
+  const forecast = read("forecast", "calibration");
+  assert(t.plies.includes(t.ply));
+  for (const ply of t.plies) {
+    const report = feature.changes[ply].find(([i]) => i === side)[1];
+    assert.equal(report.ply, ply);
+    for (const chosen of [false, true]) {
+      const illustration = forecast[ply + (chosen ? "/chosen" : "")];
+      assert.equal(illustration.model, "JEPAfish-v1.nnue");
+      assert.equal(
+        projectedLine(game.positions[ply], report, illustration, chosen).length,
+        report.horizon + 1 + Number(chosen),
+      );
+    }
+  }
+  console.log(
+    "Separately verified 100 calibration games and both featured forecast views.",
+  );
+}
+if (
+  existsSync("bench/lewm/result.json") ||
+  existsSync("supplement/index.json")
+) {
+  // This archive is independently indexed. None of its games enter the
+  // championship's rating fit, standings, official filters or downloads.
+  const study = JSON.parse(readFileSync("bench/lewm/result.json", "utf8"));
+  const { tests: extra } = JSON.parse(
+    readFileSync("supplement/index.json", "utf8"),
+  );
+  assets.add("supplement/index.json");
+  const records = read("games", "supplement");
+  assert.equal(extra.length, 2);
+  assert.equal(records.length, 200);
+  assert.deepEqual(
+    new Set(extra.map((t) => t.dev)),
+    new Set(["JEPAfish (supplement)", "Benchmark NNUE (supplement)"]),
+  );
+  for (const t of extra) {
+    assert(
+      !ids.has(t.id) &&
+        t.id !== 82 &&
+        t.games === 100 &&
+        t.base === "LeWM-Chess",
+    );
+    const result = study.matches.find((m) => m.id === t.id);
+    assert(
+      result &&
+        !result.error &&
+        result.audit.startsWith("#" + t.id + " verified 100 legal games,"),
+    );
+    for (const [k, v] of Object.entries(t)) assert.equal(v, result[k]);
+  }
+  verifyReplays(
+    extra,
+    records,
+    study.matches.map((m) => ({
+      ...m,
+      name: m.base,
+      w: m.wins,
+      d: m.draws,
+      l: m.losses,
+      verified: true,
+    })),
+    "supplement",
+  );
+  console.log(
+    "Separately verified 200 supplemental LeWM-Chess replays against the audited PGNs.",
+  );
+}
+console.log(
+  "Verified " +
+    tests.length +
+    " matches, " +
+    games.length.toLocaleString("en-US") +
+    " replay IDs, both sets of deployment weights and the archived Stockfish win.",
+);
+process.env.VITE_OFFICIAL = "1";
+await build({ base: "./" });
+for (const file of assets) cpSync(file, "dist/" + file);
+for (const name of [
+  "championship.json",
+  "Championship.html",
+  "JEPAfish.pdf",
+  "JEPAfish-source.zip",
+  "Championship.xlsx",
+  "Championship-Games.zip",
+  "release/JEPAfish-v1.zip",
+  "LICENSE",
+]) {
+  cpSync(name, "dist/" + name.split("/").at(-1), { recursive: true });
+}
+const components = [
+  "react",
+  "react-dom",
+  "react-chessboard",
+  "chess.js",
+  "@fontsource-variable/inter",
+  "lucide-react",
+  "scheduler",
+  "@dnd-kit/core",
+  "@dnd-kit/accessibility",
+  "@dnd-kit/utilities",
+  "tslib",
+];
+const notices = components.map(
+  (name) =>
+    name +
+    "\n\n" +
+    readFileSync(
+      "node_modules/" + name + "/LICENSE" + (name === "tslib" ? ".txt" : ""),
+      "utf8",
+    ),
+);
+writeFileSync("dist/NOTICES.txt", notices.join("\n\n"));
+writeFileSync("dist/.nojekyll", "");

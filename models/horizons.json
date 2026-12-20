@@ -1,0 +1,119 @@
+{
+  "source": "hq-jepa",
+  "device": "cuda",
+  "seed": 42,
+  "fresh_predictor": true,
+  "frozen_encoder_and_readouts": true,
+  "learning_rates": [
+    0.001,
+    0.0006,
+    0.0003
+  ],
+  "batch": 4096,
+  "training_positions": 2391267,
+  "validation_positions": 98199,
+  "concept_mae_scales": {
+    "Material": 40,
+    "Space": 100,
+    "Activity": 100,
+    "King safety": 100
+  },
+  "horizons": {
+    "2": {
+      "latent_mse": {
+        "persistence": 0.008161522070849999,
+        "forecast": 0.007789776101867507,
+        "gain_percent": 4.554860793800142
+      },
+      "normalized_concept_mae": {
+        "persistence": 0.057649585797138525,
+        "forecast": 0.054986063017669194,
+        "gain_percent": 4.620194130868393
+      },
+      "Material": {
+        "persistence": 0.8439888493862255,
+        "forecast": 0.840891180254512,
+        "gain_percent": 0.36702725799827585
+      },
+      "Space": {
+        "persistence": 5.176913645997645,
+        "forecast": 4.923539106046134,
+        "gain_percent": 4.894316522884223
+      },
+      "Activity": {
+        "persistence": 6.848487334780024,
+        "forecast": 6.35750989158855,
+        "gain_percent": 7.169137054514884
+      },
+      "King safety": {
+        "persistence": 8.924461214096247,
+        "forecast": 8.61114826023639,
+        "gain_percent": 3.510721222755475
+      }
+    },
+    "4": {
+      "latent_mse": {
+        "persistence": 0.012781591337498966,
+        "forecast": 0.011888691287007608,
+        "gain_percent": 6.985828500647995
+      },
+      "normalized_concept_mae": {
+        "persistence": 0.07619036813811765,
+        "forecast": 0.07041255030932016,
+        "gain_percent": 7.583396654972818
+      },
+      "Material": {
+        "persistence": 1.5442729968621665,
+        "forecast": 1.4197975993868115,
+        "gain_percent": 8.060452894551595
+      },
+      "Space": {
+        "persistence": 6.5224644552730515,
+        "forecast": 6.047892922531536,
+        "gain_percent": 7.275954296046039
+      },
+      "Activity": {
+        "persistence": 8.786908989840352,
+        "forecast": 7.878821064373806,
+        "gain_percent": 10.33455480779988
+      },
+      "King safety": {
+        "persistence": 11.306091325915425,
+        "forecast": 10.688812138699962,
+        "gain_percent": 5.459704591281311
+      }
+    },
+    "8": {
+      "latent_mse": {
+        "persistence": 0.020129598010254775,
+        "forecast": 0.017892461654456886,
+        "gain_percent": 11.113666326859617
+      },
+      "normalized_concept_mae": {
+        "persistence": 0.10528858985559834,
+        "forecast": 0.09034688312481677,
+        "gain_percent": 14.19119275058569
+      },
+      "Material": {
+        "persistence": 3.0173161004559312,
+        "forecast": 2.229896664728626,
+        "gain_percent": 26.09668359269095
+      },
+      "Space": {
+        "persistence": 8.383394571664008,
+        "forecast": 7.470298863290413,
+        "gain_percent": 10.891718152690444
+      },
+      "Activity": {
+        "persistence": 11.411412450285946,
+        "forecast": 9.722847701813093,
+        "gain_percent": 14.797158159247326
+      },
+      "King safety": {
+        "persistence": 14.77733867514536,
+        "forecast": 13.37086501657431,
+        "gain_percent": 9.517773731048463
+      }
+    }
+  }
+}

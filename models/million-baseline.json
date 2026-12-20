@@ -1,0 +1,29 @@
+{
+  "kind": "baseline",
+  "device": "cuda",
+  "seed": 42,
+  "batch": 8192,
+  "epochs": 10,
+  "training_positions": 54759348,
+  "validation_positions": 106199,
+  "shards": 2004,
+  "horizon": null,
+  "je_p_weight": 0,
+  "metrics": {
+    "mae_pawns": 1.1760138273239136,
+    "sigmoid_mse": 0.014573639258742332,
+    "material_mae": 0.0665295347571373,
+    "space_mae": 2.9373323917388916,
+    "activity_mae": 3.63132905960083,
+    "safety_mae": 4.409880638122559,
+    "selected_epoch": 10
+  },
+  "streaming": {
+    "first_shard": 4,
+    "end_exclusive": 2004,
+    "shards_per_block": 100,
+    "shuffle_seed": 42,
+    "shuffle": "mixed shards, then blocks and starts per epoch"
+  },
+  "match_jepa_mask_rng": true
+}

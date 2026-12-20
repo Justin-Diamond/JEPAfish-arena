@@ -1,0 +1,32 @@
+{
+  "kind": "jepa",
+  "device": "cuda",
+  "seed": 42,
+  "batch": 8192,
+  "epochs": 10,
+  "training_positions": 54759348,
+  "validation_positions": 106199,
+  "shards": 2004,
+  "horizon": 4,
+  "je_p_weight": 4.0,
+  "metrics": {
+    "mae_pawns": 1.1892935037612915,
+    "sigmoid_mse": 0.014760262332856655,
+    "material_mae": 0.04106135666370392,
+    "space_mae": 2.8092448711395264,
+    "activity_mae": 3.4549965858459473,
+    "safety_mae": 4.501480579376221,
+    "copy_latent_mse": 0.01258994173258543,
+    "predicted_latent_mse": 0.010889415629208088,
+    "copy_concept_mae": 0.07697686553001404,
+    "predicted_concept_mae": 0.08170918375253677,
+    "selected_epoch": 10
+  },
+  "streaming": {
+    "first_shard": 4,
+    "end_exclusive": 2004,
+    "shards_per_block": 100,
+    "shuffle_seed": 42,
+    "shuffle": "mixed shards, then blocks and starts per epoch"
+  }
+}

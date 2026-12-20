@@ -1,0 +1,20 @@
+{
+  "kind": "baseline",
+  "device": "cuda",
+  "seed": 42,
+  "batch": 4096,
+  "epochs": 7,
+  "training_positions": 2583267,
+  "validation_positions": 106199,
+  "shards": 100,
+  "horizon": null,
+  "je_p_weight": 0,
+  "metrics": {
+    "mae_pawns": 1.4200403690338135,
+    "sigmoid_mse": 0.01890380121767521,
+    "material_mae": 0.20774543285369873,
+    "space_mae": 3.2731032371520996,
+    "activity_mae": 4.242692470550537,
+    "safety_mae": 6.031625747680664
+  }
+}

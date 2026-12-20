@@ -1,0 +1,3809 @@
+{
+  "complete": true,
+  "method": {
+    "engine": "JEPAfish v1",
+    "engine_sha256": {
+      "JEPAfish-v1.exe": "ccf928a5e882c19b3fb2aa121d85e2c0d52f621232e9dd4ed4f292ba8f3f6c6e",
+      "JEPAfish-v1.nnue": "e2cadd1c68f03eca13a1df2bb480dbd0d1aa47618f8a2f5590ad662fc89b9db8",
+      "JEPAfish-v1.nnue.pred": "f287288900f0c0e5e9c93a5da85e111b091b185318eea33569640c3480bcbe14"
+    },
+    "engine_options": {
+      "Threads": 1,
+      "Hash": 16
+    },
+    "mode": "foresight",
+    "budgets_ms": [
+      20,
+      50,
+      200,
+      650
+    ],
+    "nodes": 60000,
+    "judge": "Stockfish 19",
+    "judge_sha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+    "options": {
+      "Threads": 1,
+      "Hash": 16,
+      "UCI_LimitStrength": false,
+      "Skill Level": 20
+    },
+    "cap_cp": 1000,
+    "python_chess": "2.0.0",
+    "source_seed": "common-boards-v1"
+  },
+  "summary": [
+    {
+      "ms": 20,
+      "n": 48,
+      "depth": 6.771,
+      "seldepth": 15.188,
+      "nodes": 32355.08,
+      "wall_ms": 17.416,
+      "search_ms": 13.271,
+      "search_nps": 2438060,
+      "wall_nps": 1857797,
+      "best_n": 21,
+      "best_pct": 43.75,
+      "acpl": 22.5,
+      "median_cp": 0.0,
+      "ge100_n": 2
+    },
+    {
+      "ms": 50,
+      "n": 48,
+      "depth": 8.167,
+      "seldepth": 17.271,
+      "nodes": 80620.92,
+      "wall_ms": 38.84,
+      "search_ms": 34.729,
+      "search_nps": 2321418,
+      "wall_nps": 2075736,
+      "best_n": 23,
+      "best_pct": 47.917,
+      "acpl": 26.2292,
+      "median_cp": 0.0,
+      "ge100_n": 5
+    },
+    {
+      "ms": 200,
+      "n": 48,
+      "depth": 10.292,
+      "seldepth": 20.188,
+      "nodes": 350304.1,
+      "wall_ms": 153.067,
+      "search_ms": 148.771,
+      "search_nps": 2354656,
+      "wall_nps": 2288570,
+      "best_n": 24,
+      "best_pct": 50.0,
+      "acpl": 21.5417,
+      "median_cp": 0.0,
+      "ge100_n": 4
+    },
+    {
+      "ms": 650,
+      "n": 48,
+      "depth": 12.146,
+      "seldepth": 23.229,
+      "nodes": 1151716.1,
+      "wall_ms": 494.98,
+      "search_ms": 490.562,
+      "search_nps": 2347746,
+      "wall_nps": 2326793,
+      "best_n": 25,
+      "best_pct": 52.083,
+      "acpl": 17.7292,
+      "median_cp": 0.0,
+      "ge100_n": 3
+    }
+  ],
+  "positions": [
+    {
+      "source": "H1636",
+      "fen": "r2qkb1r/ppp1n1pp/2n2p2/3pPb2/8/2N2NP1/PPP1PPBP/R1BQ1RK1 b kq - 0 7",
+      "phase": "early",
+      "side": "black",
+      "ply": 13,
+      "best": {
+        "move": "f6e5",
+        "cp": -93,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60012
+      },
+      "runs": {
+        "20": {
+          "move": "f6e5",
+          "wall_ns": 15599900,
+          "search_ms": 12,
+          "nodes": 26946,
+          "depth": 6,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2245500,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "f6e5",
+          "wall_ns": 51294500,
+          "search_ms": 47,
+          "nodes": 103433,
+          "depth": 8,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2200702,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "f6e5",
+          "wall_ns": 121287100,
+          "search_ms": 117,
+          "nodes": 268768,
+          "depth": 10,
+          "seldepth": 21,
+          "horizon": 6,
+          "nps": 2297162,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "f6e5",
+          "wall_ns": 459596500,
+          "search_ms": 455,
+          "nodes": 990649,
+          "depth": 12,
+          "seldepth": 26,
+          "horizon": 6,
+          "nps": 2177250,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "f6e5": {
+          "move": "f6e5",
+          "cp": -98,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60013
+        }
+      }
+    },
+    {
+      "source": "H1670",
+      "fen": "rnbqkb1r/pp3ppp/3p1n2/2pP4/2P5/8/PP3PPP/RNBQKBNR w KQkq - 1 6",
+      "phase": "early",
+      "side": "white",
+      "ply": 10,
+      "best": {
+        "move": "b1c3",
+        "cp": 100,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60031
+      },
+      "runs": {
+        "50": {
+          "move": "g1f3",
+          "wall_ns": 44554800,
+          "search_ms": 41,
+          "nodes": 106597,
+          "depth": 8,
+          "seldepth": 15,
+          "horizon": 8,
+          "nps": 2599926,
+          "match": false,
+          "loss_cp": 30
+        },
+        "200": {
+          "move": "g1f3",
+          "wall_ns": 202385900,
+          "search_ms": 198,
+          "nodes": 455168,
+          "depth": 9,
+          "seldepth": 20,
+          "horizon": 8,
+          "nps": 2298828,
+          "match": false,
+          "loss_cp": 30
+        },
+        "650": {
+          "move": "g1f3",
+          "wall_ns": 652253400,
+          "search_ms": 648,
+          "nodes": 1530496,
+          "depth": 11,
+          "seldepth": 23,
+          "horizon": 8,
+          "nps": 2361876,
+          "match": false,
+          "loss_cp": 30
+        },
+        "20": {
+          "move": "g1f3",
+          "wall_ns": 21363600,
+          "search_ms": 18,
+          "nodes": 41216,
+          "depth": 6,
+          "seldepth": 12,
+          "horizon": 8,
+          "nps": 2289777,
+          "match": false,
+          "loss_cp": 30
+        }
+      },
+      "played": {
+        "g1f3": {
+          "move": "g1f3",
+          "cp": 70,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60007
+        }
+      }
+    },
+    {
+      "source": "H1394",
+      "fen": "rnbqk2r/pp1nppbp/6p1/1BppP3/3P4/2N2N2/PPP2PPP/R1BQK2R b KQkq - 1 8",
+      "phase": "early",
+      "side": "black",
+      "ply": 15,
+      "best": {
+        "move": "e8g8",
+        "cp": -4,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60026
+      },
+      "runs": {
+        "200": {
+          "move": "c5d4",
+          "wall_ns": 157951500,
+          "search_ms": 153,
+          "nodes": 284774,
+          "depth": 10,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 1861267,
+          "match": false,
+          "loss_cp": 25
+        },
+        "650": {
+          "move": "c5d4",
+          "wall_ns": 653243800,
+          "search_ms": 648,
+          "nodes": 1326080,
+          "depth": 10,
+          "seldepth": 24,
+          "horizon": 6,
+          "nps": 2046419,
+          "match": false,
+          "loss_cp": 25
+        },
+        "20": {
+          "move": "c5d4",
+          "wall_ns": 20209200,
+          "search_ms": 16,
+          "nodes": 34097,
+          "depth": 7,
+          "seldepth": 16,
+          "horizon": 6,
+          "nps": 2131062,
+          "match": false,
+          "loss_cp": 25
+        },
+        "50": {
+          "move": "c5d4",
+          "wall_ns": 32762800,
+          "search_ms": 29,
+          "nodes": 63417,
+          "depth": 8,
+          "seldepth": 18,
+          "horizon": 6,
+          "nps": 2186793,
+          "match": false,
+          "loss_cp": 25
+        }
+      },
+      "played": {
+        "c5d4": {
+          "move": "c5d4",
+          "cp": -29,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60063
+        }
+      }
+    },
+    {
+      "source": "H0813",
+      "fen": "r2qk1nr/ppp2ppp/8/6b1/8/5P2/PPPNPP1P/R2QKB1R w KQkq - 0 9",
+      "phase": "early",
+      "side": "white",
+      "ply": 16,
+      "best": {
+        "move": "e2e3",
+        "cp": 178,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60020
+      },
+      "runs": {
+        "650": {
+          "move": "e2e3",
+          "wall_ns": 638525800,
+          "search_ms": 635,
+          "nodes": 1415159,
+          "depth": 11,
+          "seldepth": 22,
+          "horizon": 8,
+          "nps": 2228596,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "e2e3",
+          "wall_ns": 14402500,
+          "search_ms": 11,
+          "nodes": 27700,
+          "depth": 6,
+          "seldepth": 13,
+          "horizon": 8,
+          "nps": 2518181,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "e2e3",
+          "wall_ns": 51534900,
+          "search_ms": 48,
+          "nodes": 98048,
+          "depth": 7,
+          "seldepth": 15,
+          "horizon": 8,
+          "nps": 2042666,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "e2e3",
+          "wall_ns": 112734300,
+          "search_ms": 108,
+          "nodes": 213439,
+          "depth": 9,
+          "seldepth": 17,
+          "horizon": 8,
+          "nps": 1976287,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "e2e3": {
+          "move": "e2e3",
+          "cp": 186,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60062
+        }
+      }
+    },
+    {
+      "source": "H1760",
+      "fen": "r4r2/2p1n1k1/p5pp/1p1pN3/3Ppq2/2P4P/PP2QPP1/R4RK1 b - - 2 26",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 51,
+      "best": {
+        "move": "h6h5",
+        "cp": -41,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60010
+      },
+      "runs": {
+        "20": {
+          "move": "h6h5",
+          "wall_ns": 20593100,
+          "search_ms": 17,
+          "nodes": 40199,
+          "depth": 5,
+          "seldepth": 16,
+          "horizon": 6,
+          "nps": 2364647,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "h6h5",
+          "wall_ns": 29894600,
+          "search_ms": 26,
+          "nodes": 55975,
+          "depth": 6,
+          "seldepth": 17,
+          "horizon": 6,
+          "nps": 2152884,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "h6h5",
+          "wall_ns": 191564900,
+          "search_ms": 188,
+          "nodes": 454218,
+          "depth": 9,
+          "seldepth": 24,
+          "horizon": 6,
+          "nps": 2416053,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "e7f5",
+          "wall_ns": 652129500,
+          "search_ms": 648,
+          "nodes": 1428480,
+          "depth": 10,
+          "seldepth": 28,
+          "horizon": 6,
+          "nps": 2204444,
+          "match": false,
+          "loss_cp": 4
+        }
+      },
+      "played": {
+        "h6h5": {
+          "move": "h6h5",
+          "cp": -39,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60047
+        },
+        "e7f5": {
+          "move": "e7f5",
+          "cp": -45,
+          "mate": null,
+          "depth": 13,
+          "nodes": 60014
+        }
+      }
+    },
+    {
+      "source": "H1207",
+      "fen": "r1bqk1nr/ppp1nppp/1b6/1P2N3/4P3/2P5/P2P2PP/RNBQKB1R b KQkq - 0 8",
+      "phase": "early",
+      "side": "black",
+      "ply": 15,
+      "best": {
+        "move": "g8f6",
+        "cp": 48,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60077
+      },
+      "runs": {
+        "50": {
+          "move": "e7g6",
+          "wall_ns": 34476800,
+          "search_ms": 31,
+          "nodes": 79657,
+          "depth": 8,
+          "seldepth": 18,
+          "horizon": 6,
+          "nps": 2569580,
+          "match": false,
+          "loss_cp": 30
+        },
+        "200": {
+          "move": "e7g6",
+          "wall_ns": 120437400,
+          "search_ms": 117,
+          "nodes": 270145,
+          "depth": 9,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2308931,
+          "match": false,
+          "loss_cp": 30
+        },
+        "650": {
+          "move": "e7g6",
+          "wall_ns": 509928100,
+          "search_ms": 505,
+          "nodes": 1152677,
+          "depth": 11,
+          "seldepth": 24,
+          "horizon": 6,
+          "nps": 2282528,
+          "match": false,
+          "loss_cp": 30
+        },
+        "20": {
+          "move": "e7g6",
+          "wall_ns": 16659300,
+          "search_ms": 11,
+          "nodes": 27979,
+          "depth": 7,
+          "seldepth": 16,
+          "horizon": 6,
+          "nps": 2543545,
+          "match": false,
+          "loss_cp": 30
+        }
+      },
+      "played": {
+        "e7g6": {
+          "move": "e7g6",
+          "cp": 18,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60069
+        }
+      }
+    },
+    {
+      "source": "H0074",
+      "fen": "r2qkbnr/ppp2ppp/3pb3/8/2BQP3/8/PPP2PPP/RNB1K2R w KQkq - 1 7",
+      "phase": "early",
+      "side": "white",
+      "ply": 12,
+      "best": {
+        "move": "b1c3",
+        "cp": 96,
+        "mate": null,
+        "depth": 16,
+        "nodes": 60041
+      },
+      "runs": {
+        "200": {
+          "move": "e1g1",
+          "wall_ns": 127257800,
+          "search_ms": 122,
+          "nodes": 244734,
+          "depth": 9,
+          "seldepth": 18,
+          "horizon": 4,
+          "nps": 2006016,
+          "match": false,
+          "loss_cp": 20
+        },
+        "650": {
+          "move": "c4e6",
+          "wall_ns": 649171500,
+          "search_ms": 644,
+          "nodes": 1318246,
+          "depth": 11,
+          "seldepth": 22,
+          "horizon": 4,
+          "nps": 2046965,
+          "match": false,
+          "loss_cp": 60
+        },
+        "20": {
+          "move": "c4e6",
+          "wall_ns": 21574500,
+          "search_ms": 18,
+          "nodes": 34432,
+          "depth": 6,
+          "seldepth": 13,
+          "horizon": 4,
+          "nps": 1912888,
+          "match": false,
+          "loss_cp": 60
+        },
+        "50": {
+          "move": "e1g1",
+          "wall_ns": 29845800,
+          "search_ms": 24,
+          "nodes": 49550,
+          "depth": 7,
+          "seldepth": 13,
+          "horizon": 4,
+          "nps": 2064583,
+          "match": false,
+          "loss_cp": 20
+        }
+      },
+      "played": {
+        "e1g1": {
+          "move": "e1g1",
+          "cp": 76,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60017
+        },
+        "c4e6": {
+          "move": "c4e6",
+          "cp": 36,
+          "mate": null,
+          "depth": 13,
+          "nodes": 60005
+        }
+      }
+    },
+    {
+      "source": "H1156",
+      "fen": "rn1qk2r/p2bbppp/4pn2/1p1pN3/2pP1P2/2P1P3/PPBN2PP/R1BQK2R b KQkq - 3 9",
+      "phase": "early",
+      "side": "black",
+      "ply": 17,
+      "best": {
+        "move": "e8g8",
+        "cp": -76,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60060
+      },
+      "runs": {
+        "650": {
+          "move": "b8c6",
+          "wall_ns": 415963700,
+          "search_ms": 412,
+          "nodes": 887128,
+          "depth": 10,
+          "seldepth": 26,
+          "horizon": 8,
+          "nps": 2153223,
+          "match": false,
+          "loss_cp": 1
+        },
+        "20": {
+          "move": "b8c6",
+          "wall_ns": 14414600,
+          "search_ms": 10,
+          "nodes": 21072,
+          "depth": 5,
+          "seldepth": 15,
+          "horizon": 8,
+          "nps": 2107200,
+          "match": false,
+          "loss_cp": 1
+        },
+        "50": {
+          "move": "b8c6",
+          "wall_ns": 41104300,
+          "search_ms": 37,
+          "nodes": 89864,
+          "depth": 7,
+          "seldepth": 23,
+          "horizon": 8,
+          "nps": 2428756,
+          "match": false,
+          "loss_cp": 1
+        },
+        "200": {
+          "move": "b8c6",
+          "wall_ns": 201575200,
+          "search_ms": 196,
+          "nodes": 428680,
+          "depth": 9,
+          "seldepth": 26,
+          "horizon": 8,
+          "nps": 2187142,
+          "match": false,
+          "loss_cp": 1
+        }
+      },
+      "played": {
+        "b8c6": {
+          "move": "b8c6",
+          "cp": -77,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60065
+        }
+      }
+    },
+    {
+      "source": "H1920",
+      "fen": "r4rk1/ppp2qpp/2nppb2/4p3/4Q3/P1PPB2P/1P2NPP1/R4RK1 b - - 2 17",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 33,
+      "best": {
+        "move": "a7a5",
+        "cp": 157,
+        "mate": null,
+        "depth": 16,
+        "nodes": 60031
+      },
+      "runs": {
+        "20": {
+          "move": "d6d5",
+          "wall_ns": 18133700,
+          "search_ms": 13,
+          "nodes": 30332,
+          "depth": 6,
+          "seldepth": 19,
+          "horizon": 8,
+          "nps": 2333230,
+          "match": false,
+          "loss_cp": 16
+        },
+        "50": {
+          "move": "d6d5",
+          "wall_ns": 36686900,
+          "search_ms": 32,
+          "nodes": 69938,
+          "depth": 7,
+          "seldepth": 19,
+          "horizon": 8,
+          "nps": 2185562,
+          "match": false,
+          "loss_cp": 16
+        },
+        "200": {
+          "move": "a7a5",
+          "wall_ns": 158912700,
+          "search_ms": 155,
+          "nodes": 307634,
+          "depth": 9,
+          "seldepth": 20,
+          "horizon": 8,
+          "nps": 1984735,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "a7a5",
+          "wall_ns": 652720200,
+          "search_ms": 648,
+          "nodes": 1438592,
+          "depth": 10,
+          "seldepth": 27,
+          "horizon": 8,
+          "nps": 2220049,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d6d5": {
+          "move": "d6d5",
+          "cp": 141,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60029
+        },
+        "a7a5": {
+          "move": "a7a5",
+          "cp": 159,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60069
+        }
+      }
+    },
+    {
+      "source": "H1501",
+      "fen": "rn1qkbnr/pb2pppp/1p1p4/2p5/3P4/5NP1/PPP1PPBP/RNBQ1RK1 w kq - 0 6",
+      "phase": "early",
+      "side": "white",
+      "ply": 10,
+      "best": {
+        "move": "d4d5",
+        "cp": 107,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60006
+      },
+      "runs": {
+        "50": {
+          "move": "c2c4",
+          "wall_ns": 27485100,
+          "search_ms": 24,
+          "nodes": 46740,
+          "depth": 7,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 1947500,
+          "match": false,
+          "loss_cp": 42
+        },
+        "200": {
+          "move": "c2c4",
+          "wall_ns": 115410000,
+          "search_ms": 112,
+          "nodes": 266906,
+          "depth": 9,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2383089,
+          "match": false,
+          "loss_cp": 42
+        },
+        "650": {
+          "move": "c2c4",
+          "wall_ns": 526018300,
+          "search_ms": 522,
+          "nodes": 1188179,
+          "depth": 11,
+          "seldepth": 23,
+          "horizon": 6,
+          "nps": 2276204,
+          "match": false,
+          "loss_cp": 42
+        },
+        "20": {
+          "move": "c2c4",
+          "wall_ns": 14588300,
+          "search_ms": 10,
+          "nodes": 22655,
+          "depth": 6,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2265500,
+          "match": false,
+          "loss_cp": 42
+        }
+      },
+      "played": {
+        "c2c4": {
+          "move": "c2c4",
+          "cp": 65,
+          "mate": null,
+          "depth": 13,
+          "nodes": 60081
+        }
+      }
+    },
+    {
+      "source": "H1627",
+      "fen": "r2kr3/p1pp1p1p/1pn2p2/8/2P5/b2R2PB/3PN2P/1K1R4 w - - 2 21",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 40,
+      "best": {
+        "move": "d3d7",
+        "cp": 165,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60033
+      },
+      "runs": {
+        "200": {
+          "move": "d3d7",
+          "wall_ns": 201991400,
+          "search_ms": 198,
+          "nodes": 425344,
+          "depth": 11,
+          "seldepth": 21,
+          "horizon": 6,
+          "nps": 2148202,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "d3d7",
+          "wall_ns": 310580100,
+          "search_ms": 306,
+          "nodes": 699622,
+          "depth": 13,
+          "seldepth": 21,
+          "horizon": 6,
+          "nps": 2286346,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d3d7",
+          "wall_ns": 14723700,
+          "search_ms": 10,
+          "nodes": 26831,
+          "depth": 8,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2683100,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "d3d7",
+          "wall_ns": 36503400,
+          "search_ms": 32,
+          "nodes": 65654,
+          "depth": 9,
+          "seldepth": 17,
+          "horizon": 6,
+          "nps": 2051687,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d3d7": {
+          "move": "d3d7",
+          "cp": 206,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60066
+        }
+      }
+    },
+    {
+      "source": "H1561",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/4p1N1/2B5/P1P5/2PP1PPP/R1BQ1RK1 b kq - 3 8",
+      "phase": "early",
+      "side": "black",
+      "ply": 15,
+      "best": {
+        "move": "d7d5",
+        "cp": 243,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60027
+      },
+      "runs": {
+        "650": {
+          "move": "d7d5",
+          "wall_ns": 573205100,
+          "search_ms": 568,
+          "nodes": 1265722,
+          "depth": 12,
+          "seldepth": 25,
+          "horizon": 8,
+          "nps": 2228383,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d7d5",
+          "wall_ns": 17850600,
+          "search_ms": 14,
+          "nodes": 30877,
+          "depth": 7,
+          "seldepth": 15,
+          "horizon": 8,
+          "nps": 2205500,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "d7d5",
+          "wall_ns": 39025100,
+          "search_ms": 35,
+          "nodes": 77091,
+          "depth": 8,
+          "seldepth": 19,
+          "horizon": 8,
+          "nps": 2202600,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "d7d5",
+          "wall_ns": 124032800,
+          "search_ms": 118,
+          "nodes": 252670,
+          "depth": 10,
+          "seldepth": 22,
+          "horizon": 8,
+          "nps": 2141271,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d7d5": {
+          "move": "d7d5",
+          "cp": 227,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60003
+        }
+      }
+    },
+    {
+      "source": "H0985",
+      "fen": "r4rk1/ppp2pp1/1qn1P2p/3Q3b/8/1P2RN1P/P4PP1/RN4K1 b - - 0 17",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 33,
+      "best": {
+        "move": "h5g6",
+        "cp": 13,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60038
+      },
+      "runs": {
+        "20": {
+          "move": "h5f3",
+          "wall_ns": 21276300,
+          "search_ms": 18,
+          "nodes": 36992,
+          "depth": 6,
+          "seldepth": 16,
+          "horizon": 4,
+          "nps": 2055111,
+          "match": false,
+          "loss_cp": 20
+        },
+        "50": {
+          "move": "h5g6",
+          "wall_ns": 28674800,
+          "search_ms": 25,
+          "nodes": 54885,
+          "depth": 7,
+          "seldepth": 16,
+          "horizon": 4,
+          "nps": 2195400,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "h5g6",
+          "wall_ns": 139195300,
+          "search_ms": 135,
+          "nodes": 278351,
+          "depth": 10,
+          "seldepth": 19,
+          "horizon": 4,
+          "nps": 2061859,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "h5g6",
+          "wall_ns": 314710300,
+          "search_ms": 311,
+          "nodes": 602784,
+          "depth": 11,
+          "seldepth": 20,
+          "horizon": 4,
+          "nps": 1938212,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "h5f3": {
+          "move": "h5f3",
+          "cp": -7,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60041
+        },
+        "h5g6": {
+          "move": "h5g6",
+          "cp": 5,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60031
+        }
+      }
+    },
+    {
+      "source": "H0878",
+      "fen": "r1bqk2r/pppp1ppp/5nn1/2bPp3/4P3/2N3P1/PPP1NPBP/R1BQK2R b KQkq - 2 7",
+      "phase": "early",
+      "side": "black",
+      "ply": 13,
+      "best": {
+        "move": "a7a5",
+        "cp": -10,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60021
+      },
+      "runs": {
+        "50": {
+          "move": "d7d6",
+          "wall_ns": 51713300,
+          "search_ms": 48,
+          "nodes": 98688,
+          "depth": 6,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2056000,
+          "match": false,
+          "loss_cp": 52
+        },
+        "200": {
+          "move": "a7a5",
+          "wall_ns": 104069800,
+          "search_ms": 100,
+          "nodes": 216480,
+          "depth": 8,
+          "seldepth": 21,
+          "horizon": 6,
+          "nps": 2164800,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "a7a5",
+          "wall_ns": 315809900,
+          "search_ms": 311,
+          "nodes": 638972,
+          "depth": 10,
+          "seldepth": 27,
+          "horizon": 6,
+          "nps": 2054572,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d7d6",
+          "wall_ns": 17016000,
+          "search_ms": 12,
+          "nodes": 23562,
+          "depth": 5,
+          "seldepth": 17,
+          "horizon": 6,
+          "nps": 1963500,
+          "match": false,
+          "loss_cp": 52
+        }
+      },
+      "played": {
+        "d7d6": {
+          "move": "d7d6",
+          "cp": -62,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60017
+        },
+        "a7a5": {
+          "move": "a7a5",
+          "cp": 0,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60004
+        }
+      }
+    },
+    {
+      "source": "H0524",
+      "fen": "r2qr1k1/1ppbppbp/p1np1np1/1B6/3PP3/P1N1BN1P/1PPQ1PP1/R3K2R w KQ - 0 10",
+      "phase": "early",
+      "side": "white",
+      "ply": 18,
+      "best": {
+        "move": "b5c4",
+        "cp": 22,
+        "mate": null,
+        "depth": 16,
+        "nodes": 60028
+      },
+      "runs": {
+        "200": {
+          "move": "b5d3",
+          "wall_ns": 202912700,
+          "search_ms": 198,
+          "nodes": 430464,
+          "depth": 8,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 2174060,
+          "match": false,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "b5d3",
+          "wall_ns": 593113700,
+          "search_ms": 589,
+          "nodes": 1325179,
+          "depth": 11,
+          "seldepth": 28,
+          "horizon": 6,
+          "nps": 2249879,
+          "match": false,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "b5d3",
+          "wall_ns": 16261500,
+          "search_ms": 12,
+          "nodes": 27429,
+          "depth": 6,
+          "seldepth": 18,
+          "horizon": 6,
+          "nps": 2285750,
+          "match": false,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "b5d3",
+          "wall_ns": 44368600,
+          "search_ms": 40,
+          "nodes": 84340,
+          "depth": 8,
+          "seldepth": 21,
+          "horizon": 6,
+          "nps": 2108500,
+          "match": false,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "b5d3": {
+          "move": "b5d3",
+          "cp": 30,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60042
+        }
+      }
+    },
+    {
+      "source": "H0592",
+      "fen": "r3k2r/pp2qpbp/2p2np1/2n1p3/1QP5/2N1PBB1/PP3PPP/R4RK1 b kq - 7 13",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 25,
+      "best": {
+        "move": "a7a5",
+        "cp": 51,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60008
+      },
+      "runs": {
+        "650": {
+          "move": "e8g8",
+          "wall_ns": 638358100,
+          "search_ms": 634,
+          "nodes": 1260156,
+          "depth": 11,
+          "seldepth": 22,
+          "horizon": 8,
+          "nps": 1987627,
+          "match": false,
+          "loss_cp": 27
+        },
+        "20": {
+          "move": "e5e4",
+          "wall_ns": 12673600,
+          "search_ms": 9,
+          "nodes": 17444,
+          "depth": 5,
+          "seldepth": 14,
+          "horizon": 8,
+          "nps": 1938222,
+          "match": false,
+          "loss_cp": 92
+        },
+        "50": {
+          "move": "a7a5",
+          "wall_ns": 42879300,
+          "search_ms": 39,
+          "nodes": 82852,
+          "depth": 7,
+          "seldepth": 19,
+          "horizon": 8,
+          "nps": 2124410,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "e8g8",
+          "wall_ns": 168652400,
+          "search_ms": 163,
+          "nodes": 306846,
+          "depth": 9,
+          "seldepth": 19,
+          "horizon": 8,
+          "nps": 1882490,
+          "match": false,
+          "loss_cp": 27
+        }
+      },
+      "played": {
+        "e8g8": {
+          "move": "e8g8",
+          "cp": 24,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60022
+        },
+        "e5e4": {
+          "move": "e5e4",
+          "cp": -41,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60018
+        },
+        "a7a5": {
+          "move": "a7a5",
+          "cp": 31,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60056
+        }
+      }
+    },
+    {
+      "source": "H1314",
+      "fen": "r1bqkb1r/ppp2ppp/4pn2/8/4P3/1n1Q4/PPPP2PP/RNB1K1NR w KQkq - 0 8",
+      "phase": "early",
+      "side": "white",
+      "ply": 14,
+      "best": {
+        "move": "d3d8",
+        "cp": -261,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60053
+      },
+      "runs": {
+        "20": {
+          "move": "a2b3",
+          "wall_ns": 20080500,
+          "search_ms": 15,
+          "nodes": 32601,
+          "depth": 8,
+          "seldepth": 14,
+          "horizon": 4,
+          "nps": 2173400,
+          "match": false,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "a2b3",
+          "wall_ns": 34896700,
+          "search_ms": 31,
+          "nodes": 57935,
+          "depth": 9,
+          "seldepth": 15,
+          "horizon": 4,
+          "nps": 1868870,
+          "match": false,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "a2b3",
+          "wall_ns": 114293900,
+          "search_ms": 110,
+          "nodes": 227237,
+          "depth": 11,
+          "seldepth": 20,
+          "horizon": 4,
+          "nps": 2065790,
+          "match": false,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "a2b3",
+          "wall_ns": 390157500,
+          "search_ms": 386,
+          "nodes": 852536,
+          "depth": 13,
+          "seldepth": 21,
+          "horizon": 4,
+          "nps": 2208642,
+          "match": false,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "a2b3": {
+          "move": "a2b3",
+          "cp": -261,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60045
+        }
+      }
+    },
+    {
+      "source": "H1871",
+      "fen": "r3k2r/ppp2ppp/5q2/8/4P1Q1/3Pb3/PPP1BpPP/1K1R3R b kq - 3 13",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 25,
+      "best": {
+        "move": "e8g8",
+        "cp": 20,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60001
+      },
+      "runs": {
+        "50": {
+          "move": "e8g8",
+          "wall_ns": 51559700,
+          "search_ms": 48,
+          "nodes": 98688,
+          "depth": 5,
+          "seldepth": 15,
+          "horizon": 4,
+          "nps": 2056000,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "e8g8",
+          "wall_ns": 201373100,
+          "search_ms": 198,
+          "nodes": 437760,
+          "depth": 7,
+          "seldepth": 17,
+          "horizon": 4,
+          "nps": 2210909,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "e8g8",
+          "wall_ns": 388302200,
+          "search_ms": 382,
+          "nodes": 804900,
+          "depth": 9,
+          "seldepth": 20,
+          "horizon": 4,
+          "nps": 2107068,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "e8g8",
+          "wall_ns": 20677500,
+          "search_ms": 16,
+          "nodes": 32366,
+          "depth": 5,
+          "seldepth": 15,
+          "horizon": 4,
+          "nps": 2022875,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "e8g8": {
+          "move": "e8g8",
+          "cp": -11,
+          "mate": null,
+          "depth": 12,
+          "nodes": 60030
+        }
+      }
+    },
+    {
+      "source": "H1646",
+      "fen": "r2qk2r/2p1b1pp/p2p1pn1/8/2PBP3/2N2Q2/1P3PPP/R4RK1 b kq - 2 16",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 31,
+      "best": {
+        "move": "c7c6",
+        "cp": -85,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60021
+      },
+      "runs": {
+        "200": {
+          "move": "e8g8",
+          "wall_ns": 159382400,
+          "search_ms": 155,
+          "nodes": 305377,
+          "depth": 9,
+          "seldepth": 21,
+          "horizon": 8,
+          "nps": 1970174,
+          "match": false,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "e8g8",
+          "wall_ns": 323546300,
+          "search_ms": 318,
+          "nodes": 604339,
+          "depth": 10,
+          "seldepth": 21,
+          "horizon": 8,
+          "nps": 1900437,
+          "match": false,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "e8g8",
+          "wall_ns": 22283100,
+          "search_ms": 18,
+          "nodes": 27520,
+          "depth": 5,
+          "seldepth": 15,
+          "horizon": 8,
+          "nps": 1528888,
+          "match": false,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "c7c5",
+          "wall_ns": 52578100,
+          "search_ms": 48,
+          "nodes": 82432,
+          "depth": 6,
+          "seldepth": 18,
+          "horizon": 8,
+          "nps": 1717333,
+          "match": false,
+          "loss_cp": 86
+        }
+      },
+      "played": {
+        "e8g8": {
+          "move": "e8g8",
+          "cp": -82,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60013
+        },
+        "c7c5": {
+          "move": "c7c5",
+          "cp": -171,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60040
+        }
+      }
+    },
+    {
+      "source": "H0804",
+      "fen": "r7/1pp2k2/4Rnpp/6p1/p1Pr2P1/P6P/1P3P1N/2R3K1 w - - 1 27",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 52,
+      "best": {
+        "move": "e6e5",
+        "cp": -22,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60027
+      },
+      "runs": {
+        "650": {
+          "move": "e6e2",
+          "wall_ns": 491558200,
+          "search_ms": 486,
+          "nodes": 1013636,
+          "depth": 12,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2085670,
+          "match": false,
+          "loss_cp": 38
+        },
+        "20": {
+          "move": "e6e2",
+          "wall_ns": 14683000,
+          "search_ms": 11,
+          "nodes": 22225,
+          "depth": 7,
+          "seldepth": 14,
+          "horizon": 6,
+          "nps": 2020454,
+          "match": false,
+          "loss_cp": 38
+        },
+        "50": {
+          "move": "e6e2",
+          "wall_ns": 30275000,
+          "search_ms": 26,
+          "nodes": 63098,
+          "depth": 8,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2426846,
+          "match": false,
+          "loss_cp": 38
+        },
+        "200": {
+          "move": "e6e2",
+          "wall_ns": 169942100,
+          "search_ms": 166,
+          "nodes": 370334,
+          "depth": 11,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2230927,
+          "match": false,
+          "loss_cp": 38
+        }
+      },
+      "played": {
+        "e6e2": {
+          "move": "e6e2",
+          "cp": -60,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60028
+        }
+      }
+    },
+    {
+      "source": "H0759",
+      "fen": "8/3k2p1/1p2p3/3pP1NP/3P4/2b3P1/1r1r1PK1/3R1R2 w - - 3 31",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 60,
+      "best": {
+        "move": "d1d2",
+        "cp": 255,
+        "mate": null,
+        "depth": 16,
+        "nodes": 60040
+      },
+      "runs": {
+        "20": {
+          "move": "g5f3",
+          "wall_ns": 14218400,
+          "search_ms": 10,
+          "nodes": 24166,
+          "depth": 7,
+          "seldepth": 16,
+          "horizon": 6,
+          "nps": 2416600,
+          "match": false,
+          "loss_cp": 146
+        },
+        "50": {
+          "move": "g5f3",
+          "wall_ns": 38594800,
+          "search_ms": 34,
+          "nodes": 88469,
+          "depth": 10,
+          "seldepth": 17,
+          "horizon": 6,
+          "nps": 2602029,
+          "match": false,
+          "loss_cp": 146
+        },
+        "200": {
+          "move": "d1d2",
+          "wall_ns": 127668100,
+          "search_ms": 124,
+          "nodes": 279089,
+          "depth": 12,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2250717,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "d1d2",
+          "wall_ns": 345457300,
+          "search_ms": 341,
+          "nodes": 807397,
+          "depth": 14,
+          "seldepth": 21,
+          "horizon": 6,
+          "nps": 2367733,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "g5f3": {
+          "move": "g5f3",
+          "cp": 109,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60056
+        },
+        "d1d2": {
+          "move": "d1d2",
+          "cp": 224,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60019
+        }
+      }
+    },
+    {
+      "source": "H1857",
+      "fen": "r3q3/pp1n1pp1/2pb2k1/3p2N1/2PP2Q1/2P5/PB3PPP/R5K1 b - - 0 16",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 31,
+      "best": {
+        "move": "d7f6",
+        "cp": 30,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60005
+      },
+      "runs": {
+        "50": {
+          "move": "d7f6",
+          "wall_ns": 52966500,
+          "search_ms": 48,
+          "nodes": 99456,
+          "depth": 9,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 2072000,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "d7f6",
+          "wall_ns": 202326000,
+          "search_ms": 198,
+          "nodes": 419328,
+          "depth": 10,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 2117818,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "d7f6",
+          "wall_ns": 426776300,
+          "search_ms": 422,
+          "nodes": 883934,
+          "depth": 12,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 2094630,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d7f6",
+          "wall_ns": 15282900,
+          "search_ms": 9,
+          "nodes": 23310,
+          "depth": 7,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2590000,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d7f6": {
+          "move": "d7f6",
+          "cp": 39,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60015
+        }
+      }
+    },
+    {
+      "source": "H1514",
+      "fen": "r2q1rk1/1b3pb1/n1pppnpp/7P/p2P4/N3P1B1/1PPQBPP1/2KRN2R b - - 0 17",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 33,
+      "best": {
+        "move": "f6e4",
+        "cp": 424,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60005
+      },
+      "runs": {
+        "200": {
+          "move": "f6e4",
+          "wall_ns": 144002100,
+          "search_ms": 139,
+          "nodes": 314994,
+          "depth": 10,
+          "seldepth": 30,
+          "horizon": 6,
+          "nps": 2266143,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "f6e4",
+          "wall_ns": 296122500,
+          "search_ms": 292,
+          "nodes": 643948,
+          "depth": 11,
+          "seldepth": 30,
+          "horizon": 6,
+          "nps": 2205301,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "f6e4",
+          "wall_ns": 23465200,
+          "search_ms": 18,
+          "nodes": 35712,
+          "depth": 6,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 1984000,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "f6e4",
+          "wall_ns": 31814200,
+          "search_ms": 27,
+          "nodes": 37748,
+          "depth": 7,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 1398074,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "f6e4": {
+          "move": "f6e4",
+          "cp": 474,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60045
+        }
+      }
+    },
+    {
+      "source": "H1625",
+      "fen": "r2r4/ppp2ppp/2k5/8/2b2B2/2P2P1N/P1K3PP/3RR3 b - - 7 16",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 31,
+      "best": {
+        "move": "d8d1",
+        "cp": -315,
+        "mate": null,
+        "depth": 17,
+        "nodes": 60031
+      },
+      "runs": {
+        "650": {
+          "move": "d8d1",
+          "wall_ns": 454391700,
+          "search_ms": 450,
+          "nodes": 1004079,
+          "depth": 13,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2231286,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d8d1",
+          "wall_ns": 13672800,
+          "search_ms": 9,
+          "nodes": 21504,
+          "depth": 7,
+          "seldepth": 13,
+          "horizon": 6,
+          "nps": 2389333,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "d8d1",
+          "wall_ns": 41130300,
+          "search_ms": 37,
+          "nodes": 88595,
+          "depth": 9,
+          "seldepth": 16,
+          "horizon": 6,
+          "nps": 2394459,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "d8d1",
+          "wall_ns": 134519900,
+          "search_ms": 129,
+          "nodes": 283343,
+          "depth": 11,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2196457,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d8d1": {
+          "move": "d8d1",
+          "cp": -321,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60018
+        }
+      }
+    },
+    {
+      "source": "H1242",
+      "fen": "1k1r1b1r/p1pbqpp1/2pp4/6Pp/PQ6/5P1P/1P1BP3/RN2K1NR b KQ - 2 16",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 31,
+      "best": {
+        "move": "b8a8",
+        "cp": -240,
+        "mate": null,
+        "depth": 16,
+        "nodes": 60030
+      },
+      "runs": {
+        "20": {
+          "move": "b8a8",
+          "wall_ns": 14480800,
+          "search_ms": 10,
+          "nodes": 27614,
+          "depth": 6,
+          "seldepth": 11,
+          "horizon": 4,
+          "nps": 2761400,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "b8a8",
+          "wall_ns": 47916000,
+          "search_ms": 43,
+          "nodes": 110396,
+          "depth": 8,
+          "seldepth": 19,
+          "horizon": 4,
+          "nps": 2567348,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "b8a8",
+          "wall_ns": 110664500,
+          "search_ms": 105,
+          "nodes": 209506,
+          "depth": 9,
+          "seldepth": 19,
+          "horizon": 4,
+          "nps": 1995295,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "b8a8",
+          "wall_ns": 405827900,
+          "search_ms": 402,
+          "nodes": 884978,
+          "depth": 12,
+          "seldepth": 22,
+          "horizon": 4,
+          "nps": 2201437,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "b8a8": {
+          "move": "b8a8",
+          "cp": -243,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60026
+        }
+      }
+    },
+    {
+      "source": "H1047",
+      "fen": "rn2kb1r/pp2p3/2p3p1/3P1p2/5B2/5B2/PPP2P2/R4RK1 w q - 0 18",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 34,
+      "best": {
+        "move": "a1d1",
+        "cp": -9,
+        "mate": null,
+        "depth": 11,
+        "nodes": 60009
+      },
+      "runs": {
+        "50": {
+          "move": "f4e5",
+          "wall_ns": 39451700,
+          "search_ms": 33,
+          "nodes": 65110,
+          "depth": 7,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 1973030,
+          "match": false,
+          "loss_cp": 22
+        },
+        "200": {
+          "move": "g1g2",
+          "wall_ns": 180964000,
+          "search_ms": 176,
+          "nodes": 388806,
+          "depth": 9,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2209125,
+          "match": false,
+          "loss_cp": 5
+        },
+        "650": {
+          "move": "c2c3",
+          "wall_ns": 592599000,
+          "search_ms": 588,
+          "nodes": 1264760,
+          "depth": 11,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 2150952,
+          "match": false,
+          "loss_cp": 7
+        },
+        "20": {
+          "move": "f4e5",
+          "wall_ns": 13271100,
+          "search_ms": 10,
+          "nodes": 24884,
+          "depth": 5,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2488400,
+          "match": false,
+          "loss_cp": 22
+        }
+      },
+      "played": {
+        "f4e5": {
+          "move": "f4e5",
+          "cp": -31,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60009
+        },
+        "g1g2": {
+          "move": "g1g2",
+          "cp": -14,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60027
+        },
+        "c2c3": {
+          "move": "c2c3",
+          "cp": -16,
+          "mate": null,
+          "depth": 17,
+          "nodes": 60035
+        }
+      }
+    },
+    {
+      "source": "H1513",
+      "fen": "r2r2k1/pb3ppp/1p1Rp3/2p5/5P2/6P1/PPP1B2P/3R2K1 b - - 4 20",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 39,
+      "best": {
+        "move": "d8d6",
+        "cp": 48,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60022
+      },
+      "runs": {
+        "200": {
+          "move": "d8d6",
+          "wall_ns": 150714100,
+          "search_ms": 147,
+          "nodes": 329633,
+          "depth": 11,
+          "seldepth": 17,
+          "horizon": 6,
+          "nps": 2242401,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "d8d6",
+          "wall_ns": 362920700,
+          "search_ms": 358,
+          "nodes": 726774,
+          "depth": 12,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2030094,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d8d6",
+          "wall_ns": 15649100,
+          "search_ms": 11,
+          "nodes": 26205,
+          "depth": 8,
+          "seldepth": 13,
+          "horizon": 6,
+          "nps": 2382272,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "d8d6",
+          "wall_ns": 43797200,
+          "search_ms": 39,
+          "nodes": 89252,
+          "depth": 9,
+          "seldepth": 13,
+          "horizon": 6,
+          "nps": 2288512,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d8d6": {
+          "move": "d8d6",
+          "cp": 41,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60059
+        }
+      }
+    },
+    {
+      "source": "H0276",
+      "fen": "2kr4/1pp2prp/p1q1pp1b/3p4/2PP1Pb1/1P2PN2/P2N1KPP/2RQ1R2 b - - 2 14",
+      "phase": "middlegame",
+      "side": "black",
+      "ply": 27,
+      "best": {
+        "move": "e6e5",
+        "cp": -2,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60052
+      },
+      "runs": {
+        "650": {
+          "move": "d8g8",
+          "wall_ns": 555846600,
+          "search_ms": 550,
+          "nodes": 1119970,
+          "depth": 9,
+          "seldepth": 26,
+          "horizon": 4,
+          "nps": 2036309,
+          "match": false,
+          "loss_cp": 108
+        },
+        "20": {
+          "move": "g4f5",
+          "wall_ns": 21870600,
+          "search_ms": 18,
+          "nodes": 41600,
+          "depth": 4,
+          "seldepth": 21,
+          "horizon": 4,
+          "nps": 2311111,
+          "match": false,
+          "loss_cp": 69
+        },
+        "50": {
+          "move": "d8g8",
+          "wall_ns": 35357400,
+          "search_ms": 30,
+          "nodes": 46974,
+          "depth": 5,
+          "seldepth": 21,
+          "horizon": 4,
+          "nps": 1565800,
+          "match": false,
+          "loss_cp": 108
+        },
+        "200": {
+          "move": "c8b8",
+          "wall_ns": 183812400,
+          "search_ms": 178,
+          "nodes": 353373,
+          "depth": 8,
+          "seldepth": 23,
+          "horizon": 4,
+          "nps": 1985241,
+          "match": false,
+          "loss_cp": 46
+        }
+      },
+      "played": {
+        "d8g8": {
+          "move": "d8g8",
+          "cp": -110,
+          "mate": null,
+          "depth": 12,
+          "nodes": 60018
+        },
+        "g4f5": {
+          "move": "g4f5",
+          "cp": -71,
+          "mate": null,
+          "depth": 13,
+          "nodes": 60061
+        },
+        "c8b8": {
+          "move": "c8b8",
+          "cp": -48,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60070
+        }
+      }
+    },
+    {
+      "source": "H1534",
+      "fen": "5k2/6p1/3r1p1p/8/8/7P/5PP1/4RK2 b - - 1 45",
+      "phase": "endgame",
+      "side": "black",
+      "ply": 89,
+      "best": {
+        "move": "f8g8",
+        "cp": -12,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60074
+      },
+      "runs": {
+        "20": {
+          "move": "d6b6",
+          "wall_ns": 12819000,
+          "search_ms": 9,
+          "nodes": 20043,
+          "depth": 6,
+          "seldepth": 12,
+          "horizon": 8,
+          "nps": 2227000,
+          "match": false,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "g7g5",
+          "wall_ns": 28231300,
+          "search_ms": 24,
+          "nodes": 66960,
+          "depth": 8,
+          "seldepth": 12,
+          "horizon": 8,
+          "nps": 2790000,
+          "match": false,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "f8f7",
+          "wall_ns": 106183200,
+          "search_ms": 103,
+          "nodes": 274540,
+          "depth": 10,
+          "seldepth": 16,
+          "horizon": 8,
+          "nps": 2665436,
+          "match": false,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "f8f7",
+          "wall_ns": 651808300,
+          "search_ms": 648,
+          "nodes": 1612928,
+          "depth": 12,
+          "seldepth": 20,
+          "horizon": 8,
+          "nps": 2489086,
+          "match": false,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d6b6": {
+          "move": "d6b6",
+          "cp": 3,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60019
+        },
+        "g7g5": {
+          "move": "g7g5",
+          "cp": 1,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60038
+        },
+        "f8f7": {
+          "move": "f8f7",
+          "cp": 1,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60020
+        }
+      }
+    },
+    {
+      "source": "H0556",
+      "fen": "3r1rk1/ppp3pp/4q3/4b3/8/4P3/PPP1QPPP/R1B1R1K1 w - - 2 15",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 28,
+      "best": {
+        "move": "c2c3",
+        "cp": 272,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60068
+      },
+      "runs": {
+        "50": {
+          "move": "h2h3",
+          "wall_ns": 51436200,
+          "search_ms": 48,
+          "nodes": 119552,
+          "depth": 5,
+          "seldepth": 16,
+          "horizon": 8,
+          "nps": 2490666,
+          "match": false,
+          "loss_cp": 45
+        },
+        "200": {
+          "move": "a2a4",
+          "wall_ns": 131971200,
+          "search_ms": 128,
+          "nodes": 311720,
+          "depth": 7,
+          "seldepth": 17,
+          "horizon": 8,
+          "nps": 2435312,
+          "match": false,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "f2f4",
+          "wall_ns": 549198500,
+          "search_ms": 545,
+          "nodes": 1291577,
+          "depth": 9,
+          "seldepth": 20,
+          "horizon": 8,
+          "nps": 2369866,
+          "match": false,
+          "loss_cp": 19
+        },
+        "20": {
+          "move": "a2a4",
+          "wall_ns": 21180900,
+          "search_ms": 18,
+          "nodes": 47616,
+          "depth": 4,
+          "seldepth": 13,
+          "horizon": 8,
+          "nps": 2645333,
+          "match": false,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "h2h3": {
+          "move": "h2h3",
+          "cp": 227,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60058
+        },
+        "a2a4": {
+          "move": "a2a4",
+          "cp": 272,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60073
+        },
+        "f2f4": {
+          "move": "f2f4",
+          "cp": 253,
+          "mate": null,
+          "depth": 13,
+          "nodes": 60062
+        }
+      }
+    },
+    {
+      "source": "H0370",
+      "fen": "rnbq1rk1/ppp4p/6n1/5p2/4p3/6P1/P1PNPPB1/BN1QK2R w K - 0 13",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 24,
+      "best": {
+        "move": "e2e3",
+        "cp": -55,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60035
+      },
+      "runs": {
+        "200": {
+          "move": "e2e3",
+          "wall_ns": 202846900,
+          "search_ms": 198,
+          "nodes": 442112,
+          "depth": 8,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 2232888,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "b1c3",
+          "wall_ns": 652476700,
+          "search_ms": 648,
+          "nodes": 1414656,
+          "depth": 10,
+          "seldepth": 27,
+          "horizon": 6,
+          "nps": 2183111,
+          "match": false,
+          "loss_cp": 89
+        },
+        "20": {
+          "move": "e2e3",
+          "wall_ns": 15555200,
+          "search_ms": 12,
+          "nodes": 28706,
+          "depth": 6,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2392166,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "e2e3",
+          "wall_ns": 51198100,
+          "search_ms": 48,
+          "nodes": 104832,
+          "depth": 7,
+          "seldepth": 21,
+          "horizon": 6,
+          "nps": 2184000,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "e2e3": {
+          "move": "e2e3",
+          "cp": -81,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60048
+        },
+        "b1c3": {
+          "move": "b1c3",
+          "cp": -144,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60028
+        }
+      }
+    },
+    {
+      "source": "H0467",
+      "fen": "rnk4r/pp1q2pp/2p2n2/1P1pRp2/5N2/1Q3PP1/P1P2P1P/2KR4 w - - 1 21",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 40,
+      "best": {
+        "move": "d1e1",
+        "cp": -122,
+        "mate": null,
+        "depth": 14,
+        "nodes": 60012
+      },
+      "runs": {
+        "650": {
+          "move": "b3c3",
+          "wall_ns": 625838500,
+          "search_ms": 622,
+          "nodes": 1473212,
+          "depth": 11,
+          "seldepth": 24,
+          "horizon": 4,
+          "nps": 2368508,
+          "match": false,
+          "loss_cp": 39
+        },
+        "20": {
+          "move": "d1e1",
+          "wall_ns": 14417400,
+          "search_ms": 10,
+          "nodes": 27271,
+          "depth": 5,
+          "seldepth": 14,
+          "horizon": 4,
+          "nps": 2727100,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "d1e1",
+          "wall_ns": 31592100,
+          "search_ms": 27,
+          "nodes": 59882,
+          "depth": 7,
+          "seldepth": 18,
+          "horizon": 4,
+          "nps": 2217851,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "c2c4",
+          "wall_ns": 147925500,
+          "search_ms": 143,
+          "nodes": 350143,
+          "depth": 9,
+          "seldepth": 19,
+          "horizon": 4,
+          "nps": 2448552,
+          "match": false,
+          "loss_cp": 175
+        }
+      },
+      "played": {
+        "b3c3": {
+          "move": "b3c3",
+          "cp": -161,
+          "mate": null,
+          "depth": 13,
+          "nodes": 60025
+        },
+        "d1e1": {
+          "move": "d1e1",
+          "cp": -117,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60044
+        },
+        "c2c4": {
+          "move": "c2c4",
+          "cp": -297,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60009
+        }
+      }
+    },
+    {
+      "source": "H0355",
+      "fen": "r3k2r/1pqn1ppp/1b6/2p1p3/P7/B1P5/4QPPP/RN2R1K1 w kq - 4 19",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 36,
+      "best": {
+        "move": "a3b2",
+        "cp": -51,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60030
+      },
+      "runs": {
+        "20": {
+          "move": "c3c4",
+          "wall_ns": 17341000,
+          "search_ms": 14,
+          "nodes": 27038,
+          "depth": 5,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 1931285,
+          "match": false,
+          "loss_cp": 2
+        },
+        "50": {
+          "move": "e2c4",
+          "wall_ns": 51533900,
+          "search_ms": 48,
+          "nodes": 101632,
+          "depth": 6,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2117333,
+          "match": false,
+          "loss_cp": 102
+        },
+        "200": {
+          "move": "a3b2",
+          "wall_ns": 161326700,
+          "search_ms": 157,
+          "nodes": 359868,
+          "depth": 9,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2292152,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "a3b2",
+          "wall_ns": 514240400,
+          "search_ms": 510,
+          "nodes": 1195789,
+          "depth": 11,
+          "seldepth": 25,
+          "horizon": 6,
+          "nps": 2344684,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "c3c4": {
+          "move": "c3c4",
+          "cp": -53,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60012
+        },
+        "e2c4": {
+          "move": "e2c4",
+          "cp": -153,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60027
+        },
+        "a3b2": {
+          "move": "a3b2",
+          "cp": -46,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60042
+        }
+      }
+    },
+    {
+      "source": "H1431",
+      "fen": "r2q1rk1/n1p1bppp/p2p1n2/8/1p1PP3/4BPN1/PPB2P1P/R2Q1RK1 w - - 3 15",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 28,
+      "best": {
+        "move": "f3f4",
+        "cp": 351,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60018
+      },
+      "runs": {
+        "50": {
+          "move": "a2a3",
+          "wall_ns": 29212600,
+          "search_ms": 25,
+          "nodes": 57464,
+          "depth": 6,
+          "seldepth": 20,
+          "horizon": 8,
+          "nps": 2298560,
+          "match": false,
+          "loss_cp": 176
+        },
+        "200": {
+          "move": "g3f5",
+          "wall_ns": 124547300,
+          "search_ms": 119,
+          "nodes": 280185,
+          "depth": 8,
+          "seldepth": 22,
+          "horizon": 8,
+          "nps": 2354495,
+          "match": false,
+          "loss_cp": 106
+        },
+        "650": {
+          "move": "g3f5",
+          "wall_ns": 628772800,
+          "search_ms": 624,
+          "nodes": 1457512,
+          "depth": 10,
+          "seldepth": 26,
+          "horizon": 8,
+          "nps": 2335756,
+          "match": false,
+          "loss_cp": 106
+        },
+        "20": {
+          "move": "d1d2",
+          "wall_ns": 16772700,
+          "search_ms": 12,
+          "nodes": 30967,
+          "depth": 5,
+          "seldepth": 18,
+          "horizon": 8,
+          "nps": 2580583,
+          "match": false,
+          "loss_cp": 79
+        }
+      },
+      "played": {
+        "a2a3": {
+          "move": "a2a3",
+          "cp": 175,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60029
+        },
+        "g3f5": {
+          "move": "g3f5",
+          "cp": 245,
+          "mate": null,
+          "depth": 13,
+          "nodes": 60065
+        },
+        "d1d2": {
+          "move": "d1d2",
+          "cp": 272,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60035
+        }
+      }
+    },
+    {
+      "source": "H1031",
+      "fen": "2krbb1r/pp2pppp/1q1p4/2p3N1/8/1PnP2B1/P2N1PPP/R3QRK1 w - - 4 14",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 26,
+      "best": {
+        "move": "d2c4",
+        "cp": -100,
+        "mate": null,
+        "depth": 11,
+        "nodes": 60074
+      },
+      "runs": {
+        "200": {
+          "move": "d2c4",
+          "wall_ns": 123739300,
+          "search_ms": 120,
+          "nodes": 287877,
+          "depth": 8,
+          "seldepth": 22,
+          "horizon": 4,
+          "nps": 2398975,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "d2c4",
+          "wall_ns": 405181800,
+          "search_ms": 401,
+          "nodes": 988427,
+          "depth": 10,
+          "seldepth": 24,
+          "horizon": 4,
+          "nps": 2464905,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d2c4",
+          "wall_ns": 21414000,
+          "search_ms": 16,
+          "nodes": 44620,
+          "depth": 5,
+          "seldepth": 17,
+          "horizon": 4,
+          "nps": 2788750,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "d2c4",
+          "wall_ns": 50745800,
+          "search_ms": 47,
+          "nodes": 113582,
+          "depth": 7,
+          "seldepth": 22,
+          "horizon": 4,
+          "nps": 2416638,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d2c4": {
+          "move": "d2c4",
+          "cp": -93,
+          "mate": null,
+          "depth": 11,
+          "nodes": 60038
+        }
+      }
+    },
+    {
+      "source": "H1642",
+      "fen": "r3k1nr/ppp3pp/n2qpp2/1b1pN3/P2P1P2/2P3P1/1P1QP2P/R3KB1R w KQkq - 0 13",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 24,
+      "best": {
+        "move": "a4b5",
+        "cp": 114,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60029
+      },
+      "runs": {
+        "650": {
+          "move": "a4b5",
+          "wall_ns": 510366400,
+          "search_ms": 507,
+          "nodes": 1229257,
+          "depth": 12,
+          "seldepth": 25,
+          "horizon": 6,
+          "nps": 2424570,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "a4b5",
+          "wall_ns": 19191700,
+          "search_ms": 15,
+          "nodes": 36608,
+          "depth": 8,
+          "seldepth": 18,
+          "horizon": 6,
+          "nps": 2440533,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "a4b5",
+          "wall_ns": 36516800,
+          "search_ms": 32,
+          "nodes": 81800,
+          "depth": 9,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2556250,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "a4b5",
+          "wall_ns": 163815100,
+          "search_ms": 160,
+          "nodes": 405804,
+          "depth": 11,
+          "seldepth": 23,
+          "horizon": 6,
+          "nps": 2536275,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "a4b5": {
+          "move": "a4b5",
+          "cp": 107,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60034
+        }
+      }
+    },
+    {
+      "source": "H1401",
+      "fen": "r1b1r3/pp4bk/2pB2p1/2Pn1pqp/3Pp3/P3P2P/1PQNBPP1/R3R1K1 w - - 1 19",
+      "phase": "middlegame",
+      "side": "white",
+      "ply": 36,
+      "best": {
+        "move": "b2b4",
+        "cp": 218,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60019
+      },
+      "runs": {
+        "20": {
+          "move": "d2c4",
+          "wall_ns": 21163700,
+          "search_ms": 18,
+          "nodes": 46464,
+          "depth": 5,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2581333,
+          "match": false,
+          "loss_cp": 85
+        },
+        "50": {
+          "move": "d2c4",
+          "wall_ns": 37001300,
+          "search_ms": 34,
+          "nodes": 88133,
+          "depth": 6,
+          "seldepth": 19,
+          "horizon": 6,
+          "nps": 2592147,
+          "match": false,
+          "loss_cp": 85
+        },
+        "200": {
+          "move": "d2c4",
+          "wall_ns": 201038800,
+          "search_ms": 198,
+          "nodes": 478592,
+          "depth": 7,
+          "seldepth": 24,
+          "horizon": 6,
+          "nps": 2417131,
+          "match": false,
+          "loss_cp": 85
+        },
+        "650": {
+          "move": "b2b4",
+          "wall_ns": 651154300,
+          "search_ms": 648,
+          "nodes": 1579136,
+          "depth": 9,
+          "seldepth": 26,
+          "horizon": 6,
+          "nps": 2436938,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d2c4": {
+          "move": "d2c4",
+          "cp": 133,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60016
+        },
+        "b2b4": {
+          "move": "b2b4",
+          "cp": 267,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60046
+        }
+      }
+    },
+    {
+      "source": "H1507",
+      "fen": "R7/1pp2k2/p7/8/2B5/P1P5/1P3qP1/K7 b - - 2 39",
+      "phase": "endgame",
+      "side": "black",
+      "ply": 77,
+      "best": {
+        "move": "f7e7",
+        "cp": -4,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60095
+      },
+      "runs": {
+        "50": {
+          "move": "f7e7",
+          "wall_ns": 32994300,
+          "search_ms": 29,
+          "nodes": 81530,
+          "depth": 10,
+          "seldepth": 15,
+          "horizon": 4,
+          "nps": 2811379,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "f7e7",
+          "wall_ns": 201177700,
+          "search_ms": 198,
+          "nodes": 524544,
+          "depth": 12,
+          "seldepth": 19,
+          "horizon": 4,
+          "nps": 2649212,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "f7e7",
+          "wall_ns": 321915100,
+          "search_ms": 318,
+          "nodes": 860667,
+          "depth": 14,
+          "seldepth": 20,
+          "horizon": 4,
+          "nps": 2706500,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "f7e7",
+          "wall_ns": 17575700,
+          "search_ms": 13,
+          "nodes": 38119,
+          "depth": 9,
+          "seldepth": 13,
+          "horizon": 4,
+          "nps": 2932230,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "f7e7": {
+          "move": "f7e7",
+          "cp": 1,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60069
+        }
+      }
+    },
+    {
+      "source": "H0901",
+      "fen": "8/8/R6P/2pk4/p6r/2K5/P1P5/8 w - - 3 43",
+      "phase": "endgame",
+      "side": "white",
+      "ply": 84,
+      "best": {
+        "move": "c3d3",
+        "cp": 4,
+        "mate": null,
+        "depth": 13,
+        "nodes": 60035
+      },
+      "runs": {
+        "200": {
+          "move": "c3b2",
+          "wall_ns": 158985900,
+          "search_ms": 155,
+          "nodes": 425810,
+          "depth": 12,
+          "seldepth": 18,
+          "horizon": 6,
+          "nps": 2747161,
+          "match": false,
+          "loss_cp": 5
+        },
+        "650": {
+          "move": "c3b2",
+          "wall_ns": 310016900,
+          "search_ms": 306,
+          "nodes": 835037,
+          "depth": 13,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2728879,
+          "match": false,
+          "loss_cp": 5
+        },
+        "20": {
+          "move": "c3b2",
+          "wall_ns": 15272900,
+          "search_ms": 11,
+          "nodes": 31355,
+          "depth": 8,
+          "seldepth": 13,
+          "horizon": 6,
+          "nps": 2850454,
+          "match": false,
+          "loss_cp": 5
+        },
+        "50": {
+          "move": "c3b2",
+          "wall_ns": 27222300,
+          "search_ms": 24,
+          "nodes": 63329,
+          "depth": 9,
+          "seldepth": 14,
+          "horizon": 6,
+          "nps": 2638708,
+          "match": false,
+          "loss_cp": 5
+        }
+      },
+      "played": {
+        "c3b2": {
+          "move": "c3b2",
+          "cp": -1,
+          "mate": null,
+          "depth": 15,
+          "nodes": 60073
+        }
+      }
+    },
+    {
+      "source": "H1644",
+      "fen": "4b3/8/2p1k1pp/2P1Np2/1P1K1P1P/8/8/8 b - - 2 48",
+      "phase": "endgame",
+      "side": "black",
+      "ply": 95,
+      "best": {
+        "move": "e6f6",
+        "cp": -15,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60076
+      },
+      "runs": {
+        "650": {
+          "move": "h6h5",
+          "wall_ns": 652728200,
+          "search_ms": 648,
+          "nodes": 1796864,
+          "depth": 18,
+          "seldepth": 27,
+          "horizon": 8,
+          "nps": 2772938,
+          "match": false,
+          "loss_cp": 169
+        },
+        "20": {
+          "move": "e6f6",
+          "wall_ns": 12546300,
+          "search_ms": 9,
+          "nodes": 27788,
+          "depth": 11,
+          "seldepth": 18,
+          "horizon": 8,
+          "nps": 3087555,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "e6f6",
+          "wall_ns": 36936400,
+          "search_ms": 33,
+          "nodes": 100728,
+          "depth": 13,
+          "seldepth": 18,
+          "horizon": 8,
+          "nps": 3052363,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "h6h5",
+          "wall_ns": 113729400,
+          "search_ms": 109,
+          "nodes": 319607,
+          "depth": 15,
+          "seldepth": 22,
+          "horizon": 8,
+          "nps": 2932174,
+          "match": false,
+          "loss_cp": 169
+        }
+      },
+      "played": {
+        "h6h5": {
+          "move": "h6h5",
+          "cp": -184,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60006
+        },
+        "e6f6": {
+          "move": "e6f6",
+          "cp": -12,
+          "mate": null,
+          "depth": 12,
+          "nodes": 60022
+        }
+      }
+    },
+    {
+      "source": "H0573",
+      "fen": "8/8/1Kp5/1p1k4/1P6/3p4/3B4/8 b - - 1 47",
+      "phase": "endgame",
+      "side": "black",
+      "ply": 93,
+      "best": {
+        "move": "d5d6",
+        "cp": 0,
+        "mate": null,
+        "depth": 29,
+        "nodes": 60021
+      },
+      "runs": {
+        "20": {
+          "move": "d5d6",
+          "wall_ns": 17143900,
+          "search_ms": 13,
+          "nodes": 43071,
+          "depth": 11,
+          "seldepth": 14,
+          "horizon": 8,
+          "nps": 3313153,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "d5d6",
+          "wall_ns": 36348700,
+          "search_ms": 32,
+          "nodes": 95221,
+          "depth": 12,
+          "seldepth": 17,
+          "horizon": 8,
+          "nps": 2975656,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "d5d6",
+          "wall_ns": 113131300,
+          "search_ms": 109,
+          "nodes": 343708,
+          "depth": 15,
+          "seldepth": 18,
+          "horizon": 8,
+          "nps": 3153284,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "d5d6",
+          "wall_ns": 460441700,
+          "search_ms": 456,
+          "nodes": 1445905,
+          "depth": 18,
+          "seldepth": 24,
+          "horizon": 8,
+          "nps": 3170844,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d5d6": {
+          "move": "d5d6",
+          "cp": 0,
+          "mate": null,
+          "depth": 33,
+          "nodes": 60025
+        }
+      }
+    },
+    {
+      "source": "H0136",
+      "fen": "8/8/7b/8/N7/PnP5/1P2k3/1K6 w - - 7 61",
+      "phase": "endgame",
+      "side": "white",
+      "ply": 120,
+      "best": {
+        "move": "b1c2",
+        "cp": 0,
+        "mate": null,
+        "depth": 25,
+        "nodes": 60002
+      },
+      "runs": {
+        "50": {
+          "move": "b1c2",
+          "wall_ns": 28986000,
+          "search_ms": 26,
+          "nodes": 57525,
+          "depth": 10,
+          "seldepth": 14,
+          "horizon": 8,
+          "nps": 2212500,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "b1c2",
+          "wall_ns": 142546900,
+          "search_ms": 139,
+          "nodes": 387555,
+          "depth": 14,
+          "seldepth": 18,
+          "horizon": 8,
+          "nps": 2788165,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "b1c2",
+          "wall_ns": 521280500,
+          "search_ms": 517,
+          "nodes": 1420636,
+          "depth": 16,
+          "seldepth": 23,
+          "horizon": 8,
+          "nps": 2747845,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "b1c2",
+          "wall_ns": 21500200,
+          "search_ms": 18,
+          "nodes": 52224,
+          "depth": 9,
+          "seldepth": 14,
+          "horizon": 8,
+          "nps": 2901333,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "b1c2": {
+          "move": "b1c2",
+          "cp": 0,
+          "mate": null,
+          "depth": 20,
+          "nodes": 60026
+        }
+      }
+    },
+    {
+      "source": "H1620",
+      "fen": "8/5k2/6p1/3KP2p/7P/8/8/8 b - - 1 58",
+      "phase": "endgame",
+      "side": "black",
+      "ply": 115,
+      "best": {
+        "move": "f7e7",
+        "cp": -26,
+        "mate": null,
+        "depth": 17,
+        "nodes": 60033
+      },
+      "runs": {
+        "200": {
+          "move": "f7e7",
+          "wall_ns": 115378800,
+          "search_ms": 112,
+          "nodes": 372114,
+          "depth": 18,
+          "seldepth": 22,
+          "horizon": 8,
+          "nps": 3322446,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "f7e7",
+          "wall_ns": 309055600,
+          "search_ms": 305,
+          "nodes": 934074,
+          "depth": 21,
+          "seldepth": 27,
+          "horizon": 8,
+          "nps": 3062537,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "f7e7",
+          "wall_ns": 13309500,
+          "search_ms": 9,
+          "nodes": 32159,
+          "depth": 12,
+          "seldepth": 15,
+          "horizon": 8,
+          "nps": 3573222,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "f7e7",
+          "wall_ns": 37319500,
+          "search_ms": 34,
+          "nodes": 115867,
+          "depth": 14,
+          "seldepth": 19,
+          "horizon": 8,
+          "nps": 3407852,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "f7e7": {
+          "move": "f7e7",
+          "cp": -12,
+          "mate": null,
+          "depth": 18,
+          "nodes": 60016
+        }
+      }
+    },
+    {
+      "source": "H1433",
+      "fen": "8/8/3b4/8/2k5/2p1K3/3p4/3B4 b - - 2 55",
+      "phase": "endgame",
+      "side": "black",
+      "ply": 109,
+      "best": {
+        "move": "d6f4",
+        "cp": 6,
+        "mate": null,
+        "depth": 11,
+        "nodes": 60037
+      },
+      "runs": {
+        "650": {
+          "move": "d6c5",
+          "wall_ns": 388616600,
+          "search_ms": 384,
+          "nodes": 1058926,
+          "depth": 15,
+          "seldepth": 19,
+          "horizon": 8,
+          "nps": 2757619,
+          "match": false,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d6c5",
+          "wall_ns": 17465900,
+          "search_ms": 14,
+          "nodes": 43170,
+          "depth": 9,
+          "seldepth": 13,
+          "horizon": 8,
+          "nps": 3083571,
+          "match": false,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "d6c5",
+          "wall_ns": 33834400,
+          "search_ms": 30,
+          "nodes": 79857,
+          "depth": 10,
+          "seldepth": 13,
+          "horizon": 8,
+          "nps": 2661900,
+          "match": false,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "d6c5",
+          "wall_ns": 164263200,
+          "search_ms": 160,
+          "nodes": 451231,
+          "depth": 13,
+          "seldepth": 17,
+          "horizon": 8,
+          "nps": 2820193,
+          "match": false,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "d6c5": {
+          "move": "d6c5",
+          "cp": 8,
+          "mate": null,
+          "depth": 13,
+          "nodes": 60019
+        }
+      }
+    },
+    {
+      "source": "H1273",
+      "fen": "1k6/1pp5/p7/7p/5nB1/6P1/PP6/6K1 w - - 0 30",
+      "phase": "endgame",
+      "side": "white",
+      "ply": 58,
+      "best": {
+        "move": "g3f4",
+        "cp": 77,
+        "mate": null,
+        "depth": 12,
+        "nodes": 60047
+      },
+      "runs": {
+        "20": {
+          "move": "g3f4",
+          "wall_ns": 16899600,
+          "search_ms": 13,
+          "nodes": 41943,
+          "depth": 11,
+          "seldepth": 14,
+          "horizon": 6,
+          "nps": 3226384,
+          "match": true,
+          "loss_cp": 0
+        },
+        "50": {
+          "move": "g3f4",
+          "wall_ns": 32690300,
+          "search_ms": 29,
+          "nodes": 83368,
+          "depth": 12,
+          "seldepth": 16,
+          "horizon": 6,
+          "nps": 2874758,
+          "match": true,
+          "loss_cp": 0
+        },
+        "200": {
+          "move": "g3f4",
+          "wall_ns": 156230800,
+          "search_ms": 153,
+          "nodes": 481713,
+          "depth": 15,
+          "seldepth": 18,
+          "horizon": 6,
+          "nps": 3148450,
+          "match": true,
+          "loss_cp": 0
+        },
+        "650": {
+          "move": "g3f4",
+          "wall_ns": 612883200,
+          "search_ms": 609,
+          "nodes": 1943498,
+          "depth": 18,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 3191293,
+          "match": true,
+          "loss_cp": 0
+        }
+      },
+      "played": {
+        "g3f4": {
+          "move": "g3f4",
+          "cp": 93,
+          "mate": null,
+          "depth": 14,
+          "nodes": 60007
+        }
+      }
+    },
+    {
+      "source": "H1754",
+      "fen": "8/4Npk1/1p3p2/1P3K2/2r3P1/2p5/8/2R5 w - - 6 36",
+      "phase": "endgame",
+      "side": "white",
+      "ply": 70,
+      "best": {
+        "move": "c1c2",
+        "cp": 244,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60059
+      },
+      "runs": {
+        "50": {
+          "move": "e7d5",
+          "wall_ns": 38515900,
+          "search_ms": 34,
+          "nodes": 83917,
+          "depth": 12,
+          "seldepth": 16,
+          "horizon": 6,
+          "nps": 2468147,
+          "match": false,
+          "loss_cp": 52
+        },
+        "200": {
+          "move": "e7d5",
+          "wall_ns": 127216700,
+          "search_ms": 123,
+          "nodes": 334419,
+          "depth": 14,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2718853,
+          "match": false,
+          "loss_cp": 52
+        },
+        "650": {
+          "move": "e7d5",
+          "wall_ns": 434190600,
+          "search_ms": 430,
+          "nodes": 1127974,
+          "depth": 16,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 2623195,
+          "match": false,
+          "loss_cp": 52
+        },
+        "20": {
+          "move": "e7d5",
+          "wall_ns": 14884400,
+          "search_ms": 11,
+          "nodes": 24700,
+          "depth": 9,
+          "seldepth": 13,
+          "horizon": 6,
+          "nps": 2245454,
+          "match": false,
+          "loss_cp": 52
+        }
+      },
+      "played": {
+        "e7d5": {
+          "move": "e7d5",
+          "cp": 192,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60010
+        }
+      }
+    },
+    {
+      "source": "H1087",
+      "fen": "3k4/1p2bB2/8/3pPp2/3P4/P3Q1K1/8/7q w - - 1 37",
+      "phase": "endgame",
+      "side": "white",
+      "ply": 72,
+      "best": {
+        "move": "e3f4",
+        "cp": 0,
+        "mate": null,
+        "depth": 19,
+        "nodes": 60032
+      },
+      "runs": {
+        "200": {
+          "move": "e3f3",
+          "wall_ns": 160062700,
+          "search_ms": 156,
+          "nodes": 407334,
+          "depth": 12,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2611115,
+          "match": false,
+          "loss_cp": 2
+        },
+        "650": {
+          "move": "e3f4",
+          "wall_ns": 539424700,
+          "search_ms": 535,
+          "nodes": 1339329,
+          "depth": 13,
+          "seldepth": 22,
+          "horizon": 6,
+          "nps": 2503418,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "g3f4",
+          "wall_ns": 21305200,
+          "search_ms": 18,
+          "nodes": 50176,
+          "depth": 7,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2787555,
+          "match": false,
+          "loss_cp": 38
+        },
+        "50": {
+          "move": "e3f3",
+          "wall_ns": 31987900,
+          "search_ms": 28,
+          "nodes": 75936,
+          "depth": 9,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2712000,
+          "match": false,
+          "loss_cp": 2
+        }
+      },
+      "played": {
+        "e3f3": {
+          "move": "e3f3",
+          "cp": -2,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60036
+        },
+        "e3f4": {
+          "move": "e3f4",
+          "cp": -2,
+          "mate": null,
+          "depth": 18,
+          "nodes": 60028
+        },
+        "g3f4": {
+          "move": "g3f4",
+          "cp": -38,
+          "mate": null,
+          "depth": 12,
+          "nodes": 60057
+        }
+      }
+    },
+    {
+      "source": "H0388",
+      "fen": "8/R4pk1/1p4p1/8/3P4/P3P3/4r1PP/6K1 w - - 1 35",
+      "phase": "endgame",
+      "side": "white",
+      "ply": 68,
+      "best": {
+        "move": "a7e7",
+        "cp": 220,
+        "mate": null,
+        "depth": 15,
+        "nodes": 60000
+      },
+      "runs": {
+        "650": {
+          "move": "a7e7",
+          "wall_ns": 430614800,
+          "search_ms": 427,
+          "nodes": 1197597,
+          "depth": 14,
+          "seldepth": 20,
+          "horizon": 6,
+          "nps": 2804676,
+          "match": true,
+          "loss_cp": 0
+        },
+        "20": {
+          "move": "d4d5",
+          "wall_ns": 21225200,
+          "search_ms": 18,
+          "nodes": 49536,
+          "depth": 8,
+          "seldepth": 15,
+          "horizon": 6,
+          "nps": 2752000,
+          "match": false,
+          "loss_cp": 176
+        },
+        "50": {
+          "move": "d4d5",
+          "wall_ns": 36857800,
+          "search_ms": 33,
+          "nodes": 83807,
+          "depth": 10,
+          "seldepth": 16,
+          "horizon": 6,
+          "nps": 2539606,
+          "match": false,
+          "loss_cp": 176
+        },
+        "200": {
+          "move": "d4d5",
+          "wall_ns": 201054000,
+          "search_ms": 198,
+          "nodes": 552320,
+          "depth": 11,
+          "seldepth": 18,
+          "horizon": 6,
+          "nps": 2789494,
+          "match": false,
+          "loss_cp": 176
+        }
+      },
+      "played": {
+        "a7e7": {
+          "move": "a7e7",
+          "cp": 217,
+          "mate": null,
+          "depth": 17,
+          "nodes": 60026
+        },
+        "d4d5": {
+          "move": "d4d5",
+          "cp": 44,
+          "mate": null,
+          "depth": 16,
+          "nodes": 60044
+        }
+      }
+    }
+  ]
+}

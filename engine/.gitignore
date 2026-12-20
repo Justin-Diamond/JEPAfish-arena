@@ -1,0 +1,9 @@
+.compiler/
+.chess/
+*.exe
+*.pdb
+*.obj
+*.o
+*.bin
+warmup.cpp
+__pycache__/

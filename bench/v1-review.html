@@ -1,0 +1,233 @@
+<article id="review" class="review" aria-labelledby="report-title">
+  <div class="publication">
+    <img id="review-mark" width="76" height="76" alt="JEPAfish leopardfish logo">
+    <div>
+      <p class="kicker">JEPAfish · Research report</p>
+      <h2 id="report-title">What does JEPA add to a small chess engine?</h2>
+    </div>
+    <div class="downloads">
+      <a href="./JEPAfish.pdf" target="_blank" rel="noreferrer">Read paper (PDF) ↗</a>
+      <a href="./JEPAfish-source.zip" download>Paper source (ZIP) ↓</a>
+    </div>
+  </div>
+  <div class="abstract">
+    <h3>Abstract</h3>
+    <div class="spread">{{abstract}}</div>
+  </div>
+  <p class="resources contents">
+    <a href="#comparison">Results</a><a href="#move-quality">Move quality</a><a href="#hybrid">Hybrid design</a><a href="#interpretation">Position studies</a>
+    <a href="#training-data">Training returns</a><a href="#efficiency">Efficiency</a>
+    <a href="#dashboard">Dashboard</a><a href="#featured">Stockfish game</a><a href="#competition">Rivals</a><a href="#hardware">Hardware</a><a href="#architecture">Architecture</a>
+    <a href="#decision">Search</a><a href="#methods">Methods</a>
+  </p>
+
+  <h3 id="comparison"><span>01</span> JEPAfish and the supervised control</h3>
+  {{scorecards}}
+  <p class="note">Each engine played 100 games against each of 17 opponents. Bars show wins, draws and losses.
+  We estimated Elo from 15,300 tournament games and calibration matches against Stockfish 19.
+  These estimates describe short games on this machine. They cannot be converted directly to human ratings.</p>
+  <div class="spread">{{direct}}</div>
+  <div class="spread">
+    <div><h4>What is Benchmark NNUE?</h4>
+  <p>NNUE stands for efficiently updatable neural network. Both engines update a 201,481-parameter evaluator as the pieces move. They share training positions, value labels, four concept labels, an equal blend of neural and rule-based scores and iterative alpha-beta search. JEPAfish also learns to predict a future position representation. Three predictors add 198,336 parameters. Benchmark NNUE stores 50.4% as many weights, or 0.81 MB against 1.60 MB. The complete engine packages include different executables, so the same ratio does not apply to disk space or RAM.</p>
+    </div>
+    <div><h4>Earlier head-to-head results</h4>
+  <p>In the earlier 7.98-million-position run, JEPAfish scored 39 wins, 26 draws and 35 losses in 100 games against Benchmark NNUE. The small lead of +14 Elo had a 95% interval from −49 to +77. After 298,000 training games the direct match was also close at 38 wins, 27 draws and 35 losses for JEPAfish. Those two matches used earlier weights and are excluded from this leaderboard.</p>
+    </div>
+  </div>
+
+  <h3 id="move-quality"><span>02</span> Does JEPA improve the moves?</h3>
+  {{quality}}
+  <h4>Separating predictive training from forecast scoring</h4>
+  {{intervention}}
+  {{hybrid}}
+  <h4 id="dashboard">Reading the dashboard at 12…g5</h4>
+  {{screen}}
+  <div class="spread">
+    <p><strong>Same board, different scores.</strong> The large board shows the French Defense after Black’s 12th move in <a href="./?test=264&amp;game=1&amp;ply=24&amp;view=projection&amp;overview=1">game 1 against Benchmark NNUE</a>. JEPAfish evaluates it at +0.02 pawns and Benchmark NNUE at −0.11, from White’s perspective. The graph shows the two searches over the course of the game, with gold for JEPAfish and lavender for Benchmark NNUE.</p>
+    <p><strong>Six plies out.</strong> At ply 24, three legal captures select a six-ply forecast. JEPAfish expects White’s activity to fall from 69.2 to 64.2. The small board shows one legal illustration at ply 30. Switch to <em>After chosen move</em> for the forecast after 13.Bg3, which reaches ply 31. Select <em>Search line</em> for the replies alpha-beta considered most likely.</p>
+  </div>
+  <h4 id="interpretation">Two decisions that changed with forecasts</h4>
+  <div class="reading"><p>Each link opens a position in the Arena. Read the moves from left to right, first with forecast scoring off, then with it on. Both searches use 8,000 nodes and the same trained evaluator. The differences below show Stockfish 19’s judgment from the mover’s perspective at 240,000 nodes per choice. JEPAfish’s own forecast adjustment is limited to 16 centipawns per move.</p></div>
+  {{studies}}
+  <div class="spread">
+  <p><a href="./?watch=1&amp;explain=1#explain">Open Explain this position</a> to see two searches of the same board, each limited to 8,000 nodes. One applies the forecast correction. The other keeps the same JEPA-trained evaluator and turns off that correction. If the first move changes, this is direct evidence that the forecast mattered in that search. If the move stays the same, compare the score and principal variation. These fresh analyses can differ from the recorded game.</p>
+  <p>The piece map asks another question. For each piece we temporarily remove its input from both neural accumulators, keeping the forecast horizon fixed. The displayed difference measures how sensitive the neural estimate is to that piece. A mask can describe an impossible chess position. The effects overlap, so adding them will not recover the score. The map does not prove what the engine intended or assign a chess meaning to every hidden feature.</p>
+  </div>
+  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/training/train.py">Training loss</a><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/engine/nnue.hpp">Evaluator and horizon</a><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/engine/search.hpp">Scoring and cutoffs</a><a href="./?watch=1&amp;explain=1#explain">Inspect another decision ↗</a></p>
+
+  <h3 id="training-data"><span>03</span> What did more training data buy?</h3>
+  <div class="reading">
+  <p>We trained the same two 201,481-parameter evaluators at four scales. The largest run contains 54,759,348 training positions from one million games. Games came from the <a href="https://database.lichess.org/">Lichess open database</a> for April 2016 through December 2017. Each larger dataset included the earlier one. Each run reserved the same 2,000 games for validation. Repeated positions can occur across games.</p>
+  </div>
+  <div class="spread curves">{{curves}}</div>
+  {{training}}
+  <div class="spread">
+  <p>Evaluation error measures how far the raw neural score was from the annotated value on 106,199 validation positions. The target is clipped to ±14 pawns, including mate scores. The second metric measures squared error after dividing both scores by two and applying a sigmoid, which reduces the influence of large winning advantages. Neither metric measures the centipawns a player loses when choosing a move.</p>
+  <p>The first expansion also changed batch size from 4,096 to 8,192, increased training from seven to ten epochs and introduced checkpoint selection. The last three runs shared the same schedule, batch size, architecture, seed and checkpoint criterion. The million-game run shuffled the data in 20 blocks to fit the GPU. More positions per epoch meant more gradient updates. We chose the checkpoint with the lowest validation sigmoid error. One seed and a reused validation set limit what these results tell us about generalization.</p>
+  </div>
+  {{returns}}
+  <div class="spread">
+  <p>Each cell compares the larger evaluator to its own predecessor at 8,000 nodes per move. Both used identical rule-based scoring and the same alpha-beta search. Forecasts had no role in choosing moves in these tests. Each comparison used 200 openings in both colors. We replayed the original JEPA expansion on the same opening pairs and counted it once. The different training scales use the same openings, so their results are related.</p>
+  <p>For the deployed forecasts, the encoder was frozen and each predictor learned from <strong>{{starts}} eligible starts</strong>, up from 14,862,867 at 298,000 games. Each start had room for all eight future plies. The complete engine comparisons include both changes. A separate test with the encoder held fixed would be needed to isolate the benefit of giving the forecast heads more data.</p>
+  </div>
+  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/bench/training_pairs.json">Opening-pair results</a><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/bench/training_returns.py">Recompute the comparison</a><a href="https://github.com/Justin-Diamond/JEPAfish/tree/main/models">Checkpoints and metrics</a></p>
+
+  <h3 id="efficiency"><span>04</span> How much time does forecasting cost?</h3>
+  {{efficiency}}
+  <h4>Does the forecast reduce the number of positions searched?</h4>
+  {{cost}}
+
+  <h3 id="competition"><span>05</span> Small engines compared</h3>
+  {{sizes}}
+  {{competition}}
+  <div class="reading">
+  <p><strong>Smallbrain 7</strong> stores 394,753 parameters, just 1.3% fewer than JEPAfish. Its neural evaluator has 512 hidden units per perspective. JEPAfish uses 256 and spends almost half its parameters on forecasts. Smallbrain uses mostly 16-bit weights and embeds them in a larger executable. A similar parameter count buys very different results. The comparison changes the training, representation and search together, so it cannot say which change explains the gap. <a href="https://github.com/Disservin/Smallbrain/blob/7.0.0/src/nnue.h">Smallbrain network</a></p>
+  </div>
+  {{rivals}}
+  <h4 id="lewm">Supplemental matches against LeWM-Chess</h4>
+  {{lewm}}
+  <p class="resources"><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/RIVAL_ARCHITECTURES.md">Architecture sources and measurements</a><a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/JEPA_RIVALS.md">Other JEPA projects and availability</a></p>
+  <h4 id="hardware">Small hardware · Could it run on a Raspberry Pi Zero 2 W?</h4>
+  <p class="numbers"><strong>512 MB is a plausible practical target.</strong> Our measured peak was 23.14 MiB for the Windows native engine and under 81 MiB for the headless WebAssembly runtime. The board itself remains untested. This is an estimate for playing with the trained weights, without a graphical desktop or training tools.</p>
+  <div class="reading">{{hardware}}</div>
+  <h4 id="featured">Featured game · The queen capture the 2800 opponent missed</h4>
+  {{mate}}
+  <div class="spread">
+    <div><p><strong><a href="./?test=274&amp;game=22&amp;ply=53&amp;overview=1">Game 22, Stockfish 19 (2800) vs. JEPAfish</a>.</strong> This was the fastest of <a href="./?games=274">14 wins in 100 calibration games</a>. We chose it because the queen and pawn can both capture on f2 with check, but only one forces mate. Stockfish played 27.Rfc1 expecting 27…gxf2+ 28.Kf1.</p>
+    <p>Instead, <strong>27…Qxf2+!</strong> covers f1 and leaves the pawn on g3 guarding h2. After the only reply, 28.Kh1, <strong>28…Rxh3+!</strong> forces 29.Bxh3, pulling the bishop off the queen’s path. Then <strong>29…Qh2#</strong> ends the game.</p></div>
+    <div><p><strong>The search found the mate.</strong> JEPAfish searched 6,097 nodes in 8 ms at depth five and reported the entire line. It made 42 forecasts at a four-ply horizon. Mate protection applied zero adjustment to the winning move. The small board shows the search line here.</p>
+    <p>The opponent’s UCI strength limit was 2800. Separate checks by unrestricted Stockfish 19, with up to 600,000 nodes, confirmed mate in three and found 27.d4 for White instead. We sampled eight decisions per win and examined the top two candidates more deeply. <a href="https://github.com/Justin-Diamond/JEPAfish/tree/main/bench/featured">All 14 PGNs and the review method</a></p></div>
+  </div>
+  <h4 id="historic">Earlier win against unrestricted Stockfish 19</h4>
+  <div class="reading">
+  <p><strong>From the earlier 7.98-million-position run.</strong> The archived search, move scores and forecast below belong to that version. Live evaluations in the Arena use the newer models. This game is excluded from the new totals.</p>
+  <p>JEPAfish had White against unrestricted Stockfish 19 in <a href="./?test=82&amp;game=81&amp;ply=62&amp;view=projection">test 82, game 81</a>. At 20 ms per move this was the one win in a hundred, with 99 losses. In the Scotch opening, 13.axb6 en passant traded away White’s a-pawn. It was the original b-pawn that later decided the game.</p>
+  <p>After 28.b6, White arranged a bishop on a6 behind a rook on a7. The sequence <strong>31.Rxb7 Rxb7 32.Bxb7</strong> removed the last rooks. At the replay link, compare the recorded search line with the forecast illustration. The depth-seven search saw a promotion in its preferred line, though the actual continuation differed. The neural estimate was +7.41 pawns, the rule-based score +3.10 and the integer blend +5.25. After searching 23,168 nodes the engine reported +13.18.</p>
+  </div>
+  <div class="spread">
+  <p class="numbers">The forecast correction on 32.Bxb7 was <strong>−16 cp</strong>. Even with that penalty the move won the search. This is a useful example of the safeguards around the forecast. Crediting the win to the predictor alone would overstate the evidence.</p>
+  <p>White promoted with <strong>37.b8=Q</strong>. After 37…Kg7 38.Qg8+ Kh6 39.Bxf6 Kh5, <a href="./?test=82&amp;game=81&amp;ply=79">40.Qg5#</a> ended the game.</p>
+  </div>
+
+  <h3 id="architecture"><span>06</span> Why predict a future position?</h3>
+  <div class="reading">
+  <p><strong>Chess already gives us a world model.</strong> The rules say exactly which moves are legal and how each one changes the position. A chess program can apply them directly. Although the set of chess positions is finite, the number of possible continuations is enormous. The useful question for a learned model is which properties of the position are likely to persist or change.</p>
+  <p>Consider a king behind three pawns. Its shield looks intact, yet an opposing rook may soon reach an open file. From the current board, a six-ply predictor can estimate the future position’s features in one pass. The king-safety readout can then indicate that the king may be less safe. Computing this estimate does not require choosing or simulating the six intervening moves. The estimate can be wrong, and it cannot tell us which rook move will cause the danger.</p>
+  </div>
+  <div class="reading">
+  <p>Here a <strong>representation</strong> is a list of 512 learned numbers summarizing the position. The dashboard shows four views of that shared representation. Separate readouts estimate material, space, activity and king safety for each side. The model learns these concepts from explicit labels. JEPA trains it to anticipate the future representation that those readouts can interpret. Other information may be encoded in the same numbers without having a convenient name.</p>
+  <p>The Arena forecasts directly from the displayed board. For move selection, the engine first applies each legal candidate, then forecasts from the resulting board. It uses the change in predicted neural <em>value</em> for a small score adjustment. A falling king-safety reading can help a viewer interpret the forecast. The software does not add the fall in that bar to a move’s score.</p>
+  <p>Imagine a knight can take a pawn beside the enemy king. The resulting position might resemble many successful attacks in the training games. If the opponent can give check and then win the knight, that resemblance is a poor reason to capture. A prediction about typical play and a search for the strongest reply answer two different questions.</p>
+  </div>
+  <h4>What a representation can tell us</h4>
+  <div class="spread">
+  <p><strong>What earlier experiments tested.</strong> Some projects set out to learn useful chess representations. <a href="https://github.com/CCranney/JEPA-chess">CCranney’s project</a> explicitly starts with that goal. The <a href="https://arxiv.org/abs/2606.11860">RePAIR study</a> found that chess concepts clustered in learned representations after training a model to fill gaps in sequences of positions. Neither result tells us whether a move survives an opponent’s best reply. Calling those projects failed chess engines would misstate their goals.</p>
+  <p><strong>A playable example.</strong> <a href="https://github.com/Antix5/ChessJEPA/blob/43c9a621def7448978e0f7bfc9c0e991ec8ffb0f/chapters/01-a-first-model.md">Antix5 tried three one-ply move rules</a>. One selected the legal successor nearest the predicted representation. The better-scoring Difference rule compared each side’s estimated distance to mate. It uses the encoder and a mate estimate at play time. It does not run its learned predictor to score the move. The author describes the mate estimates as experimental. Looking just one move ahead leaves forcing replies to the accuracy of that estimate.</p>
+  </div>
+  <div class="spread">
+  <p><strong>JEPAfish gives each component a narrower job.</strong> The evaluator uses both annotated scores and the four positional concepts to learn what matters now. JEPA adds a training signal about how a position develops. At play time the forecast can tip a close decision by at most 16 centipawns per candidate. Alpha-beta searches legal replies, including forcing sequences that the average forecast may miss. Applying the predictor only at the root also keeps the cost of searching deeper low.</p>
+  <p>In an early 80-game test, adding the rule-based score to the same JEPA evaluator produced 47 wins, 12 draws and 21 losses at fixed nodes. In a later 400-game comparison with the same search and no forecast scoring, the JEPA-trained evaluator scored 49.75% against the supervised evaluator. This is evidence for the scoring blend in that first experiment. The separate benefit of the predictive objective remains uncertain. <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/RESULTS.md">Evaluation trials</a> · <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/OPTIMIZATION.md">Matched training controls</a></p>
+  </div>
+  <h4>How a forecast is learned</h4>
+  <div class="spread">
+    <div>
+  <p>A Joint Embedding Predictive Architecture learns to predict a representation of a later position. In chess several different continuations can lead to similar strategic conditions. A rook can stay active, a king can lose its shield or a pawn can advance even when the exact move order changes. This offers a compact training signal for a lightweight evaluator. It also poses a risk. Averaging over human continuations can conceal the one forcing reply that refutes a move.</p>
+  <p><strong>Predicting a later embedding is the core JEPA task.</strong> Take a position with White to move. The human game continues for four plies, White, Black, White, Black. The trainer can now compare two views of the same example.</p>
+    </div>
+    <div>
+  <ol>
+    <li><strong>Prediction.</strong> Encode the earlier board as 512 numbers. Randomly hide about 12% of them and ask a small network to predict all 512 features of the later board. The predictor never sees the intervening moves.</li>
+    <li><strong>Target.</strong> Encode the actual later board with a second, slowly updated copy of the encoder. This supplies the target even when the moves are surprising.</li>
+    <li><strong>Feedback.</strong> Average the squared differences across the 512 features. This error updates both the predictor and the current-board encoder. A variance penalty discourages representing all boards identically. The network also learns from the annotated value and the four concept labels, just as Benchmark NNUE does.</li>
+  </ol>
+    </div>
+  </div>
+  <div class="reading">
+  <p><strong>What survives into play?</strong> The trained encoder remains in every neural evaluation, even when live forecasts are disabled. We freeze that encoder and its readouts, set aside the training predictor and fit three new predictors for four, six and eight plies. Each learns from the future representation, future concept labels and future value. This combination makes JEPAfish a hybrid of predictive and supervised learning.</p>
+  </div>
+  {{forecasts}}
+  <h4>What the engine stores and calculates</h4>
+  <div class="spread">
+    <div>
+  <p>Each of the 12 piece types and colors on 64 squares selects a row in a 768 × 256 weight matrix. Two accumulators view the board from opposite sides with shared weights. Moves update the changed pieces only. Clipping both views to [0, 1] and placing the side to move first gives a 512-number position representation. Nine linear outputs give one value and four concepts for each side.</p>
+  <p>Browser play uses the same weights and C++ search compiled to WebAssembly SIMD. Browser performance depends on the device. The engine plays locally on the visitor’s computer.</p>
+    </div>
+  <p class="numbers"><strong>201,481</strong> evaluator parameters + <strong>3 × 66,112</strong> predictor parameters = <strong>399,817</strong> stored parameters. Each predictor uses a 512 → 64 → 512 residual network with a rectified hidden layer. A decision selects one predictor, leaving 267,593 parameters in the active modules. The FP32 weights occupy 1.599 MB. The Windows package requires <strong>{{deploy}} MB</strong> on disk for the executable and weights.</p>
+  </div>
+  <h4 id="concepts">Evaluation and the four concepts</h4>
+  <div class="reading">
+  <p>Material, space, piece activity and king safety are four widely accepted principles of positional evaluation. The exact labels and scales below are specific to JEPAfish. The static score averages the neural value with a deterministic piece-square score, truncating the mean toward zero. The latter starts at 100, 320, 330, 500 and 900 cp for pawn through queen. It rewards pawn advancement, central minor pieces and rooks on the seventh rank. It discourages central kings until fewer than 14 pieces remain. The four supervised concept estimates explain aspects of the position. Adding their bars would give a misleading score because they use different scales and overlap.</p>
+  </div>
+  <ul class="concepts">
+    <li><strong>Material.</strong> Count pawns, knights, bishops, rooks and queens at 1, 3, 3, 5 and 9 per side. Subtract Black from White for the balance. The model trains on each total divided by 40.</li>
+    <li><strong>Space.</strong> Count distinct attacked squares in the opponent’s half, including defended friendly pieces. Scale by 100/32. Double attacks count once.</li>
+    <li><strong>Activity.</strong> Sum squares attacked by each knight, bishop, rook and queen excluding friendly destinations. Pinned pieces can contribute. Shared targets count once per attacking piece. Cap at 48 and scale by 100/48.</li>
+    <li><strong>King safety.</strong> Start at 65, add 11 for each adjacent friendly pawn, subtract 16 per distinct enemy-attacked square in the king’s ring or on the king itself. Clip to 0–100.</li>
+  </ul>
+  <div class="reading">
+  <p>The <strong>Rules</strong> column shows these targets computed on the board. <strong>Current</strong> reads the learned estimates from the current representation. <strong>Forecast</strong> applies the same readouts to the predicted representation. The board view projects from the starting position. The candidate correction starts after one legal move. The displayed legal projection is an illustration of the embedding. The search line is the engine’s actual principal variation.</p>
+  </div>
+
+  <h3 id="decision"><span>07</span> Where does JEPA influence a move?</h3>
+  <p>Gold marks JEPA training and forecasts. Gray marks fixed rules and display features. Teal marks alpha-beta search.</p>
+  <figure class="decision-map" aria-label="How JEPAfish selects a move">
+    <div class="dm-train"><span>Supervised targets + JEPA · training</span><strong>Learn one shared representation</strong>Learn the current value and four concepts from labels. Predict the embedding four plies ahead with JEPA. Freeze the evaluator and train three predictors on future embeddings, values and concepts.</div>
+    <div class="dm-link" aria-hidden="true">↓</div>
+    <div class="dm-rules"><span>Engine rules · current board</span><strong>List legal moves and choose a horizon</strong>Start at six plies. Use four in check, with a promotion or with at least four captures. Otherwise use eight if there are no captures. Apply each legal first move to get its child position.</div>
+    <div class="dm-link" aria-hidden="true">↓</div>
+    <div class="dm-split">
+      <div class="dm-forecast"><span>JEPA · once per candidate</span><strong>What could change?</strong>Forecast from the child without playing out moves. Subtract its current neural value from its predicted value. Divide by 12, truncate toward zero and cap the adjustment at ±16 centipawns.</div>
+      <div class="dm-search"><span>Alpha-beta · down the tree</span><strong>What if the opponent fights back?</strong>Test legal replies. For static scores, average the JEPA-trained NNUE value and a rule-based score for material and piece placement. No new forecasts run inside the tree.</div>
+    </div>
+    <div class="dm-link" aria-hidden="true">↓</div>
+    <div class="dm-choice"><span>Alpha-beta score + JEPA adjustment · root</span><strong>Compare the searched scores with their forecast adjustments</strong>The forecast shifts the threshold each candidate must beat. Alpha-beta controls cutoffs. Choose the highest adjusted score in the last completed iteration. Protect mates and immediate game endings.</div>
+    <div class="dm-rules"><span>Dashboard only · concept readouts</span><strong>Explain the forecast</strong>Material, space, activity and king safety are supervised estimates from the current and predicted embeddings. Only the change in neural value supplies the forecast adjustment. Neither the bars nor the small board feed back into search.</div>
+    <figcaption><strong>In the Arena</strong> the four concept bars let you inspect the shared representation. The forecast beside the current board starts there. The forecast used to score a candidate starts one move later. With a six-ply horizon, that reaches seven plies from the original board.</figcaption>
+  </figure>
+  <h4>Forecast horizon and search depth</h4>
+  <div class="spread">
+  {{horizons}}
+  <p>For each child, convert the difference between its forecast and immediate neural values to the mover’s perspective, divide by 12, truncate toward zero and clamp to ±16 cp. Add this to the candidate’s search score, adjusting its search window consistently. Terminal outcomes and mate scores are protected.</p>
+  </div>
+  <p class="numbers"><strong>Why a forecast can change pruning in either direction.</strong> Suppose the best move so far is worth +30 cp. A challenger with a +5 cp forecast bonus only needs to beat +25 cp in search. It may require more work to rule out. With a −5 cp penalty it must beat +35 cp, so a reply may rule it out sooner. The forecast alone never discards the move.</p>
+  <div class="spread">
+  <p>Alpha-beta search progressively deepens, trying the most promising line first. Cached positions, good captures, previous cutoffs and move history guide ordering. Narrow search windows test alternatives cheaply. The engine reduces late quiet moves, verifies promising alternatives at greater depth and prunes some unlikely branches. Quiescence continues captures, promotions and check evasions past nominal depth. Legal move generation, terminal rules, pruning, the clock and depth control are conventional chess algorithms. JEPAfish uses the forecast for root scoring, with no direct neural rule selecting search depth.</p>
+  <p>For a fixed move time, JEPAfish reserves 2 ms. At the tournament’s 20 ms request that leaves 18 ms. It starts another iteration if less than 9 ms has elapsed. At internal budgets of 500 ms or more (at least 502 ms requested) the threshold is 80% after a change of best move or a swing of at least 50 cp, 65% during early stability and 45% after three stable iterations. The engine checks the time limit every 128 nodes. The engine returns the last completed iteration.</p>
+  </div>
+  <div class="spread">
+  {{search}}
+  <p>In a separate test of the earlier 7.98M engine, the 20, 50, 200 and 650 ms budgets averaged 6.77, 8.17, 10.29 and 12.15 completed plies. ACPL was 22.50, 26.23, 21.54 and 17.73 respectively. The deepest run used 35.6 times the nodes of the shortest. Its paired 95% interval for the change in ACPL was −18.77 to +8.31 cp. Extra depth costs time and the quality gain remains uncertain on 48 boards. <a href="https://github.com/Justin-Diamond/JEPAfish/blob/main/V1_SPEED.md">Speed and depth data</a></p>
+  </div>
+
+  <h3 id="methods"><span>08</span> How we scored the matches</h3>
+  <div class="reading">
+  <p>OpenBench recorded 15,300 official games at a requested 20 ms per move. Every engine played the other 17 in 100 games apiece, swapping colors over 50 starts. The 120 pairings between outside engines were played once. We combined those 12,000 games with 3,300 games involving at least one million-game model. JEPAfish and Benchmark NNUE played each other on a separate book. We used one engine thread and a 16 MiB search table where supported. The shared CPU ran multiple games in parallel, including during network training. We imposed no time forfeits and drew games that reached 300 plies. Wall times include communication overhead and can exceed 20 ms. The ChessJEPA adapter used the GPU. Our local worker verified legal moves, the game results, replay data and the OpenBench records. The archive includes PGNs and judging data.</p>
+  <p>Both models also played 100 calibration games at each of the 1900, 2200, 2500 and 2800 Stockfish 19 settings. We fit the round robin jointly with a Bradley–Terry model, counting a draw as half a point. We spread one virtual draw per player across opponents to keep ratings finite. Observed records stay unchanged. We shift the fitted ratings together so that the average for the two local engines matches their mean independent calibration. The 95% intervals resample paired openings 5,000 times, sharing each draw across games from the same book. These intervals cannot capture all sources of uncertainty, including training randomness and competing processes.</p>
+  <p>Stockfish 19 judged up to two non-forced post-book decisions per side per game, using 12,000 nodes each for the best move and the chosen move. Loss is capped at 1,000 centipawns. The second comparison uses the same 48 boards for all 18 engines with a 60,000-node judge. Every player receives the move history leading to the sampled position. The judge evaluates the board from its FEN. Some positions are much harder than others, and Stockfish may favor its own play. The shared sample is small. Neither accuracy measure substitutes for playing games.</p>
+  </div>
+  <p class="resources closing">
+    <a href="#results">Standings ↑</a><a href="#review">Abstract ↑</a>
+    <a href="./Championship.xlsx">Excel workbook</a><a href="./Championship-Games.zip">PGNs and judge logs</a>
+    <a href="./JEPAfish-v1.zip">Windows UCI engine</a><a href="https://github.com/Justin-Diamond/JEPAfish">Code and weights</a>
+    <a href="./?play=1">Play JEPAfish ↗</a>
+  </p>
+</article>
+<script>
+  {
+    const tables = document.querySelectorAll("#review .study-table")
+    const markScrollableTables = () => {
+      for (const table of tables) {
+        table.classList.toggle("scrollable", table.scrollWidth > table.clientWidth + 1)
+      }
+    }
+    markScrollableTables()
+    window.addEventListener("resize", markScrollableTables)
+  }
+  // An offline copy has no local Arena to handle interactive queries.
+  if (location.protocol === "file:") {
+    for (const link of document.querySelectorAll('#review a[href^="./?"]')) {
+      link.href = new URL(link.getAttribute("href"), "https://justin-diamond.github.io/JEPAfish/").href
+    }
+  }
+</script>

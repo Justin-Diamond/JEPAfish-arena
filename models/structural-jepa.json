@@ -1,0 +1,43 @@
+{
+  "kind": "structural-jepa",
+  "device": "cuda",
+  "seed": 42,
+  "batch": 4096,
+  "epochs": 7,
+  "training_positions": 2583267,
+  "validation_positions": 106199,
+  "shards": 100,
+  "horizon": 4,
+  "je_p_weight": 4.0,
+  "metrics": {
+    "mae_pawns": 1.418102502822876,
+    "sigmoid_mse": 0.01839006133377552,
+    "material_mae": 0.22100163996219635,
+    "activity_mae": 3.503571033477783,
+    "safety_mae": 5.882130146026611,
+    "structural_mae": 2.853985071182251,
+    "copy_latent_mse": 0.012769054621458054,
+    "predicted_latent_mse": 0.012372438795864582,
+    "copy_concept_mae": 0.06905032694339752,
+    "predicted_concept_mae": 0.06675022840499878
+  },
+  "components": [
+    "Material",
+    "Activity",
+    "King safety",
+    "Structural"
+  ],
+  "before_refinement": {
+    "mae_pawns": 1.418102502822876,
+    "sigmoid_mse": 0.01839006133377552,
+    "material_mae": 0.22100163996219635,
+    "activity_mae": 3.503571033477783,
+    "safety_mae": 5.882130146026611,
+    "structural_mae": 2.853985071182251,
+    "copy_latent_mse": 0.012769054621458054,
+    "predicted_latent_mse": 0.012221833691000938,
+    "copy_concept_mae": 0.06905032694339752,
+    "predicted_concept_mae": 0.08104833960533142
+  },
+  "predictor_epochs": 4
+}

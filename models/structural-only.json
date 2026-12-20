@@ -1,0 +1,42 @@
+{
+  "source": "refined",
+  "components": [
+    "Material",
+    "Activity",
+    "King safety",
+    "Structural"
+  ],
+  "weights_pawns_per_normalized_unit": [
+    44.86576461791992,
+    3.371875524520874,
+    1.0639266967773438,
+    3.299983024597168
+  ],
+  "residual_enabled": false,
+  "parameters": 201485,
+  "epochs": 5,
+  "training_positions": 2583267,
+  "validation_positions": 106199,
+  "validation": {
+    "concepts": {
+      "mae_pawns": 1.9913105534937028,
+      "sigmoid_mse": 0.031600749505979533
+    },
+    "residual": {
+      "mae_pawns": 1.4338101363335045,
+      "sigmoid_mse": 0.01895972985488114
+    },
+    "mean_absolute_residual_pawns": 1.3921880242588804,
+    "residual_correlations": [
+      -0.08247877652910093,
+      -0.04131926729009086,
+      -0.02426053431627168,
+      -0.008707745102689969
+    ],
+    "activity_mae_points": 3.0367653816504303,
+    "structure_mae_points": 6.041516285564317,
+    "structure_correlation": 0.5864974686219353,
+    "structure_copy_4ply_mae_points": 6.6125642976179035,
+    "structure_forecast_4ply_mae_points": 6.619618842564262
+  }
+}

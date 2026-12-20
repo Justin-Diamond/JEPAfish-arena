@@ -1,0 +1,55 @@
+{
+  "source": "hq-jepa",
+  "device": "cuda",
+  "seed": 42,
+  "fresh_predictor": true,
+  "frozen_encoder_and_readouts": true,
+  "learning_rates": [
+    0.001,
+    0.0006,
+    0.0003
+  ],
+  "batch": 4096,
+  "training_positions": 2391267,
+  "validation_positions": 98199,
+  "concept_mae_scales": {
+    "Material": 40,
+    "Space": 100,
+    "Activity": 100,
+    "King safety": 100
+  },
+  "horizons": {
+    "6": {
+      "latent_mse": {
+        "persistence": 0.016691170357096864,
+        "forecast": 0.01516875171603108,
+        "gain_percent": 9.121101807090914
+      },
+      "normalized_concept_mae": {
+        "persistence": 0.09156015468017302,
+        "forecast": 0.081528300774532,
+        "gain_percent": 10.956571601132703
+      },
+      "Material": {
+        "persistence": 2.268222069445744,
+        "forecast": 1.8664569733853598,
+        "gain_percent": 17.712776075693426
+      },
+      "Space": {
+        "persistence": 7.536313630106973,
+        "forecast": 6.844084379218125,
+        "gain_percent": 9.185250042188354
+      },
+      "Activity": {
+        "persistence": 10.223004976570202,
+        "forecast": 8.918722198650542,
+        "gain_percent": 12.75831109256923
+      },
+      "King safety": {
+        "persistence": 13.194188098304584,
+        "forecast": 12.182371298524362,
+        "gain_percent": 7.668655261252777
+      }
+    }
+  }
+}

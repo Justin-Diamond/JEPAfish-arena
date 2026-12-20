@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Benchmark NNUE, network rook</title>
+  <path d="M5 3h9v7h6V3h8v7h6V3h9v12l-7 6 2 14 5 4v6H5v-6l5-4 2-14-7-6Z"
+        fill="#89d8cf" stroke="#102f3b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M7 40h34v3H7z" fill="#398990"/>
+  <g fill="#102f3b">
+    <path d="m16 32 8-12 8 12" fill="none" stroke="#102f3b" stroke-width="3.5"/>
+    <circle cx="24" cy="20" r="4.5"/>
+    <circle cx="16" cy="32" r="4"/>
+    <circle cx="32" cy="32" r="4"/>
+  </g>
+</svg>

@@ -1,0 +1,887 @@
+{
+  "opponent": "LeWM-Chess",
+  "opponentFiles": {
+    "adapter.py": "749684c85ebfa8dcfd2d6626962cf053c736350782d049a5458783fdee1b61d3",
+    "check.py": "3918939bf1ff35532d73f74609063061310f401667f7d84e9efa36cd3381cf22",
+    "launcher.c": "2195780ae594a49c79698ae88a2fc7ab3dff27c8bdcb03f3d307fdf4b4005370",
+    "train.py": "ad2cd0b3afd43d10ec243585b667bcdf8c9b2c33769e266ee04002e33dc3c55d",
+    "app.py": "02da97d767faf44b65cab12efc5c35477e8eb6fd1fa0d0ecd036d8d1be2ffafe",
+    "lewm_chess_latest.pt": "664a853f3145c72f0cb00d0c56de88ddf03b33c42b851ae8cec66e964495b4a4"
+  },
+  "matches": [
+    {
+      "id": 307,
+      "games": 100,
+      "dev": "JEPAfish (supplement)",
+      "base": "LeWM-Chess",
+      "wins": 100,
+      "draws": 0,
+      "losses": 0,
+      "error": false,
+      "penta": [
+        0,
+        0,
+        0,
+        0,
+        50
+      ],
+      "tc": "MT=20",
+      "score": 1.0,
+      "audit": "#307 verified 100 legal games, 50 paired starts, 3346 position reports. W/D/L [100, 0, 0]. {'checkmate': 100}",
+      "pgn": "JEPAfish-vs-LeWM.pgn",
+      "pgnSha256": "a7f3a14c2e6ae517d155e0114d6076c4b81f6a409b03aa5c38436b5bc4fb58f5",
+      "sha256": {
+        "book": "8f0e79e67338bdafc8d7cea011de76900c043ca0891499f910b8f99c073312d9",
+        "engine": "947d7efb08da78988fffc82d3a684f94a134d461d0498bea68f2ac10f15d9307",
+        "dev": "04a4ae9367409baa48508c741cdef94568a33e6c40b286b356c78db4d470b6c7",
+        "dev_pred": "221af9ae7ce7b192dac831f06cca6d340b789a4a632fa0e9d74cb247987a5057",
+        "base": "3635a1eb63036192ac9e29ca8fbbb436b31d6ff05aa06580e0eb65cadf04e8f0"
+      },
+      "config": {
+        "engine": "jepa.exe",
+        "dev_model": "JEPAfish-v1.nnue",
+        "dev_mode": "foresight",
+        "dev_label": "JEPAfish (supplement)",
+        "dev_engine": null,
+        "dev_option": [],
+        "base_model": null,
+        "base_mode": "external",
+        "base_label": "LeWM-Chess",
+        "base_engine": "lewm.exe",
+        "base_option": [],
+        "nodes": null,
+        "depth": null,
+        "base_depth": null,
+        "movetime": 20,
+        "book": "final50.txt",
+        "games": 100,
+        "seed": 701,
+        "hash": 16,
+        "jobs": 1,
+        "max_plies": 300,
+        "no_adjudication": true,
+        "no_feed": true,
+        "tc": "MT=20",
+        "base_tc": "MT=20",
+        "base_config": {},
+        "base_uci": {
+          "name": "LeWM-Chess v2",
+          "author": "fanXvirat (local UCI adapter)"
+        }
+      },
+      "telemetry": {
+        "dev": {
+          "moves": 1698,
+          "meanWallMs": 16.617,
+          "meanUciMs": 12.299,
+          "medianUciMs": 12.0,
+          "p95UciMs": 18,
+          "over20UciMs": 1,
+          "meanDepth": 5.165,
+          "nodes": 23653539,
+          "wallNps": 838297,
+          "horizonCounts": {
+            "4": 448,
+            "6": 1131,
+            "8": 119
+          }
+        },
+        "base": {
+          "moves": 1648,
+          "meanWallMs": 98.865,
+          "meanUciMs": 95.767,
+          "medianUciMs": 95.0,
+          "p95UciMs": 137,
+          "over20UciMs": 1648,
+          "policyCalls": 1648
+        }
+      },
+      "openingPoints": [
+        {
+          "opening": "H1516 French",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0313 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1279 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1902 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0773 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0634 Caro-Kann",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0180 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0165 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0894 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0292 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0499 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1887 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0996 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1425 Larsen",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0469 Knight Opening",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1379 English",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1453 Knight Opening",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0393 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1517 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0888 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1151 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1694 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1272 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1141 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0779 Knight Opening",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0017 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1103 French",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1345 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1039 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0968 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1987 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1096 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0126 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1740 French",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1155 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0944 French",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0933 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1395 Larsen",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1662 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0287 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1172 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1298 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1990 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1382 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1835 English",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1758 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1152 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0454 King's Fianchetto",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1351 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1165 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 308,
+      "games": 100,
+      "dev": "Benchmark NNUE (supplement)",
+      "base": "LeWM-Chess",
+      "wins": 100,
+      "draws": 0,
+      "losses": 0,
+      "error": false,
+      "penta": [
+        0,
+        0,
+        0,
+        0,
+        50
+      ],
+      "tc": "MT=20",
+      "score": 1.0,
+      "audit": "#308 verified 100 legal games, 50 paired starts, 3448 position reports. W/D/L [100, 0, 0]. {'checkmate': 100}",
+      "pgn": "Benchmark-NNUE-vs-LeWM.pgn",
+      "pgnSha256": "f6e97337070abee9b7cc3307b7aa506a25738552781b12fb6a55e39e0b0b2ba2",
+      "sha256": {
+        "book": "8f0e79e67338bdafc8d7cea011de76900c043ca0891499f910b8f99c073312d9",
+        "engine": "947d7efb08da78988fffc82d3a684f94a134d461d0498bea68f2ac10f15d9307",
+        "dev": "c7cf51e7c0c516d4c253f23f4123f0628123dd266ac3519780f76adecd7a4802",
+        "base": "3635a1eb63036192ac9e29ca8fbbb436b31d6ff05aa06580e0eb65cadf04e8f0"
+      },
+      "config": {
+        "engine": "jepa.exe",
+        "dev_model": "million-baseline.nnue",
+        "dev_mode": "tuned",
+        "dev_label": "Benchmark NNUE (supplement)",
+        "dev_engine": null,
+        "dev_option": [],
+        "base_model": null,
+        "base_mode": "external",
+        "base_label": "LeWM-Chess",
+        "base_engine": "lewm.exe",
+        "base_option": [],
+        "nodes": null,
+        "depth": null,
+        "base_depth": null,
+        "movetime": 20,
+        "book": "final50.txt",
+        "games": 100,
+        "seed": 701,
+        "hash": 16,
+        "jobs": 1,
+        "max_plies": 300,
+        "no_adjudication": true,
+        "no_feed": true,
+        "tc": "MT=20",
+        "base_tc": "MT=20",
+        "base_config": {},
+        "base_uci": {
+          "name": "LeWM-Chess v2",
+          "author": "fanXvirat (local UCI adapter)"
+        }
+      },
+      "telemetry": {
+        "dev": {
+          "moves": 1749,
+          "meanWallMs": 16.925,
+          "meanUciMs": 12.573,
+          "medianUciMs": 13,
+          "p95UciMs": 18,
+          "over20UciMs": 2,
+          "meanDepth": 5.244,
+          "nodes": 26240569,
+          "wallNps": 886448
+        },
+        "base": {
+          "moves": 1699,
+          "meanWallMs": 98.044,
+          "meanUciMs": 94.927,
+          "medianUciMs": 95,
+          "p95UciMs": 135,
+          "over20UciMs": 1699,
+          "policyCalls": 1699
+        }
+      },
+      "openingPoints": [
+        {
+          "opening": "H1516 French",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0313 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1279 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1902 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0773 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0634 Caro-Kann",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0180 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0165 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0894 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0292 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0499 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1887 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0996 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1425 Larsen",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0469 Knight Opening",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1379 English",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1453 Knight Opening",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0393 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1517 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0888 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1151 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1694 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1272 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1141 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0779 Knight Opening",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0017 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1103 French",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1345 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1039 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0968 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1987 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1096 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0126 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1740 French",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1155 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0944 French",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0933 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1395 Larsen",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1662 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0287 Queen's Pawn",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1172 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1298 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1990 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1382 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1835 English",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1758 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1152 Sicilian",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H0454 King's Fianchetto",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1351 Indian Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "opening": "H1165 Open Game",
+          "points": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

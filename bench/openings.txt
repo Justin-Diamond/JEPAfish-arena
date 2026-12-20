@@ -1,0 +1,65 @@
+Sicilian Najdorf | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
+Sicilian Dragon | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6
+Sicilian Sveshnikov | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5
+Sicilian Taimanov | e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6
+Sicilian Kan | e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6
+Sicilian Alapin | e4 c5 c3 d5 exd5 Qxd5 d4 Nf6
+Sicilian Rossolimo | e4 c5 Nf3 Nc6 Bb5 g6 O-O Bg7
+Sicilian Closed | e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7
+French Advance | e4 e6 d4 d5 e5 c5 c3 Nc6
+French Tarrasch | e4 e6 d4 d5 Nd2 c5 exd5 exd5
+French Winawer | e4 e6 d4 d5 Nc3 Bb4 e5 c5
+French Classical | e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7
+Caro-Kann Advance | e4 c6 d4 d5 e5 Bf5 Nf3 e6
+Caro-Kann Classical | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5
+Caro-Kann Panov | e4 c6 d4 d5 exd5 cxd5 c4 Nf6
+Ruy Lopez Closed | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7
+Ruy Lopez Berlin | e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5
+Ruy Lopez Exchange | e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6
+Ruy Lopez Open | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5
+Scotch Game | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5
+Scotch Four Knights | e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4
+Scotch Gambit | e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5
+Italian Pianissimo | e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6
+Italian Giuoco Piano | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6
+Vienna | e4 e5 Nc3 Nf6 Bc4 Nc6
+Petrov Defense | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4
+Pirc Defense | e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7
+Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6
+Alekhine | e4 Nf6 e5 Nd5 d4 d6 Nf3 g6
+Modern Defense | e4 g6 d4 Bg7 Nc3 d6 f4 a6
+Nimzo-Indian Rubinstein | d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O
+Nimzo-Indian Classical | d4 Nf6 c4 e6 Nc3 Bb4 Qc2 d5
+Queen's Indian | d4 Nf6 c4 e6 Nf3 b6 g3 Bb7
+Bogo-Indian | d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7
+King's Indian | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O
+King's Indian Samisch | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O
+King's Indian Fianchetto | d4 Nf6 c4 g6 g3 Bg7 Bg2 O-O
+Grunfeld | d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5
+Grunfeld Russian | d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4
+Benoni | d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6
+Benko | d4 Nf6 c4 c5 d5 b5 cxb5 a6
+Queen's Gambit Declined | d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7
+Queen's Gambit Exchange | d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5
+Queen's Gambit Accepted | d4 d5 c4 dxc4 Nf3 Nf6 e3 e6
+Slav | d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4
+Semi-Slav | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6
+Slav Exchange | d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6
+Tarrasch | d4 d5 c4 e6 Nc3 c5 cxd5 exd5
+Catalan | d4 Nf6 c4 e6 Nf3 d5 g3 Be7
+London | d4 d5 Bf4 Nf6 e3 c5 c3 Nc6
+Jobava London | d4 d5 Nc3 Nf6 Bf4 e6
+Dutch | d4 f5 g3 Nf6 Bg2 e6 Nf3 Be7
+Trompowsky | d4 Nf6 Bg5 Ne4 Bf4 d5
+English Four Knights | c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4
+English Symmetrical | c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7
+English Reversed Sicilian | c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5
+English Agincourt | c4 e6 Nf3 d5 g3 Nf6 Bg2 Be7
+English Botvinnik | c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6
+Reti | Nf3 d5 c4 c6 g3 Nf6 Bg2 Bf5
+Larsen | b3 d5 Bb2 Nf6 e3 e6 Nf3 Be7
+Bird | f4 d5 Nf3 Nf6 e3 g6 b3 Bg7
+King's Indian Attack | Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7
+Catalan Open | d4 Nf6 c4 e6 g3 d5 Bg2 dxc4
+Modern Benoni | d4 Nf6 c4 c5 d5 e6 Nf3 exd5 cxd5 d6
+

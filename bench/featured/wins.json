@@ -1,0 +1,3611 @@
+{
+  "test": 274,
+  "feature": {
+    "game": 22,
+    "ply": 53
+  },
+  "match": {
+    "id": 274,
+    "games": 100,
+    "dev": "JEPAfish",
+    "base": "Stockfish 19 (2800)",
+    "wins": 14,
+    "draws": 10,
+    "losses": 76,
+    "error": false,
+    "penta": [
+      30,
+      6,
+      10,
+      4,
+      0
+    ],
+    "tc": "MT=20",
+    "openbench_elo_lower_point_upper": [
+      -351.5,
+      -251.89,
+      -178.8
+    ]
+  },
+  "opponentOptions": {
+    "Threads": 1,
+    "Hash": 16,
+    "UCI_LimitStrength": true,
+    "UCI_Elo": 2800
+  },
+  "requestedMs": 20,
+  "matchSha256": {
+    "book": "8f0e79e67338bdafc8d7cea011de76900c043ca0891499f910b8f99c073312d9",
+    "engine": "947d7efb08da78988fffc82d3a684f94a134d461d0498bea68f2ac10f15d9307",
+    "dev": "04a4ae9367409baa48508c741cdef94568a33e6c40b286b356c78db4d470b6c7",
+    "dev_pred": "221af9ae7ce7b192dac831f06cca6d340b789a4a632fa0e9d74cb247987a5057",
+    "base": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+  },
+  "pgn": "wins.pgn",
+  "pgnSha256": "56c0cc90d972525e8da04e191ef3a5ca90e269de61d63139724bcb0537cf58b1",
+  "review": {
+    "judge": "Stockfish 19",
+    "options": {
+      "Threads": 1,
+      "Hash": 16,
+      "UCI_LimitStrength": false,
+      "Skill Level": 20
+    },
+    "pythonChess": "2.0.0",
+    "screenNodeLimit": 60000,
+    "deepNodeLimit": 600000,
+    "method": "Five evenly spaced earlier JEPAfish decisions and the last three in every win. Selected tactics in games 22 and 10 checked at the deeper limit. Fresh search with move history for each unrestricted and forced choice.",
+    "perspective": "Search cp and mate are from the mover's perspective. Recorded engine fields use White's perspective. Ply counts moves already played."
+  },
+  "wins": [
+    {
+      "game": 4,
+      "color": "Black",
+      "opening": "H0313 Sicilian",
+      "plies": 104,
+      "result": "0-1",
+      "final": "Qg2#",
+      "replaySha256": "f213139eb9c117ccb0b3a539f6d0b56843969b89bfab3dae69b0080a2b6a1ee5",
+      "screen": [
+        {
+          "ply": 11,
+          "fen": "r2qkbnr/pp1npppp/3p4/8/3QP3/5N2/PPP2PPP/RNB1K2R b KQkq - 0 6",
+          "legal": 27,
+          "played": {
+            "uci": "g8f6",
+            "san": "Ngf6",
+            "cp": 8,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60019,
+            "pv": "6... Ngf6 7. Be3"
+          },
+          "best": {
+            "uci": "g8f6",
+            "san": "Ngf6",
+            "cp": 8,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60029,
+            "pv": "6... Ngf6 7. O-O"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 33,
+          "fen": "2r1kb1r/1p1n1ppp/3p4/p1qNp1B1/Q3P3/5N2/2P2PPP/1R4K1 b k - 7 17",
+          "legal": 28,
+          "played": {
+            "uci": "c5c2",
+            "san": "Qxc2",
+            "cp": 311,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60022,
+            "pv": "17... Qxc2 18. Qb5"
+          },
+          "best": {
+            "uci": "c5c2",
+            "san": "Qxc2",
+            "cp": 275,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60077,
+            "pv": "17... Qxc2 18. Qb5 f6 19. Be3 Qc6 20. Qxa5 Be7 21. Rc1 Nc5 22. Qa2 Bd8 23. h4 Qa6 24. Qb1 O-O 25. h5 b5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 55,
+          "fen": "5b1r/1r1k1ppp/4n3/p5B1/8/8/2R2PPP/6K1 b - - 0 28",
+          "legal": 29,
+          "played": {
+            "uci": "e6g5",
+            "san": "Nxg5",
+            "cp": 1037,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60035,
+            "pv": "28... Nxg5 29. Rc1 Rb4 30. Rd1+ Bd6 31. f4 Ne4 32. Rc1 f6 33. h4 Bc5+ 34. Kh2"
+          },
+          "best": {
+            "uci": "f7f6",
+            "san": "f6",
+            "cp": 906,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60001,
+            "pv": "28... f6 29. Bc1 Bb4 30. Bd2 Rc7 31. Rxc7+ Nxc7 32. Kf1 Bd6 33. g3 g5"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 75,
+          "fen": "7r/1r3pp1/8/1kn1R1p1/pb6/5P2/6KP/8 b - - 3 38",
+          "legal": 34,
+          "played": {
+            "uci": "g7g6",
+            "san": "g6",
+            "cp": 1005,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60015,
+            "pv": "38... g6 39. Rd5 a3 40. h3 f6 41. Rd1 Rbh7 42. Rh1 a2 43. Ra1 Rxh3 44. Rxa2"
+          },
+          "best": {
+            "uci": "a4a3",
+            "san": "a3",
+            "cp": 1300,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60008,
+            "pv": "38... a3 39. Re2 Rd7 40. h3 Kc4 41. Rc2+ Kb3 42. Rc1 Rd2+ 43. Kg3 Rb2 44. Rh1 a2 45. Ra1"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 97,
+          "fen": "7r/1r6/5pp1/1k6/7p/1n3P2/1b3RK1/1q6 b - - 1 49",
+          "legal": 54,
+          "played": {
+            "uci": "b3c5",
+            "san": "Nc5",
+            "cp": null,
+            "mate": 9,
+            "depth": 17,
+            "nodes": 60031,
+            "pv": "49... Nc5 50. Rd2 h3+ 51. Kf2 Nd3+ 52. Rxd3 Qc2+ 53. Kf1 Qxd3+ 54. Kf2 Qd2+ 55. Kf1 Qg2+ 56. Ke1 Re8+ 57. Kd1 Rd7#"
+          },
+          "best": {
+            "uci": "h4h3",
+            "san": "h3+",
+            "cp": null,
+            "mate": 5,
+            "depth": 29,
+            "nodes": 60065,
+            "pv": "49... h3+ 50. Kh2 Bd4 51. Rg2 hxg2+ 52. Kg3 g1=R+ 53. Kf4 Rh4#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 99,
+          "fen": "7r/1r6/5pp1/1kn5/7p/5P2/1R4K1/1q6 b - - 0 50",
+          "legal": 7,
+          "played": {
+            "uci": "b1b2",
+            "san": "Qxb2+",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 47055,
+            "pv": "50... Qxb2+ 51. Kf1 Ra7 52. f4 Ra1#"
+          },
+          "best": {
+            "uci": "b1b2",
+            "san": "Qxb2+",
+            "cp": null,
+            "mate": 3,
+            "depth": 113,
+            "nodes": 60034,
+            "pv": "50... Qxb2+ 51. Kf1 Ra7 52. f4 Ra1#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 101,
+          "fen": "7r/1r6/5pp1/1kn5/7p/5P2/1q6/7K b - - 1 51",
+          "legal": 52,
+          "played": {
+            "uci": "h4h3",
+            "san": "h3",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 1230,
+            "pv": "51... h3 52. Kg1 Qg2#"
+          },
+          "best": {
+            "uci": "h4h3",
+            "san": "h3",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 29175,
+            "pv": "51... h3 52. Kg1 Qg2#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 103,
+          "fen": "7r/1r6/5pp1/1kn5/5P2/7p/1q6/7K b - - 0 52",
+          "legal": 53,
+          "played": {
+            "uci": "b2g2",
+            "san": "Qg2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "52... Qg2#"
+          },
+          "best": {
+            "uci": "b2g2",
+            "san": "Qg2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 12993,
+            "pv": "52... Qg2#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 5,
+      "decisions": 8
+    },
+    {
+      "game": 7,
+      "color": "White",
+      "opening": "H1902 Sicilian",
+      "plies": 75,
+      "result": "1-0",
+      "final": "Bf2#",
+      "replaySha256": "b114d787b8a33cc553ca425d1ef61ebf4e9cf3612675bee134a61e3e8d0f9789",
+      "screen": [
+        {
+          "ply": 10,
+          "fen": "r1bqkb1r/pp3ppp/2nppn2/1Bp5/4PP2/2N2N2/PPPP2PP/R1BQK2R w KQkq - 2 6",
+          "legal": 36,
+          "played": {
+            "uci": "d2d4",
+            "san": "d4",
+            "cp": 19,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60042,
+            "pv": "6. d4 cxd4"
+          },
+          "best": {
+            "uci": "b5c6",
+            "san": "Bxc6+",
+            "cp": 76,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60071,
+            "pv": "6. Bxc6+ bxc6 7. d3 Nd7 8. b3 Be7 9. O-O O-O 10. Qe1 d5 11. Ba3 c4 12. Bxe7 Qxe7 13. dxc4 dxc4 14. e5 Ba6"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 24,
+          "fen": "r3k2r/2q1bppp/p1bppn2/1p6/4PP2/2NQBN2/PPP3PP/2KRR3 w kq - 0 13",
+          "legal": 43,
+          "played": {
+            "uci": "e4e5",
+            "san": "e5",
+            "cp": -78,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60057,
+            "pv": "13. e5 dxe5"
+          },
+          "best": {
+            "uci": "a2a3",
+            "san": "a3",
+            "cp": -48,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60041,
+            "pv": "13. a3 O-O 14. f5 Ng4 15. Nd4 Ne5 16. Qe2 Bd7 17. Qh5 Rfb8 18. Bg5 Bxg5+ 19. Qxg5 h6 20. Qe7 Re8"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 38,
+          "fen": "r5k1/2q3pp/p2bb3/1p3r2/8/3QB3/PPP3PP/2KRR3 w - - 0 20",
+          "legal": 40,
+          "played": {
+            "uci": "d3d6",
+            "san": "Qxd6",
+            "cp": 57,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60078,
+            "pv": "20. Qxd6 Qxd6"
+          },
+          "best": {
+            "uci": "d3d6",
+            "san": "Qxd6",
+            "cp": 74,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60046,
+            "pv": "20. Qxd6 Qxd6"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 54,
+          "fen": "6k1/5rp1/Q6p/1p6/8/1Pq5/P1P4P/1K2R1B1 w - - 1 28",
+          "legal": 37,
+          "played": {
+            "uci": "e1e8",
+            "san": "Re8+",
+            "cp": 710,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60050,
+            "pv": "28. Re8+ Kh7 29. Qxb5 Qf3 30. Re1 Rf4 31. Qd3+ Qxd3 32. cxd3 Rf5"
+          },
+          "best": {
+            "uci": "a6e6",
+            "san": "Qe6",
+            "cp": 708,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60034,
+            "pv": "28. Qe6 Kh7 29. Qe4+ g6 30. Bd4 Qd2 31. Rc1 Qf4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 68,
+          "fen": "4R3/2r3p1/7p/7k/3BQ3/1P6/P1Pq3P/1K6 w - - 11 35",
+          "legal": 51,
+          "played": {
+            "uci": "e8e5",
+            "san": "Re5+",
+            "cp": 1436,
+            "mate": null,
+            "depth": 17,
+            "nodes": 60068,
+            "pv": "35. Re5+ Qg5 36. h3 Rc6 37. Qxc6 Qxe5 38. Bxe5 g5 39. Qe8+ Kh4"
+          },
+          "best": {
+            "uci": "e4f3",
+            "san": "Qf3+",
+            "cp": null,
+            "mate": 4,
+            "depth": 35,
+            "nodes": 60019,
+            "pv": "35. Qf3+ Kg6 36. Re6+ Kg5 37. Re5+ Kg6 38. Qf5#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 70,
+          "fen": "8/2r5/7p/4R1pk/3BQ3/1P6/P1Pq3P/1K6 w - - 0 36",
+          "legal": 44,
+          "played": {
+            "uci": "e4f3",
+            "san": "Qf3+",
+            "cp": null,
+            "mate": 4,
+            "depth": 71,
+            "nodes": 60004,
+            "pv": "36. Qf3+ Kg6 37. Re6+ Kh7 38. Qf5+ Kg8 39. Re8#"
+          },
+          "best": {
+            "uci": "e4f3",
+            "san": "Qf3+",
+            "cp": null,
+            "mate": 4,
+            "depth": 39,
+            "nodes": 60046,
+            "pv": "36. Qf3+ Kg6 37. Re6+ Kh7 38. Qf5+ Kg8 39. Re8#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 72,
+          "fen": "8/2r5/7p/4R1p1/3B3k/1P3Q2/P1Pq3P/1K6 w - - 2 37",
+          "legal": 53,
+          "played": {
+            "uci": "e5e4",
+            "san": "Re4+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 1252,
+            "pv": "37. Re4+ Qf4 38. Bf2#"
+          },
+          "best": {
+            "uci": "e5e4",
+            "san": "Re4+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 21445,
+            "pv": "37. Re4+ Qf4 38. Bf2#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 74,
+          "fen": "8/2r5/7p/6p1/3BRq1k/1P3Q2/P1P4P/1K6 w - - 4 38",
+          "legal": 43,
+          "played": {
+            "uci": "d4f2",
+            "san": "Bf2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "38. Bf2#"
+          },
+          "best": {
+            "uci": "d4f2",
+            "san": "Bf2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 10552,
+            "pv": "38. Bf2#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 4,
+      "decisions": 8
+    },
+    {
+      "game": 10,
+      "color": "Black",
+      "opening": "H0773 Queen's Pawn",
+      "plies": 70,
+      "result": "0-1",
+      "final": "Qf3#",
+      "replaySha256": "4955dc7bdd78b742b85b27de263f493988e60ba7908403bcd49f067a854a4e98",
+      "deeper": [
+        {
+          "ply": 37,
+          "fen": "1k1r1b1r/ppp1p1p1/4Bp1p/8/4b1PP/4PPq1/PP3Q2/R1B1K2R b KQ - 5 19",
+          "legal": 42,
+          "played": {
+            "uci": "d8d1",
+            "san": "Rd1+",
+            "cp": 948,
+            "mate": null,
+            "depth": 24,
+            "nodes": 600568,
+            "pv": "19... Rd1+ 20. Kxd1 Qxf2 21. fxe4 Qf3+ 22. Ke1 Qxh1+ 23. Kf2 h5 24. Ke2 Qxh4 25. Bd2 hxg4 26. Rd1 Qh2+ 27. Kf1"
+          },
+          "best": {
+            "uci": "d8d1",
+            "san": "Rd1+",
+            "cp": 968,
+            "mate": null,
+            "depth": 25,
+            "nodes": 600460,
+            "pv": "19... Rd1+ 20. Kxd1 Qxf2 21. fxe4 Qf3+ 22. Kd2 Qxh1 23. h5 Qxe4 24. Bf5 Qg2+ 25. Kc3 a5 26. a4 e6 27. Bg6 Qc6+ 28. Kb3"
+          },
+          "agreement": true,
+          "recorded": {
+            "mode": "foresight",
+            "current": [
+              [
+                30.9,
+                32
+              ],
+              [
+                32,
+                47
+              ],
+              [
+                59.3,
+                72.7
+              ],
+              [
+                8.5,
+                65.9
+              ]
+            ],
+            "blendCp": [
+              -755,
+              -84,
+              -419
+            ],
+            "forecastDeltaCp": 138,
+            "forecastBiasCp": 11,
+            "forecast": [
+              [
+                26.5,
+                28.2
+              ],
+              [
+                30.9,
+                42
+              ],
+              [
+                50.8,
+                62.8
+              ],
+              [
+                16.3,
+                65.5
+              ]
+            ],
+            "horizon": 4,
+            "tt": 14.4319,
+            "predictions": 42,
+            "ply": 37,
+            "pv": "19... Rd1+ 20. Kxd1 Qxf2 21. fxe4 Qf3+ 22. Kd2 Qxh1",
+            "timeMs": 12,
+            "depth": 7,
+            "nodes": 10574,
+            "nps": 881166,
+            "seldepth": 15,
+            "hashfull": 1,
+            "eval": -9.14
+          },
+          "excludingPlayed": {
+            "uci": "g3e5",
+            "san": "Qe5",
+            "cp": 556,
+            "mate": null,
+            "depth": 19,
+            "nodes": 600045,
+            "pv": "19... Qe5 20. Bb3 Bd3 21. Bd2 Qxb2 22. Rd1 e5 23. Ba5 Qa3 24. Qd2 Bc5 25. Kf2 b6 26. Bc3"
+          }
+        },
+        {
+          "ply": 39,
+          "fen": "1k3b1r/ppp1p1p1/4Bp1p/8/4b1PP/4PPq1/PP3Q2/R1BK3R b - - 0 20",
+          "legal": 33,
+          "played": {
+            "uci": "g3f2",
+            "san": "Qxf2",
+            "cp": 947,
+            "mate": null,
+            "depth": 22,
+            "nodes": 600012,
+            "pv": "20... Qxf2 21. fxe4 Qf3+ 22. Kc2 Qxe4+ 23. Kc3 Qxe6 24. Rd1 Kc8 25. b3 g6 26. Rd4 Bg7 27. Kc2 Qc6+ 28. Kb2"
+          },
+          "best": {
+            "uci": "g3f2",
+            "san": "Qxf2",
+            "cp": 956,
+            "mate": null,
+            "depth": 23,
+            "nodes": 600494,
+            "pv": "20... Qxf2 21. fxe4 Qf3+ 22. Kd2 Qxh1 23. Bc4 Qxe4 24. Bd3 Qxg4 25. Kc2 Qd7 26. Bd2 e6"
+          },
+          "agreement": true,
+          "recorded": {
+            "mode": "foresight",
+            "current": [
+              [
+                30.9,
+                27
+              ],
+              [
+                33.1,
+                37.1
+              ],
+              [
+                59.7,
+                53.8
+              ],
+              [
+                44.4,
+                63.4
+              ]
+            ],
+            "blendCp": [
+              75,
+              416,
+              245
+            ],
+            "forecastDeltaCp": 510,
+            "forecastBiasCp": 16,
+            "forecast": [
+              [
+                28.6,
+                25.7
+              ],
+              [
+                30.2,
+                34.5
+              ],
+              [
+                53.8,
+                50.1
+              ],
+              [
+                45.6,
+                68.2
+              ]
+            ],
+            "horizon": 4,
+            "tt": 16.5632,
+            "predictions": 33,
+            "ply": 39,
+            "pv": "20... Qxf2 21. fxe4 Qf3+ 22. Kd2 Qxh1 23. Ke2 g6 24. h5",
+            "timeMs": 10,
+            "depth": 8,
+            "nodes": 10386,
+            "nps": 1038600,
+            "seldepth": 14,
+            "hashfull": 1,
+            "eval": -9.8
+          }
+        }
+      ],
+      "screen": [
+        {
+          "ply": 13,
+          "fen": "r2qkb1r/ppp1pppp/2n2nb1/3pN3/3P2P1/4P2P/PPP1BP2/RNBQK2R b KQkq - 2 7",
+          "legal": 29,
+          "played": {
+            "uci": "c6e5",
+            "san": "Nxe5",
+            "cp": 42,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60029,
+            "pv": "7... Nxe5 8. dxe5"
+          },
+          "best": {
+            "uci": "c6e5",
+            "san": "Nxe5",
+            "cp": 30,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60013,
+            "pv": "7... Nxe5 8. dxe5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 25,
+          "fen": "r3kb1r/ppp1p1p1/3qPpbp/8/2p1n1PP/4P3/PPQNBP2/R1B1K2R b KQkq - 3 13",
+          "legal": 43,
+          "played": {
+            "uci": "d6e6",
+            "san": "Qxe6",
+            "cp": -439,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60020,
+            "pv": "13... Qxe6 14. f3 O-O-O 15. Nxe4 h5 16. g5 Qe5 17. Qxc4 fxg5 18. Nxg5 Qg3+ 19. Kf1 e6 20. Qf4"
+          },
+          "best": {
+            "uci": "d6e6",
+            "san": "Qxe6",
+            "cp": -405,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60036,
+            "pv": "13... Qxe6 14. f3 h5 15. Nxe4 hxg4 16. Nd6+ Kd7 17. Qxg6 exd6 18. Bd2 Re8 19. Qxg4 Qxg4 20. fxg4 d5 21. Bf3 c6 22. h5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 37,
+          "fen": "1k1r1b1r/ppp1p1p1/4Bp1p/8/4b1PP/4PPq1/PP3Q2/R1B1K2R b KQ - 5 19",
+          "legal": 42,
+          "played": {
+            "uci": "d8d1",
+            "san": "Rd1+",
+            "cp": 828,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60015,
+            "pv": "19... Rd1+ 20. Kxd1 Qxf2 21. fxe4 Qg2 22. Rh3 Qxh3 23. Bd2 Qh1+ 24. Be1 Qxe4 25. Bc3"
+          },
+          "best": {
+            "uci": "d8d1",
+            "san": "Rd1+",
+            "cp": 874,
+            "mate": null,
+            "depth": 21,
+            "nodes": 60056,
+            "pv": "19... Rd1+ 20. Kxd1 Qxf2 21. fxe4 Qf3+ 22. Kd2 Qxh1 23. Kd3 Qh2 24. Bb3 h5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 51,
+          "fen": "1k3b1r/pppBp1p1/5p2/7p/4P1P1/3KP3/PP5q/R1B5 b - - 3 26",
+          "legal": 31,
+          "played": {
+            "uci": "h2d6",
+            "san": "Qd6+",
+            "cp": 1085,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60025,
+            "pv": "26... Qd6+ 27. Ke2 Qxd7 28. g5 fxg5 29. e5 Qg4+ 30. Kf2"
+          },
+          "best": {
+            "uci": "h2d6",
+            "san": "Qd6+",
+            "cp": 1085,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60047,
+            "pv": "26... Qd6+ 27. Ke2 Qxd7 28. g5 Qg4+ 29. Kf2 Qh4+ 30. Ke2 Qxg5 31. Bd2 Qg4+ 32. Ke1 Qg3+ 33. Kd1 Qf3+ 34. Ke1"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 63,
+          "fen": "1k3b2/ppp1p1p1/5p2/7r/2q1P3/4P3/PP6/R1B1K3 b - - 1 32",
+          "legal": 47,
+          "played": {
+            "uci": "h5h1",
+            "san": "Rh1+",
+            "cp": null,
+            "mate": 4,
+            "depth": 50,
+            "nodes": 60049,
+            "pv": "32... Rh1+ 33. Kf2 Qf1+ 34. Kg3 Rh3+ 35. Kg4 Qf3#"
+          },
+          "best": {
+            "uci": "h5h2",
+            "san": "Rh2",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 24070,
+            "pv": "32... Rh2 33. b3 Qe2#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 65,
+          "fen": "1k3b2/ppp1p1p1/5p2/8/2q1P3/4P3/PP3K2/R1B4r b - - 3 33",
+          "legal": 45,
+          "played": {
+            "uci": "c4f1",
+            "san": "Qf1+",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 14094,
+            "pv": "33... Qf1+ 34. Kg3 Rh3+ 35. Kg4 Qf3#"
+          },
+          "best": {
+            "uci": "c4f1",
+            "san": "Qf1+",
+            "cp": null,
+            "mate": 3,
+            "depth": 52,
+            "nodes": 60031,
+            "pv": "33... Qf1+ 34. Kg3 Rh3+ 35. Kg4 Qf3#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 67,
+          "fen": "1k3b2/ppp1p1p1/5p2/8/4P3/4P1K1/PP6/R1B2q1r b - - 5 34",
+          "legal": 36,
+          "played": {
+            "uci": "h1h3",
+            "san": "Rh3+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 779,
+            "pv": "34... Rh3+ 35. Kg4 Qf3#"
+          },
+          "best": {
+            "uci": "h1h3",
+            "san": "Rh3+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 15324,
+            "pv": "34... Rh3+ 35. Kg4 Qf3#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 69,
+          "fen": "1k3b2/ppp1p1p1/5p2/8/4P1K1/4P2r/PP6/R1B2q2 b - - 7 35",
+          "legal": 38,
+          "played": {
+            "uci": "f1f3",
+            "san": "Qf3#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "35... Qf3#"
+          },
+          "best": {
+            "uci": "f1f3",
+            "san": "Qf3#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 9320,
+            "pv": "35... Qf3#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 7,
+      "decisions": 8
+    },
+    {
+      "game": 22,
+      "color": "Black",
+      "opening": "H0499 Sicilian",
+      "plies": 58,
+      "result": "0-1",
+      "final": "Qh2#",
+      "replaySha256": "d51930a2cd7a4f44834225399fa69c3e1f77f4d3808da95d4daa53428d8c77b4",
+      "deeper": [
+        {
+          "ply": 49,
+          "fen": "1k3r1r/1p3p2/3p1np1/2qPp2p/8/3P2PP/5PB1/R2Q1RK1 b - - 0 25",
+          "legal": 38,
+          "played": {
+            "uci": "h5h4",
+            "san": "h4",
+            "cp": -614,
+            "mate": null,
+            "depth": 17,
+            "nodes": 600283,
+            "pv": "25... h4 26. g4 b5 27. Ra5 Nxd5 28. Qf3 Kc7 29. Rfa1 Qd4 30. Qxd5 Qxd5 31. Bxd5 Kb6 32. Ra7 Kc5 33. Bxf7 d5 34. Bxg6 Ra8"
+          },
+          "best": {
+            "uci": "h5h4",
+            "san": "h4",
+            "cp": -529,
+            "mate": null,
+            "depth": 17,
+            "nodes": 600011,
+            "pv": "25... h4 26. g4"
+          },
+          "agreement": true,
+          "recorded": {
+            "mode": "foresight",
+            "current": [
+              [
+                27,
+                28
+              ],
+              [
+                17.7,
+                33.3
+              ],
+              [
+                49.1,
+                68.3
+              ],
+              [
+                63.2,
+                59.1
+              ]
+            ],
+            "blendCp": [
+              54,
+              -126,
+              -36
+            ],
+            "forecastDeltaCp": -14,
+            "forecastBiasCp": -1,
+            "forecast": [
+              [
+                25.7,
+                26.5
+              ],
+              [
+                28,
+                33.4
+              ],
+              [
+                60,
+                62.7
+              ],
+              [
+                66.4,
+                44.4
+              ]
+            ],
+            "horizon": 6,
+            "tt": 27.5964,
+            "predictions": 38,
+            "ply": 49,
+            "pv": "25... h4 26. Qf3 Nd7 27. Rfc1 Qd4",
+            "timeMs": 9,
+            "depth": 5,
+            "nodes": 8576,
+            "nps": 952888,
+            "seldepth": 14,
+            "hashfull": 15,
+            "eval": 0.46
+          }
+        },
+        {
+          "ply": 50,
+          "fen": "1k3r1r/1p3p2/3p1np1/2qPp3/7p/3P2PP/5PB1/R2Q1RK1 w - - 0 26",
+          "legal": 29,
+          "played": {
+            "uci": "d1a4",
+            "san": "Qa4",
+            "cp": 536,
+            "mate": null,
+            "depth": 18,
+            "nodes": 600295,
+            "pv": "26. Qa4 hxg3 27. d4 gxf2+ 28. Rxf2 Qb6 29. Rxf6 Qxd4+ 30. Qxd4 exd4 31. Rxd6 Rd8 32. Rb6 Rd7 33. d6 Rc8 34. Rab1 Rcd8 35. R1b4 d3 36. Rd4 Ka7 37. Rb3 d2 38. Rxd2"
+          },
+          "best": {
+            "uci": "g3g4",
+            "san": "g4",
+            "cp": 482,
+            "mate": null,
+            "depth": 19,
+            "nodes": 600074,
+            "pv": "26. g4 Qb4 27. Rb1 Qa3 28. Qd2 Rc8 29. Ra1 Qc5 30. Rfb1 Ne8 31. Qa2 f5 32. g5 Nc7 33. Qb3 b5 34. Rc1 Qd4 35. Qa3 Rcd8 36. Qa5 Rh7 37. Rxc7 Qxa1+ 38. Qxa1 Rxc7 39. Qb2 Rdd7 40. Qxb5+"
+          },
+          "agreement": false,
+          "recorded": {
+            "mode": "external",
+            "ply": 50,
+            "pv": "26. Qa4 Rc8 27. d4 exd4 28. Rfb1 hxg3 29. Qa8+ Kc7",
+            "timeMs": 21,
+            "depth": 7,
+            "nodes": 5902,
+            "nps": 281047,
+            "seldepth": 14,
+            "hashfull": 0,
+            "tbhits": 0,
+            "eval": 2.45
+          }
+        },
+        {
+          "ply": 51,
+          "fen": "1k3r1r/1p3p2/3p1np1/2qPp3/Q6p/3P2PP/5PB1/R4RK1 b - - 1 26",
+          "legal": 40,
+          "played": {
+            "uci": "h4g3",
+            "san": "hxg3",
+            "cp": -544,
+            "mate": null,
+            "depth": 15,
+            "nodes": 600004,
+            "pv": "26... hxg3 27. d4 gxf2+ 28. Rxf2 Qb6 29. Rxf6 Qxd4+ 30. Qxd4 exd4 31. Rxd6 Rd8 32. Rf6 Rhe8"
+          },
+          "best": {
+            "uci": "h4g3",
+            "san": "hxg3",
+            "cp": -554,
+            "mate": null,
+            "depth": 17,
+            "nodes": 600193,
+            "pv": "26... hxg3 27. d4 gxf2+ 28. Rxf2 Qb6 29. Rxf6 Qxd4+ 30. Qxd4 exd4 31. Rxd6 Kc7 32. Rf6 Kd7 33. Rd1 Kd8"
+          },
+          "agreement": true,
+          "recorded": {
+            "mode": "foresight",
+            "current": [
+              [
+                27,
+                28
+              ],
+              [
+                30.8,
+                34.9
+              ],
+              [
+                61.8,
+                68.8
+              ],
+              [
+                63.6,
+                46.8
+              ]
+            ],
+            "blendCp": [
+              197,
+              -140,
+              28
+            ],
+            "forecastDeltaCp": -57,
+            "forecastBiasCp": -4,
+            "forecast": [
+              [
+                26.2,
+                26.9
+              ],
+              [
+                34.2,
+                32.8
+              ],
+              [
+                60.8,
+                63.2
+              ],
+              [
+                67,
+                35.4
+              ]
+            ],
+            "horizon": 4,
+            "tt": 12.5971,
+            "predictions": 40,
+            "ply": 51,
+            "pv": "26... hxg3 27. d4 Qxd4 28. Qa8+ Kc7 29. Rac1+ Kb6",
+            "timeMs": 10,
+            "depth": 6,
+            "nodes": 12701,
+            "nps": 1270100,
+            "seldepth": 17,
+            "hashfull": 15,
+            "eval": -1.09
+          }
+        },
+        {
+          "ply": 52,
+          "fen": "1k3r1r/1p3p2/3p1np1/2qPp3/Q7/3P2pP/5PB1/R4RK1 w - - 0 27",
+          "legal": 36,
+          "played": {
+            "uci": "f1c1",
+            "san": "Rfc1",
+            "cp": null,
+            "mate": -3,
+            "depth": 245,
+            "nodes": 317929,
+            "pv": "27. Rfc1 Qxf2+ 28. Kh1 Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "best": {
+            "uci": "d3d4",
+            "san": "d4",
+            "cp": 527,
+            "mate": null,
+            "depth": 17,
+            "nodes": 600374,
+            "pv": "27. d4 gxf2+ 28. Rxf2 Qb6 29. Rxf6 Qxd4+ 30. Qxd4 exd4 31. Rxd6 Rd8 32. Rb6 Rd7 33. Rab1 Re8 34. R6b4 d3 35. Rd4 Re3 36. d6"
+          },
+          "agreement": false,
+          "recorded": {
+            "mode": "external",
+            "ply": 52,
+            "pv": "27. Rfc1 gxf2+ 28. Kf1 Nxd5 29. Qa8+ Kc7 30. Rxc5+ dxc5",
+            "timeMs": 25,
+            "depth": 7,
+            "nodes": 3733,
+            "nps": 149320,
+            "seldepth": 9,
+            "hashfull": 0,
+            "tbhits": 0,
+            "eval": 5.94
+          }
+        },
+        {
+          "ply": 53,
+          "fen": "1k3r1r/1p3p2/3p1np1/2qPp3/Q7/3P2pP/5PB1/R1R3K1 b - - 1 27",
+          "legal": 42,
+          "played": {
+            "uci": "c5f2",
+            "san": "Qxf2+",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 19243,
+            "pv": "27... Qxf2+ 28. Kh1 Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "best": {
+            "uci": "c5f2",
+            "san": "Qxf2+",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 319400,
+            "pv": "27... Qxf2+ 28. Kh1 Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "agreement": true,
+          "recorded": {
+            "mode": "foresight",
+            "current": [
+              [
+                26,
+                27.9
+              ],
+              [
+                32.8,
+                38.8
+              ],
+              [
+                67,
+                72.7
+              ],
+              [
+                44.1,
+                42.9
+              ]
+            ],
+            "blendCp": [
+              -116,
+              -272,
+              -194
+            ],
+            "forecastDeltaCp": 262,
+            "forecastBiasCp": 0,
+            "forecast": [
+              [
+                24.8,
+                26.6
+              ],
+              [
+                35.5,
+                38.7
+              ],
+              [
+                61.1,
+                66.6
+              ],
+              [
+                42.9,
+                32.9
+              ]
+            ],
+            "horizon": 4,
+            "tt": 31.9242,
+            "predictions": 42,
+            "ply": 53,
+            "pv": "27... Qxf2+ 28. Kh1 Rxh3+ 29. Bxh3 Qh2#",
+            "timeMs": 8,
+            "depth": 5,
+            "nodes": 6097,
+            "nps": 762125,
+            "seldepth": 9,
+            "hashfull": 17,
+            "mate": -3
+          },
+          "excludingPlayed": {
+            "uci": "g3f2",
+            "san": "gxf2+",
+            "cp": -643,
+            "mate": null,
+            "depth": 19,
+            "nodes": 600524,
+            "pv": "27... gxf2+ 28. Kf1 Qxc1+ 29. Rxc1 Rc8 30. Ra1 Kc7 31. Rb1 Nd7 32. Qa5+ b6 33. Qb4 Nc5 34. d4 exd4 35. Qxb6+ Kd7 36. Kxf2 Rh4 37. Kg3 d3 38. Qb5+ Ke7 39. Kxh4"
+          }
+        },
+        {
+          "ply": 55,
+          "fen": "1k3r1r/1p3p2/3p1np1/3Pp3/Q7/3P2pP/5qB1/R1R4K b - - 1 28",
+          "legal": 39,
+          "played": {
+            "uci": "h8h3",
+            "san": "Rxh3+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 739,
+            "pv": "28... Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "best": {
+            "uci": "h8h3",
+            "san": "Rxh3+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 18706,
+            "pv": "28... Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "agreement": true,
+          "recorded": {
+            "mode": "foresight",
+            "current": [
+              [
+                25,
+                28
+              ],
+              [
+                31.6,
+                55.1
+              ],
+              [
+                68.2,
+                75
+              ],
+              [
+                15,
+                42.8
+              ]
+            ],
+            "blendCp": [
+              -524,
+              -374,
+              -449
+            ],
+            "forecastDeltaCp": 384,
+            "forecastBiasCp": 0,
+            "forecast": [
+              [
+                23.4,
+                26.4
+              ],
+              [
+                36.4,
+                50.6
+              ],
+              [
+                64.7,
+                69
+              ],
+              [
+                25,
+                30.6
+              ]
+            ],
+            "horizon": 6,
+            "tt": 98.8372,
+            "predictions": 39,
+            "ply": 55,
+            "pv": "28... Rxh3+ 29. Bxh3 Qh2#",
+            "timeMs": 1,
+            "depth": 3,
+            "nodes": 257,
+            "nps": 257000,
+            "seldepth": 7,
+            "hashfull": 17,
+            "mate": -2
+          },
+          "excludingPlayed": {
+            "uci": "f2e1",
+            "san": "Qe1+",
+            "cp": -2232,
+            "mate": null,
+            "depth": 26,
+            "nodes": 600348,
+            "pv": "28... Qe1+ 29. Rxe1"
+          }
+        },
+        {
+          "ply": 57,
+          "fen": "1k3r2/1p3p2/3p1np1/3Pp3/Q7/3P2pB/5q2/R1R4K b - - 0 29",
+          "legal": 36,
+          "played": {
+            "uci": "f2h2",
+            "san": "Qh2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "29... Qh2#"
+          },
+          "best": {
+            "uci": "f2h2",
+            "san": "Qh2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 8826,
+            "pv": "29... Qh2#"
+          },
+          "agreement": true,
+          "recorded": {
+            "mode": "foresight",
+            "current": [
+              [
+                24,
+                23
+              ],
+              [
+                38.1,
+                55.5
+              ],
+              [
+                70.6,
+                63.5
+              ],
+              [
+                0,
+                33
+              ]
+            ],
+            "blendCp": [
+              -255,
+              14,
+              -120
+            ],
+            "forecastDeltaCp": -84,
+            "forecastBiasCp": 0,
+            "forecast": [
+              [
+                22.6,
+                21.7
+              ],
+              [
+                40.4,
+                51.1
+              ],
+              [
+                66.4,
+                56.7
+              ],
+              [
+                7.7,
+                22.3
+              ]
+            ],
+            "horizon": 6,
+            "tt": 100,
+            "predictions": 36,
+            "ply": 57,
+            "pv": "29... Qh2#",
+            "timeMs": 0,
+            "depth": 1,
+            "nodes": 54,
+            "nps": 54000,
+            "seldepth": 5,
+            "hashfull": 17,
+            "mate": -1
+          }
+        }
+      ],
+      "screen": [
+        {
+          "ply": 11,
+          "fen": "r1b1kb1r/ppq1pppp/2np1n2/2p5/4P3/2N2NPP/PPPP1PB1/R1BQK2R b KQkq - 4 6",
+          "legal": 38,
+          "played": {
+            "uci": "e7e5",
+            "san": "e5",
+            "cp": -44,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60074,
+            "pv": "6... e5 7. d3"
+          },
+          "best": {
+            "uci": "g7g6",
+            "san": "g6",
+            "cp": -13,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60023,
+            "pv": "6... g6 7. d4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 21,
+          "fen": "1k1r1b1r/pp1q1ppp/2npbn2/2pNp3/4P3/3PN1PP/PPP2PB1/R1BQK2R b KQ - 2 11",
+          "legal": 33,
+          "played": {
+            "uci": "h7h5",
+            "san": "h5",
+            "cp": -116,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60044,
+            "pv": "11... h5 12. Rb1"
+          },
+          "best": {
+            "uci": "f6e8",
+            "san": "Ne8",
+            "cp": -116,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60047,
+            "pv": "11... Ne8 12. Rb1"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 31,
+          "fen": "1k3r1r/pp1qbp2/3pbnp1/n1pNp2p/4P3/2PP2PP/1PN2PB1/1RBQK2R b K - 1 16",
+          "legal": 36,
+          "played": {
+            "uci": "a5b3",
+            "san": "Nb3",
+            "cp": -97,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60053,
+            "pv": "16... Nb3 17. Nxe7"
+          },
+          "best": {
+            "uci": "a5c6",
+            "san": "Nc6",
+            "cp": -78,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60019,
+            "pv": "16... Nc6 17. b4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 41,
+          "fen": "1k3r1r/1p1q1p2/3p1np1/p1pPp2p/8/1nPP2PP/1P3PB1/NR1Q1RK1 b - - 1 21",
+          "legal": 40,
+          "played": {
+            "uci": "b3a1",
+            "san": "Nxa1",
+            "cp": -100,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60054,
+            "pv": "21... Nxa1 22. Rxa1"
+          },
+          "best": {
+            "uci": "b3a1",
+            "san": "Nxa1",
+            "cp": -100,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60070,
+            "pv": "21... Nxa1 22. Rxa1"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 51,
+          "fen": "1k3r1r/1p3p2/3p1np1/2qPp3/Q6p/3P2PP/5PB1/R4RK1 b - - 1 26",
+          "legal": 40,
+          "played": {
+            "uci": "h4g3",
+            "san": "hxg3",
+            "cp": -545,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60049,
+            "pv": "26... hxg3 27. d4 gxf2+ 28. Rxf2 Qc3 29. Qa7+ Kc8 30. Rxf6 Qxd4+ 31. Qxd4 exd4 32. Rxd6 d3 33. Rb6 Kc7 34. Rf6"
+          },
+          "best": {
+            "uci": "f8c8",
+            "san": "Rc8",
+            "cp": -536,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60057,
+            "pv": "26... Rc8 27. g4 e4 28. dxe4 Rhe8 29. Rfb1 Re7 30. Rb5 Qc3 31. Qa7+ Kc7 32. Rxb7+ Kd8 33. Rxe7"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 53,
+          "fen": "1k3r1r/1p3p2/3p1np1/2qPp3/Q7/3P2pP/5PB1/R1R3K1 b - - 1 27",
+          "legal": 42,
+          "played": {
+            "uci": "c5f2",
+            "san": "Qxf2+",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 19243,
+            "pv": "27... Qxf2+ 28. Kh1 Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "best": {
+            "uci": "c5f2",
+            "san": "Qxf2+",
+            "cp": null,
+            "mate": 3,
+            "depth": 67,
+            "nodes": 60050,
+            "pv": "27... Qxf2+ 28. Kh1 Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 55,
+          "fen": "1k3r1r/1p3p2/3p1np1/3Pp3/Q7/3P2pP/5qB1/R1R4K b - - 1 28",
+          "legal": 39,
+          "played": {
+            "uci": "h8h3",
+            "san": "Rxh3+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 739,
+            "pv": "28... Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "best": {
+            "uci": "h8h3",
+            "san": "Rxh3+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 18706,
+            "pv": "28... Rxh3+ 29. Bxh3 Qh2#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 57,
+          "fen": "1k3r2/1p3p2/3p1np1/3Pp3/Q7/3P2pB/5q2/R1R4K b - - 0 29",
+          "legal": 36,
+          "played": {
+            "uci": "f2h2",
+            "san": "Qh2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "29... Qh2#"
+          },
+          "best": {
+            "uci": "f2h2",
+            "san": "Qh2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 8826,
+            "pv": "29... Qh2#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 4,
+      "decisions": 8
+    },
+    {
+      "game": 23,
+      "color": "White",
+      "opening": "H1887 Indian Game",
+      "plies": 151,
+      "result": "1-0",
+      "final": "Qd1#",
+      "replaySha256": "f5331229eea3e448875e9963654bed86b30d1cce443fa7e784a3750fe68875ae",
+      "screen": [
+        {
+          "ply": 16,
+          "fen": "rn1q1rk1/pbp1bppp/1p2pn2/8/2BP4/2N1PN2/PP1B1PPP/R2Q1RK1 w - - 2 9",
+          "legal": 40,
+          "played": {
+            "uci": "a2a4",
+            "san": "a4",
+            "cp": -13,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60056,
+            "pv": "9. a4 c5"
+          },
+          "best": {
+            "uci": "d1e2",
+            "san": "Qe2",
+            "cp": 20,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60007,
+            "pv": "9. Qe2 c5"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 48,
+          "fen": "6k1/rq3ppn/p1b1p2p/P1p1P1bQ/2B5/2N1P1B1/1P4PP/5RK1 w - - 3 25",
+          "legal": 48,
+          "played": {
+            "uci": "h5e2",
+            "san": "Qe2",
+            "cp": -108,
+            "mate": null,
+            "depth": 12,
+            "nodes": 60017,
+            "pv": "25. Qe2 Bd8"
+          },
+          "best": {
+            "uci": "h5e2",
+            "san": "Qe2",
+            "cp": -108,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60051,
+            "pv": "25. Qe2 Bd8 26. Ra1 Nf8 27. Bd3 Nd7 28. Qc2 Bc7 29. Ne4 Bxe4 30. Bxe4 Qb8 31. Rd1 Bxe5 32. Bc6 Bxg3"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 80,
+          "fen": "5q2/1r4pk/Q6p/P6P/8/2N1P3/1Pb3P1/6K1 w - - 0 41",
+          "legal": 30,
+          "played": {
+            "uci": "a6b7",
+            "san": "Qxb7",
+            "cp": 524,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60025,
+            "pv": "41. Qxb7 Bd3 42. Qd7 Bc4 43. Nd5 Bxd5 44. Qxd5 Qb4 45. Qd3+ Kh8 46. Qc3 Qd6 47. b4 Qd1+ 48. Kf2 Qd6 49. Qc8+ Kh7 50. Qc2+ Kh8"
+          },
+          "best": {
+            "uci": "a6b7",
+            "san": "Qxb7",
+            "cp": 533,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60029,
+            "pv": "41. Qxb7 Bd3 42. Qd7 Qf1+ 43. Kh2 Be2 44. Nxe2 Qxe2 45. Qf5+ Kh8 46. Qe5 Kh7 47. Qe4+ Kh8 48. Qe8+ Kh7"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 112,
+          "fen": "2b5/8/5k1p/1P5P/N2KP3/8/8/8 w - - 5 57",
+          "legal": 12,
+          "played": {
+            "uci": "b5b6",
+            "san": "b6",
+            "cp": 597,
+            "mate": null,
+            "depth": 18,
+            "nodes": 60021,
+            "pv": "57. b6 Ke7 58. Nc5 Kd6 59. b7 Bxb7 60. Nxb7+ Kc7 61. Nc5 Kd6 62. Nd3 Kd7 63. Ke5"
+          },
+          "best": {
+            "uci": "b5b6",
+            "san": "b6",
+            "cp": 540,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60049,
+            "pv": "57. b6 Kg5 58. Nc5 Kxh5 59. Kd5 Kg5 60. Kd6 h5 61. Kc7 h4 62. Kxc8"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 144,
+          "fen": "3N4/8/8/4Q3/8/7K/5k2/8 w - - 3 73",
+          "legal": 34,
+          "played": {
+            "uci": "h3g4",
+            "san": "Kg4",
+            "cp": null,
+            "mate": 4,
+            "depth": 74,
+            "nodes": 60027,
+            "pv": "73. Kg4 Kg2 74. Qe2+ Kh1 75. Kf3 Kg1 76. Qg2#"
+          },
+          "best": {
+            "uci": "e5e4",
+            "san": "Qe4",
+            "cp": null,
+            "mate": 3,
+            "depth": 73,
+            "nodes": 60043,
+            "pv": "73. Qe4 Kf1 74. Kg3 Kg1 75. Qe1#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 146,
+          "fen": "3N4/8/8/4Q3/6K1/8/6k1/8 w - - 5 74",
+          "legal": 36,
+          "played": {
+            "uci": "e5e2",
+            "san": "Qe2+",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 14682,
+            "pv": "74. Qe2+ Kg1 75. Kf3 Kh1 76. Qg2#"
+          },
+          "best": {
+            "uci": "e5e1",
+            "san": "Qe1",
+            "cp": null,
+            "mate": 3,
+            "depth": 75,
+            "nodes": 60004,
+            "pv": "74. Qe1 Kh2 75. Kf3 Kh3 76. Qh1#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 148,
+          "fen": "3N4/8/8/8/6K1/8/4Q3/6k1 w - - 7 75",
+          "legal": 33,
+          "played": {
+            "uci": "g4h3",
+            "san": "Kh3",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 735,
+            "pv": "75. Kh3 Kh1 76. Qd1#"
+          },
+          "best": {
+            "uci": "g4g3",
+            "san": "Kg3",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 13541,
+            "pv": "75. Kg3 Kh1 76. Qh2#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 150,
+          "fen": "3N4/8/8/8/8/7K/4Q3/7k w - - 9 76",
+          "legal": 30,
+          "played": {
+            "uci": "e2d1",
+            "san": "Qd1#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "76. Qd1#"
+          },
+          "best": {
+            "uci": "e2d1",
+            "san": "Qd1#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 7352,
+            "pv": "76. Qd1#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 4,
+      "decisions": 8
+    },
+    {
+      "game": 25,
+      "color": "White",
+      "opening": "H0996 Indian Game",
+      "plies": 91,
+      "result": "1-0",
+      "final": "Rxh6#",
+      "replaySha256": "f741ecda4250f836e2df0df045c92b1762d08b4d6dedaafe602158978dc764b7",
+      "screen": [
+        {
+          "ply": 14,
+          "fen": "rn1q1rk1/ppp1ppbp/3p1np1/8/2PPP3/2NB1b1P/PP3PP1/R1BQK2R w KQ - 0 8",
+          "legal": 38,
+          "played": {
+            "uci": "d1f3",
+            "san": "Qxf3",
+            "cp": 8,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60072,
+            "pv": "8. Qxf3 Nc6"
+          },
+          "best": {
+            "uci": "d1f3",
+            "san": "Qxf3",
+            "cp": 3,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60041,
+            "pv": "8. Qxf3 Nfd7 9. d5 Bxc3+ 10. bxc3 Ne5 11. Qd1 Nxd3+ 12. Qxd3 Nd7 13. Bh6 Re8 14. f3 Ne5 15. Qe2 Qd7 16. O-O Qa4"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 32,
+          "fen": "r2qnrk1/1pp2pbp/2npp1p1/2P5/p2PP3/P3BQ1P/1PB1NPP1/3R1RK1 w - - 1 17",
+          "legal": 37,
+          "played": {
+            "uci": "c5d6",
+            "san": "cxd6",
+            "cp": 96,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60048,
+            "pv": "17. cxd6 cxd6"
+          },
+          "best": {
+            "uci": "e2c3",
+            "san": "Nc3",
+            "cp": 143,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60012,
+            "pv": "17. Nc3 dxc5 18. dxc5 Qe7 19. Qe2 Bxc3 20. bxc3 e5 21. Qb5 Nf6 22. Qxb7 Na5 23. Qb5 Rfb8 24. Qe2 Nd7 25. f4 exf4 26. Rxf4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 50,
+          "fen": "r4rk1/1p3pbp/1q1ppnp1/3Pn3/1P2P3/P1N1BQ1P/2BR1PP1/1R4K1 w - - 1 26",
+          "legal": 43,
+          "played": {
+            "uci": "e3b6",
+            "san": "Bxb6",
+            "cp": 503,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60065,
+            "pv": "26. Bxb6 Nxf3+ 27. gxf3 Nd7 28. Na4 Bh6 29. Be3 Bxe3 30. fxe3 Ne5 31. Rf2 Nc4 32. Bb3 Nxa3 33. Rc1 b5 34. dxe6"
+          },
+          "best": {
+            "uci": "e3b6",
+            "san": "Bxb6",
+            "cp": 636,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60050,
+            "pv": "26. Bxb6 Nxf3+ 27. gxf3 Nd7 28. Bd4 Bxd4 29. Rxd4 Ne5 30. Bd1 Rxa3 31. Nb5 Ra6 32. dxe6"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 66,
+          "fen": "r5k1/1p5p/4Rnp1/8/1P2P3/1rN2P1P/2B2P2/6K1 w - - 0 34",
+          "legal": 27,
+          "played": {
+            "uci": "c2b3",
+            "san": "Bxb3",
+            "cp": 662,
+            "mate": null,
+            "depth": 18,
+            "nodes": 60038,
+            "pv": "34. Bxb3 Ra1+ 35. Nd1 Kg7 36. Rd6 Nh5 37. Rd7+ Kh6 38. Kh2 Rb1"
+          },
+          "best": {
+            "uci": "c2b3",
+            "san": "Bxb3",
+            "cp": 711,
+            "mate": null,
+            "depth": 18,
+            "nodes": 60037,
+            "pv": "34. Bxb3 Ra1+ 35. Kh2 Kg7 36. Re7+ Kh6 37. Rxb7 Nh5 38. Nd5 Ra3 39. Bc4 Rxf3 40. Kg2 Rf8 41. Bb3"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 84,
+          "fen": "6R1/8/6pp/1p1N1n1k/1P2PP2/7P/B4P1K/8 w - - 3 43",
+          "legal": 25,
+          "played": {
+            "uci": "e4f5",
+            "san": "exf5",
+            "cp": null,
+            "mate": 4,
+            "depth": 110,
+            "nodes": 60015,
+            "pv": "43. exf5 Kh4 44. Ne3 Kh5 45. Ng2 gxf5 46. Bf7#"
+          },
+          "best": {
+            "uci": "e4f5",
+            "san": "exf5",
+            "cp": null,
+            "mate": 4,
+            "depth": 40,
+            "nodes": 60038,
+            "pv": "43. exf5 Kh4 44. Ne7 gxf5 45. Nxf5+ Kh5 46. Bf7#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 86,
+          "fen": "6R1/8/6pp/1p1N1P2/1P3P1k/7P/B4P1K/8 w - - 1 44",
+          "legal": 24,
+          "played": {
+            "uci": "g8h8",
+            "san": "Rh8",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 14732,
+            "pv": "44. Rh8 h5 45. Nf6 g5 46. Rxh5#"
+          },
+          "best": {
+            "uci": "g8h8",
+            "san": "Rh8",
+            "cp": null,
+            "mate": 3,
+            "depth": 102,
+            "nodes": 60001,
+            "pv": "44. Rh8 Kh5 45. Nf6+ Kh4 46. Rxh6#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 88,
+          "fen": "7R/8/6pp/1p1N1P1k/1P3P2/7P/B4P1K/8 w - - 3 45",
+          "legal": 26,
+          "played": {
+            "uci": "d5f6",
+            "san": "Nf6+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 736,
+            "pv": "45. Nf6+ Kh4 46. Rxh6#"
+          },
+          "best": {
+            "uci": "d5f6",
+            "san": "Nf6+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 11688,
+            "pv": "45. Nf6+ Kh4 46. Rxh6#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 90,
+          "fen": "7R/8/5Npp/1p3P2/1P3P1k/7P/B4P1K/8 w - - 5 46",
+          "legal": 29,
+          "played": {
+            "uci": "h8h6",
+            "san": "Rxh6#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "46. Rxh6#"
+          },
+          "best": {
+            "uci": "h8h6",
+            "san": "Rxh6#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 7106,
+            "pv": "46. Rxh6#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 7,
+      "decisions": 8
+    },
+    {
+      "game": 37,
+      "color": "White",
+      "opening": "H1517 Queen's Pawn",
+      "plies": 109,
+      "result": "1-0",
+      "final": "Nf5#",
+      "replaySha256": "b9746d23c0f8455f33f258b990d23318b5ab41859011b3894da05de0244fb3ee",
+      "screen": [
+        {
+          "ply": 12,
+          "fen": "r1bqk2r/ppp2ppp/2nb1n2/3pp3/3P4/3BPN2/PPPN1PPP/R1BQ1RK1 w kq - 0 7",
+          "legal": 33,
+          "played": {
+            "uci": "d4e5",
+            "san": "dxe5",
+            "cp": 13,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60071,
+            "pv": "7. dxe5 Nxe5"
+          },
+          "best": {
+            "uci": "d4e5",
+            "san": "dxe5",
+            "cp": 13,
+            "mate": null,
+            "depth": 17,
+            "nodes": 60058,
+            "pv": "7. dxe5 Nxe5 8. Nxe5 Bxe5 9. h3 O-O 10. c4 Be6 11. Qc2 h6 12. Rb1 Qe7 13. b3 Rad8 14. Nf3 Bd6 15. Bb2 dxc4 16. Bxc4 Bxc4"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 34,
+          "fen": "r1b1r1k1/1pb1qpp1/2p2n1p/p7/P7/1P1BPN1P/1BQ2PP1/R1R3K1 w - - 0 18",
+          "legal": 43,
+          "played": {
+            "uci": "b2a3",
+            "san": "Ba3",
+            "cp": 9,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60057,
+            "pv": "18. Ba3 Bd6"
+          },
+          "best": {
+            "uci": "c1d1",
+            "san": "Rd1",
+            "cp": 25,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60049,
+            "pv": "18. Rd1 Bd6"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 56,
+          "fen": "3r2k1/1pq2pp1/2p1r2p/p3P3/P1Q5/1P3N1P/5PP1/2nR2K1 w - - 0 29",
+          "legal": 41,
+          "played": {
+            "uci": "d1c1",
+            "san": "Rxc1",
+            "cp": -517,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60064,
+            "pv": "29. Rxc1 Qb6 30. Re1 Rd5 31. Re2 Re8 32. Re4 Qc5 33. Re3 Qxc4 34. bxc4"
+          },
+          "best": {
+            "uci": "d1c1",
+            "san": "Rxc1",
+            "cp": -481,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60006,
+            "pv": "29. Rxc1 Ree8 30. Re1 Rd5 31. Re3 b6 32. Qh4 b5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 80,
+          "fen": "5k2/1R3p2/P5pp/4P3/2Np4/1P5P/r5PK/8 w - - 1 41",
+          "legal": 23,
+          "played": {
+            "uci": "a6a7",
+            "san": "a7",
+            "cp": 732,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60043,
+            "pv": "41. a7 d3 42. Rd7 Ra6 43. Kg3 h5"
+          },
+          "best": {
+            "uci": "a6a7",
+            "san": "a7",
+            "cp": 717,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60006,
+            "pv": "41. a7 h5 42. e6 fxe6 43. Rd7"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 102,
+          "fen": "8/3R1pk1/8/4P2P/2N3P1/1P4K1/8/8 w - - 3 52",
+          "legal": 30,
+          "played": {
+            "uci": "c4d6",
+            "san": "Nd6",
+            "cp": null,
+            "mate": 5,
+            "depth": 29,
+            "nodes": 60058,
+            "pv": "52. Nd6 Kf8 53. Rxf7+ Kg8 54. e6 Kh8 55. e7 Kg8 56. e8=Q#"
+          },
+          "best": {
+            "uci": "e5e6",
+            "san": "e6",
+            "cp": null,
+            "mate": 5,
+            "depth": 32,
+            "nodes": 60034,
+            "pv": "52. e6 Kh6 53. e7 Kg7 54. e8=Q Kh6 55. Qh8+ Kg5 56. Qg7#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 104,
+          "fen": "8/3R1p2/3N3k/4P2P/6P1/1P4K1/8/8 w - - 5 53",
+          "legal": 24,
+          "played": {
+            "uci": "d7f7",
+            "san": "Rxf7",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 10404,
+            "pv": "53. Rxf7 Kg5 54. Rg7+ Kh6 55. Nf5#"
+          },
+          "best": {
+            "uci": "d7f7",
+            "san": "Rxf7",
+            "cp": null,
+            "mate": 3,
+            "depth": 73,
+            "nodes": 60005,
+            "pv": "53. Rxf7 Kg5 54. Rg7+ Kh6 55. Nf5#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 106,
+          "fen": "8/5R2/3N4/4P1kP/6P1/1P4K1/8/8 w - - 1 54",
+          "legal": 29,
+          "played": {
+            "uci": "f7g7",
+            "san": "Rg7+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 739,
+            "pv": "54. Rg7+ Kh6 55. Nf5#"
+          },
+          "best": {
+            "uci": "f7g7",
+            "san": "Rg7+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 11728,
+            "pv": "54. Rg7+ Kh6 55. Nf5#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 108,
+          "fen": "8/6R1/3N3k/4P2P/6P1/1P4K1/8/8 w - - 3 55",
+          "legal": 28,
+          "played": {
+            "uci": "d6f5",
+            "san": "Nf5#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "55. Nf5#"
+          },
+          "best": {
+            "uci": "d6f5",
+            "san": "Nf5#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 6868,
+            "pv": "55. Nf5#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 6,
+      "decisions": 8
+    },
+    {
+      "game": 57,
+      "color": "White",
+      "opening": "H1039 Sicilian",
+      "plies": 117,
+      "result": "1-0",
+      "final": "Nf7#",
+      "replaySha256": "9fa3f671b533afb8b80d3cae8b6b79b99bc67befc931041efcf7f22b9dc907b9",
+      "screen": [
+        {
+          "ply": 12,
+          "fen": "r1bqkbnr/pp3ppp/2n5/1B1p4/2pP4/5N2/PPP2PPP/RNBQK2R w KQkq - 0 7",
+          "legal": 35,
+          "played": {
+            "uci": "e1g1",
+            "san": "O-O",
+            "cp": 22,
+            "mate": null,
+            "depth": 17,
+            "nodes": 60029,
+            "pv": "7. O-O Bd6"
+          },
+          "best": {
+            "uci": "d1e2",
+            "san": "Qe2+",
+            "cp": 29,
+            "mate": null,
+            "depth": 11,
+            "nodes": 60035,
+            "pv": "7. Qe2+ Be7"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 36,
+          "fen": "1r1q2k1/2b1nrpp/5p2/p1Pp4/Q2P2b1/B4N2/P2N1PPP/2R1R1K1 w - - 2 19",
+          "legal": 40,
+          "played": {
+            "uci": "h2h3",
+            "san": "h3",
+            "cp": 64,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60066,
+            "pv": "19. h3 Bd7"
+          },
+          "best": {
+            "uci": "c5c6",
+            "san": "c6",
+            "cp": 162,
+            "mate": null,
+            "depth": 17,
+            "nodes": 60009,
+            "pv": "19. c6 Ng6 20. Rc3 Qc8 21. Rce3 h5 22. Qc2 Qf5 23. Qxf5 Bxf5 24. Re8+ Kh7 25. Rxb8 Bxb8 26. Re8 Bf4 27. Rd8 Rc7 28. Rxd5"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 60,
+          "fen": "8/5k2/2Pb1p2/3p1bpp/1r1P4/1N3NPP/P1R2PK1/8 w - - 2 31",
+          "legal": 28,
+          "played": {
+            "uci": "c6c7",
+            "san": "c7",
+            "cp": 20,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60005,
+            "pv": "31. c7 Rc4 32. Rc1 Bxc7 33. Nfd2 Rxc1 34. Nxc1 Ke6 35. Ncb3 Kd6 36. h4 Kc6"
+          },
+          "best": {
+            "uci": "c2c1",
+            "san": "Rc1",
+            "cp": 36,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60020,
+            "pv": "31. Rc1 Ra4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 86,
+          "fen": "8/1bb5/6k1/3P2Pp/P7/4NN1K/5P2/8 w - - 3 44",
+          "legal": 18,
+          "played": {
+            "uci": "f3d4",
+            "san": "Nd4",
+            "cp": 415,
+            "mate": null,
+            "depth": 17,
+            "nodes": 60050,
+            "pv": "44. Nd4 Bd8 45. Ne6 Bxg5 46. Nxg5 Kxg5 47. a5 Bc8+ 48. Kh2 Bb7 49. d6 Kf6 50. a6 Bxa6 51. Nd5+ Ke6 52. Nc7+ Kxd6 53. Nxa6 Ke5 54. Kg3"
+          },
+          "best": {
+            "uci": "h3h4",
+            "san": "Kh4",
+            "cp": 412,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60014,
+            "pv": "44. Kh4 Bf4 45. a5 Ba6 46. Ng2 Bc7 47. Nd4 Bxa5 48. Nf4+ Kf7 49. d6 Bb6 50. d7 Bc4 51. Nc6 Bxf2+ 52. Kxh5"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 110,
+          "fen": "4Q3/6k1/8/8/5P1p/4N3/7K/8 w - - 1 56",
+          "legal": 31,
+          "played": {
+            "uci": "e3g4",
+            "san": "Ng4",
+            "cp": null,
+            "mate": 4,
+            "depth": 80,
+            "nodes": 60047,
+            "pv": "56. Ng4 h3 57. Ne5 Kh7 58. Qg6+ Kh8 59. Nf7#"
+          },
+          "best": {
+            "uci": "e3g4",
+            "san": "Ng4",
+            "cp": null,
+            "mate": 4,
+            "depth": 33,
+            "nodes": 60011,
+            "pv": "56. Ng4 h3 57. Ne5 Kh7 58. Qf7+ Kh8 59. Ng6#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 112,
+          "fen": "4Q3/6k1/8/8/5PN1/7p/7K/8 w - - 0 57",
+          "legal": 31,
+          "played": {
+            "uci": "g4e5",
+            "san": "Ne5",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 13767,
+            "pv": "57. Ne5 Kh7 58. Qf7+ Kh8 59. Ng6#"
+          },
+          "best": {
+            "uci": "g4e5",
+            "san": "Ne5",
+            "cp": null,
+            "mate": 3,
+            "depth": 73,
+            "nodes": 60034,
+            "pv": "57. Ne5 Kh7 58. Qf7+ Kh8 59. Ng6#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 114,
+          "fen": "4Q3/7k/8/4N3/5P2/7p/7K/8 w - - 2 58",
+          "legal": 29,
+          "played": {
+            "uci": "e8g6",
+            "san": "Qg6+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 739,
+            "pv": "58. Qg6+ Kh8 59. Nf7#"
+          },
+          "best": {
+            "uci": "e8g6",
+            "san": "Qg6+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 12727,
+            "pv": "58. Qg6+ Kh8 59. Nf7#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 116,
+          "fen": "7k/8/6Q1/4N3/5P2/7p/7K/8 w - - 4 59",
+          "legal": 35,
+          "played": {
+            "uci": "e5f7",
+            "san": "Nf7#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "59. Nf7#"
+          },
+          "best": {
+            "uci": "e5f7",
+            "san": "Nf7#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 8582,
+            "pv": "59. Nf7#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 4,
+      "decisions": 8
+    },
+    {
+      "game": 61,
+      "color": "White",
+      "opening": "H1987 Open Game",
+      "plies": 149,
+      "result": "1-0",
+      "final": "f8=Q#",
+      "replaySha256": "ee568c03b9afbd0bbef5c3ff87b016e6f6630e6e2b7db494f01a9f4b7bd0a221",
+      "screen": [
+        {
+          "ply": 12,
+          "fen": "r1bqk2r/p1pp1ppp/2p2n2/2b5/4P3/3B4/PPP2PPP/RNBQK2R w KQkq - 2 7",
+          "legal": 37,
+          "played": {
+            "uci": "e1g1",
+            "san": "O-O",
+            "cp": 33,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60054,
+            "pv": "7. O-O d6"
+          },
+          "best": {
+            "uci": "e4e5",
+            "san": "e5",
+            "cp": 66,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60072,
+            "pv": "7. e5 Nd5 8. O-O d6 9. exd6 cxd6 10. c4 Ne7 11. Re1 h6 12. Nc3 O-O 13. Na4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 44,
+          "fen": "r3r1k1/bb1n1pp1/2pp3p/p7/N1P5/1PB3P1/P4PP1/3BRRK1 w - - 0 23",
+          "legal": 30,
+          "played": {
+            "uci": "e1e8",
+            "san": "Rxe8+",
+            "cp": 129,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60036,
+            "pv": "23. Rxe8+ Rxe8"
+          },
+          "best": {
+            "uci": "c3a5",
+            "san": "Bxa5",
+            "cp": 131,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60013,
+            "pv": "23. Bxa5 d5"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 76,
+          "fen": "2N3k1/5pp1/2bb3p/3n1P2/2Bp2P1/1P6/6P1/5K2 w - - 0 39",
+          "legal": 17,
+          "played": {
+            "uci": "c8d6",
+            "san": "Nxd6",
+            "cp": -11,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60005,
+            "pv": "39. Nxd6 Kf8 40. Ke2 Ke7 41. Bxd5 Bxd5 42. Nb5 Bxb3 43. Nxd4 Bd5 44. Ke3 Bxg2 45. Kf4 Kf8 46. Ne2 Bb7 47. Ng1 g5+ 48. fxg6 fxg6"
+          },
+          "best": {
+            "uci": "c8d6",
+            "san": "Nxd6",
+            "cp": -5,
+            "mate": null,
+            "depth": 18,
+            "nodes": 60032,
+            "pv": "39. Nxd6 Kf8 40. Bxd5 Bxd5 41. f6 Bxb3 42. fxg7+ Kg8 43. Nf5 d3 44. Ke1 Be6 45. Ne3 Kxg7 46. Kd2 Kf6 47. Kxd3 Kg5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 110,
+          "fen": "8/6N1/8/3n1P2/8/1P2K1k1/4B1b1/8 w - - 1 56",
+          "legal": 3,
+          "played": {
+            "uci": "e3d4",
+            "san": "Kd4",
+            "cp": 455,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60050,
+            "pv": "56. Kd4 Kf4"
+          },
+          "best": {
+            "uci": "e3d4",
+            "san": "Kd4",
+            "cp": 427,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60022,
+            "pv": "56. Kd4 Kf4 57. Bd3 Nf6 58. Ne6+ Kg3 59. b4 Ba8 60. Be2 Kf2 61. Bb5 Kf3"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 142,
+          "fen": "2Q5/3n1P2/3N4/8/7k/8/5K2/8 w - - 3 72",
+          "legal": 34,
+          "played": {
+            "uci": "c8d7",
+            "san": "Qxd7",
+            "cp": null,
+            "mate": 4,
+            "depth": 71,
+            "nodes": 60044,
+            "pv": "72. Qxd7 Kh5 73. Qf5+ Kh4 74. Qg6 Kh3 75. Qg3#"
+          },
+          "best": {
+            "uci": "c8d7",
+            "san": "Qxd7",
+            "cp": null,
+            "mate": 4,
+            "depth": 35,
+            "nodes": 60019,
+            "pv": "72. Qxd7 Kg5 73. f8=Q Kh5 74. Qdf5+ Kh4 75. Qh6#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 144,
+          "fen": "8/3Q1P2/3N4/6k1/8/8/5K2/8 w - - 1 73",
+          "legal": 33,
+          "played": {
+            "uci": "d7h3",
+            "san": "Qh3",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 21261,
+            "pv": "73. Qh3 Kg6 74. f8=Q Kg5 75. Qff5#"
+          },
+          "best": {
+            "uci": "f7f8q",
+            "san": "f8=Q",
+            "cp": null,
+            "mate": 3,
+            "depth": 62,
+            "nodes": 60045,
+            "pv": "73. f8=Q Kh5 74. Qdf5+ Kh4 75. Qh8#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 146,
+          "fen": "8/5P2/3N2k1/8/8/7Q/5K2/8 w - - 3 74",
+          "legal": 40,
+          "played": {
+            "uci": "h3f5",
+            "san": "Qf5+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 1217,
+            "pv": "74. Qf5+ Kh6 75. f8=Q#"
+          },
+          "best": {
+            "uci": "h3f5",
+            "san": "Qf5+",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 17297,
+            "pv": "74. Qf5+ Kh6 75. f8=Q#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 148,
+          "fen": "8/5P2/3N3k/5Q2/8/8/5K2/8 w - - 5 75",
+          "legal": 39,
+          "played": {
+            "uci": "f7f8q",
+            "san": "f8=Q#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "75. f8=Q#"
+          },
+          "best": {
+            "uci": "f7f8q",
+            "san": "f8=Q#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 9571,
+            "pv": "75. f8=Q#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 5,
+      "decisions": 8
+    },
+    {
+      "game": 70,
+      "color": "Black",
+      "opening": "H1155 Queen's Pawn",
+      "plies": 226,
+      "result": "0-1",
+      "final": "Ra8#",
+      "replaySha256": "f51e0e1d10a8221504fcff9d0498cdcdb3de4963d765127c62f1626c1e501623",
+      "screen": [
+        {
+          "ply": 11,
+          "fen": "rnbqk2r/pp2bppp/2p1pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R b KQkq - 0 6",
+          "legal": 33,
+          "played": {
+            "uci": "b8d7",
+            "san": "Nbd7",
+            "cp": -34,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60009,
+            "pv": "6... Nbd7 7. Bd3 dxc4 8. Bxc4 b5 9. Bd3 Bb7 10. O-O Rc8 11. Bh4"
+          },
+          "best": {
+            "uci": "h7h6",
+            "san": "h6",
+            "cp": -35,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60007,
+            "pv": "6... h6 7. Bf4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 63,
+          "fen": "3r2k1/5ppp/1pR1p3/2b1P1N1/8/6P1/5PKP/8 b - - 3 32",
+          "legal": 28,
+          "played": {
+            "uci": "c5d4",
+            "san": "Bd4",
+            "cp": 72,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60016,
+            "pv": "32... Bd4 33. Nf3"
+          },
+          "best": {
+            "uci": "h7h6",
+            "san": "h6",
+            "cp": 115,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60035,
+            "pv": "32... h6 33. Ne4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 115,
+          "fen": "6k1/8/4Nb2/1R6/8/2r4p/8/7K b - - 7 58",
+          "legal": 25,
+          "played": {
+            "uci": "c3e3",
+            "san": "Re3",
+            "cp": -1,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60081,
+            "pv": "58... Re3 59. Ng5"
+          },
+          "best": {
+            "uci": "c3f3",
+            "san": "Rf3",
+            "cp": 4,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60047,
+            "pv": "58... Rf3 59. Rb4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 167,
+          "fen": "2R5/8/8/8/8/4bk2/3r4/2K5 b - - 42 84",
+          "legal": 30,
+          "played": {
+            "uci": "d2d8",
+            "san": "Rd8+",
+            "cp": null,
+            "mate": 10,
+            "depth": 25,
+            "nodes": 60034,
+            "pv": "84... Rd8+ 85. Kc2 Rxc8+ 86. Kb3 Ke4 87. Kb4 Kd5 88. Kb3 Kd4 89. Kb4 Rb8+ 90. Ka4 Kc4 91. Ka3 Bd4 92. Ka2 Rb6 93. Ka3 Ra6#"
+          },
+          "best": {
+            "uci": "d2d8",
+            "san": "Rd8+",
+            "cp": 499,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60064,
+            "pv": "84... Rd8+ 85. Kb2 Rxc8 86. Ka3 Bd2 87. Kb2 Rc5 88. Ka2 Ra5+ 89. Kb2 Rg5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 219,
+          "fen": "1r6/8/8/8/4k3/8/8/K1b5 b - - 49 110",
+          "legal": 29,
+          "played": {
+            "uci": "e4d4",
+            "san": "Kd4",
+            "cp": null,
+            "mate": 4,
+            "depth": 97,
+            "nodes": 60040,
+            "pv": "110... Kd4 111. Ka2 Kd3 112. Ka1 Kc2 113. Ka2 Ra8#"
+          },
+          "best": {
+            "uci": "e4d3",
+            "san": "Kd3",
+            "cp": null,
+            "mate": 3,
+            "depth": 81,
+            "nodes": 60039,
+            "pv": "110... Kd3 111. Ka2 Kc2 112. Ka1 Ra8#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 221,
+          "fen": "1r6/8/8/8/3k4/8/K7/2b5 b - - 51 111",
+          "legal": 29,
+          "played": {
+            "uci": "d4c3",
+            "san": "Kc3",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 11062,
+            "pv": "111... Kc3 112. Ka1 Kc2 113. Ka2 Ra8#"
+          },
+          "best": {
+            "uci": "d4d3",
+            "san": "Kd3",
+            "cp": null,
+            "mate": 3,
+            "depth": 93,
+            "nodes": 60028,
+            "pv": "111... Kd3 112. Ka1 Kc2 113. Ka2 Ra8#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 223,
+          "fen": "1r6/8/8/8/8/2k5/8/K1b5 b - - 53 112",
+          "legal": 28,
+          "played": {
+            "uci": "c3c2",
+            "san": "Kc2",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 739,
+            "pv": "112... Kc2 113. Ka2 Ra8#"
+          },
+          "best": {
+            "uci": "c3c2",
+            "san": "Kc2",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 11743,
+            "pv": "112... Kc2 113. Ka2 Ra8#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 225,
+          "fen": "1r6/8/8/8/8/8/K1k5/2b5 b - - 55 113",
+          "legal": 25,
+          "played": {
+            "uci": "b8a8",
+            "san": "Ra8#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "113... Ra8#"
+          },
+          "best": {
+            "uci": "b8a8",
+            "san": "Ra8#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 6126,
+            "pv": "113... Ra8#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 3,
+      "decisions": 8
+    },
+    {
+      "game": 79,
+      "color": "White",
+      "opening": "H0287 Queen's Pawn",
+      "plies": 141,
+      "result": "1-0",
+      "final": "Qd5#",
+      "replaySha256": "0f2efd4d7a7faca490d3fdb4f86f8ec3ead93f5efca3332875733bc07de2a28d",
+      "screen": [
+        {
+          "ply": 14,
+          "fen": "rnbq1rk1/pp3ppp/4p3/2pn4/1b1P4/2NBP3/PP1B1PPP/R2QK1NR w KQ - 0 8",
+          "legal": 45,
+          "played": {
+            "uci": "c3d5",
+            "san": "Nxd5",
+            "cp": 1,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60019,
+            "pv": "8. Nxd5 Bxd2+"
+          },
+          "best": {
+            "uci": "g1f3",
+            "san": "Nf3",
+            "cp": 32,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60071,
+            "pv": "8. Nf3 cxd4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 44,
+          "fen": "3r4/pp1b3k/4pppP/8/Pp1P4/4P3/RP3P2/2rBK1R1 w - - 3 23",
+          "legal": 18,
+          "played": {
+            "uci": "e1d2",
+            "san": "Kd2",
+            "cp": -183,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60002,
+            "pv": "23. Kd2 Rdc8"
+          },
+          "best": {
+            "uci": "e1d2",
+            "san": "Kd2",
+            "cp": -178,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60053,
+            "pv": "23. Kd2 Rdc8 24. a5 Rb1 25. Re1 Rcc1 26. b3 Bc6 27. Rc2 Rxc2+ 28. Bxc2 Rxe1 29. Kxe1 Kxh6 30. Bd1 Kg7 31. Bc2 f5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 74,
+          "fen": "1r6/5P2/1p2Pkp1/p7/Pp6/8/R3KP2/8 w - - 1 38",
+          "legal": 19,
+          "played": {
+            "uci": "a2c2",
+            "san": "Rc2",
+            "cp": -64,
+            "mate": null,
+            "depth": 17,
+            "nodes": 60026,
+            "pv": "38. Rc2 Kxe6 39. Rc7 Rf8 40. Rc6+ Kd5 41. Rc7 Kd4 42. Kd2 g5 43. Rd7+ Ke4 44. Re7+ Kf5 45. Rb7 Kf4 46. Ke2 g4 47. Ke1 Kf5 48. Kf1 Ke4 49. Ke2 Kd4 50. Kd2 b3 51. Re7 Kc4"
+          },
+          "best": {
+            "uci": "a2c2",
+            "san": "Rc2",
+            "cp": -49,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60068,
+            "pv": "38. Rc2 Kxe6"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 104,
+          "fen": "7r/4kP2/R3P1p1/8/5P2/8/K7/8 w - - 3 53",
+          "legal": 18,
+          "played": {
+            "uci": "a2b3",
+            "san": "Kb3",
+            "cp": 463,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60031,
+            "pv": "53. Kb3 Rc8 54. Kb4 Kf6 55. Rc6 Rf8 56. Kc5 Ke7 57. Kd5 Ra8 58. Rc7+ Kf6"
+          },
+          "best": {
+            "uci": "a2b3",
+            "san": "Kb3",
+            "cp": 408,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60058,
+            "pv": "53. Kb3 Rf8"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 134,
+          "fen": "8/4K3/3R2P1/8/5k2/8/8/8 w - - 1 68",
+          "legal": 20,
+          "played": {
+            "uci": "g6g7",
+            "san": "g7",
+            "cp": null,
+            "mate": 6,
+            "depth": 21,
+            "nodes": 60046,
+            "pv": "68. g7 Ke4 69. g8=Q Kf4 70. Qc4+ Kg5 71. Rd5+ Kg6 72. Qg4+ Kh6 73. Rh5#"
+          },
+          "best": {
+            "uci": "g6g7",
+            "san": "g7",
+            "cp": null,
+            "mate": 8,
+            "depth": 22,
+            "nodes": 60022,
+            "pv": "68. g7 Ke3 69. g8=Q Ke4 70. Qg2+ Ke3 71. Qf1 Ke4 72. Qf2 Ke5 73. Rd1 Ke4 74. Rd4+ Ke5 75. Qf4#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 136,
+          "fen": "8/4K1P1/3R4/4k3/8/8/8/8 w - - 1 69",
+          "legal": 23,
+          "played": {
+            "uci": "g7g8q",
+            "san": "g8=Q",
+            "cp": null,
+            "mate": 6,
+            "depth": 26,
+            "nodes": 60044,
+            "pv": "69. g8=Q Kf4 70. Qb3 Ke5 71. Qd3 Kf4 72. Kf6 Kg4 73. Rd4+ Kh5 74. Qh3#"
+          },
+          "best": {
+            "uci": "g7g8q",
+            "san": "g8=Q",
+            "cp": null,
+            "mate": 7,
+            "depth": 18,
+            "nodes": 60041,
+            "pv": "69. g8=Q Ke4 70. Rf6 Ke3 71. Qg3+ Kd4 72. Rf4+ Kc5 73. Qb3 Kc6 74. Rc4+ Kd5 75. Qb5#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 138,
+          "fen": "6Q1/4K3/3R4/5k2/8/8/8/8 w - - 1 70",
+          "legal": 40,
+          "played": {
+            "uci": "d6d4",
+            "san": "Rd4",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 741,
+            "pv": "70. Rd4 Ke5 71. Qd5#"
+          },
+          "best": {
+            "uci": "d6d4",
+            "san": "Rd4",
+            "cp": null,
+            "mate": 2,
+            "depth": 216,
+            "nodes": 60022,
+            "pv": "70. Rd4 Ke5 71. Qd5#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 140,
+          "fen": "6Q1/4K3/8/4k3/3R4/8/8/8 w - - 3 71",
+          "legal": 40,
+          "played": {
+            "uci": "g8d5",
+            "san": "Qd5#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "71. Qd5#"
+          },
+          "best": {
+            "uci": "g8d5",
+            "san": "Qd5#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 9809,
+            "pv": "71. Qd5#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 7,
+      "decisions": 8
+    },
+    {
+      "game": 85,
+      "color": "White",
+      "opening": "H1990 Sicilian",
+      "plies": 91,
+      "result": "1-0",
+      "final": "Qa7#",
+      "replaySha256": "b08a1ec849adac03f4b93a2f37df8f46d7304fec1abd1da3feea82d7b3cbe12b",
+      "screen": [
+        {
+          "ply": 12,
+          "fen": "r1bqkbnr/1p1p1ppp/p3p3/n7/2B1P3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 7",
+          "legal": 45,
+          "played": {
+            "uci": "c4d3",
+            "san": "Bd3",
+            "cp": 53,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60013,
+            "pv": "7. Bd3 Be7"
+          },
+          "best": {
+            "uci": "c4d3",
+            "san": "Bd3",
+            "cp": 56,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60044,
+            "pv": "7. Bd3 b5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 30,
+          "fen": "2rqkb1r/1b1p1pp1/p3p2p/n3Pn2/Pp2N3/2PB1N1P/1P3PP1/R1BQR1K1 w k - 0 16",
+          "legal": 42,
+          "played": {
+            "uci": "a1b1",
+            "san": "Rb1",
+            "cp": 117,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60062,
+            "pv": "16. Rb1 d5 17. Nf6+ gxf6 18. Bxf5 Rg8 19. cxb4 Bxb4 20. Bd2 Nc6 21. Bxb4 Nxb4 22. Bh7"
+          },
+          "best": {
+            "uci": "f3d4",
+            "san": "Nd4",
+            "cp": 143,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60006,
+            "pv": "16. Nd4 Nh4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 48,
+          "fen": "3rk1r1/1b3p2/p1n1p2B/3q4/Pb2R3/3B1N1P/1P2QPP1/1R4K1 w - - 3 25",
+          "legal": 46,
+          "played": {
+            "uci": "b1d1",
+            "san": "Rd1",
+            "cp": 379,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60052,
+            "pv": "25. Rd1 Bc5"
+          },
+          "best": {
+            "uci": "b1d1",
+            "san": "Rd1",
+            "cp": 365,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60042,
+            "pv": "25. Rd1 Be7"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 66,
+          "fen": "3r2k1/8/4p3/1Pbb3Q/4RB2/7P/1P3PK1/8 w - - 3 34",
+          "legal": 37,
+          "played": {
+            "uci": "h5g6",
+            "san": "Qg6+",
+            "cp": 1032,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60068,
+            "pv": "34. Qg6+ Kf8 35. f3 Bxe4 36. Qf6+ Ke8 37. Qxe6+ Be7 38. fxe4 Kf8 39. Qh6+ Kg8 40. Qg6+ Kf8"
+          },
+          "best": {
+            "uci": "f2f3",
+            "san": "f3",
+            "cp": 967,
+            "mate": null,
+            "depth": 17,
+            "nodes": 60013,
+            "pv": "34. f3 Bxe4 35. fxe4 Bd4 36. Qg5+ Kf7 37. Qxd8 Bxb2 38. Qd7+ Kf6 39. Qd1 Kg6 40. Qg4+ Kf7"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 84,
+          "fen": "8/3k4/8/1P6/4Q3/7P/1P3K2/8 w - - 5 43",
+          "legal": 39,
+          "played": {
+            "uci": "f2e3",
+            "san": "Ke3",
+            "cp": null,
+            "mate": 12,
+            "depth": 19,
+            "nodes": 60059,
+            "pv": "43. Ke3 Kc7 44. Kf4 Kd7 45. b6 Kc8 46. Kg5 Kd7 47. b7 Kc7 48. b4 Kd7 49. Qh7+ Kc6 50. b8=Q Kd5 51. Qb5+ Kd6 52. Qc5+ Ke6 53. Qc6+ Ke5 54. Qhe4#"
+          },
+          "best": {
+            "uci": "b2b4",
+            "san": "b4",
+            "cp": null,
+            "mate": 9,
+            "depth": 14,
+            "nodes": 60055,
+            "pv": "43. b4 Kc7 44. Kg3 Kd7 45. b6 Kd8 46. b7 Kc7 47. b5 Kb8 48. Kh4 Ka7 49. Qc6 Kb8 50. Qc8+ Ka7 51. b8=Q#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 86,
+          "fen": "2k5/8/8/1P6/4Q3/4K2P/1P6/8 w - - 7 44",
+          "legal": 35,
+          "played": {
+            "uci": "e4e7",
+            "san": "Qe7",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 36638,
+            "pv": "44. Qe7 Kb8 45. b6 Ka8 46. Qa7#"
+          },
+          "best": {
+            "uci": "e4e7",
+            "san": "Qe7",
+            "cp": null,
+            "mate": 3,
+            "depth": 49,
+            "nodes": 60004,
+            "pv": "44. Qe7 Kb8 45. b6 Kc8 46. Qc7#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 88,
+          "fen": "1k6/4Q3/8/1P6/8/4K2P/1P6/8 w - - 9 45",
+          "legal": 32,
+          "played": {
+            "uci": "b5b6",
+            "san": "b6",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 1237,
+            "pv": "45. b6 Ka8 46. Qa7#"
+          },
+          "best": {
+            "uci": "b5b6",
+            "san": "b6",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 20135,
+            "pv": "45. b6 Kc8 46. Qc7#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 90,
+          "fen": "k7/4Q3/1P6/8/8/4K2P/1P6/8 w - - 1 46",
+          "legal": 32,
+          "played": {
+            "uci": "e7a7",
+            "san": "Qa7#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "46. Qa7#"
+          },
+          "best": {
+            "uci": "e7a7",
+            "san": "Qa7#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 7851,
+            "pv": "46. Qa7#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 5,
+      "decisions": 8
+    },
+    {
+      "game": 96,
+      "color": "Black",
+      "opening": "H0454 King's Fianchetto",
+      "plies": 96,
+      "result": "0-1",
+      "final": "Rhf2#",
+      "replaySha256": "a50feabcd66b2e166b03497e42e0f524d0bb97dde6d1aff3196c709d997e2abc",
+      "screen": [
+        {
+          "ply": 13,
+          "fen": "rnbqk2r/pp3ppp/3b1n2/3pp3/8/1PN3P1/PB1PPPBP/R2QK1NR b KQkq - 1 7",
+          "legal": 40,
+          "played": {
+            "uci": "d5d4",
+            "san": "d4",
+            "cp": 61,
+            "mate": null,
+            "depth": 17,
+            "nodes": 60047,
+            "pv": "7... d4 8. Nb5"
+          },
+          "best": {
+            "uci": "d8a5",
+            "san": "Qa5",
+            "cp": 57,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60056,
+            "pv": "7... Qa5 8. e3"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 33,
+          "fen": "r2q1rk1/1p3ppp/p1n5/2b2b1Q/3p4/1Pn1P1P1/PBN2PBP/R3NRK1 b - - 2 17",
+          "legal": 56,
+          "played": {
+            "uci": "g7g6",
+            "san": "g6",
+            "cp": 199,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60062,
+            "pv": "17... g6 18. Qh6"
+          },
+          "best": {
+            "uci": "g7g6",
+            "san": "g6",
+            "cp": 210,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60017,
+            "pv": "17... g6 18. Qh6"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 51,
+          "fen": "r4rk1/1p2b3/p1nq2p1/5p1p/8/1P2NBP1/PB3P1P/3R1RK1 b - - 2 26",
+          "legal": 47,
+          "played": {
+            "uci": "d6c5",
+            "san": "Qc5",
+            "cp": 493,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60061,
+            "pv": "26... Qc5 27. Rd5 Qb4 28. Rdd1 Rf7 29. Rfe1 Qa5 30. Nc4 Qc7 31. Bd5 Rd8 32. Ne5 Nxe5 33. Bxe5"
+          },
+          "best": {
+            "uci": "d6c5",
+            "san": "Qc5",
+            "cp": 460,
+            "mate": null,
+            "depth": 14,
+            "nodes": 60051,
+            "pv": "26... Qc5 27. Rd7"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 69,
+          "fen": "5r1k/1p1R4/p1n2bpB/3B3p/8/1P4P1/P4PKP/4r3 b - - 8 35",
+          "legal": 44,
+          "played": {
+            "uci": "f8d8",
+            "san": "Rd8",
+            "cp": 654,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60023,
+            "pv": "35... Rd8 36. Bxc6 bxc6 37. Rxd8+ Bxd8 38. Be3 Bf6 39. a4 Kg8 40. b4"
+          },
+          "best": {
+            "uci": "c6e5",
+            "san": "Ne5",
+            "cp": 575,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60068,
+            "pv": "35... Ne5 36. Rd6 Bg7 37. Bxg7+ Kxg7 38. f4 Nd3 39. Bc4 Nxf4+ 40. gxf4 Rxf4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 89,
+          "fen": "2R5/7k/p5pr/4n3/6p1/1P6/P3r3/6K1 b - - 5 45",
+          "legal": 25,
+          "played": {
+            "uci": "e5f3",
+            "san": "Nf3+",
+            "cp": null,
+            "mate": 5,
+            "depth": 44,
+            "nodes": 60048,
+            "pv": "45... Nf3+ 46. Kf1 Rhh2 47. Rc7+ Kh6 48. Rh7+ Kxh7 49. a4 Ref2#"
+          },
+          "best": {
+            "uci": "h6h1",
+            "san": "Rh1+",
+            "cp": null,
+            "mate": 5,
+            "depth": 33,
+            "nodes": 60027,
+            "pv": "45... Rh1+ 46. Kxh1 Nf3 47. Rc7+ Kh6 48. Rh7+ Kxh7 49. a3 Rh2#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 91,
+          "fen": "2R5/7k/p5pr/8/6p1/1P3n2/P3r3/5K2 b - - 7 46",
+          "legal": 31,
+          "played": {
+            "uci": "h6h2",
+            "san": "Rhh2",
+            "cp": null,
+            "mate": 4,
+            "depth": 245,
+            "nodes": 22516,
+            "pv": "46... Rhh2 47. Rc7+ Kh6 48. Rh7+ Kxh7 49. a4 Ref2#"
+          },
+          "best": {
+            "uci": "e2e1",
+            "san": "Re1+",
+            "cp": 975,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60030,
+            "pv": "46... Re1+ 47. Kg2 Rg1+ 48. Kf2 Rh2+ 49. Ke3 Nh4 50. Kf4 Rf2+ 51. Kg5 Rf5+ 52. Kxh4"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 93,
+          "fen": "8/2R4k/p5p1/8/6p1/1P3n2/P3r2r/5K2 b - - 9 47",
+          "legal": 4,
+          "played": {
+            "uci": "h7h6",
+            "san": "Kh6",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 8891,
+            "pv": "47... Kh6 48. Rh7+ Kxh7 49. a3 Re1#"
+          },
+          "best": {
+            "uci": "h7h6",
+            "san": "Kh6",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 14719,
+            "pv": "47... Kh6 48. Rh7+ Kxh7 49. a3 Re1#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 95,
+          "fen": "8/2R5/p5pk/8/P5p1/1P3n2/4r2r/5K2 b - - 0 48",
+          "legal": 31,
+          "played": {
+            "uci": "h2f2",
+            "san": "Rhf2#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "48... Rhf2#"
+          },
+          "best": {
+            "uci": "e2e1",
+            "san": "Re1#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 7599,
+            "pv": "48... Re1#"
+          },
+          "agreement": false
+        }
+      ],
+      "agreement": 3,
+      "decisions": 8
+    },
+    {
+      "game": 97,
+      "color": "White",
+      "opening": "H1351 Indian Game",
+      "plies": 109,
+      "result": "1-0",
+      "final": "Qc4#",
+      "replaySha256": "da10992c974c9c3e23582675e372b7e8bf71ba9782099fc280fe42355dbd6ea1",
+      "screen": [
+        {
+          "ply": 12,
+          "fen": "rnbq1rk1/ppp2ppp/4pn2/8/1bpP4/3BPN2/PP1N1PPP/R1BQK2R w KQ - 0 7",
+          "legal": 32,
+          "played": {
+            "uci": "d3c4",
+            "san": "Bxc4",
+            "cp": 25,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60041,
+            "pv": "7. Bxc4 c5"
+          },
+          "best": {
+            "uci": "d3c4",
+            "san": "Bxc4",
+            "cp": 27,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60002,
+            "pv": "7. Bxc4 c5"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 34,
+          "fen": "rnr3k1/2q1bppn/pQb1p2p/2P1P3/2B5/P4N2/3N1PPP/1RB2RK1 w - - 7 18",
+          "legal": 39,
+          "played": {
+            "uci": "c4e2",
+            "san": "Be2",
+            "cp": 4,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60062,
+            "pv": "18. Be2 Nd7"
+          },
+          "best": {
+            "uci": "c1b2",
+            "san": "Bb2",
+            "cp": 5,
+            "mate": null,
+            "depth": 13,
+            "nodes": 60047,
+            "pv": "18. Bb2 Nf8"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 56,
+          "fen": "6k1/4b1pn/p3p2p/B7/6r1/P4N2/5PPP/1R2R1K1 w - - 1 29",
+          "legal": 35,
+          "played": {
+            "uci": "b1b8",
+            "san": "Rb8+",
+            "cp": 837,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60048,
+            "pv": "29. Rb8+ Nf8 30. Bb4 Bxb4 31. axb4 Rc4 32. h4 Rc6 33. Kh1 Rd6 34. Ra8"
+          },
+          "best": {
+            "uci": "b1b8",
+            "san": "Rb8+",
+            "cp": 833,
+            "mate": null,
+            "depth": 16,
+            "nodes": 60086,
+            "pv": "29. Rb8+ Nf8 30. Rxe6 Bxa3 31. Ree8 Bd6 32. Rbd8 Rc4 33. Be1 Rc7 34. Ra8 Rb7 35. Kf1"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 80,
+          "fen": "3R4/5k2/3B4/6p1/8/R4P1P/8/6K1 w - - 2 41",
+          "legal": 36,
+          "played": {
+            "uci": "a3a1",
+            "san": "Ra1",
+            "cp": 874,
+            "mate": null,
+            "depth": 15,
+            "nodes": 60067,
+            "pv": "41. Ra1 Ke6 42. Rf8 Kd5 43. Ra3 Kc6"
+          },
+          "best": {
+            "uci": "a3a7",
+            "san": "Ra7+",
+            "cp": null,
+            "mate": 4,
+            "depth": 22,
+            "nodes": 60003,
+            "pv": "41. Ra7+ Kf6 42. Bg3 Kf5 43. Rd6 g4 44. Ra5#"
+          },
+          "agreement": false
+        },
+        {
+          "ply": 102,
+          "fen": "1R1R4/2k1B3/8/6P1/7K/7P/8/8 w - - 1 52",
+          "legal": 31,
+          "played": {
+            "uci": "g5g6",
+            "san": "g6",
+            "cp": null,
+            "mate": 4,
+            "depth": 86,
+            "nodes": 60050,
+            "pv": "52. g6 Kc6 53. g7 Kc7 54. g8=Q Kc6 55. Qc4#"
+          },
+          "best": {
+            "uci": "g5g6",
+            "san": "g6",
+            "cp": null,
+            "mate": 4,
+            "depth": 33,
+            "nodes": 60023,
+            "pv": "52. g6 Kc6 53. g7 Kc7 54. g8=Q Kc6 55. Qc4#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 104,
+          "fen": "1R1R4/4B3/2k3P1/8/7K/7P/8/8 w - - 1 53",
+          "legal": 33,
+          "played": {
+            "uci": "g6g7",
+            "san": "g7",
+            "cp": null,
+            "mate": 3,
+            "depth": 245,
+            "nodes": 17264,
+            "pv": "53. g7 Kc7 54. g8=Q Kc6 55. Qc4#"
+          },
+          "best": {
+            "uci": "g6g7",
+            "san": "g7",
+            "cp": null,
+            "mate": 3,
+            "depth": 72,
+            "nodes": 60039,
+            "pv": "53. g7 Kc7 54. g8=Q Kc6 55. Qc4#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 106,
+          "fen": "1R1R4/2k1B1P1/8/8/7K/7P/8/8 w - - 1 54",
+          "legal": 36,
+          "played": {
+            "uci": "g7g8q",
+            "san": "g8=Q",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 746,
+            "pv": "54. g8=Q Kc6 55. Qc4#"
+          },
+          "best": {
+            "uci": "g7g8q",
+            "san": "g8=Q",
+            "cp": null,
+            "mate": 2,
+            "depth": 245,
+            "nodes": 17556,
+            "pv": "54. g8=Q Kc6 55. Qc4#"
+          },
+          "agreement": true
+        },
+        {
+          "ply": 108,
+          "fen": "1R1R2Q1/4B3/2k5/8/7K/7P/8/8 w - - 1 55",
+          "legal": 47,
+          "played": {
+            "uci": "g8c4",
+            "san": "Qc4#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 245,
+            "pv": "55. Qc4#"
+          },
+          "best": {
+            "uci": "g8c4",
+            "san": "Qc4#",
+            "cp": null,
+            "mate": 1,
+            "depth": 245,
+            "nodes": 11525,
+            "pv": "55. Qc4#"
+          },
+          "agreement": true
+        }
+      ],
+      "agreement": 6,
+      "decisions": 8
+    }
+  ]
+}

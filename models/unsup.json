@@ -1,0 +1,24 @@
+{
+  "kind": "unsup",
+  "device": "cuda",
+  "seed": 42,
+  "batch": 4096,
+  "epochs": 7,
+  "training_positions": 2583267,
+  "validation_positions": 106199,
+  "shards": 100,
+  "horizon": 4,
+  "je_p_weight": 4.0,
+  "metrics": {
+    "mae_pawns": 2.667875289916992,
+    "sigmoid_mse": 0.04276472330093384,
+    "material_mae": 1.360365390777588,
+    "space_mae": 6.896831512451172,
+    "activity_mae": 9.499710083007812,
+    "safety_mae": 12.259866714477539,
+    "copy_latent_mse": 0.0017265899805352092,
+    "predicted_latent_mse": 0.0013077611802145839,
+    "copy_concept_mae": 0.09554480016231537,
+    "predicted_concept_mae": 0.09786375612020493
+  }
+}

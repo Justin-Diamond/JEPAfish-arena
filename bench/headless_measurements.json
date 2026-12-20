@@ -1,0 +1,63 @@
+{
+  "command": [
+    "node",
+    "engine/headless.mjs",
+    "--ms",
+    "2000",
+    "e2e4",
+    "e7e5"
+  ],
+  "version": "v25.9.0",
+  "host": "Windows x64",
+  "source": {
+    "engine/headless.mjs": {
+      "sha256": "81471f747968451925ed8d2b7497a52846b9d3bb71d6dc5d6ce65b0224bd46de",
+      "bytes": 3001
+    },
+    "public/engine/worker.js": {
+      "sha256": "fd740f3b9b3a86d230509e31ab6615e29e247863fb97297ce73ef31a617f9335",
+      "bytes": 7881
+    },
+    "public/engine/JEPAfish-v1.wasm": {
+      "sha256": "1f591bd5df792001e07defdda228db2227c7d0f210befaa9a7835997b15a1236",
+      "bytes": 333118
+    },
+    "public/engine/JEPAfish-v1.nnue": {
+      "sha256": "04a4ae9367409baa48508c741cdef94568a33e6c40b286b356c78db4d470b6c7",
+      "bytes": 805924
+    },
+    "public/engine/JEPAfish-v1.nnue.pred": {
+      "sha256": "221af9ae7ce7b192dac831f06cca6d340b789a4a632fa0e9d74cb247987a5057",
+      "bytes": 793344
+    }
+  },
+  "runs": [
+    {
+      "peakBytes": 84090880,
+      "peakMiB": 80.1953125,
+      "samples": 354,
+      "move": "g1f3",
+      "depth": 11,
+      "nodes": 619661,
+      "timeMs": 1108
+    },
+    {
+      "peakBytes": 84783104,
+      "peakMiB": 80.85546875,
+      "samples": 139,
+      "move": "g1f3",
+      "depth": 11,
+      "nodes": 619661,
+      "timeMs": 1405
+    },
+    {
+      "peakBytes": 83963904,
+      "peakMiB": 80.07421875,
+      "samples": 110,
+      "move": "g1f3",
+      "depth": 11,
+      "nodes": 619661,
+      "timeMs": 1460
+    }
+  ]
+}

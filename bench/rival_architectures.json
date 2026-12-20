@@ -1,0 +1,346 @@
+{
+  "Stockfish 19": {
+    "parameters": 89957768,
+    "parameterStatus": "exact",
+    "weightBytes": 98511183,
+    "exeBytes": 103046300,
+    "deployBytes": 103046300,
+    "architecture": "NNUE, 86,896 features, width 1,024, eight output stacks",
+    "weights": "nn-1a298aa575a0.nnue (embedded)",
+    "files": {
+      "stockfish-sf_19/stockfish-windows-x86-64-universal.exe": 103046300
+    },
+    "sources": [
+      "https://github.com/official-stockfish/Stockfish/releases/tag/sf_19",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_19/src/evaluate.h",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_19/src/nnue/nnue_architecture.h",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_19/src/nnue/nnue_feature_transformer.h",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_19/src/nnue/features/half_ka_v2_hm.h",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_19/src/nnue/features/full_threats.h",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_19/src/nnue/features/pp_3wide.h",
+      "https://api.github.com/repos/official-stockfish/networks/contents/nn-1a298aa575a0.nnue"
+    ],
+    "notes": "This tagged release uses a single network. The installed UCI options and the embedded file hash agree with the tagged evaluator. It has 22,528 king-relative, 59,808 threat and 4,560 pawn-pair features.",
+    "formula": "86,896 × (1,024 + 8) + 1,024 + 8 × (1,025 × 32 + 65 × 32 + 129)",
+    "sha256": {
+      "stockfish-sf_19/stockfish-windows-x86-64-universal.exe": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+    }
+  },
+  "Stockfish 16": {
+    "parameters": 34989704,
+    "parameterStatus": "exact",
+    "weightBytes": 40119326,
+    "exeBytes": 41409024,
+    "deployBytes": 41409024,
+    "architecture": "HalfKAv2_hm NNUE, width 1,536, eight output stacks",
+    "weights": "nn-5af11540bbfe.nnue (embedded)",
+    "files": {
+      "stockfish-sf_16/stockfish-windows-x86-64-avx2.exe": 41409024
+    },
+    "sources": [
+      "https://github.com/official-stockfish/Stockfish/releases/tag/sf_16",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_16/src/evaluate.h",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_16/src/nnue/nnue_architecture.h",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_16/src/nnue/nnue_feature_transformer.h",
+      "https://github.com/official-stockfish/Stockfish/blob/sf_16/src/nnue/features/half_ka_v2_hm.h",
+      "https://api.github.com/repos/official-stockfish/networks/contents/nn-5af11540bbfe.nnue"
+    ],
+    "notes": "The embedded file hash matches the network filename. The 30-input second affine layer excludes two columns of alignment padding per output.",
+    "formula": "22,528 × (1,536 + 8) + 1,536 + 8 × (1,537 × 16 + 31 × 32 + 33)",
+    "sha256": {
+      "stockfish-sf_16/stockfish-windows-x86-64-avx2.exe": "2f6d7e8f3ff3260c68d6f59f7c7c0014ea06dfb55da8de1f577919b4c31b8b44"
+    }
+  },
+  "Arasan 26.1": {
+    "parameters": 12622216,
+    "parameterStatus": "exact",
+    "weightBytes": 25024576,
+    "exeBytes": 1228288,
+    "deployBytes": 26252864,
+    "architecture": "NNUE, nine king buckets, width 1,792, eight output stacks",
+    "weights": "arasanv8-20261005.nnue",
+    "files": {
+      "arasan-chess-v26.1/arasanx-64-avx2.exe": 1228288,
+      "arasan-chess-v26.1/arasanv8-20261005.nnue": 25024576
+    },
+    "sources": [
+      "https://github.com/jdart1/arasan-chess/releases/tag/v26.1",
+      "https://github.com/jdart1/arasan-chess/blob/v26.1/src/nnue/nnparams.h",
+      "https://github.com/jdart1/arasan-chess/blob/v26.1/src/nnue/network.h"
+    ],
+    "notes": "The Windows distribution keeps the network in a separate file. The two perspectives share the feature transformer.",
+    "formula": "(768 × 9 + 1) × 1,792 + 8 × (1,793 × 16 + 17 × 32 + 33)",
+    "sha256": {
+      "arasan-chess-v26.1/arasanx-64-avx2.exe": "67ff0441343bd5f6b9b066593b741a9947ff0c376dc7387dbc171b084c2aa73c",
+      "arasan-chess-v26.1/arasanv8-20261005.nnue": "1f98bc6c1ac615646d66d409e138225c56765ad0c1065f1ce20a22a56c631927"
+    }
+  },
+  "Berserk 14": {
+    "parameters": 12617297,
+    "parameterStatus": "exact",
+    "weightBytes": 25201924,
+    "exeBytes": 26567470,
+    "deployBytes": 26567470,
+    "architecture": "NNUE, 16 king buckets, width 1,024, 2,048 → 16 → 32 → 1",
+    "weights": "berserk-9b84c340af7e.nn (embedded)",
+    "files": {
+      "berserk-14/berserk-14-avx2.exe": 26567470
+    },
+    "sources": [
+      "https://github.com/jhonnold/berserk/releases/tag/14",
+      "https://github.com/jhonnold/berserk/blob/14/src/types.h",
+      "https://github.com/jhonnold/berserk/blob/14/src/nn/evaluate.c",
+      "https://github.com/jhonnold/berserk/blob/14/src/makefile",
+      "https://github.com/jhonnold/berserk-networks/releases/tag/networks"
+    ],
+    "notes": "The network size follows the mixed integer file layout. The embedded payload has the SHA-256 prefix in the upstream filename.",
+    "formula": "(768 × 16 + 1) × 1,024 + 2,049 × 16 + 17 × 32 + 33",
+    "sha256": {
+      "berserk-14/berserk-14-avx2.exe": "129df854a536d72143d431d1b764ddbd7e50e2f54c28e6ac9ffb50d7a85d6462"
+    }
+  },
+  "Koivisto 9": {
+    "parameters": 6292993,
+    "parameterStatus": "exact",
+    "weightBytes": 12585988,
+    "exeBytes": 15685147,
+    "deployBytes": 15685147,
+    "architecture": "NNUE, 16 king buckets, width 512, 1,024 → 1",
+    "weights": "networks/default.net (embedded)",
+    "files": {
+      "koivisto-v9.0/Koivisto_9.0-windows-avx2-pgo.exe": 15685147
+    },
+    "sources": [
+      "https://github.com/Luecx/Koivisto/releases/tag/v9.0",
+      "https://github.com/Luecx/Koivisto/blob/v9.0/src_files/eval.h",
+      "https://github.com/Luecx/Koivisto/blob/v9.0/src_files/eval.cpp",
+      "https://github.com/Luecx/Koivisto/blob/v9.0/src_files/makefile",
+      "https://github.com/Luecx/KoivistoNetworks/blob/8cae81230c6bf36733a292ee7633602dfbbe9c49/default.net"
+    ],
+    "notes": "The exact default.net from the tagged network submodule occurs byte for byte in the Windows executable.",
+    "formula": "(768 × 16 + 1) × 512 + 1,025",
+    "sha256": {
+      "koivisto-v9.0/Koivisto_9.0-windows-avx2-pgo.exe": "9fcea126ed7dc882718bd22804d6c1227377009cd24fb983a1694a6d625e443e"
+    }
+  },
+  "Smallbrain 7": {
+    "parameters": 394753,
+    "parameterStatus": "exact",
+    "weightBytes": 789508,
+    "exeBytes": 6302063,
+    "deployBytes": 6302063,
+    "architecture": "NNUE, 768 → 512 shared, 1,024 → 1",
+    "weights": "nn-dfb6dafd17fab88-380.nnue (embedded)",
+    "files": {
+      "smallbrain-7.0.0/smallbrain-x86-64-avx2.exe": 6302063
+    },
+    "sources": [
+      "https://github.com/Disservin/Smallbrain/releases/tag/7.0.0",
+      "https://github.com/Disservin/Smallbrain/blob/7.0.0/src/nnue.h",
+      "https://github.com/Disservin/Smallbrain/blob/7.0.0/src/nnue.cpp",
+      "https://github.com/Disservin/Smallbrain/blob/7.0.0/src/nn-dfb6dafd17fab88-380.nnue"
+    ],
+    "notes": "The tagged default network occurs byte for byte in the executable. Its weights and hidden biases use 16 bits and the output bias uses 32 bits.",
+    "formula": "769 × 512 + 1,025",
+    "sha256": {
+      "smallbrain-7.0.0/smallbrain-x86-64-avx2.exe": "2d2736d2b3f7da5d189c85d39512ac9f30c9bacde2a845180eb54e3076ecaf6a"
+    }
+  },
+  "Weiss 2": {
+    "parameters": 0,
+    "parameterStatus": "exact",
+    "weightBytes": 0,
+    "exeBytes": 450783,
+    "deployBytes": 450783,
+    "architecture": "Classical tapered evaluation",
+    "weights": "None",
+    "files": {
+      "weiss-v2.0/weiss-popcnt.exe": 450783
+    },
+    "sources": [
+      "https://github.com/TerjeKir/weiss/releases/tag/v2.0",
+      "https://github.com/TerjeKir/weiss/blob/v2.0/src/evaluate.c",
+      "https://github.com/TerjeKir/weiss/blob/v2.0/src/evaluate.h"
+    ],
+    "notes": "The evaluator combines handcrafted terms with game-phase interpolation. Its tuned chess constants are excluded from neural counts.",
+    "formula": "0 neural parameters",
+    "sha256": {
+      "weiss-v2.0/weiss-popcnt.exe": "c56623c15c777442eb2658eb0915b494726c085a5ad4222609ea98a5ed1e848b"
+    }
+  },
+  "TinyPawn David": {
+    "parameters": 880538,
+    "parameterStatus": "exact",
+    "weightBytes": 955504,
+    "exeBytes": 232448,
+    "deployBytes": 1187952,
+    "architecture": "Policy transformer, eight blocks, width 96, four heads",
+    "weights": "david.bin",
+    "files": {
+      "tinypawn-v1/david.exe": 232448,
+      "tinypawn-v1/david.bin": 955504
+    },
+    "sources": [
+      "https://github.com/Xtardy/tinypawn/releases/tag/v1",
+      "https://github.com/Xtardy/tinypawn/tree/9e4adb8c1ec881101ca4e9db0854bb20cc7a9324",
+      "https://github.com/Xtardy/tinypawn/blob/9e4adb8c1ec881101ca4e9db0854bb20cc7a9324/tools/tinypawn_blob.py"
+    ],
+    "notes": "Locally built Windows UCI adapter with the upstream v1 int8 blob beside it. The manifest counts the underlying model. Export scales and the blob header contribute bytes.",
+    "formula": "Sum of v1 David tensor shape products = 880,538",
+    "sha256": {
+      "tinypawn-v1/david.exe": "b6eb03da794d9d3d22646f48493d6dceeb3e8bb209fb3cd8f87b0ea6340415e3",
+      "tinypawn-v1/david.bin": "06b2283e65685de669eacff19967eadf9f04c2625e374a9853a2760072e46017"
+    }
+  },
+  "TinyPawn Goliath": {
+    "parameters": 6172410,
+    "parameterStatus": "exact",
+    "weightBytes": 6389488,
+    "exeBytes": 222208,
+    "deployBytes": 6611696,
+    "architecture": "Policy transformer, 16 blocks, width 192, six heads",
+    "weights": "goliath.bin",
+    "files": {
+      "tinypawn-v1/goliath.exe": 222208,
+      "tinypawn-v1/goliath.bin": 6389488
+    },
+    "sources": [
+      "https://github.com/Xtardy/tinypawn/releases/tag/v1",
+      "https://github.com/Xtardy/tinypawn/tree/9e4adb8c1ec881101ca4e9db0854bb20cc7a9324",
+      "https://github.com/Xtardy/tinypawn/blob/9e4adb8c1ec881101ca4e9db0854bb20cc7a9324/tools/tinypawn_blob.py"
+    ],
+    "notes": "Locally built Windows UCI adapter with the upstream v1 int8 blob beside it. Parameter count checked against every tensor in the float export manifest.",
+    "formula": "Sum of v1 Goliath tensor shape products = 6,172,410",
+    "sha256": {
+      "tinypawn-v1/goliath.exe": "df6a7dcc8d86dc1d1ec0cf7df1bf0fe31b07e315c6094b615d280fa974854af2",
+      "tinypawn-v1/goliath.bin": "7e92022c73b86647407eebef59f2979704fb57ff8c02ad0a598997c37ce729dd"
+    }
+  },
+  "Reckless 0.9.0": {
+    "parameters": 57353608,
+    "parameterStatus": "exact",
+    "weightBytes": 63266880,
+    "exeBytes": 64664576,
+    "deployBytes": 64664576,
+    "architecture": "Threat NNUE, 10 king buckets, width 768, eight output stacks",
+    "weights": "v54-5478683c.nnue (embedded)",
+    "files": {
+      "reckless-v0.9.0/reckless-windows-avx2.exe": 64664576
+    },
+    "sources": [
+      "https://github.com/codedeliveryservice/Reckless/releases/tag/v0.9.0",
+      "https://github.com/codedeliveryservice/Reckless/blob/v0.9.0/src/nnue.rs",
+      "https://github.com/codedeliveryservice/Reckless/blob/v0.9.0/build/build.rs",
+      "https://github.com/codedeliveryservice/RecklessNetworks/releases/tag/networks"
+    ],
+    "notes": "The tagged build embeds a 64-byte-aligned structure. Network bytes include alignment. The installed executable imports the shared Microsoft VCRUNTIME140.dll runtime.",
+    "formula": "(66,864 + 768 × 10 + 1) × 768 + 8 × (769 × 16 + 17 × 32 + 33)",
+    "sha256": {
+      "reckless-v0.9.0/reckless-windows-avx2.exe": "b74ead5648cfa7a7a9f51d04566cf00f56dcf90dacd1252990906223bf1891b8"
+    }
+  },
+  "PlentyChess 8": {
+    "parameters": 47185416,
+    "parameterStatus": "exact",
+    "weightBytes": 53111616,
+    "exeBytes": 53943296,
+    "deployBytes": 53943296,
+    "architecture": "Threat and pawn-pair NNUE, 12 king buckets, width 640, eight output stacks",
+    "weights": "0178r.bin → processed.bin (embedded)",
+    "files": {
+      "plentychess-b-v8.0.0/PlentyChess-8.0.0-windows-avx2.exe": 53943296
+    },
+    "sources": [
+      "https://github.com/Yoshie2000/PlentyChess/releases/tag/b-v8.0.0",
+      "https://github.com/Yoshie2000/PlentyChess/blob/b-v8.0.0/src/nnue.h",
+      "https://github.com/Yoshie2000/PlentyChess/blob/b-v8.0.0/src/threat-inputs.h",
+      "https://github.com/Yoshie2000/PlentyChess/blob/b-v8.0.0/network.txt",
+      "https://github.com/Yoshie2000/PlentyChess/blob/b-v8.0.0/tools/process_net.cpp",
+      "https://github.com/Yoshie2000/PlentyChess/blob/b-v8.0.0/Makefile",
+      "https://github.com/Yoshie2000/PlentyNetworks/releases/tag/0178r"
+    ],
+    "notes": "Upstream distributes a 47,804,242-byte compressed model. The build expands it to a 53,111,584-byte tensor payload and 32 bytes of trailing alignment before embedding.",
+    "formula": "(64,368 + 768 × 12 + 1) × 640 + 8 × (641 × 16 + 33 × 32 + 65)",
+    "sha256": {
+      "plentychess-b-v8.0.0/PlentyChess-8.0.0-windows-avx2.exe": "64a3b305da9c17eab8d628f699d41149e0013ffd6d4cc10cceb5808d98a292e2"
+    }
+  },
+  "Stormphrax 8": {
+    "parameters": 48603016,
+    "parameterStatus": "exact",
+    "weightBytes": 55914848,
+    "exeBytes": 56961536,
+    "deployBytes": 56961536,
+    "architecture": "Merged-king NNUE, 16 buckets, width 640, eight output stacks",
+    "weights": "undertown.nnue (embedded)",
+    "files": {
+      "stormphrax-v8.0.0/stormphrax-8.0.0-zen2.exe": 56961536
+    },
+    "sources": [
+      "https://github.com/Ciekce/Stormphrax/releases/tag/v8.0.0",
+      "https://github.com/Ciekce/Stormphrax/blob/v8.0.0/src/eval/arch.h",
+      "https://github.com/Ciekce/Stormphrax/blob/v8.0.0/src/eval/nnue/features/psq.h",
+      "https://github.com/Ciekce/Stormphrax/blob/v8.0.0/src/eval/nnue/features/threats.h",
+      "https://github.com/Ciekce/Stormphrax/blob/v8.0.0/src/eval/nnue/input.h",
+      "https://github.com/Ciekce/Stormphrax/blob/v8.0.0/src/eval/nnue/arch/multilayer.h",
+      "https://github.com/Ciekce/Stormphrax/blob/v8.0.0/network.txt",
+      "https://github.com/Ciekce/stormphrax-nets/releases/tag/undertown"
+    ],
+    "notes": "The packaged CBNF header identifies stormphrax_undertown. Model bytes include its 64-byte header. Merged kings reduce the piece-square features per bucket to 704.",
+    "formula": "(64,368 + 704 × 16 + 1) × 640 + 8 × (641 × 32 + 65 × 64 + 65)",
+    "sha256": {
+      "stormphrax-v8.0.0/stormphrax-8.0.0-zen2.exe": "29189c74ac1b19a5b3d79e589bf04159e1eabb79915ccf505f63879ccff0a27a"
+    }
+  },
+  "RubiChess 20240817": {
+    "parameters": 23389320,
+    "parameterStatus": "exact",
+    "weightBytes": 21233797,
+    "exeBytes": 993792,
+    "deployBytes": 22227589,
+    "architecture": "HalfKAv2_hm NNUE, width 1,024, eight output stacks",
+    "weights": "nn-bc638d5ec9-20240730.nnue",
+    "files": {
+      "rubichess-20240817/RubiChess-20240817_x86-64-avx2.exe": 993792,
+      "rubichess-20240817/nn-bc638d5ec9-20240730.nnue": 21233797
+    },
+    "sources": [
+      "https://github.com/Matthies/RubiChess/releases/tag/20240817",
+      "https://github.com/Matthies/RubiChess/blob/20240817/src/nnue.cpp"
+    ],
+    "notes": "NNUENetpath selects this external file. Its decompressed header identifies HalfKAv2_hm and width 1,024. The second affine layer consumes 30 logical inputs per output.",
+    "formula": "22,528 × (1,024 + 8) + 1,024 + 8 × (1,025 × 16 + 31 × 32 + 33)",
+    "sha256": {
+      "rubichess-20240817/RubiChess-20240817_x86-64-avx2.exe": "40221431843fcb42b54dce3e0bdded952ad5902c2c412e0dfe71bbf561328ad9",
+      "rubichess-20240817/nn-bc638d5ec9-20240730.nnue": "bc638d5ec9f15e5de7a4d1c32f7208e4e7cf889e566d225309915ae38a6542b5"
+    }
+  },
+  "Lc0 0.32.1": {
+    "parameters": 10889588,
+    "parameterStatus": "exact",
+    "weightBytes": 18648209,
+    "exeBytes": 2196992,
+    "deployBytes": 40446481,
+    "architecture": "15 residual SE blocks, width 192, attention policy, WDL and moves-left heads",
+    "weights": "791556.pb.gz",
+    "files": {
+      "lc0-v0.32.1/lc0.exe": 2196992,
+      "lc0-v0.32.1/dnnl.dll": 19601280,
+      "lc0-v0.32.1/791556.pb.gz": 18648209
+    },
+    "sources": [
+      "https://github.com/LeelaChessZero/lc0/releases/tag/v0.32.1",
+      "https://github.com/LeelaChessZero/lc0/blob/v0.32.1/meson.build",
+      "https://github.com/LeelaChessZero/lc0/blob/v0.32.1/src/neural/loader.cc",
+      "https://github.com/LeelaChessZero/lczero-common/blob/b326b154221a6eb91977bdccf11d6f89e8547875/proto/net.proto",
+      "https://lczero.org/dev/backend/nn/"
+    ],
+    "notes": "Parsed the bundled LINEAR16 protobuf. The count excludes running means and variances and includes learned batch-normalization scale and offset. The CPU DNNL build imports dnnl.dll, MSVCP140.dll, VCOMP140.DLL, VCRUNTIME140.dll and VCRUNTIME140_1.dll. Shared Microsoft runtimes are excluded. The two bundled mimalloc DLLs are optional.",
+    "formula": "10,901,572 stored layer scalars − 11,984 batch-normalization running statistics",
+    "sha256": {
+      "lc0-v0.32.1/lc0.exe": "2130a6b980c8d9543888d3d4b2e45642b550ba73b36e05ae892e9c9130afd5ed",
+      "lc0-v0.32.1/dnnl.dll": "4c642ebe5e4300fb74417d43cc57d5ef33656f7b5fc536a9655ca02f8120c930",
+      "lc0-v0.32.1/791556.pb.gz": "b1c7047582a8ad37620849bf328935cb46f2ccbbecb7f2696c30c6b913ed690d"
+    }
+  }
+}

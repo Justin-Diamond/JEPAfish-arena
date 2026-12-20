@@ -1,0 +1,37 @@
+{
+  "source": "refined",
+  "components": [
+    "Material",
+    "Space",
+    "Activity",
+    "King safety"
+  ],
+  "weights_pawns_per_normalized_unit": [
+    45.11855697631836,
+    0.7625653147697449,
+    2.302159309387207,
+    1.2556926012039185
+  ],
+  "residual_enabled": false,
+  "parameters": 201485,
+  "epochs": 5,
+  "training_positions": 2583267,
+  "validation_positions": 106199,
+  "validation": {
+    "concepts": {
+      "mae_pawns": 1.9976675365963925,
+      "sigmoid_mse": 0.031924368721350335
+    },
+    "residual": {
+      "mae_pawns": 1.437160835178794,
+      "sigmoid_mse": 0.01895200368316709
+    },
+    "mean_absolute_residual_pawns": 1.4030866973801344,
+    "residual_correlations": [
+      -0.08318312934717231,
+      -0.03792880482406903,
+      -0.043109010819428424,
+      -0.02423024924064792
+    ]
+  }
+}

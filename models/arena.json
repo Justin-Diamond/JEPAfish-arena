@@ -1,0 +1,56 @@
+{
+  "label": "HQ tuned",
+  "mode": "tuned",
+  "evaluation": "50% supervised value from JEPA encoder, 50% handcrafted",
+  "components": [
+    "Material",
+    "Space",
+    "Activity",
+    "King safety"
+  ],
+  "training_positions": 7983808,
+  "seed": 42,
+  "epochs": 10,
+  "selected_epoch": 9,
+  "validation_mae_pawns": 1.2877236604690552,
+  "parameters": 201481,
+  "predictor_parameters": 66112,
+  "forecast_plies": 4,
+  "forecast": {
+    "latent_mse": {
+      "persistence": 0.012781591337498966,
+      "forecast": 0.011888691287007608,
+      "gain_percent": 6.985828500647995
+    },
+    "normalized_concept_mae": {
+      "persistence": 0.07619036813811765,
+      "forecast": 0.07041255030932016,
+      "gain_percent": 7.583396654972818
+    },
+    "Material": {
+      "persistence": 1.5442729968621665,
+      "forecast": 1.4197975993868115,
+      "gain_percent": 8.060452894551595
+    },
+    "Space": {
+      "persistence": 6.5224644552730515,
+      "forecast": 6.047892922531536,
+      "gain_percent": 7.275954296046039
+    },
+    "Activity": {
+      "persistence": 8.786908989840352,
+      "forecast": 7.878821064373806,
+      "gain_percent": 10.33455480779988
+    },
+    "King safety": {
+      "persistence": 11.306091325915425,
+      "forecast": 10.688812138699962,
+      "gain_percent": 5.459704591281311
+    }
+  },
+  "forecast_validation_positions": 98199,
+  "files_sha256": {
+    "arena.nnue": "e2cadd1c68f03eca13a1df2bb480dbd0d1aa47618f8a2f5590ad662fc89b9db8",
+    "arena.nnue.pred": "1d89e78f25e0f0a61d91b75bfe2dbd4e885e4832c04c675627a3df26ea356385"
+  }
+}

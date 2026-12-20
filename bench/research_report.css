@@ -1,0 +1,171 @@
+/* Preserve the tournament header, tools and leaderboard. Everything below is scoped to the paper. */
+#review{
+  --sans:Inter,"Segoe UI",system-ui,sans-serif;
+  --serif:Georgia,Cambria,"Times New Roman",serif;
+  --teal:#91d3ca;
+  --gutter:clamp(26px,3.4vw,46px);
+  --columns:repeat(2,minmax(0,1fr));
+  max-width:1080px;margin:48px auto 52px;padding:0 14px;
+  font:17px/1.55 var(--serif);color:#e3ddd4;scroll-margin-top:20px;
+}
+#review :where(p,li){orphans:3;widows:3;overflow-wrap:anywhere}
+#review p{margin:0}
+#review p+p{margin-top:.75em}
+#review a:hover{color:#fff;text-decoration:underline}
+#review :where(h2,h3,h4){text-wrap:balance;scroll-margin-top:22px}
+#review strong{color:var(--text)}
+#review h2{margin:5px 0 0;font:600 clamp(28px,3.05vw,38px)/1.1 var(--serif);letter-spacing:-.035em}
+#review h3{font:600 clamp(23px,2.4vw,28px)/1.2 var(--serif);letter-spacing:-.02em}
+#review>h3{display:flex;align-items:baseline;gap:14px;border-top:1px solid #67543b;margin:36px 0 18px;padding-top:17px}
+#review>h3 span{color:var(--mint);font:600 15px/1 var(--sans);letter-spacing:.04em}
+#review h4{margin:1.25em 0 .55em;font:600 19px/1.3 var(--serif);color:var(--text)}
+#review h4:first-child{margin-top:0}
+#review .spread,#review .pair,#review .concepts,#review .dm-split{display:grid;grid-template-columns:var(--columns);gap:14px var(--gutter)}
+#review .spread,#review .reading,#review .concepts{margin:16px 0}
+#review .spread>p{margin:0}
+#review .reading{columns:2;column-gap:var(--gutter)}
+#review .spread>*{min-width:0}
+#review :is(ol,ul){margin:0 0 0 1.15em;padding:0}
+#review li{margin:0}
+#review .concepts li{margin-left:1.1em}
+#review ol li+li{margin-top:.5em}
+#review li::marker{color:var(--mint);font-weight:600}
+#review .numbers{padding:13px 17px;margin-block:15px;font-size:16px;line-height:1.5;background:#29231c;border-radius:0;border-left:2px solid var(--mint)}
+#review .spread>.numbers{margin:0;align-self:start}
+#review .resources,#review .pair,#review .study-table,#review .note,#review .publication,#review .decision-map,#review .learning-curve,#review .case-link,#review details{font-family:var(--sans)}
+#review .resources{margin:17px 0;gap:8px 22px;font-size:13px}
+#review :is(.contents,.closing){border-block:1px solid var(--rule);padding:12px 0}
+#review .contents{justify-content:space-between;gap:6px 14px}
+#review .contents+h3{border:0;padding:0;margin-top:23px}
+#review .publication{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:20px 0;border-top:2px solid var(--mint);border-bottom:1px solid var(--rule)}
+#review-mark{width:74px;height:auto;aspect-ratio:1;border-radius:50%}
+#review .publication .kicker,#review .abstract h3,#review .case-link span:first-child,#review .decision-map span,#review .chart-tag{
+  color:var(--mint);font:650 11px/1.45 var(--sans);letter-spacing:1.35px;text-transform:uppercase
+}
+#review .downloads{display:grid;gap:7px;font-size:13px}
+#review .downloads a{text-decoration:none;text-align:center;color:var(--mint);border:1px solid #876b47;border-radius:5px;padding:9px 14px;font-weight:650}
+#review .downloads a:first-child{background:var(--mint);color:#22180c;border-color:var(--mint)}
+#review .downloads a:hover{background:var(--text);color:#20170c}
+#review .abstract{margin:21px 0 17px}
+#review .abstract h3{margin:0}
+#review .abstract .spread{font-size:18px;margin-top:8px;line-height:1.48}
+#review .pair{gap:12px 20px;margin:15px 0 13px;font-size:14px}
+#review .pair article{border:0;border-radius:0;border-top:2px solid var(--mint);padding:15px 19px 12px}
+#review .pair article+article{border-color:var(--teal)}
+#review .pair h4{font:650 17px/1.3 var(--sans);margin:0 0 8px}
+#review .pair img{width:32px;height:32px}
+#review .pair b{font-size:22px}
+#review .note,#review figcaption,#review details{font-size:13px;color:var(--dim);line-height:1.55}
+#review .note{margin:0 0 21px}
+#review details{padding:10px 0;border-block:1px solid var(--rule)}
+#review summary{cursor:pointer;color:var(--mint);font-weight:600}
+#review details[open] summary{margin-bottom:9px}
+#review .examples{gap:12px 20px}
+#review .case-link{display:grid;gap:6px;background:var(--panel);border-top:2px solid var(--teal);padding:16px 18px;text-decoration:none;color:var(--dim);font-size:14px}
+#review .case-link:hover{background:var(--soft)}
+#review .case-link+.case-link{border-color:var(--rose)}
+#review .case-link b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;color:var(--text);font:600 21px/1.35 var(--serif)}
+#review .case-link em{color:var(--teal);font:650 16px/1.3 var(--sans)}
+#review .case-link+.case-link em{color:var(--rose)}
+#review .case-link strong{color:var(--mint);font-size:13px}
+
+/* Keep row names visible while wide tables scroll independently of the text. */
+#review .study-table{margin:20px 0 17px;border-width:1px 0;border-radius:0;scrollbar-color:#826e55 var(--panel)}
+#review .study-table table{font-size:14px;font-variant-numeric:tabular-nums}
+#review .study-table :is(td,th){padding:10px 12px}
+#review .study-table tbody th{background:var(--row)}
+#review .study-table tbody :is(th,td){border-color:#433c35}
+#review .study-table thead th{font-size:12px;line-height:1.3;color:#d4ccbf}
+#review .study-table caption{padding:10px 12px;font-size:14px;line-height:1.35;color:var(--text);background:#29241e}
+#review .study-table caption span{display:block;position:sticky;left:12px;max-width:calc(94vw - 60px)}
+#review .study-table.scrollable caption span::after{
+  content:"Scroll for all columns →";display:block;margin-top:4px;color:var(--mint);font-size:12px;font-weight:500
+}
+#review .study-table tr.control{--row:#1c2926}
+#review .study-table a{color:inherit;text-decoration:underline;font-size:inherit}
+#review .study-table a:hover{color:var(--mint)}
+
+/* Both figures retain the same geometric scales in the single-column layout. */
+#review .curves{gap:16px 20px;margin:23px 0}
+#review .learning-curve{display:flex;flex-direction:column;min-width:0;margin:0;padding:16px 16px 14px;background:var(--panel);border-top:1px solid #826b4b}
+#review .learning-curve h4{margin:5px 0 12px;min-height:2.6em;font-size:19px}
+#review .learning-curve svg{display:block;width:100%;height:auto;overflow:visible;font:18px var(--sans)}
+#review .learning-curve .legend{display:flex;flex-wrap:wrap;gap:4px 19px;font-size:13px;font-weight:600}
+#review .learning-curve .legend span:first-child{color:var(--mint)}
+#review .learning-curve .legend span:last-child{color:var(--teal)}
+#review .learning-curve .grid{stroke:#494239;stroke-width:1.4}
+#review .learning-curve .ticks{fill:#cfc6b8}
+#review .learning-curve .labels{font-size:19px;font-weight:650;paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+#review .learning-curve svg g[tabindex]:focus{outline:none}
+#review .learning-curve svg g[tabindex]:focus .point,#review .learning-curve svg g[tabindex]:hover .point{stroke:#fff;stroke-width:3}
+#review .learning-curve figcaption{margin-top:auto;padding-top:12px}
+
+/* The two paths share the root position, then meet again at move selection. */
+#review .decision-map{display:grid;grid-template-columns:var(--columns);gap:12px 20px;margin:20px 0;line-height:1.55;font-size:14px}
+#review .decision-map .dm-link{grid-column:1/-1;display:grid;grid-template-columns:var(--columns);gap:20px;color:#c7bcac;text-align:center;font:18px/18px var(--sans);margin:-9px 0}
+#review .decision-map .dm-link::after{content:"↓"}
+#review .decision-map .dm-train+.dm-link{display:none}
+#review .decision-map .dm-choice+.dm-rules{grid-column:1/-1;border-top:1px dashed #776e62}
+#review .decision-map .dm-rules span{color:#ccc5b9}
+@media(max-width:820px){#review .decision-map .dm-link::after{content:none}}
+#review .decision-map .dm-split{gap:12px 20px}
+#review .decision-map :is(.dm-split,.dm-choice,figcaption){grid-column:1/-1}
+#review .decision-map :is(.dm-rules,.dm-train,.dm-forecast,.dm-search,.dm-choice){padding:14px 18px;background:var(--panel);border-top:2px solid #74624f}
+#review .decision-map strong{display:block;color:var(--text);font-size:16px;margin:3px 0 5px}
+#review .decision-map :is(.dm-forecast,.dm-train){background:#2b241d;border-color:var(--mint)}
+#review .decision-map .dm-search{background:#1d2827;border-color:var(--teal)}
+#review .decision-map .dm-search span{color:var(--teal)}
+#review .decision-map .dm-choice{border-image:linear-gradient(to right,var(--mint) 50%,var(--teal) 50%) 1;background:var(--soft)}
+#review .decision-map figcaption strong{display:inline;font-size:inherit}
+
+@media(max-width:940px){
+  #review .study-table table{font-size:13px}
+  #review .study-table :is(td,th){padding:9px 10px}
+  #review .learning-curve{padding:13px}
+  #review .learning-curve .legend{font-size:12px;column-gap:12px}
+  #review .learning-curve .chart-tag{font-size:10px;letter-spacing:.8px}
+  #review .learning-curve h4{font-size:17px}
+  #review .learning-curve svg{font-size:20px}
+  #review .learning-curve .labels{font-size:21px}
+}
+@media(max-width:820px){
+  #review{--columns:minmax(0,1fr);max-width:690px;padding:0 12px}
+  #review .reading{columns:1}
+  #review .publication{grid-template-columns:auto 1fr;gap:14px}
+  #review-mark{width:60px}
+  #review .downloads{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  #review .learning-curve h4{min-height:auto}
+  #review .contents{justify-content:flex-start;gap:9px 18px}
+  #review .abstract .spread{font-size:17px}
+  #review .study-table caption span{max-width:min(630px,calc(94vw - 54px))}
+  #review .study-table th:first-child{white-space:normal;min-width:min(115px,31vw);max-width:140px;overflow-wrap:break-word}
+}
+@media(max-width:520px){
+  #review{padding:0 8px;line-height:1.5;margin-top:34px}
+  #review h2{font-size:25px}
+  #review>h3{gap:10px;margin-top:28px}
+  #review h4{font-size:18px}
+  #review-mark{width:50px}
+  #review .publication{gap:14px 11px}
+  #review .downloads{font-size:12px}
+  #review .downloads a{padding:11px 4px}
+  #review .pair article,#review .case-link{padding:12px}
+  #review .study-table :is(td,th){padding:8px}
+  #review .study-table thead th{white-space:normal;max-width:154px;vertical-align:bottom}
+  #review .study-table caption{padding:10px 8px;font-size:13px}
+  #review .study-table caption span{left:8px}
+  #review .study-table :is(th,td):first-child{box-shadow:1px 0 var(--rule)}
+  #review .learning-curve{padding:12px 10px}
+  #review .learning-curve svg,#review .learning-curve .labels{font-size:22px}
+  #review .case-link b{font-size:19px}
+  #review .case-link em{font-size:14px}
+  #review .decision-map :is(.dm-rules,.dm-train,.dm-forecast,.dm-search,.dm-choice){padding:12px}
+}
+@media print{
+  #review .resources,#review .downloads{display:none}
+  #review .study-table.scrollable caption span::after{display:none}
+  #review .study-table,#review .learning-curve,#review .decision-map{break-inside:avoid}
+  #review .study-table{overflow:visible}
+  #review .study-table table{font-size:9pt;white-space:normal}
+  #review .study-table :is(td,th){padding:4px}
+}

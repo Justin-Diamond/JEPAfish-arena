@@ -1,0 +1,10 @@
+{
+  "parameters": 1357764,
+  "weightBytes": 5844996,
+  "deployBytes": 6022438,
+  "sources": [
+    "https://github.com/Antix5/ChessJEPA/blob/43c9a621def7448978e0f7bfc9c0e991ec8ffb0f/chapters/01-a-first-model.md",
+    "https://github.com/Antix5/ChessJEPA/blob/43c9a621def7448978e0f7bfc9c0e991ec8ffb0f/demo/index.html"
+  ],
+  "notes": "Antix5 ChessJEPA Difference at training update 1,750. The author reports encoder and probe parameters together. The separate training predictor is absent from the one-ply policy. Weight size includes the original ONNX graph. Deployment counts that file, the local UCI launcher and two Python scripts. It excludes required Python, PyTorch, CUDA, ONNX, NumPy and chess library runtimes. Local tests use FP32 on an RTX 5060."
+}

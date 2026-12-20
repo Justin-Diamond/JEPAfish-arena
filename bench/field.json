@@ -1,0 +1,138 @@
+{
+  "Stockfish 19": {
+    "exe": "stockfish-sf_19/stockfish-windows-x86-64-universal.exe",
+    "options": [],
+    "files": [
+      "stockfish-sf_19/stockfish-windows-x86-64-universal.exe"
+    ]
+  },
+  "Arasan 26.1": {
+    "exe": "arasan-chess-v26.1/arasanx-64-avx2.exe",
+    "options": [],
+    "files": [
+      "arasan-chess-v26.1/arasanx-64-avx2.exe",
+      "arasan-chess-v26.1/arasanv8-20261005.nnue"
+    ]
+  },
+  "Berserk 14": {
+    "exe": "berserk-14/berserk-14-avx2.exe",
+    "options": [],
+    "files": [
+      "berserk-14/berserk-14-avx2.exe"
+    ]
+  },
+  "Koivisto 9": {
+    "exe": "koivisto-v9.0/Koivisto_9.0-windows-avx2-pgo.exe",
+    "options": [],
+    "files": [
+      "koivisto-v9.0/Koivisto_9.0-windows-avx2-pgo.exe"
+    ]
+  },
+  "Smallbrain 7": {
+    "exe": "smallbrain-7.0.0/smallbrain-x86-64-avx2.exe",
+    "options": [],
+    "files": [
+      "smallbrain-7.0.0/smallbrain-x86-64-avx2.exe"
+    ]
+  },
+  "TinyPawn David": {
+    "exe": "tinypawn-v1/david.exe",
+    "options": [],
+    "files": [
+      "tinypawn-v1/david.exe",
+      "tinypawn-v1/david.bin"
+    ]
+  },
+  "TinyPawn Goliath": {
+    "exe": "tinypawn-v1/goliath.exe",
+    "options": [],
+    "files": [
+      "tinypawn-v1/goliath.exe",
+      "tinypawn-v1/goliath.bin"
+    ]
+  },
+  "Stockfish 16": {
+    "exe": "stockfish-sf_16/stockfish-windows-x86-64-avx2.exe",
+    "options": [],
+    "files": [
+      "stockfish-sf_16/stockfish-windows-x86-64-avx2.exe"
+    ]
+  },
+  "PlentyChess 8": {
+    "exe": "plentychess-b-v8.0.0/PlentyChess-8.0.0-windows-avx2.exe",
+    "options": [
+      "MoveOverhead=10"
+    ],
+    "files": [
+      "plentychess-b-v8.0.0/PlentyChess-8.0.0-windows-avx2.exe"
+    ]
+  },
+  "Reckless 0.9.0": {
+    "exe": "reckless-v0.9.0/reckless-windows-avx2.exe",
+    "options": [
+      "MoveOverhead=2"
+    ],
+    "files": [
+      "reckless-v0.9.0/reckless-windows-avx2.exe"
+    ]
+  },
+  "Stormphrax 8": {
+    "exe": "stormphrax-v8.0.0/stormphrax-8.0.0-zen2.exe",
+    "options": [
+      "MoveOverhead=2"
+    ],
+    "files": [
+      "stormphrax-v8.0.0/stormphrax-8.0.0-zen2.exe"
+    ]
+  },
+  "RubiChess 20240817": {
+    "exe": "rubichess-20240817/RubiChess-20240817_x86-64-avx2.exe",
+    "options": [
+      "Move_Overhead=2",
+      "NNUENetpath=nn-bc638d5ec9-20240730.nnue"
+    ],
+    "files": [
+      "rubichess-20240817/RubiChess-20240817_x86-64-avx2.exe",
+      "rubichess-20240817/nn-bc638d5ec9-20240730.nnue"
+    ]
+  },
+  "Weiss 2": {
+    "exe": "weiss-v2.0/weiss-popcnt.exe",
+    "options": [],
+    "files": [
+      "weiss-v2.0/weiss-popcnt.exe"
+    ]
+  },
+  "Lc0 0.32.1": {
+    "exe": "lc0-v0.32.1/lc0.exe",
+    "options": [
+      "WeightsFile=791556.pb.gz",
+      "MoveOverheadMs=2",
+      "MinibatchSize=1",
+      "NNCacheSize=10000"
+    ],
+    "files": [
+      "lc0-v0.32.1/lc0.exe",
+      "lc0-v0.32.1/dnnl.dll",
+      "lc0-v0.32.1/791556.pb.gz"
+    ]
+  },
+  "ChessJEPA Difference": {
+    "exe": "chessjepa-antix5/chessjepa.exe",
+    "options": [],
+    "files": [
+      "chessjepa-antix5/chessjepa.exe",
+      "chessjepa-antix5/chessjepa.bin",
+      "chessjepa-antix5/gpu.py",
+      "chessjepa-antix5/adapter.py"
+    ]
+  },
+  "ChessDux": {
+    "exe": "chessgpt/chessgpt.exe",
+    "options": [],
+    "files": [
+      "chessgpt/chessgpt.exe",
+      "chessgpt/chessgpt.bin"
+    ]
+  }
+}

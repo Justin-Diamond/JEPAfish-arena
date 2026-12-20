@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.nnue* binary
+*.pred binary
+*.png binary
+*.gif binary
+*.woff2 binary
+*.zip binary
+*.pdf binary
+*.bin binary
+*.xlsx binary
+*.wasm binary
+engine/vendor/chess.hpp -text
+bench/*.txt -text

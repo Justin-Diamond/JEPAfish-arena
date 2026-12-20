@@ -1,0 +1,24 @@
+{
+  "kind": "jepa",
+  "device": "cuda",
+  "seed": 42,
+  "batch": 4096,
+  "epochs": 7,
+  "training_positions": 2583267,
+  "validation_positions": 106199,
+  "shards": 100,
+  "horizon": 4,
+  "je_p_weight": 4.0,
+  "metrics": {
+    "mae_pawns": 1.425020694732666,
+    "sigmoid_mse": 0.01850471831858158,
+    "material_mae": 0.235014870762825,
+    "space_mae": 3.1602303981781006,
+    "activity_mae": 3.9511001110076904,
+    "safety_mae": 5.876171112060547,
+    "copy_latent_mse": 0.013271091505885124,
+    "predicted_latent_mse": 0.012642747722566128,
+    "copy_concept_mae": 0.07852086424827576,
+    "predicted_concept_mae": 0.0820867270231247
+  }
+}
