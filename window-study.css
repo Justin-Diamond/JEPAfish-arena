@@ -1,0 +1,26 @@
+.window-study .study-layout{gap:clamp(14px,3vw,39px);margin-top:24px}
+.window-study .study-title{padding:0 0 13px}
+.window-study aside{display:block;min-width:0}
+.window-study aside h2{font-size:clamp(21px,2.25vw,30px);letter-spacing:-.04em;line-height:1.18;margin:10px 0}
+.window-study aside p{margin:11px 0;font-size:14px;line-height:1.55;color:#c8c0b5}
+.ws-back{font-size:13px;color:#e8c08a;display:inline-flex;align-items:center;gap:7px}
+.ws-tabs,.ws-scrub,.ws-line,.ws-summary,.ws-choice,.ws-stats{display:flex;align-items:center;gap:8px}
+.ws-tabs{margin:15px 0 19px}
+.ws-tabs a,.ws-scrub button,.ws-line button{display:flex;justify-content:center;align-items:center;min-width:33px;min-height:33px;background:#292620;color:#e4dccf;border-radius:6px;font-size:14px}
+.ws-change {display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:14px; font-weight:650; color:var(--mint);margin:14px 0 8px}
+.ws-tabs a[aria-current],.ws-line button[aria-pressed=true]{background:#e8c08a;color:#211a11;font-weight:650}
+.ws-tabs a:hover,.ws-line button:hover{box-shadow:0 0 0 1px #b49365}
+.ws-scrub{margin:11px 0}
+.ws-scrub input{width:100%;min-width:0;accent-color:#e8c08a}
+.ws-summary{justify-content:space-between;flex-wrap:wrap;margin-bottom:11px;font-size:14px}
+.ws-summary span{color:#d5cabc}
+.window-study article.ws-option{padding:13px 16px;margin-bottom:10px;border:1px solid #42392e;border-radius:11px}
+.window-study article.ws-option.selected{background:#2d261d;border-color:#b48e58}
+.ws-choice{justify-content:space-between;width:100%;padding:0;background:transparent;font-size:15px;color:#fffaf2;flex-wrap:wrap}
+.ws-choice span{display:flex;align-items:center;gap:12px}
+.ws-choice strong{font-size:21px;color:#e8c08a}
+.ws-stats{color:#c1b6a6;font-size:13px;gap:7px 22px;flex-wrap:wrap;margin:9px 0 12px}
+.ws-stats b{color:#faf6ee;font-variant-numeric:tabular-nums}
+.ws-line{flex-wrap:wrap;gap:6px}
+.ws-line button{padding:4px 9px;border:1px solid #493f34;background:#1a1815}
+@media(max-width:600px){.window-study article.ws-option{padding:12px}.window-study .study-layout{margin-top:12px}.ws-tabs{gap:6px}.ws-stats{font-size:12px;gap:6px 13px}}

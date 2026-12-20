@@ -1,0 +1,531 @@
+{
+  "cells": {
+    "A": {
+      "key": "Super JEPAfish",
+      "name": "JEPAfish"
+    },
+    "B": {
+      "key": "Super Blind JEPAfish",
+      "name": "Latent JEPAfish"
+    },
+    "C": {
+      "key": "JEPAfish 384 (1M)",
+      "name": "Tiny JEPAfish"
+    },
+    "D": {
+      "key": "Blind JEPAfish",
+      "name": "Tiny Latent JEPAfish"
+    }
+  },
+  "matches": 351,
+  "games": 35100,
+  "trainingGamesPerCell": 1000000,
+  "methods": {
+    "pairs": {
+      "labelsLive": "A-B",
+      "labelsFull": "C-D",
+      "searchNamed": "A-C",
+      "searchLatent": "B-D"
+    },
+    "interaction": "(A-B)-(C-D), equivalently (A-C)-(B-D). Positive favors labels more with live guidance.",
+    "poolElo": "Refit the same Bradley-Terry model as the leaderboard in each draw. Common anchor cancels.",
+    "externalPp": "Difference in score percentage points against the same external engines listed below.",
+    "direct": "First player's score in each separate 100-game match. Differences between direct scores are distinct from pool contrasts.",
+    "resamples": 5000,
+    "seed": 701,
+    "confidence": 0.95,
+    "bootstrap": "Resample 50 openings with both colors together, sharing each draw across matches. Inverted-CDF percentiles on unrounded paired contrasts.",
+    "limitations": "Exploratory, unadjusted for multiple comparisons. Intervals condition on the engines, training seeds and run conditions. Job counts and observed timing vary. Sensitivity omissions chosen after inspecting results."
+  },
+  "full": {
+    "omitted": [],
+    "engines": 27,
+    "externalOpponents": 15,
+    "poolElo": {
+      "labelsLive": {
+        "estimate": 58.38,
+        "lo": 38.68,
+        "hi": 78.37
+      },
+      "labelsFull": {
+        "estimate": -27.71,
+        "lo": -48.67,
+        "hi": -5.74
+      },
+      "searchNamed": {
+        "estimate": 66.89,
+        "lo": 49.8,
+        "hi": 83.91
+      },
+      "searchLatent": {
+        "estimate": -19.21,
+        "lo": -37.28,
+        "hi": -0.68
+      },
+      "interaction": {
+        "estimate": 86.09,
+        "lo": 60.0,
+        "hi": 112.33
+      }
+    },
+    "flagshipVsNNUE": {
+      "estimate": 52.66,
+      "lo": 33.95,
+      "hi": 71.39
+    },
+    "externalPp": {
+      "labelsLive": {
+        "estimate": 5.63,
+        "lo": 4.13,
+        "hi": 7.13
+      },
+      "labelsFull": {
+        "estimate": -3.7,
+        "lo": -5.77,
+        "hi": -1.63
+      },
+      "searchNamed": {
+        "estimate": 7.2,
+        "lo": 5.4,
+        "hi": 8.93
+      },
+      "searchLatent": {
+        "estimate": -2.13,
+        "lo": -3.9,
+        "hi": -0.37
+      },
+      "interaction": {
+        "estimate": 9.33,
+        "lo": 7.0,
+        "hi": 11.6
+      }
+    },
+    "externalScorePct": {
+      "A": {
+        "estimate": 40.13,
+        "lo": 38.83,
+        "hi": 41.4
+      },
+      "B": {
+        "estimate": 34.5,
+        "lo": 33.2,
+        "hi": 35.73
+      },
+      "C": {
+        "estimate": 32.93,
+        "lo": 31.47,
+        "hi": 34.5
+      },
+      "D": {
+        "estimate": 36.63,
+        "lo": 35.13,
+        "hi": 38.17
+      }
+    }
+  },
+  "direct": {
+    "labelsLive": {
+      "id": 672,
+      "scorePct": {
+        "estimate": 49.0,
+        "lo": 40.5,
+        "hi": 57.5
+      }
+    },
+    "labelsFull": {
+      "id": 575,
+      "scorePct": {
+        "estimate": 50.5,
+        "lo": 43.0,
+        "hi": 58.0
+      }
+    },
+    "searchNamed": {
+      "id": 552,
+      "scorePct": {
+        "estimate": 52.0,
+        "lo": 44.5,
+        "hi": 60.0
+      }
+    },
+    "searchLatent": {
+      "id": 669,
+      "scorePct": {
+        "estimate": 46.5,
+        "lo": 40.0,
+        "hi": 53.0
+      }
+    }
+  },
+  "directDifferencesPp": {
+    "labelsLiveMinusFull": {
+      "estimate": -1.5,
+      "lo": -14.0,
+      "hi": 11.0
+    },
+    "searchNamedMinusLatent": {
+      "estimate": 5.5,
+      "lo": -5.0,
+      "hi": 16.5
+    }
+  },
+  "byExternalOpponentPct": {
+    "Stockfish 19": {
+      "A": 0.0,
+      "B": 2.0,
+      "C": 1.0,
+      "D": 0.5
+    },
+    "Arasan 26.1": {
+      "A": 3.5,
+      "B": 8.5,
+      "C": 2.0,
+      "D": 3.0
+    },
+    "Berserk 14": {
+      "A": 5.0,
+      "B": 2.5,
+      "C": 3.5,
+      "D": 1.5
+    },
+    "Koivisto 9": {
+      "A": 8.0,
+      "B": 9.5,
+      "C": 13.5,
+      "D": 11.0
+    },
+    "Smallbrain 7": {
+      "A": 11.0,
+      "B": 6.5,
+      "C": 2.5,
+      "D": 8.5
+    },
+    "TinyPawn David": {
+      "A": 75.5,
+      "B": 73.5,
+      "C": 74.0,
+      "D": 77.5
+    },
+    "TinyPawn Goliath": {
+      "A": 54.5,
+      "B": 46.0,
+      "C": 49.0,
+      "D": 47.0
+    },
+    "PlentyChess 8": {
+      "A": 1.5,
+      "B": 7.0,
+      "C": 3.0,
+      "D": 3.0
+    },
+    "Reckless 0.9.0": {
+      "A": 9.5,
+      "B": 12.0,
+      "C": 3.0,
+      "D": 12.0
+    },
+    "Stormphrax 8": {
+      "A": 10.0,
+      "B": 4.5,
+      "C": 5.0,
+      "D": 5.0
+    },
+    "RubiChess 20240817": {
+      "A": 94.5,
+      "B": 30.0,
+      "C": 43.5,
+      "D": 78.0
+    },
+    "Weiss 2": {
+      "A": 81.5,
+      "B": 62.0,
+      "C": 48.0,
+      "D": 62.0
+    },
+    "Lc0 0.32.1": {
+      "A": 47.5,
+      "B": 53.5,
+      "C": 46.0,
+      "D": 40.5
+    },
+    "ChessJEPA Difference": {
+      "A": 100.0,
+      "B": 100.0,
+      "C": 100.0,
+      "D": 100.0
+    },
+    "ChessDux": {
+      "A": 100.0,
+      "B": 100.0,
+      "C": 100.0,
+      "D": 100.0
+    }
+  },
+  "sensitivity": [
+    {
+      "omitted": [
+        "RubiChess 20240817"
+      ],
+      "engines": 26,
+      "externalOpponents": 14,
+      "poolElo": {
+        "labelsLive": {
+          "estimate": 30.89,
+          "lo": 9.45,
+          "hi": 52.89
+        },
+        "labelsFull": {
+          "estimate": -12.73,
+          "lo": -32.78,
+          "hi": 8.08
+        },
+        "searchNamed": {
+          "estimate": 46.55,
+          "lo": 28.22,
+          "hi": 64.12
+        },
+        "searchLatent": {
+          "estimate": 2.93,
+          "lo": -16.13,
+          "hi": 22.52
+        },
+        "interaction": {
+          "estimate": 43.62,
+          "lo": 17.28,
+          "hi": 70.24
+        }
+      },
+      "flagshipVsNNUE": {
+        "estimate": 26.26,
+        "lo": 8.02,
+        "hi": 44.67
+      },
+      "externalPp": {
+        "labelsLive": {
+          "estimate": 1.43,
+          "lo": -0.29,
+          "hi": 3.18
+        },
+        "labelsFull": {
+          "estimate": -1.5,
+          "lo": -3.39,
+          "hi": 0.43
+        },
+        "searchNamed": {
+          "estimate": 4.07,
+          "lo": 2.32,
+          "hi": 5.71
+        },
+        "searchLatent": {
+          "estimate": 1.14,
+          "lo": -0.68,
+          "hi": 3.0
+        },
+        "interaction": {
+          "estimate": 2.93,
+          "lo": 0.71,
+          "hi": 5.14
+        }
+      },
+      "externalScorePct": {
+        "A": {
+          "estimate": 36.25,
+          "lo": 34.89,
+          "hi": 37.57
+        },
+        "B": {
+          "estimate": 34.82,
+          "lo": 33.29,
+          "hi": 36.25
+        },
+        "C": {
+          "estimate": 32.18,
+          "lo": 30.86,
+          "hi": 33.61
+        },
+        "D": {
+          "estimate": 33.68,
+          "lo": 32.14,
+          "hi": 35.21
+        }
+      }
+    },
+    {
+      "omitted": [
+        "Weiss 2"
+      ],
+      "engines": 26,
+      "externalOpponents": 14,
+      "poolElo": {
+        "labelsLive": {
+          "estimate": 52.66,
+          "lo": 30.51,
+          "hi": 75.11
+        },
+        "labelsFull": {
+          "estimate": -22.67,
+          "lo": -44.59,
+          "hi": 0.24
+        },
+        "searchNamed": {
+          "estimate": 54.87,
+          "lo": 35.17,
+          "hi": 73.78
+        },
+        "searchLatent": {
+          "estimate": -20.47,
+          "lo": -38.82,
+          "hi": -1.96
+        },
+        "interaction": {
+          "estimate": 75.34,
+          "lo": 47.68,
+          "hi": 103.52
+        }
+      },
+      "flagshipVsNNUE": {
+        "estimate": 42.17,
+        "lo": 22.53,
+        "hi": 62.13
+      },
+      "externalPp": {
+        "labelsLive": {
+          "estimate": 4.64,
+          "lo": 3.0,
+          "hi": 6.36
+        },
+        "labelsFull": {
+          "estimate": -2.96,
+          "lo": -4.93,
+          "hi": -0.96
+        },
+        "searchNamed": {
+          "estimate": 5.32,
+          "lo": 3.36,
+          "hi": 7.21
+        },
+        "searchLatent": {
+          "estimate": -2.29,
+          "lo": -4.04,
+          "hi": -0.57
+        },
+        "interaction": {
+          "estimate": 7.61,
+          "lo": 5.18,
+          "hi": 10.04
+        }
+      },
+      "externalScorePct": {
+        "A": {
+          "estimate": 37.18,
+          "lo": 35.71,
+          "hi": 38.68
+        },
+        "B": {
+          "estimate": 32.54,
+          "lo": 31.46,
+          "hi": 33.61
+        },
+        "C": {
+          "estimate": 31.86,
+          "lo": 30.5,
+          "hi": 33.25
+        },
+        "D": {
+          "estimate": 34.82,
+          "lo": 33.32,
+          "hi": 36.32
+        }
+      }
+    },
+    {
+      "omitted": [
+        "RubiChess 20240817",
+        "Weiss 2"
+      ],
+      "engines": 25,
+      "externalOpponents": 13,
+      "poolElo": {
+        "labelsLive": {
+          "estimate": 22.9,
+          "lo": -0.79,
+          "hi": 47.35
+        },
+        "labelsFull": {
+          "estimate": -6.29,
+          "lo": -27.25,
+          "hi": 15.6
+        },
+        "searchNamed": {
+          "estimate": 32.32,
+          "lo": 11.77,
+          "hi": 51.89
+        },
+        "searchLatent": {
+          "estimate": 3.14,
+          "lo": -15.7,
+          "hi": 22.6
+        },
+        "interaction": {
+          "estimate": 29.18,
+          "lo": 0.76,
+          "hi": 57.41
+        }
+      },
+      "flagshipVsNNUE": {
+        "estimate": 13.25,
+        "lo": -6.22,
+        "hi": 33.07
+      },
+      "externalPp": {
+        "labelsLive": {
+          "estimate": 0.04,
+          "lo": -1.77,
+          "hi": 1.85
+        },
+        "labelsFull": {
+          "estimate": -0.54,
+          "lo": -2.19,
+          "hi": 1.12
+        },
+        "searchNamed": {
+          "estimate": 1.81,
+          "lo": -0.04,
+          "hi": 3.62
+        },
+        "searchLatent": {
+          "estimate": 1.23,
+          "lo": -0.42,
+          "hi": 2.92
+        },
+        "interaction": {
+          "estimate": 0.58,
+          "lo": -1.69,
+          "hi": 2.81
+        }
+      },
+      "externalScorePct": {
+        "A": {
+          "estimate": 32.77,
+          "lo": 31.27,
+          "hi": 34.27
+        },
+        "B": {
+          "estimate": 32.73,
+          "lo": 31.54,
+          "hi": 33.96
+        },
+        "C": {
+          "estimate": 30.96,
+          "lo": 29.69,
+          "hi": 32.19
+        },
+        "D": {
+          "estimate": 31.5,
+          "lo": 30.08,
+          "hi": 32.92
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+.history.fold-panel {
+  container-type: inline-size;
+  gap: 8px;
+}
+
+.history .eh-ply {
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+  color: #beb5a7;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+
+.history .eh-ply b {
+  color: #f7efe3;
+  font-size: 13px;
+}
+
+.history .eh-units {
+  margin-inline-end: 6px;
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid var(--line);
+}
+
+.history .eh-ply[data-preview] b {
+  color: var(--mint);
+}
+
+.history .eh {
+  min-width: 0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  --eh-dim: #b8ada0;
+}
+
+.history .eh-0 {
+  color: var(--mint);
+}
+
+.history .eh-1 {
+  color: var(--purple);
+}
+
+.history .eh-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 16px;
+}
+
+.history .eh-side {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.history .eh-side:only-child {
+  grid-column: 1 / -1;
+}
+
+.history .eh-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 550;
+}
+
+.history .eh-color::before {
+  content: "";
+  width: 12px;
+  border-top: 2px solid;
+}
+
+.history .eh-1 .eh-color::before {
+  border-top-style: dashed;
+}
+
+.history .eh-name {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #dfd7cc;
+}
+
+.history .eh-side b {
+  font-size: 13px;
+  font-weight: 650;
+  text-align: right;
+}
+
+.history .eh-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.history .eh-score small {
+  color: var(--eh-dim);
+  font-size: 10px;
+}
+
+.history .graph.eh-plot {
+  position: relative;
+  margin: 13px 10px 20px 30px;
+  min-height: 0;
+  height: clamp(74px, 20cqw, 96px);
+  color: var(--eh-dim);
+  background: linear-gradient(#e8c08a0b, transparent 50%, #b7adca0b);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: crosshair;
+  outline-offset: 5px;
+}
+
+.history .eh-plot:focus-visible {
+  outline: 2px solid var(--mint);
+  border-radius: 3px;
+}
+
+.history .eh-plot svg {
+  inset: 0;
+  background: none;
+  border: 0;
+}
+
+.history .eh-plot path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke: currentColor;
+}
+
+.history .eh-grid {
+  color: #403a33;
+}
+
+.history .eh-zero {
+  color: #807566;
+}
+
+.history .eh-line {
+  stroke-width: 1.9px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.history .eh-line.eh-1 {
+  stroke-dasharray: 4 3;
+}
+
+.history .eh-axis,
+.history .eh-ticks,
+.history .eh-marker,
+.history .eh-dot {
+  position: absolute;
+  pointer-events: none;
+}
+
+.history .eh-axis {
+  right: calc(100% + 8px);
+  inset-block: -5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 10px;
+  line-height: 10px;
+}
+
+.history .eh-ticks {
+  top: calc(100% + 7px);
+  width: 100%;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.history .eh-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.history .eh-marker {
+  inset-block: -3px;
+  border-left: 1px solid #fff3de;
+  filter: drop-shadow(0 0 2px #201e1b);
+}
+
+.history .eh-selection {
+  border-left-style: dashed;
+  opacity: 0.55;
+}
+
+.history .eh-dot {
+  transform: translate(-50%, -50%);
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 50%;
+  border: 1.5px solid #201e1b;
+}
+
+.history .eh-dot.eh-1 {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.history .eh-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@container (max-width: 500px) {
+  .history .eh-units {
+    display: none;
+  }
+  .history .eh-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .history .eh-side {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+  }
+  .history .eh-ply {
+    gap: 3px;
+  }
+}

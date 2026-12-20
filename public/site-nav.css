@@ -1,0 +1,188 @@
+/* Static pages share the React app's Inter face and ArenaHeader markup. */
+@font-face {
+  font-family: "Arena Inter";
+  src: url("./site-nav-inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.site-nav-band {
+  background: #141311;
+}
+.site-nav-band > .arena-header {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding-inline: 3%;
+}
+/* The standalone position study still uses a narrower layout. */
+main.play-page#explain > .arena-header {
+  margin-inline: clamp(-155px, 605px - 50vw, 0px);
+}
+.arena-header, .whitepaper-files {
+  font: 400 14px/1.3 "Inter Variable", "Arena Inter", system-ui, sans-serif;
+}
+.arena-header {
+  --nav-gold: #e8c08a;
+  box-sizing: border-box;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  padding: 0;
+  color: #faf6ee;
+  background: #141311;
+  border: 0;
+  border-bottom: 1px solid #413b32;
+  white-space: nowrap;
+}
+.arena-header > strong {
+  display: flex;
+  padding: 0 clamp(10px, 1.5vw, 24px) 0 0;
+  font-size: clamp(17px, 1.55vw, 21px);
+  font-weight: 700;
+  border-right: 1px solid #413b32;
+}
+.arena-header > nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  font: inherit;
+  height: auto;
+  gap: 5px;
+}
+.arena-header :is(a, button) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0;
+  padding: 8px 11px;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.arena-header nav a:first-child { margin-right: 0; }
+.arena-header :is(a, button):hover {
+  background: #3b352e;
+  text-decoration: none;
+}
+.arena-header :is(a, button):focus-visible {
+  outline: 2px solid #f8d4a5;
+  outline-offset: -2px;
+}
+.arena-header a.arena-brand { padding: 0; }
+.arena-header .arena-brand img { width: 38px; height: 38px; border-radius: 7px; }
+.arena-header .arena-brand:hover { color: var(--nav-gold); background: none; }
+.arena-header a.dashboard-play {
+  padding-inline: 15px;
+  font-weight: 700;
+  color: #241b10;
+  background: var(--nav-gold);
+}
+.arena-header a.dashboard-play:hover { background: #f2d2a8; }
+.arena-header a.dashboard-play:focus-visible { outline-color: #241b10; }
+.arena-header .arena-play-links a[aria-current="page"] {
+  background: #352a1e;
+  box-shadow: inset 0 0 0 1px var(--nav-gold);
+  color: var(--nav-gold);
+  cursor: default;
+}
+.arena-header .arena-tabs :is(a, button) {
+  height: 64px;
+  padding: 0 clamp(8px, 1vw, 16px);
+  border-radius: 0;
+  font-size: clamp(13px, 1.14vw, 15px);
+  color: #d5cec3;
+}
+.arena-header .arena-tabs [aria-current="page"] {
+  color: var(--nav-gold);
+  box-shadow: inset 0 -3px;
+  font-weight: 650;
+}
+.arena-header a.dashboard-report {
+  margin-left: auto;
+  font-weight: 600;
+}
+.arena-header .dashboard-report[aria-current="page"] {
+  color: var(--nav-gold);
+  background: #352a1e;
+}
+.whitepaper-files {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 auto;
+  max-width: 1270px;
+  padding: 10px 12px;
+  color: #514a42;
+  font-size: 13px;
+  font-weight: 550;
+}
+.whitepaper-files a {
+  border: 1px solid #c6bbad;
+  border-radius: 6px;
+  padding: 7px 12px;
+  background: #fffefa;
+  color: #583710;
+  text-decoration: none;
+  font-weight: 650;
+}
+.whitepaper-files a:hover { background: #f6dfbf; }
+@media (max-width: 1180px) {
+  .arena-header { gap: 7px; font-size: 13px; }
+  .arena-header .arena-play-links a, .arena-header a.dashboard-report { padding-inline: 9px; }
+  .arena-header .arena-tabs :is(a, button) { padding: 0 8px; }
+}
+@media (max-width: 1100px) {
+  .site-nav-band > .arena-header { padding-inline: 14px; }
+}
+@media (max-width: 1020px) {
+  .arena-header { flex-wrap: wrap; padding-top: 9px; gap: 6px 12px; }
+  .arena-header > strong { border: 0; padding: 0; }
+  .arena-header .arena-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .arena-header .arena-tabs :is(a, button) { height: 42px; flex: auto; }
+}
+@media (max-width: 940px) {
+  .site-nav-band > .arena-header { max-width: 740px; }
+  main.play-page#explain > .arena-header { margin-inline: clamp(-10px, 360px - 50vw, 0px); }
+}
+@media (max-width: 655px) {
+  .arena-header { gap: 6px; }
+  .arena-header > strong { font-size: 16px; }
+  .arena-header .arena-brand img { width: 32px; height: 32px; }
+  .arena-header .arena-play-links { width: 100%; order: 2; padding-top: 0; }
+  .arena-header .arena-play-links a.dashboard-play { flex: 1; font-size: 14px; }
+  .arena-header .arena-play-links .watch-link { min-width: 25%; }
+  .arena-header a.dashboard-report { padding-inline: 6px; font-size: 12px; }
+}
+@media (max-width: 540px) {
+  .site-nav-band > .arena-header { padding-inline: 9px; }
+}
+@media (max-width: 420px) {
+  .arena-header .arena-tabs :is(a, button) { padding: 0 3px; font-size: 12px; }
+  .arena-header a.arena-brand { gap: 5px; font-size: 15px; }
+  .whitepaper-files { justify-content: center; font-size: 12px; }
+}
+@media (max-width: 350px) {
+  .arena-header a.dashboard-report { max-width: 100px; white-space: normal; text-align: center; }
+  .arena-header a.arena-brand { font-size: 14px; }
+  .whitepaper-files a { padding-inline: 8px; }
+}
+@media print {
+  .arena-header, .site-nav-band, .whitepaper-files { display: none !important; }
+}

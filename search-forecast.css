@@ -1,0 +1,260 @@
+.pv-forecast {
+  align-self: stretch;
+  container-type: inline-size;
+}
+/* The paired replays sit in their own grid inside the overview. */
+.overview .pv-forecast[data-root-label] {
+  grid-area: auto;
+  align-self: start;
+}
+.pv-forecast h2 {
+  margin: 0 0 9px;
+}
+.pv-forecast[data-view="minimized"] {
+  padding-block: 9px;
+  align-self: start;
+  width: 100%;
+}
+.pv-forecast[data-view="minimized"] h2 {
+  margin: 0;
+}
+.pv-forecast h2 small {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.pv-forecast .sf-title {
+  flex: 1 0 auto;
+  padding: 5px 0;
+  gap: 8px;
+  letter-spacing: inherit;
+  text-align: left;
+}
+.pv-forecast .sf-title svg {
+  color: var(--mint);
+  flex-shrink: 0;
+}
+.pv-forecast[data-recorded] .sf-title {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.pv-forecast[data-recorded] .sf-title > span {
+  display: flex;
+  align-items: baseline;
+  gap: 3px 10px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.pv-forecast[data-recorded] .sf-title small {
+  display: inline;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mint);
+}
+.pv-forecast[data-recorded] .sf-title > .sf-player {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  line-height: 1.25;
+}
+.pv-forecast[data-recorded] .sf-title > .sf-player small {
+  font-size: 11px;
+}
+.pv-forecast .sf-title:hover {
+  color: var(--mint);
+  background: transparent;
+}
+.pv-forecast .sf-minimize {
+  padding: 5px 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d3c9bb;
+  gap: 5px;
+}
+.pv-forecast button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.pv-forecast .preview-content {
+  gap: clamp(10px, 3cqw, 16px);
+}
+.pv-forecast .preview-placeholder {
+  min-height: 88px;
+}
+.pv-forecast .mini {
+  --side: clamp(110px, 30cqw, 150px);
+  display: block;
+  padding: 0;
+  flex: 0 0 var(--side);
+  width: var(--side);
+  aspect-ratio: 1;
+  cursor: zoom-in;
+}
+.pv-forecast .mini:hover {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.pv-forecast .preview-moves {
+  margin: 7px 0;
+  gap: 4px;
+}
+.pv-forecast .preview-moves button {
+  white-space: nowrap;
+  min-height: 26px;
+}
+.pv-forecast .preview-progress {
+  gap: 5px;
+}
+.pv-forecast .preview-progress span {
+  width: auto;
+  order: unset;
+}
+.pv-forecast .preview-progress button {
+  padding: 6px;
+}
+.pv-forecast .pv-values {
+  margin: 0;
+  font-size: 12px;
+  gap: 4px 14px;
+  color: #d7cebf;
+}
+.pv-forecast .pv-values span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+}
+.pv-forecast .pv-values b {
+  font-weight: 600;
+}
+.pv-forecast .sf-scores {
+  display: grid;
+  gap: 6px;
+}
+.pv-forecast .sf-scores > span {
+  justify-content: space-between;
+  gap: 9px;
+  min-width: 0;
+}
+.pv-forecast .sf-scores span span {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+.pv-forecast .sf-scores small {
+  font-size: inherit;
+  color: #bfb6aa;
+}
+.pv-forecast .sf-scores b {
+  white-space: nowrap;
+}
+.pv-forecast[data-view="expanded"] .mini {
+  --side: clamp(220px, 43cqw, 320px);
+  cursor: zoom-out;
+}
+.pv-forecast .mini :is(em, u) {
+  font-size: 9px;
+}
+.pv-forecast .sf-details {
+  display: grid;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: #c9beaf;
+  gap: 5px;
+  line-height: 1.4;
+}
+.pv-forecast .sf-details strong {
+  font-weight: 550;
+  color: #f4e5cf;
+}
+.pv-forecast .sf-details p {
+  color: inherit;
+  margin-top: 3px;
+}
+@container (max-width: 490px) {
+  .pv-forecast[data-view="expanded"] .preview-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .pv-forecast[data-view="expanded"] .mini {
+    --side: min(100%, 292px);
+    flex: none;
+  }
+  .pv-forecast[data-view="expanded"] .preview-detail {
+    width: 100%;
+  }
+}
+@container (max-width: 410px) {
+  .pv-forecast .sf-minimize span {
+    display: none;
+  }
+  .pv-forecast .sf-minimize {
+    border: 1px solid var(--line);
+  }
+  .pv-forecast .preview-content {
+    align-items: center;
+  }
+  .pv-forecast .preview-moves button,
+  .pv-forecast .pv-values {
+    font-size: 11px;
+  }
+  .pv-forecast .preview-progress button {
+    padding: 5px;
+  }
+}
+@container (max-width: 332px) {
+  .pv-forecast .mini {
+    --side: 34cqw;
+  }
+  .pv-forecast:not([data-recorded]) .preview-progress span {
+    display: none;
+  }
+  .pv-forecast .sf-title {
+    font-size: 16px;
+  }
+}
+@container (max-width: 265px) {
+  .pv-forecast .preview-content {
+    flex-direction: column;
+  }
+  .pv-forecast .mini {
+    flex: none;
+    --side: 115px;
+  }
+  .pv-forecast .preview-detail {
+    width: 100%;
+  }
+  .pv-forecast h2 small {
+    display: none;
+  }
+}
+@container (max-width: 350px) {
+  .pv-forecast[data-recorded] .sf-title {
+    font-size: 15px;
+    padding-block: 0;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .pv-forecast[data-recorded] .preview-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+  }
+  .pv-forecast[data-recorded][data-view="compact"] .mini {
+    flex: none;
+    --side: min(100%, clamp(144px, 64cqw, 184px));
+  }
+  .pv-forecast[data-recorded] .preview-detail {
+    width: 100%;
+  }
+  .pv-forecast[data-recorded] .sf-details {
+    overflow-wrap: anywhere;
+  }
+  .pv-forecast[data-recorded] .preview-moves {
+    margin-bottom: 0;
+  }
+  .pv-forecast[data-recorded] .pv-values {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+}

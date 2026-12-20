@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "engine": "JEPAfish",
+  "parameters": 197633,
+  "nodes": 8000,
+  "hashMiB": 16,
+  "searchThreads": 1,
+  "method": "One fresh headless Node.js process per native case, in listed order. Each process reports process.resourceUsage().maxRSS in KiB after search. Includes Node, WebAssembly and the hash table. Excludes the controller, OS and graphical interface.",
+  "checks": "Matched native best move, nodes, completed depth, forecast count, horizon and window width in every case.",
+  "platform": "win32",
+  "release": "10.0.26200",
+  "arch": "x64",
+  "node": "v25.9.0",
+  "v8": "14.1.146.11-node.25",
+  "packageBytes": 1135175,
+  "withHostBytes": 1147611,
+  "files": [
+    {
+      "path": "public/engine/JEPAfish-live.wasm",
+      "bytes": 332323,
+      "sha256": "72e972feed5d836b2c6ef4b59a812b97d81aac5eb29d573c49c4101bf2396a73"
+    },
+    {
+      "path": "public/engine/JEPAfish-384.nnue",
+      "bytes": 604452,
+      "sha256": "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1"
+    },
+    {
+      "path": "public/engine/JEPAfish-live.pred",
+      "bytes": 198400,
+      "sha256": "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8"
+    },
+    {
+      "path": "public/engine/worker.js",
+      "bytes": 8546,
+      "sha256": "edcd6b5ffe6d10495f86e729c580f123d88d67e2fecad8d2e1d18080723e0c65"
+    },
+    {
+      "path": "engine/headless.mjs",
+      "bytes": 3890,
+      "sha256": "015b7327e296e86bffe54647fecd38a2dffbe45db3a3e275d979357ba39a1c2a"
+    }
+  ],
+  "maxRSSKiB": [
+    81352,
+    81412,
+    81416,
+    81412,
+    81596,
+    81464,
+    81524,
+    81672
+  ],
+  "peakMiB": 79.7578125,
+  "native": {
+    "source": "bench/flagship_memory.py",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "arch": "AMD64",
+    "executableSha256": "707563f4399ebda06f36b252e6a60ffb4fa002dc4c48b4222eb281af68eaa86b",
+    "packageBytes": 1570852,
+    "peakWorkingSetBytes": 23408640,
+    "cases": [
+      {
+        "fen": "rnbq1rk1/pp1pppbp/2p2np1/8/3P4/2P2NP1/PP2PPBP/RNBQK2R w KQ - 0 6",
+        "move": "b1d2",
+        "nodes": 8000,
+        "depth": 5,
+        "predictions": 1,
+        "horizon": 4,
+        "windowCp": 20
+      },
+      {
+        "fen": "rnbq1rk1/ppppb1pp/4pn2/5p2/3P4/3Q1NPB/PPP1PP1P/RNB2RK1 b - - 4 6",
+        "move": "b8c6",
+        "nodes": 8000,
+        "depth": 4,
+        "predictions": 1,
+        "horizon": 4,
+        "windowCp": 20
+      },
+      {
+        "fen": "r1bq1rk1/p1pn1pbp/1p1p1np1/4p3/4P3/3P1NP1/PPPN1PBP/R1BQR1K1 w - - 0 9",
+        "move": "a2a4",
+        "nodes": 8000,
+        "depth": 5,
+        "predictions": 1,
+        "horizon": 4,
+        "windowCp": 20
+      },
+      {
+        "fen": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/3P4/2P1PNB1/PP1N1PPP/R2QKB1R b KQ - 0 8",
+        "move": "c7c5",
+        "nodes": 8000,
+        "depth": 5,
+        "predictions": 1,
+        "horizon": 4,
+        "windowCp": 20
+      },
+      {
+        "fen": "r1bq1rk1/pp1nnppp/4p3/2pp4/1bPP1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 0 8",
+        "move": "e1g1",
+        "nodes": 8000,
+        "depth": 4,
+        "predictions": 1,
+        "horizon": 4,
+        "windowCp": 40
+      },
+      {
+        "fen": "r2qkb1r/pbpn1ppp/1p1ppn2/8/3PP3/2NBBN2/PPP2PPP/R2QK2R w KQkq - 0 7",
+        "move": "d1e2",
+        "nodes": 8000,
+        "depth": 4,
+        "predictions": 1,
+        "horizon": 4,
+        "windowCp": 20
+      },
+      {
+        "fen": "rn1qkbnr/1p3ppp/p3p3/3p1b2/3P1B2/2N2N2/PPP2PPP/R2QKB1R w KQkq - 0 7",
+        "move": "f1d3",
+        "nodes": 8000,
+        "depth": 4,
+        "predictions": 1,
+        "horizon": 4,
+        "windowCp": 20
+      },
+      {
+        "fen": "r1b1kbnr/pp2pppp/2n5/q3P3/3N4/2N5/PP3PPP/R1BQKB1R b KQkq - 0 8",
+        "move": "a5e5",
+        "nodes": 8000,
+        "depth": 5,
+        "predictions": 1,
+        "horizon": 4,
+        "windowCp": 40
+      }
+    ]
+  }
+}

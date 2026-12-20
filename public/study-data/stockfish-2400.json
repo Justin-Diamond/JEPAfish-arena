@@ -1,0 +1,34 @@
+{
+  "test": 840,
+  "player": "JEPAfish",
+  "opponent": "Stockfish 19",
+  "setting": 2400,
+  "games": 100,
+  "wins": 59,
+  "draws": 17,
+  "losses": 24,
+  "winRatePct": 59.0,
+  "scorePct": {
+    "estimate": 67.5,
+    "lo": 59.0,
+    "hi": 75.5
+  },
+  "conditions": {
+    "Threads": 1,
+    "Hash": 16,
+    "UCI_LimitStrength": true,
+    "UCI_Elo": 2400
+  },
+  "budgetMs": 20,
+  "jobs": 4,
+  "seed": 701,
+  "pairs": 50,
+  "bootstrapSamples": 5000,
+  "sha256": {
+    "book": "8f0e79e67338bdafc8d7cea011de76900c043ca0891499f910b8f99c073312d9",
+    "engine": "707563f4399ebda06f36b252e6a60ffb4fa002dc4c48b4222eb281af68eaa86b",
+    "dev": "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1",
+    "dev_pred": "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8",
+    "base": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0"
+  }
+}

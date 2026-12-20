@@ -1,0 +1,338 @@
+*{box-sizing:border-box}html{background:#eceae6;color:#191814;font:17px/1.48 Georgia,'Times New Roman',serif}body{margin:0}a{color:#764411;text-decoration-thickness:.07em;text-underline-offset:.16em}nav{display:flex;align-items:center;gap:24px;max-width:1270px;margin:auto;padding:17px 3%;font:600 14px/1.4 system-ui,sans-serif}nav a{text-decoration:none;color:#382d22}nav a:first-child{margin-right:auto}nav a:hover{text-decoration:underline}main{max-width:1270px;margin:0 auto 34px;padding:46px 5%;background:#fff;box-shadow:0 4px 25px #231a1012}header{text-align:center}header img{width:132px}header p{font:500 14px/1.4 system-ui;color:#625649}h1,h2,h3{line-height:1.16;text-wrap:balance}h1{font-size:clamp(30px,3.4vw,44px);max-width:850px;letter-spacing:-.035em;margin:10px auto 18px}h2{font-size:24px;letter-spacing:-.025em;margin:22px 0 8px}h3{font-size:18px;margin:15px 0 6px}p{margin:0 0 10px}.abstract{max-width:900px;margin:24px auto;padding:16px 0;border-block:1px solid #ada091}.abstract h2{text-align:center;font-size:19px;margin:0 0 7px}.abstract p:last-child{margin-bottom:0}.prose{column-count:2;column-gap:38px;column-rule:1px solid #ede9e2;margin:22px 0}.prose h2:first-child,.prose h3:first-child{margin-top:0}.prose p{hyphens:auto;text-align:justify;orphans:3;widows:3}.prose h2,.prose h3{break-after:avoid}figure{margin:24px 0;break-inside:avoid}figcaption,.caption,footer{font:13px/1.55 system-ui,sans-serif;color:#514940;margin:10px 0}.diagram{padding:14px 18px 17px;background:#faf7f1;display:grid;grid-template-columns:126px 1fr 21px 1fr 21px 1fr 21px 1fr;gap:12px 4px;align-items:center;font:13px/1.4 system-ui}.diagram b{font-size:14px;display:block}.diagram i{font-style:normal;font-size:19px;text-align:center}.diagram div{border-top:3px solid #515b69;align-self:stretch;padding:8px 4px 0}.diagram .learn{border-color:#b07327}.diagram .rules{border-color:#70815f}.diagram .learn b{color:#92520b}.diagram .rules b{color:#466047}.scroll{overflow-x:auto;margin:13px 0}table{font:12px/1.32 system-ui,sans-serif;width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;border-top:1.4px solid #393026;border-bottom:1.4px solid #393026}th,td{padding:6px 5px;text-align:right;white-space:nowrap}thead th{border-bottom:1px solid #806c4e;font-size:11px;color:#403832}td:nth-child(2),th:nth-child(2){text-align:left}tbody tr:not(:last-child){border-bottom:1px solid #e7e2dc}tr.featured{background:#f4dfbe;font-weight:700}tbody tr:hover{background:#f8f1e8}.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.methods table{font-size:13px}.methods th:first-child,.methods td:first-child{text-align:left}.methods th:not(:first-child),.methods td:not(:first-child){text-align:right}.note{font:600 13px/1.4 system-ui;color:#79460b}.snapshot{display:block;max-width:100%;width:760px;margin:0 auto}.snapshot img{width:100%;display:block}.bars{font:13px/1.4 system-ui}.bars div{display:grid;grid-template-columns:145px auto 68px;align-items:center;gap:9px;margin:6px 0}.bars i{display:block;height:11px;background:#5b6777}.bars .ours{background:#ad6818}.bars strong{text-align:right;font-variant-numeric:tabular-nums}.boards{display:flex;gap:30px;align-items:center}.boards svg{width:265px;flex:none;max-width:100%}.big{font-size:22px}.lab{color:#73512e}.equation{text-align:center;padding:8px 3px;margin:10px 0;font-style:italic;background:#f6f4ef}footer{border-top:1px solid #9e9486;padding-top:15px;margin-top:24px}footer a{margin-right:15px}
+@media(max-width:850px){.prose{column-count:1}.methods{grid-template-columns:1fr}.diagram{grid-template-columns:1fr 1fr;gap:8px}.diagram>strong{grid-column:1/-1}.diagram i{display:none}.boards{flex-direction:column;margin:20px 0}nav{flex-wrap:wrap;gap:9px 14px}main{padding:23px 5%}.bars div{grid-template-columns:120px auto 63px}.methods>div{min-width:0}}
+@media print{html,body{background:white;font-size:10.5pt}nav{display:none}main{box-shadow:none;padding:0;margin:0}header img{width:15mm}h1{font-size:26pt}h2{font-size:14pt;break-after:avoid}h3{font-size:12pt}.prose{column-count:2;column-gap:6mm}.methods{grid-template-columns:1fr 1fr;gap:6mm}.scroll{overflow:visible}table,.methods table{font-size:6.35pt}th,td{padding:3px 1px}thead th{font-size:6.2pt}.diagram{grid-template-columns:21mm 1fr 3mm 1fr 3mm 1fr 3mm 1fr;padding:3mm;gap:1mm;font-size:7pt}.diagram>strong{grid-column:auto}.diagram b{font-size:8pt}.diagram i{display:block;font-size:10pt}.snapshot{width:133mm}.boards{flex-direction:row}.boards svg{width:40mm}figcaption,.caption,footer{font-size:8pt}.full{break-before:page}a{color:inherit;text-decoration:none}tr,.diagram{break-inside:avoid}@page{size:A4;margin:14mm}}
+.methods>div{min-width:0}
+.scaling{border-block:1px solid #c6b7a6;padding:9px 0;break-inside:avoid}
+.scaling svg{width:100%;display:block;font:14px system-ui,sans-serif;fill:#50493f}
+.scaling span{font:600 13px system-ui,sans-serif}
+@media print{.scaling span{font-size:8pt}.scaling svg{max-height:56mm}.methods>div{min-width:0}.scroll table{font-size:6.1pt}.scroll table th{font-size:6pt}}
+
+@media print {
+  @page {
+    size:A4;
+    margin:15mm 13mm 16mm;
+    @top-left {content:"JEPAfish Arena"; font:8pt system-ui; color:#786952}
+    @top-right {content:"Predictive representations in chess"; font:8pt system-ui; color:#786952}
+    @bottom-center {content:counter(page) "  /  " counter(pages); font:8pt system-ui; color:#786952}
+  }
+  html,body{font:10pt/1.32 Georgia,serif;color:#201c18}
+  header{display:grid;grid-template-columns:32mm 1fr;align-items:center;gap:0 4mm}
+  header img{width:32mm;grid-row:span 2}
+  header h1{font-size:22pt;align-self:end}
+  header p{align-self:start}
+  header p{font-size:9.5pt}
+  .abstract{font-size:10.3pt;line-height:1.43}
+  .prose{margin:3mm 0;column-rule:none}
+  .prose p,p{margin:0 0 2.6mm}
+  .prose p{hyphens:none;text-align:left}
+  table,.scroll table,.methods table{font-size:6.45pt;line-height:1.32}
+  .scroll table th,thead th{font-size:6.15pt}
+  td,th{padding:2.8px 1.3px}
+  .scroll{margin:2mm 0}
+  .methods{gap:4mm}
+  .methods table{width:100%}
+  .methods td:first-child,.methods th:first-child{white-space:normal}
+  h2{font-size:15pt;margin:4mm 0 2mm}
+  h3{font-size:11pt;margin:3mm 0 1.5mm}
+  figure{margin:4mm 0}
+  .diagram{padding:3mm 2mm;gap:2mm 1mm}
+  .diagram div{padding:1mm .5mm}
+  .diagram b{font-size:8.5pt}
+  .caption,figcaption,footer{font-size:8pt;line-height:1.35;margin:2.7mm 0}
+  .bars{font-size:8pt}
+  .bars div{grid-template-columns:31mm auto 14mm;gap:2mm;margin:1.6mm 0}
+  .bars i{height:2.5mm}
+  .first-section,.start-page,.related{break-before:page}
+  .first-section{font-size:9.7pt;line-height:1.33}
+  .first-section h2{font-size:15pt}
+  .boards{gap:5mm;margin:5mm 0}
+  .boards svg{width:52mm}
+  .boards h2{font-size:12.5pt;margin-top:0}
+  .big{font-size:12pt}
+  .snapshot{width:108mm}
+  .appendix{font-size:9pt}
+  .appendix td,.appendix th{padding:2.5px 1.5px}
+  .appendix .scroll table{font-size:6.2pt}
+  footer{padding-top:2mm}
+}
+
+.diagram {background:#fff;print-color-adjust:exact}
+.diagram .learn {--accent:#ae6917;--ink:#814400;--fill:#fff3dd}
+.diagram .influenced {--accent:#304d62;--ink:#304d62;--fill:#e8eff4}
+.diagram .rules {--accent:#788b6a;--ink:#3e5936;--fill:#f2f5ef}
+.diagram>div {border-color:var(--accent);background:var(--fill);padding:6px 7px}
+.diagram>div b {color:var(--ink)}
+.diagram-key {grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 2em}
+.diagram-key span {display:inline-flex;align-items:center;gap:.48em;font-weight:650;color:var(--ink)}
+.diagram-key span::before {content:"";width:.78em;height:.78em;background:var(--accent)}
+.diagram-key .influenced::before {border-radius:50%}
+.diagram-key .rules::before {background:transparent;box-shadow:inset 0 0 0 1.6px var(--accent)}
+@media screen and (max-width:850px) {
+  .diagram {padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .diagram-key {justify-content:flex-start;font-size:12px;gap:5px 1.1em}
+  .diagram>div {overflow-wrap:anywhere}
+}
+@media print {
+  main .diagram {padding:0;gap:1.5mm .85mm}
+  main .diagram>div {padding:1mm .9mm}
+  main .diagram b {font-size:8pt}
+  main .diagram-key {font-size:8pt;margin-bottom:.5mm}
+}
+.mechanism h2{text-align:center}
+.main-curve{margin:13px 0 5px}
+.main-curve svg{width:100%;display:block}
+.flagship-study table :is(th,td){text-align:right}
+.flagship-study table :is(td,th):first-child{text-align:left}
+@media print{
+ .main-curve{margin:1.8mm 0 0}
+ .main-curve svg{height:58mm}
+ .flagship-study{font-size:9.35pt;line-height:1.28}
+ .flagship-study .scroll{margin:1mm 0}
+ .flagship-study table{font-size:7.1pt}
+ .flagship-study td,.flagship-study th{padding:1.35px 2px}
+ .flagship-study .caption{margin:1.8mm 0}
+ .flagship-study .prose{margin:2mm 0 0}
+ .flagship-study h3{margin:1.5mm 0}
+}
+.key-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px;margin:18px auto 8px;text-align:center;color:#544835;font:13px/1.4 system-ui,sans-serif}
+.key-results b{display:block;color:#8a4e09;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.02em}
+.key-results div+div{border-left:1px solid #d6c6ae}
+.slope svg{display:block;width:100%;margin:12px auto 0}
+.interplay table :is(td,th){text-align:right}
+.interplay table :is(td,th):first-child{text-align:left}
+@media screen and (max-width:520px){
+ .key-results{grid-template-columns:repeat(2,1fr);gap:10px 0}
+ .key-results div:nth-child(3){border:0}
+}
+@media print{
+ .key-results{margin:2mm auto 0;font-size:8pt}
+ .key-results b{font-size:13pt}
+ .interplay{font-size:9.7pt}
+ .slope svg{margin-top:3mm}
+ .interplay table{font-size:7.6pt}
+}
+.mechanism h3{margin:3px 0 5px;color:#73430f}
+.mechanism p{margin:0}
+.paper-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;font:600 14px system-ui}
+@media print{
+ .paper-links{font-size:8pt}
+ .paper-links a{text-decoration:underline;color:#694925}
+ .mechanism h2{font-size:13pt}
+ .mechanism h3{font-size:10pt}
+ .mechanism p{font-size:9.45pt;line-height:1.3}
+ .abstract{margin:4mm auto;padding:3mm 0;line-height:1.35;font-size:10pt}
+ h1{font-size:24pt;margin:2mm auto}
+ header p{margin:0 0 1.5mm}
+ .first-section{font-size:9.6pt}
+ .trials .prose{font-size:9.45pt;line-height:1.27}
+ .trials td{padding:2.2px 1px}
+ .trials h3{margin:2.2mm 0 1mm}
+}
+
+.boards svg{height:auto;aspect-ratio:1}
+.boards.highlight h3{margin:0 0 4px;font-size:1.2em}
+.highlight .byline{font:600 .8em system-ui;color:#774507}
+.highlight .big{font-size:1em;font-weight:bold}
+.best-gallery .boards{padding:16px 0;border-top:1px solid #dccbb6;margin:0}
+.best-gallery svg{width:175px;flex-shrink:0}
+@media print{
+ .highlight h3{font-size:12pt}
+ .boards.highlight{font-size:9pt;margin:3mm 0;line-height:1.25}
+ .highlight p{margin:1.5mm 0}
+ .best-gallery .highlight{padding:2mm 0;margin:0;font-size:9pt}
+ .best-gallery .highlight svg{width:41mm;height:41mm}
+ .best-gallery h2{margin-bottom:2mm}
+}
+
+/* The same diagrams and byline are used in the editable paper. */
+.author{font-size:16px}.author b{font-family:Georgia,serif;font-size:21px;color:#272016}
+header .author,header .contact{margin:5px auto}
+header .edition{margin:10px auto;color:#685e52;font-size:13px}
+.network{overflow:auto}
+.network svg{width:100%;display:block;min-width:710px;height:auto}
+.network figcaption{position:sticky;left:0}
+.experiments table :is(th,td){text-align:right}
+.experiments table :is(th,td):first-child{text-align:left}
+#design table :is(th,td):nth-child(2),#design table :is(th,td):nth-child(3),#size table :is(th,td):nth-child(2){text-align:left}
+.references .prose:first-of-type p{break-inside:avoid;text-align:left}
+@media screen{
+ .network svg{background:#fff}
+ .architecture,.experiments,.discussion,.references,.standings,.flagship-study{margin-top:2em;padding-top:1em;border-top:1px solid #d8cdc0}
+ .architecture h2,.experiments h2,.references h2,.discussion h2,.standings h2,.flagship-study h2{margin-top:0}
+ .experiments table{font-size:14px}
+ .experiments .bars{padding:12px 0}
+ .experiments .bars div{grid-template-columns:158px auto 62px}
+}
+@media print{
+ header img{grid-row:span 4}
+ header h1{font-size:21.5pt;margin:0 auto 1.6mm}
+ header .author b{font-size:11.5pt}
+ header p.author,header p.contact,header p.edition{font-size:8.7pt;margin:.2mm auto}
+ header p.edition{font-size:8pt}
+ .abstract{margin:3mm auto;padding:2.5mm 0;font-size:10pt;line-height:1.36}
+ .abstract p{margin-bottom:2mm}
+ .mechanism h2{margin:2.6mm 0}
+ .mechanism h3{margin:1mm 0}
+ .network{overflow:visible}
+ .network svg{min-width:0}
+ .network figcaption{position:static}
+ .architecture,.experiments{font-size:10.25pt;line-height:1.35}
+ .experiments .scroll table,.experiments .scroll table th{font-size:8pt}
+ .experiments .scroll table :is(td,th){padding:1.35mm .7mm}
+ .experiments .bars div{grid-template-columns:33mm auto 14mm}
+ .references .prose{font-size:9.5pt;line-height:1.29}
+ .references .prose p{margin:0 0 2.2mm}
+ .standings .prose{font-size:9.5pt;line-height:1.29}
+ .discussion .snapshot{width:102mm}
+ .full>h2:first-child{margin-top:0}
+}
+
+.tactic svg{width:210px}
+.tactic .big{font-size:18px;font-weight:bold}
+.tactic .byline{font:600 14px system-ui;color:#835116}
+@media print {
+  main #size .install {margin:2mm 0 0;gap:5mm;font:9pt/1.12 'Times New Roman',serif}
+  main #size .install svg {width:32mm}
+  main #size .install p,main #size .install h3 {margin:0 0 1mm}
+  main #features .methods h3 {margin:2mm 0 1mm}
+}
+@media print{
+ .tactic svg{width:42mm}
+ .tactic{margin:3mm 0}
+ .tactic .big{font-size:11pt}
+ .tactic .byline{font-size:8.5pt}
+ .tactic h3{margin:0 0 2mm}
+ .tactic p{margin-bottom:1.3mm}
+ .tactic a{font-size:8pt}
+ .architecture,.experiments{font-size:10.7pt}
+ #design{font-size:10pt;line-height:1.29}
+ #training-method{font-size:10.3pt}
+ #training-method .equation{font-size:9.25pt}
+ .references .prose{font-size:10.25pt}
+ .standings table,.standings .scroll table{font-size:6.55pt}
+ .standings .scroll th,.standings .scroll td{padding:3.1px 1.1px}
+ header a,.references a, .prose a{color:#70400c}
+}
+
+/* Two-column manuscript. Wide evidence (diagrams and tables) spans both columns. */
+main header h1 span {display:inline-block;font-size:.56em;letter-spacing:-.018em;line-height:1.1}
+main header h1 {line-height:1.02;letter-spacing:-.025em}
+main .prose,main .abstract{column-gap:2em;column-rule:0}
+main .abstract h2 {column-span:all}
+main .prose p,main .abstract p,main .mechanism p {text-align:justify;hyphens:auto;orphans:2;widows:2}
+main .abstract p+p,main .prose p+p {text-indent:1em}
+main .prose .equation + p,main .prose .equation,main .references p {text-indent:0}
+main .prose .equation {text-align:center}
+main .prose h3 {break-after:avoid}
+main section>h2 {letter-spacing:-.01em}
+@media screen {
+  main {max-width:1130px;padding:36px clamp(22px,4.2vw,66px);font:16px/1.35 Georgia,serif}
+  main>header {display:grid;grid-template-columns:17% 1fr;align-items:center;column-gap:12px;padding-bottom:13px;border-bottom:2px solid #29231e}
+  main>header img {grid-row:span 4;display:block;width:100%;max-width:174px;justify-self:center}
+  main>header h1 {font-size:clamp(34px,4.1vw,50px);margin:0 auto 9px}
+  main>header p {font-size:13px}
+  main>header p.author,main>header .author b {font-size:clamp(16px,2vw,19px);font-weight:700}
+  main>header .author,main>header .contact,main>header .edition{margin:3px auto}
+  main .abstract{max-width:none;margin:14px 0 19px;padding:12px 0 15px}
+  main .abstract p,main .prose p {margin:0 0 4px}
+  main .prose {margin:14px 0}
+  main .prose h3 {margin:12px 0 4px}
+  main .prose h3:first-child {margin-top:0}
+  main .key-results {margin:14px auto 0}
+  main .key-results b {font-size:21px}
+  main .paper-links {font-size:13px}
+  main .full {margin-top:22px;padding-top:17px}
+  main .full>h2:first-child {margin:0 0 10px}
+  main figure {margin:16px 0}
+  main .scroll {margin:10px 0}
+  main .caption,main figcaption {line-height:1.4}
+  main .mechanism .methods {gap:2em}
+}
+@media screen and (min-width:851px) {
+  main .abstract,main .prose {columns:2}
+  main #dashboard {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2em;align-items:start}
+  main #dashboard h2 {grid-column:span 2}
+  main #dashboard :is(figure,.prose){margin:0}
+  main #dashboard .prose:first-of-type {columns:1}
+  main #dashboard .snapshot {width:100%}
+}
+@media screen and (max-width:850px) {
+  main {font-size:16px;line-height:1.46;padding:24px 5%}
+  main>header {display:block}
+  main>header h1 {font-size:36px}
+  main>header img {width:134px;margin:0 auto 15px}
+  main .prose p,main .abstract p,main .mechanism p {text-align:left}
+}
+@media print {
+  @page {
+    @top-left {content:"JEPAfish";font:italic 8.5pt 'Times New Roman',serif;color:#403a32}
+    @top-right {content:"Justin Diamond";font:italic 8.5pt 'Times New Roman',serif;color:#403a32}
+    @bottom-center {content:counter(page);font:9pt 'Times New Roman',serif;color:#403a32}
+  }
+  @page:first { @top-left{content:none} @top-right{content:none} }
+  main {font:10.5pt/1.24 'Times New Roman',serif;color:#151515}
+  main>header {grid-template-columns:39mm 1fr;padding-bottom:2.6mm;border-bottom:1.2pt solid #151515}
+  main>header img {width:39mm;grid-row:span 4}
+  main>header h1 {font:700 27pt/1.02 'Times New Roman',serif;margin:0 auto 1.8mm}
+  main>header h1 span {font-size:14.5pt}
+  main>header p.contact,main>header p.edition {font:9.7pt/1.16 'Times New Roman',serif}
+  main>header p.author,main>header .author b {font:700 13pt/1.15 'Times New Roman',serif}
+  main .key-results {margin:2.8mm auto 0}
+  main .abstract {columns:2;margin:2.7mm 0;padding:2.2mm 0 2.7mm;font-size:10.4pt;line-height:1.21}
+  main .abstract h2 {font-size:12.5pt;margin:0 0 1.8mm}
+  main .abstract p,main .prose p {margin:0 0 1.1mm}
+  main .prose {column-gap:7mm;margin:2.6mm 0}
+  main .methods {gap:7mm}
+  main .mechanism p {font:10.2pt/1.21 'Times New Roman',serif}
+  main .mechanism h2 {font-size:13pt;margin:2mm auto}
+  main .mechanism h3 {font-size:11pt;color:#191919}
+  main .paper-links {margin:2mm 0 0;padding-top:2.5mm}
+  main .full>h2:first-child {border-bottom:.7pt solid #49423a;padding-bottom:1.6mm;margin:0 0 2.7mm;font-size:15pt}
+  main .full>p:not(.caption) {text-align:justify}
+  main :is(.architecture,.experiments) {font-size:11pt;line-height:1.29}
+  main #effects {font-size:10.5pt;line-height:1.24}
+  main #size {font-size:10.4pt;line-height:1.2}
+  main #size .methods {font-size:10.3pt;line-height:1.2}
+  main #size .prose {margin:1.8mm 0}
+  main #size .methods h3 {margin-top:0}
+  main #size .scroll {margin:2mm 0}
+  main .prose h3 {margin:2.5mm 0 1.1mm;font-size:11.5pt}
+  main .prose h3:first-child {margin-top:0}
+  main .references .prose p {font-size:10.2pt;text-indent:0;line-height:1.2;margin-bottom:2.1mm}
+  main .references .prose:first-of-type p {padding-left:4mm;text-indent:-4mm}
+  main .discussion .snapshot {width:107mm}
+  main .experiments .scroll table,main .experiments .scroll table th {font-size:7.9pt}
+  main .standings .prose {font-size:10pt;line-height:1.22}
+  main .full.best-gallery,main .full.quick-finishes {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5mm 6mm;align-items:start
+  }
+  main .best-gallery>h2,main .best-gallery>.caption,main .best-gallery>figure:last-child,
+  main .quick-finishes>h2,main .quick-finishes>p:first-of-type,main .quick-finishes>.caption {grid-column:1/-1}
+  main .quick-finishes {break-before:auto;margin-top:3mm;font-size:9.6pt;line-height:1.16}
+  main .quick-finishes>figure:nth-of-type(2){grid-column:2;grid-row:3}
+  main .quick-finishes>h3 {grid-row:4;font-size:10pt;margin:0}
+  main .quick-finishes>p {margin:0}
+  main .quick-finishes>p:nth-of-type(2),main .quick-finishes>p:nth-of-type(3) {grid-row:5}
+  main .quick-finishes>h2:first-child {font-size:13pt;margin-bottom:0}
+  main :is(.best-gallery,.quick-finishes) .boards {margin:0;display:block;border-top:.5pt solid #b3a797;padding:2mm 0 0;font:9.35pt/1.15 'Times New Roman',serif}
+  main :is(.best-gallery,.quick-finishes) .boards svg {float:left;width:34mm;height:34mm;margin:0 3mm 1mm 0}
+  main :is(.best-gallery,.quick-finishes) .boards h3 {margin:0 0 1mm;font-size:10.6pt}
+  main :is(.best-gallery,.quick-finishes) .boards p {margin:0 0 .8mm}
+  main :is(.best-gallery,.quick-finishes) .byline {font:italic 8.7pt/1.13 'Times New Roman',serif}
+  main .best-gallery>h2:first-child, main .best-gallery .caption {margin:0}
+}
+main #roadmap {border-bottom:1px solid #b4ab9d;padding-bottom:.4em}
+main #dashboard .snapshot+.snapshot {margin-top:2mm}
+@media screen and (min-width:851px) {
+  main #dashboard #roadmap {margin:24px 0 13px}
+  main #dashboard .prose:last-of-type {grid-column:1/-1}
+}
+@media print {
+  main .discussion {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6mm 7mm;align-items:start}
+  main .discussion h2,main .discussion .prose:last-of-type {grid-column:1/-1}
+  main .discussion figure,main .discussion .prose {margin:0}
+  main .discussion .snapshot {width:100%}
+  main .discussion .prose:first-of-type {columns:1}
+  main .discussion #roadmap {margin:2.5mm 0 1mm;padding-bottom:1.6mm}
+  main .discussion .prose p {margin-bottom:1.7mm}
+}

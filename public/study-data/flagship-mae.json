@@ -1,0 +1,237 @@
+{
+  "model": "JEPAfish",
+  "validationGames": 2000,
+  "validationPositions": 106199,
+  "validationHashes": [
+    "b1b76f6213a1fa13a2bac7fd71b4f3ed67e6f40bfbb4239947b9f8a13ab1b8f8",
+    "12557f8ca44cbc09ac95c08ba5671f2970a706b93d4d238aed5617ca23eb1771",
+    "6b0611774a6d102e628a4af6610a2fd4a60c7ce11198448bb7f29cf8219b405b",
+    "9761a121df02a38ed2bdfe5456de91b1888935c4e48f5609351a087b667a69c7"
+  ],
+  "scriptSha256": "7af1816293aa8a2b582e54a1769ab0aec1962d43f95f62635765ab194ce71d9e",
+  "classicalMaePawns": 2.117888398,
+  "method": "MAE in pawns against annotations clipped to \u00b114 for the side to move. maePawns is the trainer result. neuralMaePawns independently reads the exported float32 weights. roundedNeuralMaePawns uses engine centipawns. staticMaePawns uses the equally weighted neural and rule scores with integer truncation. No search or live prediction is performed.",
+  "complete": true,
+  "points": [
+    {
+      "games": 50000,
+      "positions": 2738984,
+      "epoch": 8,
+      "sha256": "488d9fb065a23d050f61f1b726b322c75617cc8b841f0d13147637cd18bf001f",
+      "predictorSha256": "43b01244163f4bcbc47ea2634d6144cac21b89a642bf2bcb75ece37d389dd025",
+      "maePawns": 1.460026502609253,
+      "neuralMaePawns": 1.460026569,
+      "roundedNeuralMaePawns": 1.460029002,
+      "staticMaePawns": 1.618624469
+    },
+    {
+      "games": 100000,
+      "positions": 5478138,
+      "epoch": 10,
+      "sha256": "2fac9952af3f1735e23cdf85b63ad250373dc5319e1f7f4afb3c7ff16c99d3fc",
+      "predictorSha256": "00409656a12df2c08a926065c1cfc3646f1b0c18e0e0bdcfd2eff3bd976502e7",
+      "maePawns": 1.3467437028884888,
+      "neuralMaePawns": 1.346743768,
+      "roundedNeuralMaePawns": 1.346721438,
+      "staticMaePawns": 1.538415051
+    },
+    {
+      "games": 150000,
+      "positions": 8200796,
+      "epoch": 10,
+      "sha256": "a98a063a4bc9527fe35f9eb0607ee9da07f7f5f0445c96be290e7dd1eb06c011",
+      "predictorSha256": "d3e73de5dbfa0c7a32dd995f07a4323b0d374d80a09a3f515820b4eb94a80b22",
+      "maePawns": 1.3079586029052734,
+      "neuralMaePawns": 1.307958607,
+      "roundedNeuralMaePawns": 1.307947062,
+      "staticMaePawns": 1.513854839
+    },
+    {
+      "games": 200000,
+      "positions": 10935469,
+      "epoch": 10,
+      "sha256": "9abae439e9c184954b3b27848efc7ea04ccb918f311ed23c22300e6a63cc6f8c",
+      "predictorSha256": "e7bef9dfe24bfcf136a9de9c3f529b1fd220c999bbfe4549d3b75d94a22ff095",
+      "maePawns": 1.291573405265808,
+      "neuralMaePawns": 1.291573517,
+      "roundedNeuralMaePawns": 1.291580712,
+      "staticMaePawns": 1.505715967
+    },
+    {
+      "games": 250000,
+      "positions": 13672433,
+      "epoch": 10,
+      "sha256": "b66cbe71b6ab82bd3f127aa459a76daf92c53208dfd210eb893a9eda1a1ca12f",
+      "predictorSha256": "f4587ec2bbbd98bb6c4f930d476f7ea6b8c89cba1bb47db085ec1070accd4144",
+      "maePawns": 1.2791866064071655,
+      "neuralMaePawns": 1.279186688,
+      "roundedNeuralMaePawns": 1.279192648,
+      "staticMaePawns": 1.495618885
+    },
+    {
+      "games": 300000,
+      "positions": 16412182,
+      "epoch": 10,
+      "sha256": "904f118fc2a4395ee0058d9bed9fa5c02235c31730cd1a057c0178f1808ea1a5",
+      "predictorSha256": "8cb94881340c4c3ca730c886d58f8e47f58198bc62a5751c6d6da2409a01064b",
+      "maePawns": 1.2646816968917847,
+      "neuralMaePawns": 1.264681653,
+      "roundedNeuralMaePawns": 1.264669441,
+      "staticMaePawns": 1.482824038
+    },
+    {
+      "games": 350000,
+      "positions": 19137741,
+      "epoch": 10,
+      "sha256": "6bc867e00425faa8c1eb82017e4585001d2987971b722a9ae54cb5658364c1a5",
+      "predictorSha256": "d37f3daae912f835b571f0b3a866556e86a39822f887ea1d249fabc9a18addc8",
+      "maePawns": 1.2535752058029175,
+      "neuralMaePawns": 1.253575234,
+      "roundedNeuralMaePawns": 1.253566794,
+      "staticMaePawns": 1.478617501
+    },
+    {
+      "games": 400000,
+      "positions": 21885387,
+      "epoch": 10,
+      "sha256": "a4c50ff8299b0ed17f51c16e3f5823a26469a13c8c2e64b6aa50133d4a03a10c",
+      "predictorSha256": "de6abd3eb06de68e9c7ab7129348409461fd5a15f7416ad699935e58c66f7727",
+      "maePawns": 1.2527556419372559,
+      "neuralMaePawns": 1.252755749,
+      "roundedNeuralMaePawns": 1.252749555,
+      "staticMaePawns": 1.475430466
+    },
+    {
+      "games": 450000,
+      "positions": 24619271,
+      "epoch": 10,
+      "sha256": "26d133417a4b8b1fc0e4b733c4aa38b94b7de32dbc42edc2431d8489075c68c5",
+      "predictorSha256": "2b49cfe5d407327b25eab757add68ce570eb274c6ddd8aebeede820682caf72b",
+      "maePawns": 1.2369331121444702,
+      "neuralMaePawns": 1.236933036,
+      "roundedNeuralMaePawns": 1.236922193,
+      "staticMaePawns": 1.472064803
+    },
+    {
+      "games": 500000,
+      "positions": 27358501,
+      "epoch": 10,
+      "sha256": "5de0f561f73f558272cf7c4cbfdd751c8372e714e0af2c586cfc1229773b7955",
+      "predictorSha256": "70d072b68b997a0cab65be013f4f4adb75408dd3475cc912631e755ea9612571",
+      "maePawns": 1.2301462888717651,
+      "neuralMaePawns": 1.230146403,
+      "roundedNeuralMaePawns": 1.230143881,
+      "staticMaePawns": 1.477782371
+    },
+    {
+      "games": 550000,
+      "positions": 30098116,
+      "epoch": 10,
+      "sha256": "c528fbf698f25040ca4e068f6f17eda994cff241f948140123d2480ea622e147",
+      "predictorSha256": "9b3002d7b13ba585c62d4d00336416f0c6f602456af18d8b7dfcc0b46fc7b79b",
+      "maePawns": 1.2262160778045654,
+      "neuralMaePawns": 1.226216123,
+      "roundedNeuralMaePawns": 1.226206838,
+      "staticMaePawns": 1.462190322
+    },
+    {
+      "games": 600000,
+      "positions": 32837356,
+      "epoch": 10,
+      "sha256": "d81ba9f412ac4e4e68519bc8d6b3274c5fc99b4cd133a42c0dbc757485ce56dc",
+      "predictorSha256": "e84c6f5694278e75d9d3cac1da86c3d71377e50fa7ba47c0e45a5f5ad4b27da4",
+      "maePawns": 1.2236566543579102,
+      "neuralMaePawns": 1.223656694,
+      "roundedNeuralMaePawns": 1.223666324,
+      "staticMaePawns": 1.464165011
+    },
+    {
+      "games": 650000,
+      "positions": 35586394,
+      "epoch": 10,
+      "sha256": "b74d51dce40e4dca5b3eba61292eeb20e441405d786b9299d6e8a02aa0ac65e9",
+      "predictorSha256": "a103aa784c0b9bd29f918a8fa3bece8cc6596c154efeedee97e6e5f425d66ed6",
+      "maePawns": 1.2187576293945312,
+      "neuralMaePawns": 1.218757661,
+      "roundedNeuralMaePawns": 1.21875818,
+      "staticMaePawns": 1.463404458
+    },
+    {
+      "games": 700000,
+      "positions": 38327186,
+      "epoch": 10,
+      "sha256": "fc7353f13abf73735617c13eee37069ca7cf679e4143f3b303c9560a999d3d86",
+      "predictorSha256": "ac9c30c62fa0231774005d9e8f2793a27d45c2159782b93e7d97779776b28838",
+      "maePawns": 1.2171170711517334,
+      "neuralMaePawns": 1.217117087,
+      "roundedNeuralMaePawns": 1.217117487,
+      "staticMaePawns": 1.462770177
+    },
+    {
+      "games": 750000,
+      "positions": 41063097,
+      "epoch": 10,
+      "sha256": "c7d866f5c72c7be61b4e86e7113487a9208ae379451d75158cb55f7b839bf2ed",
+      "predictorSha256": "28ba9cfb8e17295418d9eaaa91cd84256e65bd825f0b267bbdcf1d9f52fc5fb3",
+      "maePawns": 1.2185766696929932,
+      "neuralMaePawns": 1.218576708,
+      "roundedNeuralMaePawns": 1.218560062,
+      "staticMaePawns": 1.464957391
+    },
+    {
+      "games": 800000,
+      "positions": 43808870,
+      "epoch": 10,
+      "sha256": "367aa5134a381fd7f38bd28ef4911eaa328bc6cd2bf6f939c4bd54c85383d36f",
+      "predictorSha256": "37fc776c45ef504fd57c969384729f5bee4688863464a36fd9f697e4633f510e",
+      "maePawns": 1.211349606513977,
+      "neuralMaePawns": 1.211349663,
+      "roundedNeuralMaePawns": 1.211342574,
+      "staticMaePawns": 1.46109502
+    },
+    {
+      "games": 850000,
+      "positions": 46551872,
+      "epoch": 10,
+      "sha256": "3a7307d322551f5a0dd90cff73153a4cc6c6d1e3fef9c49bfa24862dfe37280c",
+      "predictorSha256": "1be8c451811b2edb4e9aad3b5f54bf2c0a8dcd9ddd4ab179369e12c39910f781",
+      "maePawns": 1.2106989622116089,
+      "neuralMaePawns": 1.210699074,
+      "roundedNeuralMaePawns": 1.210691061,
+      "staticMaePawns": 1.457860338
+    },
+    {
+      "games": 900000,
+      "positions": 49285592,
+      "epoch": 10,
+      "sha256": "2705979992a2bc3293024d97770750a0f646ee355ac78999142a56017146cfa3",
+      "predictorSha256": "cbccec201c55de2ae4970335fb240fc2811a0b4ad1e0bbfaf94d7ec27bf04e37",
+      "maePawns": 1.2078578472137451,
+      "neuralMaePawns": 1.207857831,
+      "roundedNeuralMaePawns": 1.207840846,
+      "staticMaePawns": 1.456352508
+    },
+    {
+      "games": 950000,
+      "positions": 52019017,
+      "epoch": 10,
+      "sha256": "419bb1f4f8b678d5011c7aba83189f1c346c6642db354588816e7dc9e4144cb5",
+      "predictorSha256": "ecb1cc3e8c8ce0a41185360d107aa206c4a59f562137fece6bce9b62498bb98d",
+      "maePawns": 1.2044320106506348,
+      "neuralMaePawns": 1.204432059,
+      "roundedNeuralMaePawns": 1.204421887,
+      "staticMaePawns": 1.456217667
+    },
+    {
+      "games": 1000000,
+      "positions": 54759348,
+      "epoch": 10,
+      "sha256": "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1",
+      "predictorSha256": "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8",
+      "maePawns": 1.2051059007644653,
+      "neuralMaePawns": 1.205105975,
+      "roundedNeuralMaePawns": 1.205114831,
+      "staticMaePawns": 1.454999576
+    }
+  ]
+}

@@ -1,0 +1,567 @@
+{
+ "source": "https://jepafish.com/?test=654&game=6&ply=17",
+ "selection": "Illustration selected after screening Arena wins for divergent choices. It cannot estimate how often either evaluator finds better moves.",
+ "fen": "r1bqk2r/ppp2pb1/3ppnpp/8/3PPP1B/8/PPP3PP/RN1QKB1R b KQkq - 1 9",
+ "ply": 17,
+ "hashMiB": 16,
+ "threads": 1,
+ "game": "1. d4 Nf6 2. Nf3 g6 3. Bg5 e6 4. Ne5 Bg7 5. f4 d6 6. Ng4 Nbd7 7. e4 h6 8. Nxf6+ Nxf6 9. Bh4 g5 10. fxg5 Nxe4 11. Bd3 hxg5 12. Bxe4 Rxh4 13. Nd2 d5 14. Bd3 Bxd4 15. g3 Rh8 16. Qe2 Bxb2 17. Rb1 Bd4 18. Nf3 Bc3+ 19. Kf1 g4 20. Ne5 Qf6+ 21. Kg2 Qxe5 22. Qxg4 Qe3 23. Rhf1 b6 24. Rf3 Qd2+ 25. Rf2 Rxh2+ 26. Kxh2 Qxf2+ 27. Kh1 Bb7 28. Rf1 d4+ 29. Qe4 Bxe4+ 30. Bxe4 Qxf1+ 31. Kh2 O-O-O 32. Bb7+ Kxb7 33. g4 Rh8+ 34. Kg3 Be1#",
+ "result": "0-1",
+ "recordedBlack": [
+  {
+   "ply": 11,
+   "move": "Nbd7",
+   "cp": 12,
+   "depth": 6,
+   "nodes": 8986,
+   "pv": "6... Nbd7 7. e4 h6 8. Nxf6+ Nxf6 9. Bxf6 Qxf6",
+   "windowCp": 40,
+   "retries": 0
+  },
+  {
+   "ply": 13,
+   "move": "h6",
+   "cp": 11,
+   "depth": 5,
+   "nodes": 3072,
+   "pv": "7... h6 8. Nxf6+ Nxf6 9. Bh4 O-O",
+   "windowCp": 40,
+   "retries": 0
+  },
+  {
+   "ply": 15,
+   "move": "Nxf6",
+   "cp": 14,
+   "depth": 5,
+   "nodes": 3384,
+   "pv": "8... Nxf6 9. Bh4 c5 10. Bb5+ Bd7",
+   "windowCp": 60,
+   "retries": 0
+  },
+  {
+   "ply": 17,
+   "move": "g5",
+   "cp": 37,
+   "depth": 5,
+   "nodes": 9068,
+   "pv": "9... g5 10. fxg5 Nxe4 11. Bb5+ c6",
+   "windowCp": 40,
+   "retries": 0
+  }
+ ],
+ "units": "All scores in centipawns for Black. throughDepth5 lists depth, move, score, cumulative nodes.",
+ "method": "Independent node cap and depth 5 runs. Fresh starts at ply 17. Replayed retains search state across Black's three earlier node budgets, always following the actual moves. super uses live window selection, fixed uses ±40 cp, tuned uses full bounds.",
+ "nodeCap": 9068,
+ "comparisons": [
+  {
+   "evaluator": "live.nnue",
+   "mode": "super",
+   "replayed": {
+    "atNodeCap": "g5",
+    "completedDepth": 5,
+    "windowCp": 40,
+    "previousChoices": [
+     "Nbd7",
+     "h6",
+     "Nxf6"
+    ],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      11,
+      69
+     ],
+     [
+      2,
+      "O-O",
+      14,
+      140
+     ],
+     [
+      3,
+      "c5",
+      14,
+      343
+     ],
+     [
+      4,
+      "c5",
+      21,
+      1921
+     ],
+     [
+      5,
+      "g5",
+      37,
+      9068
+     ]
+    ]
+   },
+   "fresh": {
+    "atNodeCap": "g5",
+    "completedDepth": 5,
+    "windowCp": 40,
+    "previousChoices": [],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      11,
+      62
+     ],
+     [
+      2,
+      "O-O",
+      14,
+      359
+     ],
+     [
+      3,
+      "g5",
+      13,
+      1111
+     ],
+     [
+      4,
+      "g5",
+      37,
+      2304
+     ],
+     [
+      5,
+      "g5",
+      37,
+      5369
+     ]
+    ]
+   }
+  },
+  {
+   "evaluator": "live.nnue",
+   "mode": "fixed",
+   "replayed": {
+    "atNodeCap": "g5",
+    "completedDepth": 5,
+    "windowCp": 40,
+    "previousChoices": [
+     "Nbd7",
+     "h6",
+     "Nxf6"
+    ],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      11,
+      69
+     ],
+     [
+      2,
+      "O-O",
+      14,
+      140
+     ],
+     [
+      3,
+      "c5",
+      14,
+      343
+     ],
+     [
+      4,
+      "c5",
+      21,
+      1921
+     ],
+     [
+      5,
+      "g5",
+      37,
+      9068
+     ]
+    ]
+   },
+   "fresh": {
+    "atNodeCap": "g5",
+    "completedDepth": 5,
+    "windowCp": 40,
+    "previousChoices": [],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      11,
+      62
+     ],
+     [
+      2,
+      "O-O",
+      14,
+      359
+     ],
+     [
+      3,
+      "g5",
+      13,
+      1111
+     ],
+     [
+      4,
+      "g5",
+      37,
+      2304
+     ],
+     [
+      5,
+      "g5",
+      37,
+      5369
+     ]
+    ]
+   }
+  },
+  {
+   "evaluator": "Benchmark-384.nnue",
+   "mode": "fixed",
+   "replayed": {
+    "atNodeCap": "O-O",
+    "completedDepth": 4,
+    "windowCp": 40,
+    "previousChoices": [
+     "c5",
+     "h6",
+     "Nxf6"
+    ],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      41,
+      37
+     ],
+     [
+      2,
+      "O-O",
+      37,
+      109
+     ],
+     [
+      3,
+      "O-O",
+      17,
+      281
+     ],
+     [
+      4,
+      "O-O",
+      9,
+      1843
+     ],
+     [
+      5,
+      "g5",
+      16,
+      12235
+     ]
+    ]
+   },
+   "fresh": {
+    "atNodeCap": "O-O",
+    "completedDepth": 4,
+    "windowCp": 40,
+    "previousChoices": [],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      41,
+      51
+     ],
+     [
+      2,
+      "O-O",
+      37,
+      262
+     ],
+     [
+      3,
+      "O-O",
+      17,
+      885
+     ],
+     [
+      4,
+      "O-O",
+      9,
+      2620
+     ],
+     [
+      5,
+      "g5",
+      16,
+      10971
+     ]
+    ]
+   }
+  },
+  {
+   "evaluator": "live.nnue",
+   "mode": "tuned",
+   "replayed": {
+    "atNodeCap": "c5",
+    "completedDepth": 4,
+    "windowCp": 0,
+    "previousChoices": [
+     "Nbd7",
+     "h6",
+     "Nxf6"
+    ],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      11,
+      69
+     ],
+     [
+      2,
+      "O-O",
+      14,
+      140
+     ],
+     [
+      3,
+      "c5",
+      14,
+      343
+     ],
+     [
+      4,
+      "c5",
+      21,
+      1929
+     ],
+     [
+      5,
+      "g5",
+      37,
+      9231
+     ]
+    ]
+   },
+   "fresh": {
+    "atNodeCap": "g5",
+    "completedDepth": 6,
+    "windowCp": 0,
+    "previousChoices": [],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      11,
+      62
+     ],
+     [
+      2,
+      "O-O",
+      14,
+      359
+     ],
+     [
+      3,
+      "g5",
+      13,
+      1111
+     ],
+     [
+      4,
+      "g5",
+      37,
+      2417
+     ],
+     [
+      5,
+      "g5",
+      37,
+      5482
+     ]
+    ]
+   }
+  },
+  {
+   "evaluator": "Benchmark-384.nnue",
+   "mode": "tuned",
+   "replayed": {
+    "atNodeCap": "O-O",
+    "completedDepth": 4,
+    "windowCp": 0,
+    "previousChoices": [
+     "c5",
+     "h6",
+     "Nxf6"
+    ],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      41,
+      48
+     ],
+     [
+      2,
+      "O-O",
+      37,
+      130
+     ],
+     [
+      3,
+      "O-O",
+      17,
+      360
+     ],
+     [
+      4,
+      "O-O",
+      9,
+      1922
+     ],
+     [
+      5,
+      "g5",
+      16,
+      18241
+     ]
+    ]
+   },
+   "fresh": {
+    "atNodeCap": "O-O",
+    "completedDepth": 4,
+    "windowCp": 0,
+    "previousChoices": [],
+    "throughDepth5": [
+     [
+      1,
+      "O-O",
+      41,
+      51
+     ],
+     [
+      2,
+      "O-O",
+      37,
+      262
+     ],
+     [
+      3,
+      "O-O",
+      17,
+      885
+     ],
+     [
+      4,
+      "O-O",
+      9,
+      2626
+     ],
+     [
+      5,
+      "g5",
+      16,
+      18029
+     ]
+    ]
+   }
+  }
+ ],
+ "policies": {
+  "greedy": {
+   "move": "Nxe4",
+   "cp": 140,
+   "candidates": 29,
+   "predictions": 0,
+   "horizons": [],
+   "g5": {
+    "rank": 3,
+    "cp": 11,
+    "ahead": 2,
+    "tiedMoves": [
+     "O-O",
+     "g5"
+    ]
+   }
+  },
+  "multioracle": {
+   "move": "Nxe4",
+   "cp": 138,
+   "candidates": 29,
+   "predictions": 174,
+   "horizons": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+   ],
+   "g5": {
+    "rank": 4,
+    "cp": 9,
+    "ahead": 3,
+    "tiedMoves": [
+     "d5",
+     "g5"
+    ]
+   }
+  }
+ },
+ "judge": "Stockfish 19 at full strength. Fresh hash and a 500,000-node target per line. The first line is unrestricted. Others force only the first move.",
+ "stockfish19": [
+  {
+   "root": "unrestricted",
+   "cp": 280,
+   "depth": 20,
+   "nodes": 500154,
+   "pv": "9... g5 10. Bg3 Nxe4 11. c3 e5 12. dxe5 O-O 13. Nd2"
+  },
+  {
+   "root": "g5",
+   "cp": 257,
+   "depth": 21,
+   "nodes": 500416,
+   "pv": "9... g5 10. Bg3 Nxe4 11. c3 e5 12. dxe5 O-O 13. Nd2"
+  },
+  {
+   "root": "O-O",
+   "cp": -379,
+   "depth": 17,
+   "nodes": 500007,
+   "pv": "9... O-O 10. e5"
+  },
+  {
+   "root": "Nxe4",
+   "cp": -795,
+   "depth": 22,
+   "nodes": 500617,
+   "pv": "9... Nxe4 10. Bxd8 Kxd8 11. Bd3 Bxd4 12. Bxe4 e5 13. fxe5"
+  },
+  {
+   "root": "c5",
+   "cp": -368,
+   "depth": 20,
+   "nodes": 500090,
+   "pv": "9... c5 10. e5 g5 11. exf6 Qxf6 12. Bb5+ Kf8 13. Bf2"
+  }
+ ],
+ "sha256": {
+  "public/arena384/654-0.bin": "c531b9af06bad98ee67c7628513504fb028075a3360d8405b4522432b7e18aad",
+  "engine/super384.exe": "707563f4399ebda06f36b252e6a60ffb4fa002dc4c48b4222eb281af68eaa86b",
+  "models/super384/live.nnue": "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1",
+  "models/super384/live.nnue.pred": "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8",
+  "public/engine/Benchmark-384.nnue": "41123c864870403fb20d2f9e14c38a35b889a71b4223e3f8848868f4b06ca855",
+  ".rivals/stockfish-sf_19/stockfish-windows-x86-64-universal.exe": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+  "engine/searchless384.exe": "0c38d1512916ee516a87dc61ed817b21e45812f897c9c7dcb268d348b3bdf3c8",
+  "models/oracle384/live.nnue.pred": "efae7a140c17d4cc19793cf165a5cd064fdd7c3d1772d58a3b9810b712d98d57",
+  "engine/oracle384.exe": "7b07a8219508eaa5ea9d4512f4b2fa61d944f94df9da15ef7f055f880e746d4d"
+ }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>LeWM-Chess, masked bishop</title>
+  <g stroke="#302743" stroke-width="3" stroke-linejoin="round">
+    <path fill="#c7b9ee" d="M24 3C20 8 10 13 10 22c0 5 3 8 7 10l-4 5H9l-3 7h36l-3-7h-4l-4-5c4-2 7-5 7-10C38 13 28 8 24 3Z"/>
+    <path d="m31 11-8 10M17 32h14" fill="none" stroke-linecap="round"/>
+  </g>
+  <path fill="#302743" d="M20 37h8v6h-8z"/>
+</svg>

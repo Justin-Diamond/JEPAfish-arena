@@ -1,0 +1,282 @@
+/* Inherit the typography and score bars used in archived standings. */
+.four-lb .lb-switch {
+  margin-left: auto;
+}
+.four-lb .lb-switch .four-field {
+  background: #1e3f3e;
+  color: #adede4;
+}
+.four-lb .four-models {
+  margin: 0 0 0 auto;
+}
+.four-lb .four-models button {
+  min-height: 34px;
+  text-align: left;
+  padding: 5px 8px;
+}
+.four-lb .four-models i {
+  flex: none;
+}
+.four-selector {
+  position: relative;
+  max-width: 100%;
+}
+.four-selector.is-active {
+  margin-left: auto;
+}
+.four-selector.is-active > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  background: #473925;
+  border-radius: 6px;
+  color: #ffdda8;
+}
+.four-selector.is-active:hover > span {
+  background: #59442c;
+}
+.four-selector img {
+  object-fit: contain;
+}
+.four-selector b {
+  white-space: nowrap;
+  border-left: 1px solid #826540;
+  padding-left: 7px;
+}
+.four-selector svg {
+  flex: none;
+}
+.four-selector.is-active select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.four-selector.is-active:focus-within {
+  outline: 2px solid var(--lb-accent);
+  border-radius: 6px;
+}
+.four-lb select {
+  width: 13em;
+  max-width: 100%;
+  padding: 4px 5px;
+  font-size: 12px;
+  font-weight: 550;
+  color: #eee3d3;
+}
+.four-lb select:focus-visible {
+  outline: 2px solid var(--lb-accent);
+  outline-offset: 1px;
+}
+.four-caption,
+.four-progress {
+  color: var(--lb-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.four-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.four-caption strong {
+  color: #faf6ee;
+  font-size: 14px;
+}
+.four-caption b {
+  color: #ede1d2;
+  font-weight: 600;
+}
+.four-lb .lb-replay {
+  width: 70px;
+}
+.four-lb .lb-replay small {
+  font-size: 11px;
+  color: var(--lb-muted);
+}
+.four-lb .lb-frame .four-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+}
+.four-lb .lb-frame .lb-elo {
+  color: var(--lb-accent);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  background-color: rgba(234, 188, 122, 0.055);
+}
+.four-lb .lb-frame td.lb-elo {
+  font-size: 14px;
+}
+.four-lb .lb-featured td.lb-elo {
+  color: #ffe2af;
+}
+.four-lb .lb-engine {
+  gap: 7px;
+  min-width: 145px;
+  font-size: 12px;
+}
+.four-lb .lb-engine svg {
+  opacity: 0.6;
+}
+.four-lb .strength-mark {
+  font-size:10px;
+  color:var(--lb-muted);
+  margin-left:5px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.four-lb .strength-mark.limited {
+  color:#efc78e;
+}
+@media(max-width:1180px) {
+  .four-lb .strength-mark {display:block;margin:1px 0;}
+}
+.four-lb span.lb-engine {
+  color: #d2c7b6;
+}
+.four-lb .lb-pair {
+  grid-template-columns: auto auto auto;
+  gap: 4px;
+}
+.four-lb .lb-pair > span:first-child {
+  color: #ffdda8;
+}
+.four-lb .lb-summary :is(td, th) {
+  height: 34px;
+  font-weight: 650;
+}
+.four-lb .lb-summary .lb-total {
+  display: inline-block;
+  color: var(--lb-accent);
+}
+.four-lb tbody :is(td, th) {
+  height: 27px;
+  padding-block: 0;
+}
+.four-lb td.lb-replay button {
+  padding-block: 3px;
+}
+.four-lb .lb-engine .engine-badge.compact {
+  height: 20px;
+}
+.four-lb .lb-frame thead th {
+  padding: 0;
+}
+.four-lb .lb-frame .lb-sort {
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 34px;
+  gap: 2px;
+  margin: 0;
+  padding: 4px 5px;
+  color: inherit;
+  font: inherit;
+  border-radius: 0;
+  white-space: nowrap;
+  scroll-margin-inline-start: 180px;
+}
+.four-lb .four-name .lb-sort {
+  justify-content: flex-start;
+}
+.four-lb .lb-frame :is(.lb-rank,.lb-replay) .lb-sort {
+  justify-content: center;
+}
+.four-lb .lb-frame .lb-sort svg {
+  display: block;
+  flex: none;
+  opacity: 0.52;
+}
+.four-lb .lb-frame [aria-sort] .lb-sort {
+  color: #ffdda8;
+  background: #413527;
+  box-shadow: inset 0 -2px var(--lb-accent);
+}
+.four-lb .lb-frame .lb-sort:is(:hover,:focus-visible) {
+  background: #504332;
+  color: #fff1dc;
+}
+.four-lb .lb-frame [aria-sort] svg,
+.four-lb .lb-sort:is(:hover,:focus-visible) svg {
+  opacity: 1;
+}
+@media (max-width: 1460px) {
+  .four-lb .lb-frame :is(th, td) {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 1340px) {
+  .four-lb .lb-score span {
+    display: inline;
+  }
+  .four-lb .lb-score span > i {
+    display: none;
+  }
+}
+@media (max-width: 1180px) {
+  .four-lb .lb-frame .lb-sort {
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 1120px) {
+  .four-lb .four-models {
+    margin-left: 0;
+  }
+  .four-lb .lb-top {
+    gap: 6px 10px;
+  }
+  .four-lb table {
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .four-lb .lb-frame .lb-record {
+    display: table-cell;
+  }
+  .four-lb .lb-frame .lb-sort {
+    min-height: 42px;
+    min-width: 36px;
+  }
+  .four-lb .lb-top {
+    display: flex;
+  }
+  .four-lb .lb-switch {
+    justify-content: flex-start;
+  }
+  .four-lb .lb-switch select {
+    width: 100%;
+  }
+  .four-selector {
+    width: 100%;
+  }
+  .four-selector strong {
+    margin-right: auto;
+  }
+  .four-lb .lb-engine {
+    min-width: 134px;
+    gap: 5px;
+  }
+  .four-lb .lb-engine .lb-mini-record {
+    margin-top: 2px;
+  }
+  .four-lb .lb-engine svg {
+    display: none;
+  }
+  .four-lb .lb-frame :is(th, td) {
+    padding-inline: 4px;
+  }
+  .four-lb tbody :is(td, th) {
+    height: 40px;
+  }
+  .four-lb .lb-replay {
+    min-width: 55px;
+    padding-inline: 2px;
+  }
+  .four-lb td.lb-replay button {
+    padding: 8px 2px;
+  }
+}

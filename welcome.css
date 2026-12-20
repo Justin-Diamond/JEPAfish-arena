@@ -1,0 +1,68 @@
+body:has(.fish-welcome[open]) {overflow:hidden}
+.home-footer .welcome-again {font-size:13px;padding:8px 0;color:var(--gold);font-weight:550}
+.fish-welcome {
+  width:448px;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);
+  margin:auto;padding:0;overscroll-behavior:contain;scrollbar-width:thin;
+  color:var(--cream);background:#211e19;border:1px solid #796044;
+  border-radius:22px;box-shadow:0 26px 110px #0009;
+}
+.fish-welcome::backdrop {background:#090805bb;backdrop-filter:blur(5px)}
+.welcome-content {position:relative;isolation:isolate;padding:24px 32px;text-align:center}
+.welcome-content::before {
+  content:"";position:absolute;inset:0 0 auto;height:175px;z-index:-1;
+  background:repeating-conic-gradient(#f9d6a60d 0 25%,transparent 0 50%) center top/56px 56px,
+    radial-gradient(ellipse at top,#8d5b24,transparent 74%);
+  mask-image:linear-gradient(black,transparent);
+}
+.welcome-mascot {display:flex;justify-content:center;gap:16px;color:#eabc76;font-size:19px}
+.welcome-mascot img {
+  width:clamp(74px,13dvh,108px);height:auto;border-radius:50%;
+  box-shadow:0 0 0 4px #241d14,0 0 0 5px #c79a54,0 4px 30px #f3b24a33;
+}
+.welcome-mascot span:first-child {align-self:end;margin-bottom:9px;font-size:14px}
+.welcome-mascot span:last-child {margin-top:12px}
+.home-inner .fish-welcome h2 {
+  font-size:clamp(25px,7.5vw,36px);margin:20px 0 14px;letter-spacing:-.045em
+}
+.fish-welcome h2 i {color:var(--gold)}
+.fish-welcome p {font-size:15px;line-height:1.5;text-wrap:pretty;color:#dbd3c7}
+.fish-welcome p+p {margin-top:10px}
+.fish-welcome strong {color:var(--cream);font-weight:650}
+.fish-welcome strong:last-child {white-space:nowrap}
+.home-inner .fish-welcome .welcome-close:focus-visible {outline-offset:-6px;outline-width:1px}
+.fish-welcome .welcome-close {
+  width:44px;height:44px;position:absolute;top:5px;right:5px;border-radius:50%;
+  color:#e7d6bc;justify-content:center;
+}
+.welcome-links {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin:10px 0;gap:0 14px}
+.fish-welcome .welcome-links a {
+  display:inline-flex;min-height:44px;gap:7px;padding:4px;color:var(--gold);font-size:14px;
+}
+.fish-welcome .welcome-explore {
+  width:100%;min-height:48px;justify-content:center;gap:10px;
+  background:var(--gold);color:#231a11;font-size:15px;font-weight:700;border-radius:10px;
+}
+.home-inner .home-footer .welcome-explore:hover {background:#ffdaa6;text-decoration:none}
+.fish-welcome .welcome-tip {
+  display:flex;align-items:center;gap:10px;margin:16px auto 0;color:#c7bba9;max-width:330px;
+  font-size:12px;line-height:1.45;text-align:left;
+}
+.welcome-tip svg {flex:none;color:var(--gold)}
+@media(max-width:480px),(max-height:650px) {
+  .welcome-content {padding:18px}
+  .fish-welcome p {font-size:14px;line-height:1.45}
+  .welcome-links {gap:0 6px;margin:6px 0}
+  .fish-welcome .welcome-links a {font-size:13px;gap:5px}
+  .fish-welcome .welcome-tip {margin-top:12px}
+}
+@media(max-width:355px) {
+  .welcome-content {padding-inline:12px}
+  .fish-welcome .welcome-links a {font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .fish-welcome[open] .welcome-mascot img {animation:fish-hello .6s ease-out}
+  @keyframes fish-hello {
+    from {transform:rotate(-14deg) scale(.86)}
+    60% {transform:rotate(6deg) scale(1.04)}
+  }
+}

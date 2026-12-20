@@ -1,0 +1,144 @@
+.concept-compare {
+  margin-top: 10px;
+  font-size: 12px;
+  gap: 8px;
+}
+.cc-toggle {
+  width: 100%;
+  padding: 9px 11px;
+  gap: 8px;
+  background: #342c21;
+  color: var(--mint);
+  font-weight: 600;
+  border: 1px solid #57442d;
+}
+.cc-toggle svg:last-child {
+  margin-left: auto;
+}
+.cc-toggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.cc-contents p {
+  margin: 7px 0;
+  line-height: 1.45;
+  color: #c8bdae;
+}
+.pe-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.pe-grid th,
+.pe-grid td {
+  text-align: center;
+  padding: 6px clamp(3px, 1cqw, 8px);
+  vertical-align: middle;
+}
+.pe-grid thead th {
+  font-size: 12px;
+  font-weight: 550;
+  color: #d3cabe;
+  padding-top: 9px;
+}
+.pe-grid th:first-child {
+  padding-left: 0;
+  width: clamp(72px, 23%, 120px);
+  font-weight: 500;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pe-grid tr > :last-child {
+  padding-right: 0;
+}
+.pe-grid .pe-focus {
+  color: var(--mint);
+}
+.pe-grid th small {
+  display: block;
+  color: #b8afa3;
+  font-weight: 450;
+  font-size: 10px;
+}
+.pe-pair div {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+}
+.pe-pair b,
+.pe-net {
+  font-weight: 550;
+}
+.pe-net {
+  color: #c9bfb1;
+}
+.pe-pair b:first-child,
+.pe-net[data-sign="+"] {
+  color: var(--mint);
+}
+.pe-pair b:last-child,
+.pe-net[data-sign="−"] {
+  color: var(--purple);
+}
+.pe-pair span {
+  display: block;
+  margin-top: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--purple);
+  overflow: hidden;
+}
+.pe-pair i {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+  border-right: 1px solid #1a1816;
+}
+@container (max-width: 575px) {
+  .pe-grid.pe-cols-4 {
+    font-size: clamp(11px, 2.25cqw, 13px);
+  }
+  .pe-grid.pe-cols-4 thead th {
+    font-size: 11px;
+  }
+  .pe-grid.pe-cols-4 .pe-long {
+    display: none;
+  }
+}
+@container (max-width: 445px) {
+  .pe-grid {
+    font-size: 12px;
+  }
+  .pe-grid.pe-cols-4 .pe-pair div {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .pe-grid th small {
+    font-size: 9px;
+  }
+  .pe-grid.pe-cols-4 thead th {
+    font-size: clamp(9px, 2.75cqw, 11px);
+  }
+  .pe-grid.pe-cols-4 th,
+  .pe-grid.pe-cols-4 td {
+    padding-inline: 2px;
+  }
+}
+@container (max-width: 315px) {
+  .pe-grid.pe-cols-4 th:first-child {
+    width: 63px;
+  }
+  .pe-grid.pe-cols-4 {
+    font-size: 10px;
+  }
+  .pe-grid.pe-cols-2 thead th {
+    font-size: 10px;
+  }
+  .pe-grid.pe-cols-2 .pe-long {
+    display: none;
+  }
+}
