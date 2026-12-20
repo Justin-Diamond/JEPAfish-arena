@@ -43,6 +43,19 @@ import {
   projectionNote,
 } from "./preview.js";
 
+test("The Arasan homepage puzzle uses the recorded move and both pawn pins", () => {
+  const games = JSON.parse(readFileSync(new URL("./best-games.json", import.meta.url)));
+  const puzzle = games.find(g => g.test === 634 && g.game === 37);
+  assert.equal(puzzle.ply, 28);
+  const board = new Chess(puzzle.fen);
+  assert.equal(board.turn(), "w");
+  assert.equal(board.move(puzzle.move).san, "Qg6");
+  assert.ok(!board.moves({square:"f7"}).includes("fxg6"));
+  assert.ok(!board.moves({square:"g7"}).includes("gxh6"));
+  board.move("bxc4");
+  assert.equal(board.move("Qxg7").san, "Qxg7#");
+});
+
 test("Arena seats identify the entrant's Elo independently of its display name or UCI target", () => {
   const {ratings} = JSON.parse(readFileSync(new URL("./arena-summary.json", import.meta.url)));
   for (const [raw, elo] of Object.entries(ratings)) {
