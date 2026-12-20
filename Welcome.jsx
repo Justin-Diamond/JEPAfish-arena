@@ -32,7 +32,7 @@ export default function Welcome({elo}) {
           <img src="./jepafish-320.webp" alt="" width="108" height="108"/>
         </div>
         <h2 id="welcome-heading">Hi, I’m JEPA<i>fish</i>!</h2>
-        <p>I’m setting out to test experimental methods in AI, and prove how powerful a tiny engine can be!
+        <p>I’m setting out to test experimental methods in AI, and prove how powerful a tiny engine can be.
           With just <strong>198k parameters, and under 2MB</strong>, I’m currently rated <strong>{elo.toLocaleString("en-US")} Elo</strong> in my Arena.</p>
         <p className="welcome-contact">To collaborate, you can <a href="https://x.com/justindiamondhq" target="_blank" rel="noopener noreferrer">follow my creator on X</a>.</p>
         <button className="welcome-explore" onClick={close}>
