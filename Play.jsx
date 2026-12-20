@@ -42,7 +42,7 @@ import {
 import { Chess } from "chess.js";
 import "./play.css";
 
-const logo = <img src="./jepafish.png" width="38" height="38" alt="" />;
+const logo = <img src="./jepafish-320.webp" width="38" height="38" alt="" />;
 const pieceName = {
   p: "pawn",
   n: "knight",
@@ -507,7 +507,10 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       )}
       <LiveEvaluation reports={barReports} engines={engines} controls={controls} fen={view.fen}
         gameOver={!view.reviewing && !!end} flip={flipped} current={view.reviewing ? view.next : null}
-        played={view.played} review={{
+        played={view.played} steps={{
+          moves:history, pos:view.ply, seek, playing:!paused, live:true,
+          onToggle:watch && started && ready && !end && !error ? togglePause : null,
+        }} review={{
           board: <section className="review-board live-board">
             {player(flipped ? "w" : "b")}
             <EvaluationBar names={visible} reports={barReports} flip={flipped}>

@@ -88,20 +88,50 @@ main .dashboard-options.pe-options .panel-switches .show-panels {color:var(--min
 }
 @media (max-width:1019px) {
   main:has(.review-grid) {max-width:760px;padding-inline:10px}
-  .arena.review-grid {height:auto;display:block}
+  .review-settings>summary {display:flex;align-items:center;gap:8px;min-height:40px;
+    color:#e4d8c8;font-size:13px;font-weight:600;cursor:pointer;list-style:none;padding-inline:6px}
+  .review-settings>summary::-webkit-details-marker {display:none}
+  .review-settings>summary svg:first-child {color:var(--mint)}
+  .review-settings>summary svg:last-child {margin-left:auto}
+  .review-settings[open]>summary svg:last-child {transform:rotate(180deg)}
+  .review-settings .dashboard-caption {display:none}
+  .arena.review-grid {height:auto;display:block;--jump-height:46px}
+  .review-jumps {position:sticky;top:0;z-index:9;height:var(--jump-height);margin-bottom:7px;
+    padding:2px;gap:2px;border:1px solid #494034;border-radius:10px;background:#211e1a;box-shadow:0 3px 5px #0003}
+  .review-jumps :is(button,label) {position:relative;flex:auto;display:flex;align-items:center;
+    justify-content:center;gap:4px;height:100%;border-radius:7px;padding:0 4px;cursor:pointer;
+    font-size:clamp(12px,3.25vw,14px);font-weight:600;line-height:1.1;color:#e9decd;background:none}
+  .review-jumps button[aria-current],.review-jumps label:has([aria-current]) {
+    color:var(--mint);box-shadow:inset 0 -2px #e8c08aa3}
+  .review-jumps label {gap:2px}
+  .review-jumps :is(button,label):active {background:#4c3e2c}
+  .review-jumps select {position:absolute;inset:0;width:100%;height:100%;font-size:16px;opacity:0}
+  .review-jumps label:focus-within,.review-settings>summary:focus-visible {outline:2px solid var(--mint)}
+  .review-grid[data-moving] .review-jumps {visibility:hidden}
   .review-grid .review-column {overflow:visible}
+  .review-slot,.review-slot :focus {scroll-margin-top:calc(var(--jump-height) + 7px)}
   .review-slot[data-panel=board] {max-width:100%}
   .review-grid .review-slot[data-panel^=line] {flex-basis:100%}
-  .review-grid .panel-handle {padding-block:5px}
+  .review-grid .panel-handle {padding:5px 7px;min-height:38px}
+  .review-grid .panel-menu button {min-height:40px}
   .review-slot .review-board .controls {position:static}
+  .review-grid .notation-pair button {min-height:34px}
+}
+@media (max-width:1019px) and (hover:hover) {
+  .review-jumps :is(button,label):hover {background:#393025}
 }
 @media (max-width:660px) {
   main .dashboard-options.pe-options {grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
   main:has(.review-grid) .dashboard-options.pe-options {gap:2px 5px}
-  main .dashboard-options.pe-options button {justify-content:flex-start;min-height:31px;padding:4px;flex-direction:row}
+  main .dashboard-options.pe-options button {justify-content:flex-start;min-height:40px;padding:4px;
+    flex-direction:row;overflow-wrap:anywhere;font-size:12px}
   main .dashboard-options.pe-options {position:relative}
   .dashboard-options .panel-picker {position:static;margin:0}
   .dashboard-options .panel-picker>button {width:100%}
   .panel-switches {right:4px}
   .panel-picker:nth-child(even) .panel-switches {left:4px;right:auto}
+}
+@media (max-width:349px) {
+  .review-jumps button svg {display:none}
+  .review-jumps :is(button,label) {padding-inline:2px}
 }

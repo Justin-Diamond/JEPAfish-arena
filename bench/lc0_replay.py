@@ -93,7 +93,7 @@ def experiment(engine, stockfish):
                                              for s in depth["trace"]])
         comparisons.append(row)
     return {
-        "source": "https://justin-diamond.github.io/JEPAfish/?test=654&game=6&ply=17",
+        "source": "https://jepafish.com/?test=654&game=6&ply=17",
         "selection": "Illustration selected after screening Arena wins for divergent choices. "
                      "It cannot estimate how often either evaluator finds better moves.",
         "fen": boards[PLY].fen(), "ply": PLY, "hashMiB": 16, "threads": 1,

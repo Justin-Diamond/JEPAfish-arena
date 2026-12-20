@@ -1,8 +1,9 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {createPortal} from "react-dom";
-import {ChevronDown, GripVertical, RotateCcw} from "lucide-react";
+import {ChessKnight, ChevronDown, GripVertical, RotateCcw, SlidersHorizontal} from "lucide-react";
 import AnalysisControls from "./AnalysisControls";
-import {columnNames, panelNames, fitWidths, movePanel, resizeColumns, restoreLayout, togglePanel} from "./review-layout";
+import {MobileMoves} from "./ReplayBar";
+import {columnNames, panelNames, fitWidths, jumpTargets, movePanel, resizeColumns, restoreLayout, togglePanel} from "./review-layout";
 
 const narrowScreen="(max-width: 1019px)";
 const storageKey=compact=>"jepafish.review."+(compact?"stack":"desktop")+".v1";
@@ -13,20 +14,28 @@ const load=compact=>{
 };
 const visibleSlots=col=>[...col.children].filter(n=>n.offsetHeight);
 
+function useAvailablePanels(slots,watch) {
+  const [available,setAvailable]=useState([]);
+  useLayoutEffect(()=>{
+    if(!watch)return;
+    // A component may render nothing until a model or a search line arrives.
+    // Count content alongside each handle, including panels the user hid.
+    const update=()=>setAvailable(Object.keys(slots).filter(key=>slots[key].childElementCount>1));
+    const observer=new MutationObserver(update);
+    for(const slot of Object.values(slots)) observer.observe(slot,{childList:true});
+    update();
+    return ()=>observer.disconnect();
+  },[watch,slots]);
+  return available;
+}
+
 function PanelPicker({slots,hidden,onChange}) {
   const [open,setOpen]=useState(false);
-  const [available,setAvailable]=useState([]);
+  const available=useAvailablePanels(slots,open);
   const picker=useRef(null), trigger=useRef(null);
   const id=React.useId();
   useLayoutEffect(()=>{
     if(!open)return;
-    // A component may render nothing until a model or a search line arrives.
-    // Count content alongside each handle, including panels the user hid.
-    const update=()=>setAvailable(Object.keys(slots).filter(key=>
-      key!=="board" && slots[key].childElementCount>1));
-    const observer=new MutationObserver(update);
-    for(const slot of Object.values(slots)) observer.observe(slot,{childList:true});
-    update();
     const outside=e=>{if(!picker.current.contains(e.target))setOpen(false)};
     const escape=e=>{
       if(e.key==="Escape"){
@@ -38,19 +47,18 @@ function PanelPicker({slots,hidden,onChange}) {
     document.addEventListener("focusin",outside);
     document.addEventListener("keydown",escape);
     return ()=>{
-      observer.disconnect();
       document.removeEventListener("pointerdown",outside);
       document.removeEventListener("focusin",outside);
       document.removeEventListener("keydown",escape);
     };
-  },[open,slots]);
+  },[open]);
   return <div className="panel-picker" ref={picker}>
     <button type="button" ref={trigger} aria-expanded={open} aria-controls={open?id:undefined}
       title="Show or hide panels" onClick={()=>setOpen(!open)}>
       Panels <ChevronDown size={14} aria-hidden="true"/>
     </button>
     {open && <div className="panel-switches" role="group" id={id} aria-label="Panel visibility">
-      {available.map(key=><button type="button" key={key} role="switch" aria-checked={!hidden.includes(key)}
+      {available.filter(key=>key!=="board").map(key=><button type="button" key={key} role="switch" aria-checked={!hidden.includes(key)}
         onClick={()=>onChange(togglePanel(hidden,key))}>
         <i aria-hidden="true"/>{panelNames[key]}
       </button>)}
@@ -61,8 +69,110 @@ function PanelPicker({slots,hidden,onChange}) {
   </div>;
 }
 
-export default function ReviewLayout({controls,panels}) {
+function ReviewJumps({slots,hidden,order,settings}) {
+  const available=useAvailablePanels(slots,true);
+  const {primary,more}=jumpTargets(order,available,hidden);
+  const bar=useRef(null), destination=useRef(null);
+  const [active,setActive]=useState(null);
+  useLayoutEffect(()=>{
+    let frame, anchor;
+    function measure(){
+      frame=0;
+      // A short panel at the end may never reach the top. Keep its shortcut
+      // selected until the visitor scrolls away from the jump destination.
+      const atEnd=window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-1;
+      const chosen=destination.current;
+      if(atEnd && chosen && chosen.y===window.scrollY && slots[chosen.id].offsetHeight)return;
+      destination.current=null;
+      const marker=bar.current.getBoundingClientRect().bottom+24;
+      let current=null;
+      for(const id of order){
+        const rect=slots[id].getBoundingClientRect();
+        if(!rect.height)continue;
+        current=id;
+        if(!atEnd && rect.bottom>marker)break;
+      }
+      anchor=current && !atEnd && bar.current.getBoundingClientRect().top<=1
+        ? {node:slots[current],y:window.scrollY,top:slots[current].offsetTop}
+        : null;
+      setActive(current);
+    }
+    function schedule(){
+      if(!frame)frame=requestAnimationFrame(measure);
+    }
+    // Live search lines can expand by a full board when a result arrives.
+    // Keep the panel being read still, without interfering with user scrolls.
+    const resize=new ResizeObserver(()=>{
+      if(anchor && anchor.y===window.scrollY && anchor.node.offsetHeight){
+        const change=anchor.node.offsetTop-anchor.top;
+        if(change && !bar.current.parentElement.hasAttribute("data-moving")){
+          window.scrollBy(0,change);
+          anchor=null;
+        }
+      }
+      schedule();
+    });
+    for(const slot of Object.values(slots))resize.observe(slot);
+    resize.observe(settings.current);
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule);
+    schedule();
+    return ()=>{
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll",schedule);
+      window.removeEventListener("resize",schedule);
+    };
+  },[order,slots,settings]);
+  // Announce the destination and let Tab continue inside the selected panel.
+  useLayoutEffect(()=>{
+    for(const [id,slot] of Object.entries(slots)){
+      slot.tabIndex=-1;
+      slot.setAttribute("role","group");
+      slot.setAttribute("aria-label",panelNames[id]);
+    }
+    return ()=>{
+      for(const slot of Object.values(slots)){
+        slot.removeAttribute("tabindex");
+        slot.removeAttribute("role");
+        slot.removeAttribute("aria-label");
+      }
+    };
+  },[slots]);
+  function jump(id){
+    if(id==="settings")settings.current.open=true;
+    const target=id==="settings" ? settings.current.querySelector("summary") : slots[id];
+    if(!target?.offsetHeight)return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+    if(slots[id]){
+      destination.current={id,y:window.scrollY};
+      setActive(id);
+    }
+  }
+  return <nav className="review-jumps" aria-label="Jump to a panel" ref={bar}>
+    {primary.map(id=>
+      <button key={id} type="button" onClick={()=>jump(id)} title={panelNames[id]}
+        aria-current={active===id?"location":undefined}>
+        {id==="board" && <ChessKnight size={17} aria-hidden="true"/>}
+        {id==="position" ? "Eval" : panelNames[id]}
+      </button>)}
+    <label>
+      More <ChevronDown size={14} aria-hidden="true"/>
+      <select aria-label="More panels" value="" onChange={e=>jump(e.target.value)}
+        aria-current={more.includes(active)?"location":undefined}>
+        <option value="" disabled>Jump to…</option>
+        <option value="settings">Analysis &amp; layout</option>
+        {more.map(id=>
+          <option key={id} value={id}>{panelNames[id]}</option>)}
+      </select>
+    </label>
+  </nav>;
+}
+
+export default function ReviewLayout({controls,panels,steps}) {
   const root=useRef(null), columns=useRef([]), action=useRef(null);
+  const settings=useRef(null);
   const [compact,setCompact]=useState(()=>matchMedia(narrowScreen).matches);
   const [layouts,setLayouts]=useState(()=>({true:load(true),false:load(false)}));
   const layout=layouts[compact];
@@ -226,7 +336,7 @@ export default function ReviewLayout({controls,panels}) {
       </div>}
     </div>;
   }
-  return <>
+  const options=(
     <AnalysisControls controls={controls}>
       <PanelPicker slots={slots} hidden={hidden} onChange={hidden=>save({hidden})}/>
       <button className="review-reset" title="Restore the default panel order, visibility and column widths"
@@ -234,8 +344,17 @@ export default function ReviewLayout({controls,panels}) {
         <RotateCcw size={14}/> Reset layout
       </button>
     </AnalysisControls>
+  );
+  return <>
+    {compact ? <details className="review-settings" ref={settings}>
+      <summary><SlidersHorizontal size={15} aria-hidden="true"/> Analysis &amp; layout
+        <ChevronDown size={16} aria-hidden="true"/>
+      </summary>
+      {options}
+    </details> : options}
     <div className="arena review-grid" ref={root} data-moving={drag?.id}
       style={{gridTemplateColumns:compact ? "minmax(0,1fr)" : actual.map(v=>v+"fr").join(" 14px ")}}>
+      {compact && <ReviewJumps slots={slots} hidden={hidden} order={order[0]} settings={settings}/>}
       {order.map((_,c)=><React.Fragment key={c}>
         {c>0 && <div role="separator" aria-label={"Resize "+columnNames[c-1]+" and "+columnNames[c]+" columns"}
           className="review-divider" tabIndex={0} aria-orientation="vertical"
@@ -250,6 +369,7 @@ export default function ReviewLayout({controls,panels}) {
       </React.Fragment>)}
       {Object.entries(slots).map(([id,slot])=>createPortal(
         <>{handle(id)}{panels[id]}</>,slot,id))}
+      {compact && steps?.moves.length>0 && <MobileMoves {...steps} board={slots.board}/>}
       {drag && <div className="review-ghost" style={{left:drag.x+12,top:drag.y+8}}>{panelNames[drag.id]}</div>}
       {drag?.col>=0 && <div className="review-insert" style={{left:drag.left,top:drag.top,width:drag.width}}/>}
     </div>

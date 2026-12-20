@@ -9,6 +9,7 @@ import puzzle from "./home-puzzle.json";
 import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
+import Welcome from "./Welcome";
 
 
 const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
@@ -81,7 +82,7 @@ export default function Home(){
       <div className="home-hero">
         <div className="home-intro">
           <div className="home-eyebrow">Source-available chess engine</div>
-          <h1><img alt="" width="96" height="96" src="./jepafish.png"/><span>JEPA<i>fish</i></span></h1>
+          <h1><img alt="" width="96" height="96" src="./jepafish-320.webp"/><span>JEPA<i>fish</i></span></h1>
           <p>
             <strong>{copy.tagline}</strong>{" "}
             {copy.intro}{" "}
@@ -98,6 +99,7 @@ export default function Home(){
             <a href="./JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
             <span>Windows x64 · 1.02 MB ZIP</span>
           </div>
+          <a className="home-mobile-explore" href="#ed-title">Explore the 384 neurons <ArrowRight size={16}/></a>
           <dl className="home-facts">
             <div><dt>Local Elo</dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
             <div><dt>Parameters</dt><dd>197,633</dd></div>
@@ -157,6 +159,7 @@ export default function Home(){
         </div>
       </section>
       <div className="home-footer"><strong>JEPAfish Arena</strong>
+        <Welcome elo={field.elo}/>
         <a href={source}>Source on GitHub <ArrowUpRight size={15}/></a>
         <a href="./?openbench=1">OpenBench</a>
       </div>

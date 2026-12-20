@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test review-layout.test.js replay-archive.test.js match-view.test.js four-leaderboard.test.js rule-score.test.js match-weights.test.js search-forecast.test.js pv384.test.js dozen.test.js dashboard.test.js projection-server.test.js badges.test.js play-game.test.js",
+    "test": "node --test site-count.test.js review-layout.test.js replay-archive.test.js match-view.test.js four-leaderboard.test.js rule-score.test.js match-weights.test.js search-forecast.test.js pv384.test.js dozen.test.js dashboard.test.js projection-server.test.js badges.test.js play-game.test.js",
     "dev": "vite",
     "build": "vite build",
     "build:official": "node build-official.js"

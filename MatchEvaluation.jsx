@@ -150,7 +150,7 @@ function CandidateScores({players, visible, roots, net, latest}) {
 
 // Replay only the lines the players actually supplied. A move by one side
 // can leave a usable continuation of the other player's previous search.
-export function MatchPanels({fen, players, roots, flip, controls, reports, review, gameOver=false}) {
+export function MatchPanels({fen, players, roots, flip, controls, reports, review, steps, gameOver=false}) {
   const [cursors, setCursors] = useState({});
   const [preferred, prefer] = useState(null);
   const {visible,fish,benchmark,hasFish,hasBenchmark,net}=controls;
@@ -238,12 +238,12 @@ export function MatchPanels({fen, players, roots, flip, controls, reports, revie
     previews["line"+side]=<SearchForecast recordedOnly playerName={name}
       rootLabel={color+" · ply "+line.ply} line={line} scores={scores} flip={flip}/>;
   }
-  return <ReviewLayout controls={controls} panels={{
+  return <ReviewLayout controls={controls} steps={steps} panels={{
     ...review, position, concepts, heatmap, neurons, choices, ...previews,
   }}/>;
 }
 
-export default function MatchEvaluation({g,i,flip,controls,reports,review}) {
+export default function MatchEvaluation({g,i,flip,controls,reports,review,steps}) {
   const trusted=!!g.testId && !g.sample;
   const players=g.names.map(n=>matchPlayer(n,trusted));
   const roots=useMemo(()=>{
@@ -256,15 +256,15 @@ export default function MatchEvaluation({g,i,flip,controls,reports,review}) {
     }
     return rows.sort((a,b)=>a.side-b.side);
   },[g,i]);
-  return <MatchPanels {...{players,roots,flip,controls,reports,review}} fen={g.positions[i]}
+  return <MatchPanels {...{players,roots,flip,controls,reports,review,steps}} fen={g.positions[i]}
     gameOver={i===g.moves.length && g.result!=="*"} />;
 }
 
-export function LiveEvaluation({fen, flip, controls, reports, current,played,gameOver,engines,review}) {
+export function LiveEvaluation({fen, flip, controls, reports, current,played,gameOver,engines,review,steps}) {
   const players=["w","b"].map(color=>{
     const engine=engines[color];
     return {...matchPlayer(engine?.raw ?? "You",true), name:engine?.name ?? "You", browserEngine:engine};
   });
   const roots=useMemo(()=>liveRoots(fen,current,played),[fen,current,played]);
-  return <MatchPanels {...{players,roots,flip,controls,reports,fen,gameOver,review}}/>;
+  return <MatchPanels {...{players,roots,flip,controls,reports,fen,gameOver,review,steps}}/>;
 }

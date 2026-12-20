@@ -13,6 +13,16 @@ const narrow=[["board","history","moves","position","concepts","line0","line1","
 export const defaultWidths=[29,38,33];
 const canHide=id=>typeof id==="string" && id!=="board" && Object.hasOwn(panelNames,id);
 
+// Keep primary actions in familiar places while the rest follow the stack.
+const shortcuts=["board","moves","position","neurons"];
+export function jumpTargets(order,available,hidden) {
+  const visible=order.filter(id=>available.includes(id) && !hidden.includes(id));
+  return {
+    primary:shortcuts.filter(id=>visible.includes(id)),
+    more:visible.filter(id=>!shortcuts.includes(id)),
+  };
+}
+
 export function togglePanel(hidden,id) {
   if(!canHide(id))return hidden;
   return hidden.includes(id) ? hidden.filter(p=>p!==id) : [...hidden,id];

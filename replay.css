@@ -92,3 +92,20 @@ main .dashboard-options .analysis-help { display:block; color:#c8bdaf; font-size
   .arena .playback-speed span {display:inline;}
   .arena .playback-speed select {width:60%;}
 }
+.mobile-moves {
+  position:sticky;bottom:max(6px,env(safe-area-inset-bottom));z-index:6;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  width:min(100%,360px);margin:2px auto 8px;padding:3px;
+  background:#211e1afa;border:1px solid #6d563c;border-radius:12px;
+  box-shadow:0 4px 14px #0006;
+}
+.mobile-moves button {
+  min-width:52px;min-height:42px;color:var(--mint);background:#423528;
+  justify-content:center;touch-action:manipulation;
+}
+.mobile-moves button:disabled {opacity:.48}
+.mobile-moves .mobile-playback {background:#2d2922;min-width:44px}
+.mobile-moves>div {display:grid;justify-items:center;flex:1;gap:2px}
+.mobile-moves strong {font-size:14px;letter-spacing:-.02em}
+.mobile-moves small {font-size:11px;color:#c7bdae;white-space:nowrap}
+.review-grid[data-moving] .mobile-moves {visibility:hidden}

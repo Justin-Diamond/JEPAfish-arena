@@ -38,7 +38,7 @@ export function logoFor(name) {
   const label = clean(name);
   const hit = marks.find(([match]) => match.test(label));
   if (hit) return hit[1] ? "./logos/" + hit[1] : null;
-  return own.test(label) ? "./jepafish.png" : null;
+  return own.test(label) ? "./jepafish-320.webp" : null;
 }
 
 export function initialsFor(name) {

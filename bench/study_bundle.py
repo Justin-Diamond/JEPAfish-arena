@@ -9,7 +9,7 @@ LOCAL_LINKS = ("study384.css", "contact.css", "site-nav.css", "jepafish.png")
 FILES = ("JEPAfish-Study.docx", "JEPAfish-Study.html", *LOCAL_LINKS,
          "site-nav-inter.woff2", "site-nav-inter-LICENSE.txt", "site-nav-lucide-LICENSE.txt",
          "jepafish-paper.png", "arena-study.png", "logos/README.md")
-SITE = "https://justin-diamond.github.io/JEPAfish/"
+SITE = "https://jepafish.com/"
 
 
 def contents():

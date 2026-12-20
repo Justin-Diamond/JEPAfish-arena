@@ -87,7 +87,7 @@ def frame(parent, rows, widths, pad=22):
 
 
 def link(p, caption, address, size=10, bold=False):
-    rid = p.part.relate_to(urljoin(ARENA,address), RT.HYPERLINK, is_external=True)
+    rid = p.part.relate_to(urljoin(STUDY_URL,address), RT.HYPERLINK, is_external=True)
     wrapper = elem("hyperlink")
     wrapper.set(qn("r:id"), rid)
     r = style_run(p.add_run(caption),size,bold,GOLD)
@@ -314,7 +314,7 @@ class Paper:
             p=pic(parent,WEB/"arena-study.png",width,e[0].get("alt"))
             d=p._p.xpath(".//wp:docPr")[0]
             ref=OxmlElement("a:hlinkClick")
-            ref.set(qn("r:id"),p.part.relate_to(urljoin(ARENA,e.get("href")),RT.HYPERLINK,is_external=True))
+            ref.set(qn("r:id"),p.part.relate_to(urljoin(STUDY_URL,e.get("href")),RT.HYPERLINK,is_external=True))
             d.append(ref)
         elif tag=="span":
             text(para(parent,after=1),e,8.5,True,GOLD if "JEPA" in e.text_content() else "345861")
@@ -381,10 +381,11 @@ class Paper:
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arena",default="https://justin-diamond.github.io/JEPAfish/")
+    parser.add_argument("--arena",default="https://jepafish.com/")
     parser.add_argument("--out",type=Path,default=OUT)
     args=parser.parse_args()
-    ARENA=args.arena.rstrip("/")+"/"
-    content=(WEB/"JEPAfish-Study.html").read_bytes()
+    study=WEB/"JEPAfish-Study.html"
+    STUDY_URL=args.arena.rstrip("/")+"/"+study.name
+    content=study.read_bytes()
     assert (FIG/"figure-source.txt").read_text() == sha256(content).hexdigest(), "Refresh study_figures.cjs"
     Paper(content).save(args.out)

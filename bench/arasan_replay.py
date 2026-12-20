@@ -163,7 +163,7 @@ def experiment(engine):
                     raise ValueError("History was not reproduced deterministically")
         rows.append(result)
     return {
-        "source": "https://justin-diamond.github.io/JEPAfish/?test=634&game=37&ply=28",
+        "source": "https://jepafish.com/?test=634&game=37&ply=28",
         "fen": boards[PLY].fen(), "ply": PLY, "hashMiB": 16, "threads": 1,
         "sha256": {f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else f.name: sha(f) for f in files},
         "method": "Independent 17,247-node and depth-seven runs. Fresh starts with zero search history. "

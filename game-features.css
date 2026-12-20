@@ -45,3 +45,9 @@
   .fm-metrics:not(.decoded) b {font-size:11px}
   .fm-metrics button {font-size:10px}
 }
+@media(max-width:1019px) {
+  .game-features select,.fm-selection .fm-pin,.game-features summary,.fm-table button {min-height:40px}
+  .game-features .fm-legend,.game-features .fm-origin,.fm-metrics button {font-size:12px}
+  .game-features .fm-metrics small,.fm-metrics .fm-difference {font-size:11px}
+  .fm-body .ed-map.grouped .named {min-height:28px}
+}

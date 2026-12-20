@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { restoreLayout, movePanel, resizeColumns, fitWidths, defaultWidths, togglePanel } from "./review-layout.js";
+import { restoreLayout, movePanel, resizeColumns, fitWidths, defaultWidths, jumpTargets, togglePanel } from "./review-layout.js";
 
 test("review starts with three columns, and keeps the board first on a phone",()=>{
   const {columns}=restoreLayout(null,false);
@@ -10,6 +10,18 @@ test("review starts with three columns, and keeps the board first on a phone",()
   const mobile=restoreLayout({columns},true);
   assert.equal(mobile.columns[0][0],"board");
   assert.equal(mobile.columns.length,1);
+});
+
+test("mobile jumps follow rearranged panels and omit hidden or unavailable analysis",()=>{
+  const {columns}=restoreLayout(null,true);
+  const [stack]=movePanel(movePanel(columns,"neurons",0,"board"),"heatmap",0,"history");
+  const available=["board","position","moves","history","heatmap","concepts","neurons"];
+  assert.deepEqual(jumpTargets(stack,available,["concepts"]),{
+    primary:["board","moves","position","neurons"], more:["heatmap","history"],
+  });
+  assert.deepEqual(jumpTargets(stack,["board","history","moves"],["moves","history"]),{
+    primary:["board"], more:[],
+  });
 });
 
 test("moving a panel preserves unavailable slots and doesn't change the defaults",()=>{

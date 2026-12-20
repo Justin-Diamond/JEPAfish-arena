@@ -20,7 +20,7 @@ def abstract(fish, count, games):
     c = COPY
     rank = c["rank"].format(rank=fish["rank"], players=count)
     return f"""<section class="abstract"><h2>Abstract</h2>
-<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} I trained a <b>single-horizon, action-free temporal JEPA</b> to predict a board representation four plies ahead. The JEPA-trained NNUE learns from this self-supervised task, supervised position scores and 12 chess heuristics per side.</p>
+<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} A <b>single-horizon, action-free temporal JEPA</b> predicts the board encoding four plies ahead. The NNUE learns from this self-supervised task and position scores. I added 12 explicit heuristics per side for interpretability and learning.</p>
 <p>Trained on one million games, the 1.57 MB engine reached {fish["elo"]:,} local Elo in {games:,} OpenBench games. The Arena used 20 ms per move as a flexible target. Engines could finish earlier or run over.</p>
 <p>{rank} {c["record"]}</p>
 <p>{c["hypothesis"]}<b>{c["finding"]}</b>{c["limits"]}</p></section>"""
@@ -37,13 +37,13 @@ def replay(position):
 
 def feature_maps():
     # Match the landing page and Arena. Each 192-feature perspective has
-    # nine rows of 20 latent features followed by 12 larger concept cells.
+    # nine rows of 20 latent features followed by 12 larger cells for explicit heuristics.
     now, future = GAME["current"], GAME["predicted"]
     assert (GAME["match"], GAME["game"], GAME["ply"], GAME["horizon"]) == (632, 1, 24, 4)
     assert len(now) == len(future) == 384
     change = [b - a for a, b in zip(now, future)]
     parts = ['<figure class="network"><svg viewBox="0 0 940 364" font-family="Arial, sans-serif" role="img" '
-             'aria-label="After 12…Bxd7. Each map shows 180 latent features and 12 larger concept cells per side. The white outline marks White’s king safety.">']
+             'aria-label="After 12…Bxd7. Each map shows 180 latent features and 12 larger cells for explicit heuristics per side. The white outline marks White’s king safety.">']
     for col, (title, values) in enumerate((("Current", now), ("Forecast +4 plies", future), ("Change", change))):
         parts.append(f'<g transform="translate({col*316},0)"><rect width="308" height="364" rx="7" fill="#201d19"/>'
                      f'<text x="11" y="23" fill="#fff7eb" font-weight="700" font-size="18">{title}</text>')

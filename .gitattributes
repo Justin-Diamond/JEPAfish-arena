@@ -2,6 +2,7 @@
 *.nnue* binary
 *.pred binary
 *.png binary
+*.webp binary
 *.gif binary
 *.woff2 binary
 *.zip binary

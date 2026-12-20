@@ -18,13 +18,13 @@ const out = path.join(root,"tmp","study-word");
     fs.writeFileSync(path.join(out,'figure-source.txt'),require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root,'public','JEPAfish-Study.html'))).digest("hex"));
     console.log('Captured',await figures.count(),'study graphics');
     // Render local artwork, but make every site link usable outside the checkout.
-    const site = process.env.ARENA_URL || "https://justin-diamond.github.io/JEPAfish/";
+    const site = process.env.ARENA_URL || "https://jepafish.com/";
     await page.evaluate(async base => {
       await Promise.all([...document.images].map(img=>img.decode()));
       for(const link of document.querySelectorAll("a[href]")) {
         link.href = new URL(link.getAttribute("href"), base).href;
       }
-    }, site);
+    }, new URL("JEPAfish-Study.html", site).href);
     const destination = path.join(root, "output", "pdf", "JEPAfish-Study.pdf");
     fs.mkdirSync(path.dirname(destination),{recursive:true});
     await page.emulateMedia({media:"print"});

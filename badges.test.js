@@ -7,7 +7,10 @@ const file = (name) => readFileSync(new URL(name, import.meta.url));
 const json = (name) => JSON.parse(file(name).toString("utf8"));
 
 test("Super Blind JEPAfish shares the fish logo and stays distinct from Smallbrain", () => {
-  assert.equal(logoFor("Super Blind JEPAfish"), "./jepafish.png");
+  assert.equal(logoFor("Super Blind JEPAfish"), "./jepafish-320.webp");
+  const badge = file("./public/" + logoFor("JEPAfish").slice(2));
+  assert.ok(badge.length < 50_000);
+  assert.equal(badge.toString("ascii", 8, 12), "WEBP");
   assert.equal(initialsFor("Super Blind JEPAfish"), "JF");
 });
 
@@ -63,11 +66,11 @@ test("live, historical and public engine labels agree", () => {
     if (group === "Benchmark") {
       assert.equal(path, "./logos/benchmark-nnue.svg", name);
     } else if (group === "Candidate") {
-      assert.equal(path, "./jepafish.png", name);
+      assert.equal(path, "./jepafish-320.webp", name);
     } else if (group === "Reference") {
       assert.equal(path, "./logos/stockfish.png", name);
     } else {
-      assert.notEqual(path, "./jepafish.png", name);
+      assert.notEqual(path, "./jepafish-320.webp", name);
     }
   }
   for (const name of [
@@ -79,7 +82,7 @@ test("live, historical and public engine labels agree", () => {
     "JEPA Micro",
     "JEPA NNUE",
   ]) {
-    assert.equal(logoFor(name), "./jepafish.png", name);
+    assert.equal(logoFor(name), "./jepafish-320.webp", name);
   }
   for (const name of [
     "Stockfish 19 Lite",
@@ -97,7 +100,7 @@ test("live, historical and public engine labels agree", () => {
   assert.equal(logoFor("LeWM-Chess"), "./logos/lewm.svg");
   assert.equal(initialsFor("LeWM-Chess"), "LW");
   assert.match(file("./public/logos/lewm.svg").toString(), /<svg\b/);
-  assert.equal(logoFor("JEPAfish (supplement)"), "./jepafish.png");
+  assert.equal(logoFor("JEPAfish (supplement)"), "./jepafish-320.webp");
   assert.equal(
     logoFor("Benchmark NNUE (supplement)"),
     "./logos/benchmark-nnue.svg",

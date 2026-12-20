@@ -104,7 +104,19 @@
 .home-download a{font-size:14px;font-weight:600;color:var(--gold);gap:7px;padding:3px 0}
 .home-download a:hover{background:none;text-decoration:underline;text-underline-offset:4px}
 .home-download span{font-size:12px;color:#c9bdab}
-.home-download+.home-facts{margin-top:24px}
+.home-mobile-explore {display:none}
+.home-mobile-explore+.home-facts{margin-top:24px}
+@media(max-width:815px) {
+  .home-intro .home-download {display:none}
+  .home-intro .home-mobile-explore {display:inline-flex;color:var(--gold);font-weight:600;
+    gap:7px;margin-top:8px;padding:0;min-height:44px}
+  .home-mobile-explore+.home-facts {margin-top:6px}
+  .home-inner .puzzle-row button,.home-inner .puzzle-heading a,.home-inner .home-heading a,
+  .home-inner .home-footer :is(a,button),.engine-diagram summary {min-height:40px}
+  .engine-diagram .ed-modes button {min-height:42px;font-size:12px}
+  .engine-diagram .ed-readout {align-items:center;font-size:14px}
+  .engine-diagram .ed-readout button {min-height:40px}
+}
 .home-install{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
 .home-install h2{margin:20px 0 15px}
 .home-install p{line-height:1.65;font-size:15px}

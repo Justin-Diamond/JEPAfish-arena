@@ -41,6 +41,7 @@ import "./style.css";
 import "./game-explorer.css";
 import bestGames from "./best-games.json";
 import Home from "./Home";
+import "./site-count";
 import "./replay.css";
 import { ReplayBar, MoveList } from "./ReplayBar";
 import EvaluationBar from "./EvaluationBar";
@@ -1513,7 +1514,13 @@ function App() {
         </article>
       ) : tab === "Arena" ? (
         <MatchEvaluation key={[g.testId,g.gameNumber].join("-")} {...{g,i:pos,flip,controls}}
-          reports={f.engines} review={{
+          reports={f.engines} steps={{
+            moves:g.moves, pos, seek, playing,
+            onToggle:reviewing && !loadingGame ? ()=>{
+              if(!playing && pos===g.moves.length) seek(0);
+              A(!playing);
+            } : null,
+          }} review={{
             board: <Board
               {...{
                 g,

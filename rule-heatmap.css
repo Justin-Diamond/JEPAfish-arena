@@ -218,3 +218,18 @@
     width: min(100%, 160px);
   }
 }
+@media(max-width:660px) {
+  .review-slot .rule-heatmap.ins-compact .ins-pieces {
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  .review-slot .rule-heatmap.ins-compact .ins-pieces > div:first-child {
+    width:min(100%,352px);
+    margin-inline:auto;
+  }
+  .review-slot .rule-heatmap .ins-scale {font-size:12px}
+  .review-slot .rh-summary {font-size:13px}
+  .review-slot .rh-summary strong {font-size:14px}
+  .review-slot .rh-summary dl {margin-top:4px}
+  .review-slot .rule-heatmap :is(.rh-more,.rh-engines button,.rh-list button) {min-height:40px}
+}

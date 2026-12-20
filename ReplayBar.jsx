@@ -49,6 +49,37 @@ export function ReplayBar({g,max,back,replay,busy,pos,playing,togglePlayback}){
   </div>
 }
 
+// Keep the selected position under the player's thumb when reading a panel
+// away from the board. Use the same seek path as the board and move list.
+export function MobileMoves({board,moves,pos,seek,playing,onToggle,live}) {
+  const [away,setAway]=useState(false);
+  useEffect(()=>{
+    const observer=new IntersectionObserver(([entry])=>setAway(!entry.isIntersecting),
+      {rootMargin:"-46px 0px 0px"});
+    observer.observe(board);
+    return ()=>observer.disconnect();
+  },[board]);
+  if(!away)return null;
+  const move=moves[pos-1];
+  const action=live ? (playing?"Pause live game":"Resume live game")
+    : (playing?"Pause game replay":"Play game replay");
+  return <div className="mobile-moves" role="group" aria-label="Step through positions">
+    <button aria-label="Step back one move" disabled={!pos} onClick={()=>seek(pos-1)}>
+      <ChevronLeft size={22}/>
+    </button>
+    <div>
+      <strong>{move ? move.before.split(" ")[5]+(move.color==="w" ? ". " : "… ")+move.san : "Start"}</strong>
+      <small>Ply {pos} / {moves.length}</small>
+    </div>
+    {onToggle && <button className="mobile-playback" title={action} aria-label={action} onClick={onToggle}>
+      {playing ? <Pause size={18}/> : <Play size={18}/>}
+    </button>}
+    <button aria-label="Step forward one move" disabled={pos>=moves.length} onClick={()=>seek(pos+1)}>
+      <ChevronRight size={22}/>
+    </button>
+  </div>
+}
+
 export function MoveList({game,pos,seek}) {
   const view=useRef(null);
   useEffect(()=>{
