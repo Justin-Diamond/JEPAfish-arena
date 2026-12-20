@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Chess } from "chess.js";
 import { ArrowRight, ArrowUpRight, ChevronRight, Download, Eye, FileText, Lightbulb, RotateCcw, Swords } from "lucide-react";
 import { ArenaHeader, PlayBoard } from "./Play";
@@ -10,7 +10,6 @@ import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
 import Welcome from "./Welcome";
-import CommunitySignup, { CommunityLink } from "./CommunitySignup";
 
 
 const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
@@ -76,12 +75,10 @@ function Highlights(){
 }
 
 export default function Home(){
-  const signup = useRef(null);
   useEffect(()=>{document.title="JEPAfish · A tiny chess engine for play and research"},[]);
   return <main className="home">
-    <ArenaHeader><CommunityLink dialog={signup}/></ArenaHeader>
+    <ArenaHeader/>
     <div className="home-inner">
-      <CommunitySignup dialog={signup}/>
       <div className="home-hero">
         <div className="home-intro">
           <div className="home-eyebrow">Source-available chess engine</div>

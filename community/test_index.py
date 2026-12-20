@@ -30,6 +30,8 @@ class AlreadyExists(Exception):
 
 class CommunityAPI(unittest.TestCase):
     def setUp(self):
+        api.BURSTS.clear()
+        api.BLOCKED.clear()
         self.db = Mock()
         self.db.meta.client.exceptions.ConditionalCheckFailedException = AlreadyExists
         self.db.update_item.return_value = {"Attributes": {"hits": 1}}
@@ -137,10 +139,11 @@ class CommunityAPI(unittest.TestCase):
         for delta in (0, 2):
             instant = NOW + timedelta(minutes=delta)
             api.datetime.now.return_value = instant
-            self.assertIsNone(self.call("/view", 204, data=MEMBER))
+            self.assertIsNone(self.call("/view", 204))
             self.db.update_item.assert_called_with(
                 Key={"pk": "day", "sk": instant.date().isoformat()},
-                UpdateExpression="ADD hits :one", ExpressionAttributeValues={":one": 1},
+                UpdateExpression="ADD hits :one", ExpressionAttributeValues={":one": 1, ":cap": api.VIEW_LIMIT},
+                ConditionExpression="attribute_not_exists(hits) OR hits < :cap",
             )
         self.assertEqual(self.db.update_item.call_count, 2)
         self.db.query.assert_not_called()
@@ -169,14 +172,52 @@ class CommunityAPI(unittest.TestCase):
 
     def test_abuse_limits_hide_records_and_use_temporary_keys(self):
         for path, hits in (("/join", 9), ("/admin", 31)):
-            self.db.update_item.return_value = {"Attributes": {"hits": hits}}
-            self.assertIsNone(self.call(path, 429, auth="Bearer " + TOKEN, data=MEMBER))
+            self.db.update_item.side_effect = AlreadyExists
+            self.assertIsNone(self.call(path, 429, auth="Bearer " + TOKEN, data=MEMBER if path=="/join" else {}))
             update = self.db.update_item.call_args.kwargs
+            self.assertEqual(update["ExpressionAttributeValues"][":cap"], hits - 1)
             self.assertNotIn(IP, str(update))
             self.assertEqual(update["Key"]["pk"], "limit")
             self.assertGreater(update["ExpressionAttributeValues"][":ttl"], NOW.timestamp())
         self.db.query.assert_not_called()
         self.db.put_item.assert_not_called()
+
+    def test_no_storage_for_invalid_counter_or_admin_payload(self):
+        self.call("/view", 400, data=MEMBER)
+        self.call("/admin", 401, auth="Bearer " + "x" * 513)
+        self.call("/admin", 401)
+        self.assertEqual(self.db.method_calls, [])
+
+    def test_view_burst_resets_and_does_not_block_signups(self):
+        for _ in range(20):
+            self.call("/view", 204)
+        self.call("/view", 429)
+        self.assertEqual(self.db.update_item.call_count, 20)
+        self.assertNotIn(IP, str(api.BURSTS))
+        self.call("/join", 200, data=MEMBER)
+        api.datetime.now.return_value = NOW + timedelta(minutes=1)
+        self.call("/view", 204)
+
+    def test_global_limits_stop_expensive_work_and_cache_denial(self):
+        for path in ("/join", "/admin"):
+            self.db.update_item.reset_mock()
+            self.db.update_item.side_effect = [None, AlreadyExists, None]
+            with patch.object(api.hashlib, "pbkdf2_hmac") as verify:
+                for _ in range(2):
+                    self.call(path, 429, auth="Bearer " + TOKEN,
+                              data=MEMBER if path == "/join" else {})
+                verify.assert_not_called()
+            self.assertEqual(self.db.update_item.call_count, 3)
+        self.db.put_item.assert_not_called()
+        self.db.query.assert_not_called()
+
+    def test_daily_counter_cap_recovers_at_midnight(self):
+        self.db.update_item.side_effect = [AlreadyExists, None]
+        self.call("/view", 429)
+        self.call("/view", 429)
+        self.assertEqual(self.db.update_item.call_count, 1)
+        api.datetime.now.return_value = NOW + timedelta(minutes=2)
+        self.call("/view", 204)
 
     def test_storage_errors_do_not_expose_details(self):
         self.db.query.side_effect = RuntimeError(MEMBER["email"])

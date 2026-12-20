@@ -9,13 +9,20 @@ from datetime import datetime, timezone
 
 ORIGIN = "https://jepafish.com"
 TABLE = None
+# Cheap burst protection within a warm Lambda worker. Cross-worker limits use
+# conditional DynamoDB updates. Keep only short-lived keys, never raw IPs.
+BURSTS = {}
+BLOCKED = {}
+VIEW_LIMIT = 100_000
 
 
 def table():
     global TABLE
     if TABLE is None:
         import boto3
-        TABLE = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
+        from botocore.config import Config
+        config = Config(connect_timeout=1, read_timeout=2, retries={"total_max_attempts": 1})
+        TABLE = boto3.resource("dynamodb", config=config).Table(os.environ["TABLE_NAME"])
     return TABLE
 
 
@@ -36,19 +43,51 @@ def reply(status, data=None):
     }
 
 
+def throttle_key(path, source, bucket):
+    secret = os.environ["ADMIN_DIGEST"].encode()
+    return hmac.new(secret, f"{bucket}:{path}:{source}".encode(), hashlib.sha256).hexdigest()
+
+
+def within_burst(path, ip, now):
+    window = now // 60
+    if BURSTS.get("minute") != window:
+        BURSTS.clear()
+        BURSTS["minute"] = window
+    # Independent budgets keep traffic counting from taking over signups.
+    worker, per_source = {"/view": (180, 20), "/join": (45, 8), "/admin": (24, 10)}[path]
+    if BURSTS.get(path, 0) >= worker:
+        return False
+    key = throttle_key(path, ip, window)
+    if BURSTS.get(key, 0) >= per_source:
+        return False
+    BURSTS[key] = BURSTS.get(key, 0) + 1
+    BURSTS[path] = BURSTS.get(path, 0) + 1
+    return True
+
+
 def allowed(path, ip, now, limit):
     # A rotating keyed digest for abuse controls, separate from daily totals.
     # No raw IP address or identifier is written into a member or traffic row.
     bucket = now // 600
-    secret = os.environ["ADMIN_DIGEST"].encode()
-    key = hmac.new(secret, f"{bucket}:{path}:{ip}".encode(), hashlib.sha256).hexdigest()
-    row = table().update_item(
-        Key={"pk": "limit", "sk": key},
-        UpdateExpression="SET expires = :ttl ADD hits :one",
-        ExpressionAttributeValues={":ttl": (bucket + 1) * 600, ":one": 1},
-        ReturnValues="UPDATED_NEW",
-    )
-    return row["Attributes"]["hits"] <= limit
+    key = throttle_key(path, ip, bucket)
+    if BLOCKED.get("bucket") != bucket:
+        quota_day = BLOCKED.get("day")
+        BLOCKED.clear()
+        BLOCKED["day"] = quota_day
+        BLOCKED["bucket"] = bucket
+    if key in BLOCKED:
+        return False
+    try:
+        table().update_item(
+            Key={"pk": "limit", "sk": key},
+            UpdateExpression="SET expires = :ttl ADD hits :one",
+            ConditionExpression="attribute_not_exists(hits) OR hits < :cap",
+            ExpressionAttributeValues={":ttl": (bucket + 1) * 600, ":one": 1, ":cap": limit},
+        )
+        return True
+    except table().meta.client.exceptions.ConditionalCheckFailedException:
+        BLOCKED[key] = True
+        return False
 
 
 def member(data, now):
@@ -97,19 +136,24 @@ def dispatch(event):
         return reply(204)
     if http["method"] != "POST":
         return reply(405)
-    if headers.get("content-type", "").split(";")[0].lower() != "application/json":
+    if headers.get("content-type", "").split(";")[0].strip().lower() != "application/json":
         return reply(415)
     body = event.get("body") or "{}"
     if len(body) > 4096:
         return reply(413)
+    if path != "/join" and (body.strip() != "{}" or event.get("isBase64Encoded")):
+        return reply(400)
     now = datetime.now(timezone.utc)
+    ts = int(now.timestamp())
     if path == "/admin":
         digest = os.environ["ADMIN_DIGEST"]
         auth = headers.get("authorization", "")
-        if not allowed(path, http["sourceIp"], int(now.timestamp()), 30):
-            return reply(429)
-        if not auth.startswith("Bearer ") or not re.fullmatch("[a-f0-9]{32}:[a-f0-9]{64}", digest):
+        if not re.fullmatch(r"Bearer [ -~]{1,512}", auth) or not re.fullmatch("[a-f0-9]{32}:[a-f0-9]{64}", digest):
             return reply(401)
+        if not (within_burst(path, http["sourceIp"], ts)
+                and allowed(path, http["sourceIp"], ts, 30)
+                and allowed(path, "*", ts, 120)):
+            return reply(429)
         salt, expected = digest.split(":")
         candidate = hashlib.pbkdf2_hmac("sha256", auth[7:].encode(), bytes.fromhex(salt), 600_000)
         if not hmac.compare_digest(candidate, bytes.fromhex(expected)):
@@ -120,9 +164,17 @@ def dispatch(event):
         return reply(200, {"members": members, "days": days,
                            "totalViews": sum(day["views"] for day in days)})
     if path == "/view":
-        table().update_item(Key={"pk": "day", "sk": now.date().isoformat()},
-                            UpdateExpression="ADD hits :one",
-                            ExpressionAttributeValues={":one": 1})
+        day = now.date().isoformat()
+        if BLOCKED.get("day") == day or not within_burst(path, http["sourceIp"], ts):
+            return reply(429)
+        try:
+            table().update_item(Key={"pk": "day", "sk": day},
+                                UpdateExpression="ADD hits :one",
+                                ConditionExpression="attribute_not_exists(hits) OR hits < :cap",
+                                ExpressionAttributeValues={":one": 1, ":cap": VIEW_LIMIT})
+        except table().meta.client.exceptions.ConditionalCheckFailedException:
+            BLOCKED["day"] = day
+            return reply(429)
         return reply(204)
     try:
         data = json.loads(base64.b64decode(body, validate=True) if event.get("isBase64Encoded") else body)
@@ -135,7 +187,9 @@ def dispatch(event):
     row = member(data, now)
     if row is None:
         return reply(400)
-    if not allowed(path, http["sourceIp"], int(now.timestamp()), 8):
+    if not (within_burst(path, http["sourceIp"], ts)
+            and allowed(path, http["sourceIp"], ts, 8)
+            and allowed(path, "*", ts, 100)):
         return reply(429)
     try:
         table().put_item(Item=row, ConditionExpression="attribute_not_exists(pk)")

@@ -1,16 +1,22 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, CircleCheck, UsersRound, X } from "lucide-react";
 import { communityEndpoint } from "./community-api.js";
 import "./community-signup.css";
 
-export function CommunityLink({dialog}) {
-  return communityEndpoint && <button className="home-community-link" type="button"
-      aria-haspopup="dialog" aria-controls="community-signup" onClick={()=>dialog.current.showModal()}>
-    <UsersRound size={16} aria-hidden="true"/>Join the Community
-  </button>;
+export default function CommunityLink({base="./"}) {
+  const dialog = useRef(null);
+  if (!communityEndpoint) return null;
+  return <>
+    <button className="home-community-link" type="button"
+        aria-haspopup="dialog" aria-controls="community-signup" onClick={()=>dialog.current.showModal()}>
+      <UsersRound size={16} aria-hidden="true"/>Join the Community
+    </button>
+    {createPortal(<CommunitySignup dialog={dialog} base={base}/>, document.body)}
+  </>;
 }
 
-export default function CommunitySignup({dialog}) {
+function CommunitySignup({dialog, base}) {
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
   const busy = status === "sending";
@@ -23,7 +29,6 @@ export default function CommunitySignup({dialog}) {
     window.addEventListener("hashchange",openFromLink);
     return ()=>window.removeEventListener("hashchange",openFromLink);
   }, [dialog]);
-  if (!communityEndpoint) return null;
 
   async function join(event) {
     event.preventDefault();
@@ -82,8 +87,9 @@ export default function CommunitySignup({dialog}) {
       <button type="button" aria-label="Close signup" className="community-close"
           onClick={()=>dialog.current.close()}><X size={19} aria-hidden="true"/></button>
       <div className="community-intro">
+        <img src={base+"jepafish-320.webp"} width="68" height="68" alt=""/>
         <h2 id="community-title">Join the JEPA<em>fish</em> community</h2>
-        {status !== "joined" && <p>Get updates from Justin about new releases, experiments and standout games.</p>}
+        {status !== "joined" && <p>Get updates from Justin on new JEPAfish releases, experiments and standout games.</p>}
       </div>
       {status === "joined" ? <p role="status" className="community-success">
         <CircleCheck size={26} aria-hidden="true"/> You’re on the list. Welcome to JEPAfish!

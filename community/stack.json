@@ -16,6 +16,10 @@
       "Properties": {
         "TableName": "jepafish-community",
         "BillingMode": "PAY_PER_REQUEST",
+        "OnDemandThroughput": {
+          "MaxReadRequestUnits": 50,
+          "MaxWriteRequestUnits": 12
+        },
         "DeletionProtectionEnabled": true,
         "AttributeDefinitions": [
           { "AttributeName": "pk", "AttributeType": "S" },
@@ -74,7 +78,7 @@
         "Code": { "ZipFile": "PLACEHOLDER" },
         "Role": { "Fn::GetAtt": ["CommunityRole", "Arn"] },
         "MemorySize": 256,
-        "Timeout": 15,
+        "Timeout": 8,
         "Environment": {
           "Variables": {
             "TABLE_NAME": { "Ref": "CommunityTable" },

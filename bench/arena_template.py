@@ -150,15 +150,10 @@ def static_app():
     write("ArenaLeaderboard.jsx", source.replace("        profiles={profiles}\n        legacy={legacy}\n", ""))
 
     # A copied site never contacts the original signup or analytics service.
-    source = (STAGE / "Home.jsx").read_text(encoding="utf-8")
-    source = source.replace("useEffect, useRef, useState", "useEffect, useState")
-    source = source.replace('import CommunitySignup, { CommunityLink } from "./CommunitySignup";\n', "")
-    source = source.replace("  const signup = useRef(null);\n", "")
-    source = source.replace("<ArenaHeader><CommunityLink dialog={signup}/></ArenaHeader>", "<ArenaHeader/>")
-    write("Home.jsx", source.replace("      <CommunitySignup dialog={signup}/>\n", ""))
-    home = (STAGE / "home.css").read_text(encoding="utf-8")
-    links = (ROOT / "community-signup.css").read_text(encoding="utf-8").split(".home .arena-header", 1)[0]
-    write("home.css", home + "\n" + links + ".home-quick-links+.home-facts {margin-top:16px}\n")
+    source = (STAGE / "Play.jsx").read_text(encoding="utf-8")
+    source = source.replace('import CommunityLink from "./CommunitySignup";\n', "")
+    source = source.replace('import "./community-visit.js";\n', "")
+    write("Play.jsx", source.replace("      <CommunityLink/>\n", ""))
 
 
 def stage():

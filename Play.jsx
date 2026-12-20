@@ -1,4 +1,6 @@
 import {useAnalysisControls} from "./AnalysisControls";
+import CommunityLink from "./CommunitySignup";
+import "./community-visit.js";
 import { FoldPanel, EvaluationHistory, RecordedSearch } from "./ArenaPanels";
 import { MoveList } from "./ReplayBar";
 import EvaluationBar from "./EvaluationBar";
@@ -622,6 +624,7 @@ export function ArenaHeader({ page, navigate, children }) {
         })}
       </nav>
       {children}
+      <CommunityLink/>
       <a className="dashboard-report" href="./JEPAfish-Study.html">Read the Whitepaper</a>
     </header>
   );

@@ -337,15 +337,43 @@ console.log(
     " replay IDs, both sets of deployment weights and the archived Stockfish win.",
 );
 process.env.VITE_OFFICIAL = "1";
-await build({ base: "./", build: {copyPublicDir: false} });
+const bundle = await build({ base: "./", build: {
+  copyPublicDir: false,
+  rolldownOptions: {input: ["index.html", "community-static.jsx"]},
+} });
 const omitted = new Set(["public/dozen.nnue", "public/dozen.nnue.pred", "public/arena384/standings.json",
   "public/arena384/legacy.json", "public/arena384/profiles.json"]);
 cpSync("public","dist",{recursive:true,filter:path=>!omitted.has(path.replaceAll("\\","/"))});
 for (const file of assets) cpSync(file, "dist/" + file);
 cpSync("LICENSE", "dist/LICENSE");
 cpSync("community-config.js","dist/community-config.js");
-// The app's counter must stay out of the standalone paper and its aliases.
-assert.doesNotMatch(readFileSync("dist/JEPAfish-Study.html", "utf8"), /community-config\.js|community-api\.js|<script\b/i);
+// The portable paper stays script-free. Add only the signup entry to hosted
+// navigation, never the app's visit counter or game code.
+assert.doesNotMatch(reportHtml, /community-config\.js|community-api\.js|<script\b/i);
+const chunks = [bundle].flat().flatMap(part=>part.output).filter(item=>item.type==="chunk");
+const signup = chunks.find(chunk=>chunk.isEntry && chunk.name==="community-static");
+assert(signup, "Missing signup entry");
+const styles = new Set();
+const signupChunks = new Set();
+function collectSignup(chunk) {
+  if (signupChunks.has(chunk.fileName)) return;
+  signupChunks.add(chunk.fileName);
+  assert(!chunk.moduleIds.some(id=>/community-visit\.js$|main\.jsx$/.test(id)), "Unexpected app code on static page");
+  for (const css of chunk.viteMetadata.importedCss) styles.add(css);
+  for (const name of chunk.imports) collectSignup(chunks.find(other=>other.fileName===name));
+}
+collectSignup(signup);
+assert(styles.size, "Missing signup styles");
+for (const [file, prefix] of [
+  ["JEPAfish-Study.html","./"], ["opponents/stockfish/index.html","../../"], ["opponents/smallbrain/index.html","../../"],
+]) {
+  const page = readFileSync("dist/"+file,"utf8");
+  const anchor = `<link rel="stylesheet" href="${prefix}site-nav.css">`;
+  assert(page.includes(anchor));
+  const tags = [...styles].map(css=>`<link rel="stylesheet" href="${prefix}${css}">`);
+  tags.push(`<script type="module" src="${prefix}${signup.fileName}"></script>`);
+  writeFileSync("dist/"+file, page.replace(anchor,[anchor,...tags].join("\n")));
+}
 // Maintain historical Pages URLs with the current public artifacts. The root
 // files on the source branch are inputs to verification of the first event.
 for (const [alias, active] of Object.entries({

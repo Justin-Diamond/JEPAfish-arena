@@ -74,7 +74,7 @@ a svg{width:70px;height:70px;padding:13px}
 <main>
 <img src="data:image/png;base64,${base64("jepafish-paper.png")}" alt="">
 <article>
-<header>${digits(player.parameters)} parameters · ${executableMB} MB Windows EXE</header>
+<header>${digits(player.parameters)} parameters · ${executableMB} MB DOWNLOAD</header>
 <h1>JEPA<i>fish</i></h1>
 <p><strong>Tiny engine. Tough opponent.</strong>The first chess engine to use a single JEPA predictor to train NNUE evaluation and guide alpha-beta search.*</p>
 <section>
