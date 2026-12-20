@@ -9,6 +9,7 @@ const movePattern = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 let engine, Chess, active, ready = false;
 let history = [], board;
 const queue = [];
+let multiPV = 1;
 
 function fail(message) {
   ready = false;
@@ -59,15 +60,44 @@ function position(fen = "", moves = []) {
   return moves.length ? "position startpos moves " + moves.join(" ") : "position fen " + board.fen();
 }
 
+// One repeatable draw per position in the first three moves of each side.
+// A missing, invalid or expired seed leaves normal play untouched.
+function openingDraw(seed, moves) {
+  if (!Number.isInteger(seed) || seed < 1 || seed > 0x7fffffff || !moves || moves.length >= 6) return -1;
+  let x = (seed + Math.imul(moves.length + 1, 0x9e3779b9)) | 0;
+  x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+  x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+  return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+}
+
+// For unrestricted play, draw only among exact, same-depth MultiPV scores.
+// The primary line has weight 42. Close alternatives have weight 21 minus
+// their deficit in centipawns. Never replace a mate or a strength-limited pick.
+function selectLine(move) {
+  const best = active.lines.get(move) ?? { pv: [], score: null, mate: null, depth: null, seldepth: null };
+  if (elo !== null || active.draw < 0 || best !== active.ranked[0] || best.score === null) return best;
+  const choices = active.ranked.filter(line => line && line.depth === best.depth && line.score !== null
+    && line.score <= best.score && line.score >= best.score - 20);
+  const weight = line => line === best ? 42 : 21 + line.score - best.score;
+  let draw = active.draw * choices.reduce((sum, line) => sum + weight(line), 0);
+  return choices.find(line => (draw -= weight(line)) < 0) ?? best;
+}
+
 function next() {
   while (ready && !active && queue.length) {
-    const { id, fen, moves, ms = 500, nodes = 0 } = queue.shift();
+    const { id, fen, moves, ms = 500, nodes = 0, openingSeed } = queue.shift();
     try {
       if (!Number.isFinite(ms) || !Number.isInteger(nodes) || nodes < 0 || nodes > 1000000) {
         throw Error("Invalid search limit.");
       }
       const setup = position(fen, moves);
-      active = { id, lines: new Map() };
+      const draw = openingDraw(openingSeed, moves);
+      active = { id, draw, lines: new Map(), ranked: [] };
+      const count = elo !== null ? 4 : draw >= 0 ? 3 : 1;
+      if (count !== multiPV) {
+        engine.postMessage("setoption name MultiPV value " + count);
+        multiPV = count;
+      }
       engine.postMessage(setup);
       engine.postMessage(nodes ? "go nodes " + nodes : "go movetime " + Math.max(20, Math.min(10000, Math.round(ms))));
     } catch (error) {
@@ -85,6 +115,7 @@ function receive({ data: line }) {
       // Skill mode considers at least four lines. Request their scores so the
       // UI can show the chosen move's line even when it wasn't ranked first.
       engine.postMessage("setoption name MultiPV value 4");
+      multiPV = 4;
     }
     engine.postMessage("ucinewgame");
     engine.postMessage("isready");
@@ -97,16 +128,26 @@ function receive({ data: line }) {
     const number = key => fields.includes(key) ? Number(fields[fields.indexOf(key) + 1]) : null;
     const pv = fields.slice(fields.indexOf("pv") + 1);
     active.stats = { nodes: number("nodes"), timeMs: number("time"), nps: number("nps"), hashfull: number("hashfull") };
-    active.lines.set(pv[0], {
+    const report = {
       depth: number("depth"), seldepth: number("seldepth"), score: number("cp"), mate: number("mate"), pv,
-    });
+    };
+    active.lines.set(pv[0], report);
+    if (elo === null && active.draw >= 0) {
+      const rank = number("multipv");
+      if (rank === 1) active.ranked = [];
+      if (rank && !fields.includes("upperbound") && !fields.includes("lowerbound")) {
+        active.ranked[rank - 1] = report;
+      }
+    }
   } else if (active && line.startsWith("bestmove ")) {
-    const move = line.split(/\s+/)[1];
-    const chosen = active.lines.get(move) ?? { pv: [], score: null, mate: null, depth: null, seldepth: null };
+    const winner = line.split(/\s+/)[1];
+    const chosen = selectLine(winner);
+    const move = chosen.pv[0] ?? winner;
     if (!movePattern.test(move) || !board.moves({ verbose: true }).some(m => m.lan === move)) {
       return fail("Stockfish returned no legal move.");
     }
     const info = { mode: "external", engine: "Stockfish 19 Lite", elo, ...active.stats, ...chosen };
+    if (active.draw >= 0) info.openingVariation = true;
     self.postMessage({ type: "bestmove", id: active.id, move, info });
     active = null;
     next();

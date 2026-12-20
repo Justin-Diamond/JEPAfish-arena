@@ -80,6 +80,10 @@ class="lucide lucide-swords" aria-hidden="true">
     </section>
     <section>
       <h2>Arena integration</h2>
+      <p>In Watch games at full strength, the Arena requests up to three Stockfish
+        lines for each side’s first three moves. It favors the highest score and
+        considers only lines at the same depth within 20 centipawns of the best.
+        When you select an Elo target, Stockfish handles move variation itself.</p>
       <p>The <a href="./worker.js">Arena adapter source</a> is available under
         <a href="./Copying.txt">GPLv3 or later</a>. It sends moves to Stockfish using
         the Universal Chess Interface and validates them with <a href="./chess.mjs">chess.js 1.4.0</a>,

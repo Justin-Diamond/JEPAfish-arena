@@ -34,6 +34,9 @@ MAIN = """
 #include "evaluation.cpp"
 #include "movegen.cpp"
 #include "tt.cpp"
+// A negative draw means normal play. Only Root nodes use the second exclusion.
+static double openingDraw = -1;
+static Move alsoExclude = NO_MOVE;
 #include "search.cpp"
 
 TranspositionTable TTable{};
@@ -45,7 +48,8 @@ extern "C" void setup() {
     NNUE::init("");
     init_reductions();
 }
-extern "C" void think(int ms, int nodes) {
+extern "C" void think(int ms, int nodes, double draw) {
+    openingDraw = draw;
     auto &s = Threads.search;
     std::istringstream stream(input);
     std::string fen, move;
@@ -65,6 +69,45 @@ extern "C" void think(int ms, int nodes) {
     if (!nodes) s.limit.time.maximum = s.limit.time.optimum = ms;
     s.startThinking();
 }
+"""
+
+
+# Reuse the searcher's exclusion mechanism. Only a fully searched move can
+# enter the draw. A root fail-low is a bound, so it never becomes a candidate.
+VARIATION = """
+    if (openingDraw >= 0 && depth >= 2 && std::abs(result) < 30000) {
+        struct Line { Table<Move, MAX_PLY> pv; int length, score, weight; };
+        Line lines[3];
+        lines[0] = {pvTable[0], pvLength[0], result, 0};
+        const int floor = result - 21;
+        int count = 1, best = 0;
+        ss->excludedMove = pvTable[0][0];
+        while (count < 3) {
+            const int score = absearch<Root>(depth, floor, VALUE_INFINITE, ss);
+            if (Threads.stop.load() || (limit.nodes && nodes >= limit.nodes) ||
+                score <= floor || !pvLength[0]) break;
+            if (score > lines[best].score) best = count;
+            lines[count++] = {pvTable[0], pvLength[0], score, 0};
+            alsoExclude = pvTable[0][0];
+        }
+        ss->excludedMove = alsoExclude = NO_MOVE;
+        if (Threads.stop.load() || (limit.nodes && nodes >= limit.nodes)) return 0;
+        // Each alternative receives up to half the best line's weight.
+        int total = 0;
+        for (int i = 0; i < count; ++i) {
+            int gap = lines[best].score - lines[i].score;
+            lines[i].weight = i == best ? 42 : std::max(0, 21 - gap);
+            total += lines[i].weight;
+        }
+        int ticket = int(openingDraw * total);
+        for (int i = 0; i < count; ++i) {
+            if ((ticket -= lines[i].weight) >= 0) continue;
+            pvTable[0] = lines[i].pv;
+            pvLength[0] = lines[i].length;
+            result = lines[i].score;
+            break;
+        }
+    }
 """
 
 
@@ -88,6 +131,9 @@ def build(src):
     patch("search.h", lambda s: "#pragma once\n" + s[s.index('#include "board.h"'):])
     patch("search.cpp", lambda s: s[:s.index("Score Search::probeWDL()")] +
           "Score Search::probeWDL(){return VALUE_NONE;}\nMove Search::probeDTZ(){return NO_MOVE;}\n")
+    patch("search.cpp", lambda s: s.replace("if (move == excludedMove)",
+          "if (move == excludedMove || (RootNode && move == alsoExclude))").replace(
+          "    if (id == 0 && normalSearch)", VARIATION + "    if (id == 0 && normalSearch)", 1))
     # entries.size() is 32 bits on wasm32. Preserve native multiply-high indexing.
     patch("tt.cpp", lambda s: s.replace("(uint32_t)key * entries.size()", "uint64_t(uint32_t(key)) * entries.size()"))
     (src / "thread.h").write_text(POOL, encoding="utf8")
