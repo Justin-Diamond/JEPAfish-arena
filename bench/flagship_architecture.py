@@ -76,9 +76,9 @@ class Diagram:
 
 
 def train_figure():
-    d = Diagram("train", "The JEPA-trained NNUE encodes the current board. Forecast error updates its encoder and the predictor. A moving average of the encoder supplies the target four plies later.")
+    d = Diagram("train", "The NNUE encoder uses its current weights. Forecast error updates the encoder and the predictor. A moving average of the encoder supplies the target four plies later.")
     d.box(1, 8, 163, "net", "Context view", "Board at t", "Current position")
-    d.box(200, 8, 190, "net", "JEPA-trained NNUE", "Online encoder · z", "384 features")
+    d.box(200, 8, 190, "net", "NNUE encoder", "Current weights", "384 features z")
     d.box(426, 8, 240, "jepa", "Mask and predict", "Zero 12% in expectation", "384 → 64 → 384 + skip")
     d.box(708, 8, 231, "ink", "Predictive loss", "Mean squared error", "over all 384 features")
     d.box(1, 140, 163, "net", "Target view", "Board at t + 4", "Same game")
@@ -88,7 +88,7 @@ def train_figure():
     for path in ("M164 52H197","M390 52H423","M666 52H705","M164 184H197","M390 184H423",
                  "M666 184H684V79H705","M296 96V116H823V137"):
         d.arrow(path)
-    return d.figure("<b>Figure 2. Two observations from one game.</b> Forecast errors update the online encoder of the JEPA-trained NNUE and the predictor. The target encoder tracks a moving average of the online weights. The predictor receives no move sequence, opponent identity or candidate action.")
+    return d.figure("<b>Figure 2. Two observations from one game.</b> Forecast errors update the NNUE encoder and the predictor. The target encoder tracks a moving average of the online weights. After training, I keep the JEPA-trained NNUE and the predictor.")
 
 
 def eval_figure():

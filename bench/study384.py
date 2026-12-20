@@ -62,13 +62,13 @@ def footprint(data):
 
 
 def diagram():
-    roles = {"learn": "Direct JEPA", "influenced": "Indirect JEPA influence", "rules": "Standard engine logic"}
+    roles = {"learn": "Direct JEPA", "influenced": "Hybrid system (JEPA-trained or JEPA-guided)", "rules": "Standard engine logic"}
     paths = [
         ("1 · Training", [
-            ("influenced", "JEPA-trained NNUE", "24 named, 360 latent"),
-            ("learn", "Masked encoding", "Hide about 12%"),
-            ("learn", "JEPA predictor", "Estimate all 384 features"),
-            ("learn", "Target at +4 plies", "Compare encodings")]),
+            ("learn", "Board encoding", "Mask about 12%"),
+            ("learn", "JEPA predictor", "Forecast 384 features"),
+            ("learn", "Forecast error", "Target at +4 plies"),
+            ("influenced", "JEPA-trained NNUE", "+ trained predictor")]),
         ("2 · Live JEPA", [
             ("influenced", "Root encoding", "JEPA-trained NNUE"),
             ("learn", "JEPA predictor", "Forecast four plies"),
@@ -97,7 +97,7 @@ def diagram():
                 connector = "+" if name == "Static evaluation" and i == 1 else "→"
                 s += f'<i>{connector}</i>'
             s += f'<div class="{role}"><b>{title}</b>{desc}</div>'
-    return s + """</div><figcaption><b>Figure 1. Where JEPA contributes.</b> Violet marks indirect influence. In step 1, forecast errors help train the NNUE alongside position scores and concept labels. In step 2, predicted change guides the initial search window from depth four. Alpha-beta applies its own cutoff rules. The forecast adds no points or plies.</figcaption></figure>"""
+    return s + """</div><figcaption><b>Figure 1. Where JEPA contributes.</b> Purple marks the hybrid components. In step 1, forecast errors help train the NNUE alongside position scores and concept labels. In step 2, predicted change guides the initial search window from depth four. Alpha-beta applies its own cutoff rules. The forecast adds no points or plies.</figcaption></figure>"""
 
 def mechanism():
     return """<section class="mechanism"><h2>Two roles for prediction</h2><div class="methods">
