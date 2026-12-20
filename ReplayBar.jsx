@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { ArenaDownloads } from "./GameExport";
 import { ArrowLeft, ChevronLeft, ChevronRight, Link2, Check, Pause, Play, RotateCcw } from "lucide-react";
 
 export function ReplayBar({g,max,back,replay,busy,pos,playing,togglePlayback}){
@@ -46,6 +47,7 @@ export function ReplayBar({g,max,back,replay,busy,pos,playing,togglePlayback}){
     <button className="replay-share" aria-label="Copy position link" title={status||"Copy position link"} onClick={share}>
       {status ? <Check size={16}/> : <Link2 size={16}/>} <span aria-live="polite">{status||"Copy position link"}</span>
     </button>
+    <ArenaDownloads key={g.testId+"-"+num} game={g} pos={pos} disabled={busy} filename={"game-"+g.testId+"-"+num}/>
   </div>
 }
 

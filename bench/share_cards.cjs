@@ -15,6 +15,8 @@ assert.deepEqual([game.w, game.d, game.l], [match.wins, match.draws, match.losse
 assert.equal(match.conditions.UCI_LimitStrength, true);
 const digits = n => n.toLocaleString("en-US");
 const site = "https://jepafish.com/";
+// Compressed Windows x64 release, distinct from the unpacked Arena build.
+const downloadMB = (1_021_928 / 1_000_000).toFixed(2);
 const qr = new QRCode(-1, levels.M);
 qr.addData(site);
 qr.make();
@@ -32,11 +34,12 @@ main{height:100vh;display:grid;grid-template-columns:605px 1fr;align-items:cente
 main:before{content:"";position:absolute;inset:0;background:conic-gradient(#d6a35126 25%,transparent 0 50%,#d6a35126 0 75%,transparent 0) 0 0 / 156px 156px;mask-image:linear-gradient(100deg,black,transparent 47%);z-index:-1}
 img{display:block;width:564px;margin:24px 0 0 39px}
 article{width:589px;margin-left:10px}
-header{display:flex;align-items:center;gap:14px;font-size:20px;text-transform:uppercase;font-weight:730;letter-spacing:.15em}
+header{display:flex;align-items:center;gap:14px;font-size:19px;text-transform:uppercase;font-weight:730;letter-spacing:.095em}
 header:before{content:"";display:inline-block;height:5px;width:49px;background:#ed9400}
 h1{font:700 124px/1.05 Georgia,serif;letter-spacing:-.05em;margin:10px 0 16px -4px}
 i{color:#ad5803;font-weight:400;letter-spacing:-.055em;margin-left:.044em}
-p{font-size:32px;letter-spacing:-.032em;font-weight:480;line-height:1.22;margin:0 0 25px;text-wrap:balance;color:#3b3023}
+p{font-size:31px;letter-spacing:-.032em;font-weight:480;line-height:1.22;margin:0 0 25px;text-wrap:balance;color:#3b3023}
+p strong{display:block;font-weight:760;color:#191610;margin-bottom:7px;font-size:1.02em;letter-spacing:-.045em}
 section{display:flex;align-items:stretch;border-block:2px solid #291f1445;padding:21px 0 22px;gap:29px}
 section div{display:flex;flex-direction:column;gap:6px;white-space:nowrap}
 section div+div{border-left:2px solid #291f1445;padding-left:30px}
@@ -68,9 +71,9 @@ a svg{width:70px;height:70px;padding:13px}
 <main>
 <img src="data:image/png;base64,${base64("jepafish-paper.png")}" alt="">
 <article>
-<header>${digits(player.parameters)} parameters</header>
+<header>${digits(player.parameters)} parameters · ${downloadMB} MB download</header>
 <h1>JEPA<i>fish</i></h1>
-<p>This tiny chess engine uses JEPA to train its NNUE evaluator and guide alpha-beta search.</p>
+<p><strong>Tiny engine. Tough opponent.</strong>JEPA trains its NNUE evaluator and guides alpha-beta search.</p>
 <section>
 <div><b>${digits(player.elo)}</b><small>Arena Elo</small></div>
 <div><b>${game.w}W &nbsp;${game.d}D &nbsp;${game.l}L</b><small>vs. ${match.opponent} (${digits(match.setting)} setting)</small></div>

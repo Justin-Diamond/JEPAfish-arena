@@ -1,10 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { resolveOpponent } from "./browser-engines.js";
-import { exportGame } from "./game-export.js";
+import { exportArenaGame, exportGame } from "./game-export.js";
+import { parse, telemetry } from "./games.js";
 import { buildGame, outcome } from "./play-game.js";
-import { forecastFeatures, loadForecastWeights, loadMatchWeights, readFeatures } from "./match-weights.js";
+import { forecastFeatures, loadFeaturePredictor, loadForecastWeights, loadMatchWeights, readFeatures } from "./match-weights.js";
 import { ruleScore } from "./rule-score.js";
 
 function session(white, black, moves = ["e2e4", "c7c5"]) {
@@ -130,4 +132,103 @@ test("discard stale reports and bad lines while preserving the game and classica
   assert.equal(result, "0-1");
   assert.equal(end, "Black wins by checkmate");
   assert.equal(positions.at(-1).evaluations.b.forecast4, null);
+});
+
+// As in official.js, retain earlier readings until a side sends its next one.
+// Game 1 always starts the development engine as White. Resolve both names
+// from the verified pairing because PGN tags were reused across checkpoints.
+function arenaFixture(batch) {
+  const read = path => readFileSync(new URL(path, import.meta.url));
+  const [item] = JSON.parse(gunzipSync(read(batch)));
+  const { matches } = JSON.parse(read("./public/arena384/field.json"));
+  const match = matches.find(m => m.id === item.testId && m.verified);
+  assert.equal(item.gameNumber, 1);
+  const reports = [{}, {}];
+  const frames = item.changes.map(changes => {
+    for (const [side, report] of changes) reports[side] = report;
+    return { engines: [...reports] };
+  });
+  return { ...telemetry({ ...item, frames }), names: [match.dev, match.base] };
+}
+
+test("Arena 632-1 preserves the entire replay and separates search, static scores and forecasts", async t => {
+  localWeights(t);
+  const game = arenaFixture("./public/arena384/632-0.bin");
+  const data = JSON.parse(JSON.stringify(await exportArenaGame(game, 24)));
+  assert.equal(data.mode, "arena");
+  assert.equal(data.testId, 632);
+  assert.equal(data.gameNumber, 1);
+  assert.equal(data.viewedPly, 24);
+  assert.equal(data.pgn, game.pgn);
+  assert.deepEqual(data.frames, game.frames);
+  assert.deepEqual(data.moves, game.moves.map(m => m.lan));
+  assert.deepEqual(data.positions.map(row => row.fen), game.positions);
+  assert.equal(data.players.w.name, "JEPAfish");
+  assert.equal(data.players.w.checkpoint, "fish");
+  assert.equal(data.players.b.name, "NNUE Benchmark");
+  assert.equal(data.players.b.checkpoint, "regularBenchmark");
+  assert.ok(data.positions.slice(0, 16).every(row => row.recorded === null));
+  assert.equal(data.positions[16].recorded.whiteScorePawns, -0.1);
+  const root = data.positions[24], reply = data.positions[25];
+  assert.equal(root.move.uci, "d4c5");
+  assert.deepEqual(root.recorded.info, game.frames[24].engines[0]);
+  assert.equal(root.recorded.whiteScorePawns, 0.86);
+  assert.equal(root.evaluations.w.scoreSource, "recorded");
+  assert.equal(root.evaluations.w.staticCp, -61);
+  assert.deepEqual(reply.recorded.info, game.frames[25].engines[1]);
+  assert.equal(reply.recorded.whiteScorePawns, 0.98);
+  assert.equal(data.positions[141].recorded.whiteMateMoves, 1);
+  const weights = await loadMatchWeights("fish"), predictor = await loadForecastWeights();
+  const { w, b } = root.evaluations;
+  assert.deepEqual(w.activations, readFeatures(root.fen, weights));
+  assert.deepEqual(w.forecast4.activations, forecastFeatures(root.fen, weights, "fish", predictor));
+  assert.equal(w.concepts["King safety"].w.toFixed(1), "81.3");
+  assert.equal(w.forecast4.concepts["King safety"].w.toFixed(1), "76.5");
+  assert.equal(b.activations.length, 512);
+  assert.equal(b.forecast4, null);
+  const end = root.recorded.lineEnd;
+  assert.deepEqual(end.san, ["dxc5", "Be7", "Nc3", "Nf6", "b4", "Re8"]);
+  assert.equal(end.plies, 6);
+  assert.deepEqual(end.evaluation.activations, readFeatures(end.fen, weights));
+  assert.equal(data.positions.at(-1).move, null);
+  assert.equal(data.positions.at(-1).recorded, null);
+});
+
+test("Arena 166-1 exports external telemetry and PV without assigning either engine JEPAfish weights", async t => {
+  const fetch = localWeights(t);
+  const game = arenaFixture("./official/166-0.bin");
+  const { positions } = await exportArenaGame(game, 0);
+  assert.deepEqual(positions[16].recorded.info, game.frames[16].engines[0]);
+  assert.deepEqual(positions[16].recorded.lineEnd.san, ["Nc3", "c5"]);
+  assert.equal(positions[16].recorded.lineEnd.evaluation, null);
+  assert.equal(positions[17].recorded.whiteScorePawns, 0.39);
+  assert.ok(positions.every(row => row.evaluations.w === null && row.evaluations.b === null));
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("Imported PGN player names alone do not authorize checkpoint analysis", async t => {
+  const fetch = localWeights(t);
+  const game = parse('[White "Super JEPAfish"]\n[Black "Classic Benchmark NNUE"]\n\n1. e4 e5 *');
+  const { positions, pgn } = await exportArenaGame(game, 1);
+  assert.equal(pgn, game.pgn);
+  assert.equal(positions.length, 3);
+  assert.ok(positions.every(row => row.recorded === null));
+  assert.ok(positions.every(row => row.evaluations.w === null && row.evaluations.b === null));
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("Arena 606-1 preserves all Oracle horizons and predicts from the chosen child only", async t => {
+  localWeights(t);
+  const game = arenaFixture("./public/arena384/606-0.bin");
+  const { positions } = await exportArenaGame(game, 16);
+  const root = positions[16], child = positions[17];
+  assert.deepEqual(root.recorded.info.chosen, game.frames[16].engines[0].chosen);
+  assert.deepEqual(root.recorded.info.horizons, [2, 4, 6, 8, 10, 12]);
+  assert.equal(root.recorded.info.chosen.move, root.move.uci);
+  assert.equal(root.recorded.lineEnd, null);
+  assert.equal(root.evaluations.w.forecast4, null);
+  const weights = await loadMatchWeights("fish"), oracle = await loadFeaturePredictor("oracle");
+  assert.deepEqual(child.evaluations.w.forecast4.activations,
+    forecastFeatures(child.fen, weights, "oracle", oracle));
+  assert.equal(child.evaluations.b.forecast4, null);
 });
