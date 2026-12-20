@@ -70,6 +70,10 @@ export function leaderboardRows(data, field = "fish") {
     });
   }
   for (const row of rows) {
+    if (row === subject) {
+      games.push({ ...row, summary: true });
+      continue;
+    }
     const leg = byOpponent.get(row.name);
     if (leg)
       games.push({
@@ -78,13 +82,13 @@ export function leaderboardRows(data, field = "fish") {
         scorePct: (100 * (leg.w + leg.d / 2)) / leg.games,
       });
   }
-  return [{ ...subject, summary: true }, ...games];
+  return games;
 }
 
 // One row per pairing or per engine, with no extra total to double-count.
 export function leaderboardCsv(rows) {
-  const [first] = rows;
-  const paired = first?.summary === true;
+  const subject = rows.find((row) => row.summary);
+  const paired = Boolean(subject);
   const heading = paired
     ? "player,opponent,w,d,l,games,scorePct,msPerMove,oppMsPerMove,depthPlies,oppDepthPlies,oppRank,oppElo,oppSharedAcpl,oppMB,oppParameters,testId"
     : "player,w,d,l,games,scorePct,msPerMove,depthPlies,rank,elo,sharedAcpl,MB,parameters";
@@ -93,7 +97,7 @@ export function leaderboardCsv(rows) {
     if (r.summary) continue;
     lines.push(
       [
-        ...(paired ? [first.name] : []),
+        ...(paired ? [subject.name] : []),
         r.name,
         r.w,
         r.d,

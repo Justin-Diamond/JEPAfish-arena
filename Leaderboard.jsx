@@ -165,7 +165,8 @@ export default function Leaderboard({
   official,
 }) {
   const standings = leaderboardRows(data, field);
-  const subject = field === "all" ? null : engineName(standings[0].name);
+  const summary = standings.find((row) => row.summary);
+  const subject = summary ? engineName(summary.name) : null;
   return (
     <section className="lb-panel" aria-labelledby="leaderboard-heading">
       <div className="lb-top">
@@ -267,7 +268,7 @@ export default function Leaderboard({
               <th
                 scope="col"
                 className="lb-elo"
-                aria-sort={subject ? undefined : "descending"}
+                aria-sort="descending"
                 title="Estimated Elo on the local Stockfish 19 calibration scale"
               >
                 Est. Elo <ArrowDown size={12} aria-hidden="true" />

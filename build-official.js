@@ -82,8 +82,12 @@ for (const path of [
 const seen = new Set();
 const players = archivePlayers(tests);
 assert.deepEqual(new Set(players.values()), roster);
+const rankOrder = leaderboardRows(data, "all").map((row) => row.name);
 for (const [key, player] of players) {
-  const [summary, ...rows] = leaderboardRows(data, key);
+  const table = leaderboardRows(data, key);
+  assert.deepEqual(table.map((row) => row.name), rankOrder);
+  const summary = table.find((row) => row.summary);
+  const rows = table.filter((row) => !row.summary);
   assert.equal(rows.length, roster.size - 1);
   assert(summary.summary && summary.name === player);
   assert.equal(summary.games, (roster.size - 1) * 100);

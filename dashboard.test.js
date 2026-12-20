@@ -193,12 +193,15 @@ test("each matchup table orients all 17 records to its selected player", () => {
   assert.equal(data.matches.length, 17);
   assert.equal(data.benchmarkMatches.length, 16);
   assert.equal(data.rivalMatches.length, 120);
-  assert.equal(leaderboardRows(data, "chessdux")[0].name, "ChessDux");
+  assert.equal(leaderboardRows(data, "chessdux")[2].name, "ChessDux");
   assert.equal(leaderboardRows(data)[0].name, "JEPAfish");
   assert.equal(leaderboardRows(data)[1].scorePct, 70);
   const seen = new Set();
   for (const entry of overall) {
-    const [summary, ...rows] = leaderboardRows(data, entry.key);
+    const table = leaderboardRows(data, entry.key);
+    assert.deepEqual(table.map((r) => r.name), overall.map((r) => r.name));
+    const summary = table[entry.rank - 1];
+    const rows = table.filter((row) => !row.summary);
     assert.equal(summary.name, entry.name);
     assert(summary.summary);
     assert.equal(summary.replay, entry.key);
@@ -259,8 +262,8 @@ test("move time and depth use each matchup, reverse with player choice and prese
     [19.4, 20.3, 6, 7],
     [22.1, 0, 7.1, null],
   ]);
-  assert.deepEqual(stats("benchmark")[1], [20.3, 19.4, 7, 6]);
-  assert.deepEqual(stats("chessdux")[2], [0.2, 21, null, null]);
+  assert.deepEqual(stats("benchmark")[0], [20.3, 19.4, 7, 6]);
+  assert.deepEqual(stats("chessdux")[1], [0.2, 21, null, null]);
   assert.deepEqual(stats("all")[1], [23.2, undefined, 6.1, undefined]);
   const csv = leaderboardCsv(leaderboardRows(data, "benchmark")).split("\r\n");
   assert.equal(csv.length, 3);
