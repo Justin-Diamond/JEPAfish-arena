@@ -5,7 +5,6 @@ import { ArenaHeader, PlayBoard } from "./Play";
 import { logoFor, initialsFor } from "./badges";
 import field from "./arena-summary.json";
 import games from "./best-games.json";
-import puzzle from "./home-puzzle.json";
 import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
@@ -16,42 +15,36 @@ const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
 const report = "./JEPAfish-Study.html";
 const source = "https://github.com/Justin-Diamond/JEPAfish";
 
-// This position and continuation are from the public game, not a generated problem.
-const solution = new Chess(puzzle.fen);
-solution.loadPgn(`[SetUp "1"]\n[FEN "${puzzle.fen}"]\n\n${puzzle.line}`);
-const line = solution.history({verbose:true});
+// Start at 14…b5 in the same game and position as the Best Games replay.
+const puzzle = games.find(g => g.test === 634 && g.game === 37);
 function Tactic(){
-  const [step, setStep] = useState(0);
+  const [solved, setSolved] = useState(false);
   const [info, setInfo] = useState("");
-  const last = line[step-1];
-  const board = new Chess(last?.after ?? puzzle.fen);
-  const done = board.isCheckmate();
-  const reply = board.turn()==="b";
-  useEffect(()=>{
-    if(!reply)return;
-    const timer = setTimeout(()=>setStep(i=>i+1),550);
-    return ()=>clearTimeout(timer);
-  },[reply]);
+  const [attempt, setAttempt] = useState(0);
+  const board = new Chess(puzzle.fen);
+  const last = solved ? board.move(puzzle.move) : null;
   function choose(move) {
-    if(move !== line[step]?.lan) {
-      setInfo("Try another move. "+(step ? "White can mate now." : "Look for a forcing check."));
+    if(move !== puzzle.move) {
+      setAttempt(n=>n+1);
+      setInfo("Try again. Can you save both bishops in one move?");
       return;
     }
     setInfo("");
-    setStep(step+1);
+    setSolved(true);
   }
   return <section className="home-puzzle" aria-label="Featured puzzle">
     <div className="puzzle-heading">
-      <strong>{done ? "Checkmate" : step>=2 ? "Mate in one" : "Mate in two"}</strong>
-      <a href={url(puzzle)}>Replay game <ArrowUpRight size={15}/></a>
+      <strong>JEPAfish vs {puzzle.opponent}</strong>
+      <a href={url(solved ? {...puzzle, ply:puzzle.ply+1} : puzzle)}>Replay game <ArrowUpRight size={15}/></a>
     </div>
-    <PlayBoard key={step+"-"+info} board={board} last={last} flipped={false}
-      active={!done && !reply} onMove={choose}/>
+    <PlayBoard key={solved+"-"+attempt} board={board} last={last} flipped={false}
+      active={!solved} onMove={choose}/>
     <div className="puzzle-row">
-      <p role="status">{info || (done ? puzzle.line : reply ? "Qxh7+! Black has one reply." :
-          step ? "The king took the queen. Finish it." : copy.puzzle)}</p>
-      {done ? <button onClick={()=>{setInfo("");setStep(0)}}><RotateCcw size={15}/>Reset</button>
-        : <button disabled={reply} onClick={()=>setInfo(step ? "Slide the rook from e5 to the h-file." : "Draw the king onto h7 with the queen.")}>
+      <p role="status">{solved
+        ? <><strong>15.Qg6!!</strong> The queen pins g7 and the bishop pins f7. If Black takes on c4, Qxg7 is mate.</>
+        : info || "White to move. Can you find JEPAfish’s move?"}</p>
+      {solved ? <button onClick={()=>setSolved(false)}><RotateCcw size={15}/>Reset</button>
+        : <button onClick={()=>setInfo("The bishop on c4 pins f7. How can you pin g7 too?")}>
           <Lightbulb size={15}/>Hint</button>}
     </div>
   </section>
@@ -67,7 +60,7 @@ function Highlights(){
         <div className="pick-title"><span>{mark?<img src={mark} alt=""/>:initialsFor(g.opponent)}</span>
           <b>vs {g.opponent}</b><ArrowUpRight size={19}/></div>
         <h3>{g.title}</h3>
-        <p>{copy.highlights[g.test]}</p>
+        <p>{g === puzzle ? "Both bishops are under attack. One move saves them both." : copy.highlights[g.test]}</p>
         <small>{g.color} to move <span>{g.color==='White'?'1–0':'0–1'}</span></small>
       </a>
     })}</div>
