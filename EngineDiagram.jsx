@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Diagram } from "./Lookahead";
 import game from "./home-example.json";
+import copy from "./home-copy.json";
 import "./engine-diagram.css";
 
 // The two views and the projected features come from the deployed weights.
@@ -43,9 +44,9 @@ function FeatureMap() {
       })}
     </div>
     <div className="ed-readout"><strong>{label(index)}</strong><output>{number(index)}</output></div>
-    <p>The 24 outlined cells track the 12 heuristics for White and Black. The other 360 features are latent, learned without individual labels.{" "}
-      {mode===2 ? "Gold shows increases and violet shows decreases. Brighter cells changed more." :
-      "Brighter cells have higher values."}</p>
+    <p>{copy.map}{" "}
+      {mode===2 ? copy.color :
+      copy.brightness}</p>
   </div>;
 }
 
@@ -53,17 +54,17 @@ export default function EngineDiagram(){
   return <section className="engine-diagram" aria-labelledby="ed-title">
     <div className="home-eyebrow">JEPAfish vs NNUE Benchmark · Game 1</div>
     <div className="home-heading">
-      <h2 id="ed-title">Where does JEPA help?</h2>
+      <h2 id="ed-title">{copy.help}</h2>
       <a href={"./?test="+game.match+"&game="+game.game+"&ply="+game.ply}>Replay this position <ArrowUpRight size={16}/></a>
     </div>
-    <p className="ed-summary">JEPAfish has extra interpretability because it predicts 12 explicit chess heuristics all chess players are familiar with. From this board alone, it forecasts that White’s king safety will fall from {game.current[191].toFixed(3)} to {game.predicted[191].toFixed(3)} over the next four plies.</p>
+    <p className="ed-summary">{copy.forecast.replace("{current}", game.current[191].toFixed(3)).replace("{predicted}", game.predicted[191].toFixed(3))}</p>
     <div className="ed-flow">
       <div className="ed-position">
         <h3>After 12…Bxd7</h3>
         <div className="ed-board" role="img" aria-label="JEPAfish to move as White after Black’s bishop took on d7">
           <Diagram fen={game.fen}/>
         </div>
-        <p>The encoder adds a learned vector for each piece and square, giving 192 values for each side.</p>
+        <p>{copy.encoder}</p>
       </div>
       <ArrowRight className="ed-arrow" size={22} aria-hidden="true"/>
       <FeatureMap/>
@@ -71,22 +72,22 @@ export default function EngineDiagram(){
       <div className="ed-branches">
         <div>
           <h3>Evaluate the board <strong>{signed(game.blendCp)}</strong></h3>
-          <p>The JEPA-trained network scores this position at {signed(game.neuralCp)} pawns. Classical material and positional logic gives {signed(game.ruleCp)}. Each contributes 50/50 to the current evaluation.</p>
+          <p>{copy.evaluation.replace("{neural}", signed(game.neuralCp)).replace("{classical}", signed(game.ruleCp))}</p>
         </div>
         <div>
           <h3>Guide the search <strong>±{(game.windowCp/100).toFixed(2)}</strong></h3>
-          <p>JEPA forecasts all 384 features. From depth four, alpha-beta uses that forecast to try a narrow range around its last score. This can save work. If the score hits or crosses either limit, it retries at the same depth with the full score range.</p>
+          <p>{copy.search}</p>
         </div>
         <div className="ed-result">
           <h3>Play {game.move}<strong>{signed(game.searchCp)}</strong></h3>
-          <p>Searching legal moves to depth {game.depth} found an advantage for White. The forecast adds no points to the score.</p>
+          <p>{copy.play.replace("{depth}", game.depth)}</p>
         </div>
       </div>
     </div>
     <details>
-      <summary>What exactly does the predictor learn?</summary>
-      <p>During training I randomly hide about 12% of the current features. A 64-unit hidden layer predicts a correction to the input. I compare the resulting 384 values with the features a slowly updated copy of the encoder produced for the actual position four plies later. I also train on position scores and 12 concepts for each side. The other 360 features have no assigned names.</p>
-      <p>During play all features are visible. For this move, reading the forecast through the neural evaluator gives {signed(game.projectedNeuralCp)} pawns. You can inspect that estimate in the Arena. The search uses only the mean squared feature change ({game.driftMse.toFixed(6)}) to set its initial range. When a score falls outside that range, the engine searches again with full bounds.</p>
+      <summary>{copy.task}</summary>
+      <p>{copy.train}</p>
+      <p>{copy.predict.replace("{projected}", signed(game.projectedNeuralCp)).replace("{drift}", game.driftMse.toFixed(6))}</p>
     </details>
   </section>
 }

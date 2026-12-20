@@ -6,6 +6,7 @@ import { logoFor, initialsFor } from "./badges";
 import field from "./arena-summary.json";
 import games from "./best-games.json";
 import puzzle from "./home-puzzle.json";
+import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
 
@@ -47,7 +48,7 @@ function Tactic(){
       active={!done && !reply} onMove={choose}/>
     <div className="puzzle-row">
       <p role="status">{info || (done ? puzzle.line : reply ? "Qxh7+! Black has one reply." :
-          step ? "The king took the queen. Finish it." : "White to move. Can you find the win?")}</p>
+          step ? "The king took the queen. Finish it." : copy.puzzle)}</p>
       {done ? <button onClick={()=>{setInfo("");setStep(0)}}><RotateCcw size={15}/>Reset</button>
         : <button disabled={reply} onClick={()=>setInfo(step ? "Slide the rook from e5 to the h-file." : "Draw the king onto h7 with the queen.")}>
           <Lightbulb size={15}/>Hint</button>}
@@ -65,11 +66,7 @@ function Highlights(){
         <div className="pick-title"><span>{mark?<img src={mark} alt=""/>:initialsFor(g.opponent)}</span>
           <b>vs {g.opponent}</b><ArrowUpRight size={19}/></div>
         <h3>{g.title}</h3>
-        <p>{[
-          "White gives up a rook, then promotes twice on e8.",
-          "Black lures the defender away from the back rank.",
-          "A discovered check sets up a forced mate in four."
-        ][i]}</p>
+        <p>{copy.highlights[i]}</p>
         <small>{g.color} to move <span>{g.color==='White'?'1–0':'0–1'}</span></small>
       </a>
     })}</div>
@@ -77,21 +74,21 @@ function Highlights(){
 }
 
 export default function Home(){
-  useEffect(()=>{document.title="JEPAfish · A tiny, open-source chess engine"},[]);
+  useEffect(()=>{document.title="JEPAfish · A tiny chess engine for play and research"},[]);
   return <main className="home">
     <ArenaHeader/>
     <div className="home-inner">
       <div className="home-hero">
         <div className="home-intro">
-          <div className="home-eyebrow">Open-source chess engine</div>
+          <div className="home-eyebrow">Source-available chess engine</div>
           <h1><img alt="" width="96" height="96" src="./jepafish.png"/><span>JEPA<i>fish</i></span></h1>
           <p>
-            <strong>One of the smallest models over 2,400 Elo in the Arena.</strong>{" "}
-            With only ~198k parameters, JEPAfish uses a{" "}
+            <strong>{copy.tagline}</strong>{" "}
+            {copy.intro}{" "}
             <a href="https://en.wikipedia.org/wiki/Self-supervised_learning#Joint-Embedding_and_Predictive_Architectures">
-              Joint-Embedding Predictive Architecture
+              {copy.jepa}
             </a>{" "}
-            (JEPA) to train an efficiently updatable neural network (NNUE) for evaluation and to guide alpha-beta search during play.
+            {copy.purpose}
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
@@ -114,9 +111,9 @@ export default function Home(){
       <section className="home-learning">
         <div className="home-copy">
           <div className="home-eyebrow">Inside the engine</div>
-          <h2>What does JEPAfish see?</h2>
-          <p>The evaluator learns twelve chess concepts, including material, space, activity and king safety. Its forecast estimates how those features will change without playing out any moves.</p>
-          <p>Open the Arena to compare those estimates with the moves the engine actually searched. Try the forecast toggle, inspect a piece on the heatmap or step through the game with the arrow keys.</p>
+          <h2>{copy.inside}</h2>
+          <p>{copy.features}</p>
+          <p>{copy.explore}</p>
           <a className="home-text-link" href="./?arena=1">Explore a game <ArrowRight size={17}/></a>
         </div>
         <a className="home-preview" href="./?test=632&game=1&ply=24" aria-label="Explore JEPAfish versus NNUE Benchmark">
@@ -127,7 +124,7 @@ export default function Home(){
         <section>
           <div className="home-eyebrow">OpenBench results</div>
           <h2>{field.games.toLocaleString("en-US")} games. {field.players} engines.</h2>
-          <p>JEPAfish ranked {field.rank} of {field.players} in the round robin and led the engines under 2 MB. Its 100 games against NNUE Benchmark yielded 38 wins, 37 draws and 25 losses.</p>
+          <p>{copy.rank.replace("{rank}", field.rank).replace("{players}", field.players)} {copy.record}</p>
           <a className="home-row" href="./?leaderboard=all">Full leaderboard <ChevronRight size={17}/></a>
           <a className="home-row" href="./?games=632">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
           {field.stockfish2400 && <a className="home-row" href="./?games=840">JEPAfish vs Stockfish 19 · 2,400 setting <ChevronRight size={17}/></a>}
@@ -137,8 +134,8 @@ export default function Home(){
         </section>
         <section>
           <div className="home-eyebrow">Research</div>
-          <h2>Can prediction save work?</h2>
-          <p>Chess rules already specify what each move does. My hypothesis is that JEPA can help a small engine spend less time searching while playing just as well. It cut retries by 19.4% in timed games. At fixed depth, retries rose. In a separate test it changed 7 of 500 moves. It added 49,600 parameters. I found no clear gain in speed or strength from JEPA alone.</p>
+          <h2>{copy.efficiency}</h2>
+          <p>{copy.hypothesis}<strong>{copy.finding}</strong>{copy.limits}</p>
           <a className="home-row" href={report}>Read the Whitepaper <FileText size={17}/></a>
           <a className="home-row" href="./?window=H0887">Inspect the seven changed moves <ChevronRight size={17}/></a>
           <a className="home-row" href={report+"#training"}>Training data and loss curve <ChevronRight size={17}/></a>
@@ -149,19 +146,18 @@ export default function Home(){
       <section className="home-install" id="download">
         <div>
           <div className="home-eyebrow">Run JEPAfish locally</div>
-          <h2>Bring the engine to your board</h2>
-          <p>Extract the ZIP and add JEPAfish.exe to a chess app that supports the Universal Chess Interface (UCI). The 1.46 MB executable includes the evaluator and predictor. You can also play directly in your browser on any supported device.</p>
+          <h2>{copy.run}</h2>
+          <p>{copy.install}</p>
         </div>
         <div>
           <a className="home-row" href="./JEPAfish-Windows-x64.zip" download>Windows x64 · 1.02 MB ZIP <Download size={17}/></a>
-          <p>Requires AVX2, BMI2 and FMA. The unsigned build includes both trained networks. The source is available separately.</p>
+          <p>{copy.hardware}</p>
           <a className="home-text-link" href="./JEPAfish-Windows-x64.sha256" download>SHA-256 checksum <Download size={14}/></a><br/>
           <a className="home-text-link" href="./JEPAfish-Engine-Source.zip" download>Engine source and weights <Download size={14}/></a>
         </div>
       </section>
       <div className="home-footer"><strong>JEPAfish Arena</strong>
         <a href={source}>Source on GitHub <ArrowUpRight size={15}/></a>
-        <a href={source+"/blob/main/LICENSE"}>ISC license · Keep the copyright and permission notices when sharing</a>
         <a href="./?openbench=1">OpenBench</a>
       </div>
     </div>

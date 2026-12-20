@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from super384 import HERE, ROOT, NET, PRED, build, change, weights
 
@@ -122,9 +122,29 @@ use Zig 0.14.1 with the following command.
 
 zig """ + " ".join(FLAGS) + """
 
-The project source is at https://github.com/justin-diamond/JEPAfish
-See LICENSE and the notices in licenses/ for redistribution terms.
+Credit and reuse
+----------------
+JEPAfish by Justin Diamond and JEPAfish contributors
+https://github.com/Justin-Diamond/JEPAfish
+
+Personal use, education, research and other noncommercial use are free
+under LICENSE. Keep LICENSE with each copy. When sharing or hosting, credit
+"JEPAfish by Justin Diamond".
+
+Commercial use requires a separate written license in advance, including
+offering JEPAfish on a commercial chess platform even as a free feature.
+Contact Justin Diamond at justindiamondhq@gmail.com to request terms.
+
+Previously granted rights and third-party licenses are unchanged. See
+licenses/ in the Windows ZIP and source/vendor/LICENSE in the source ZIP.
 """
+
+
+def write_entry(archive, name, data):
+    # Identical payloads should produce identical archives regardless of file mtimes.
+    entry = ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+    entry.create_system = 0
+    archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
 
 
 def write_package(folder, archive, source):
@@ -140,20 +160,20 @@ def write_package(folder, archive, source):
            for name in ("libcxx", "libcxxabi", "libunwind")},
 
     }
-    with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as z:
+    instructions = readme().replace("\n", "\r\n")
+    with ZipFile(archive, "w") as z:
         for name, path in files.items():
-            z.write(path, name)
+            write_entry(z, name, path.read_bytes())
         thread = (mingw / "winpthreads/thread.c").read_text(encoding="utf8")
-        z.writestr("licenses/winpthreads.txt", thread.split("*/", 1)[0].removeprefix("/*").strip() + "\n")
-        z.writestr("README.txt", readme().replace("\n", "\r\n"))
+        write_entry(z, "licenses/winpthreads.txt", thread.split("*/", 1)[0].removeprefix("/*").strip() + "\n")
+        write_entry(z, "README.txt", instructions)
 
-
-    with ZipFile(source, "w", compression=ZIP_DEFLATED, compresslevel=9) as src:
+    with ZipFile(source, "w") as src:
         for name in ("main.cpp", "nnue.hpp", "search.hpp", "vendor/chess.hpp", NET.name, PRED.name):
-            src.write(folder/name, "source/"+name)
-        src.write(ROOT/"LICENSE", "LICENSE")
-        src.write(HERE/"vendor/LICENSE", "source/vendor/LICENSE")
-        src.writestr("README.txt", readme().replace("\n", "\r\n"))
+            write_entry(src, "source/"+name, (folder/name).read_bytes())
+        write_entry(src, "LICENSE", (ROOT / "LICENSE").read_bytes())
+        write_entry(src, "source/vendor/LICENSE", (HERE / "vendor/LICENSE").read_bytes())
+        write_entry(src, "README.txt", instructions)
 
 
 def main():

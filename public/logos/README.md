@@ -4,6 +4,8 @@
 
 Both images are 1,254 × 1,254 pixels. The Windows engine download contains no logo files.
 
+The original JEPAfish artwork and Arena markers follow the [JEPAfish Personal and Research License](https://github.com/Justin-Diamond/JEPAfish/blob/main/LICENSE). Retain credit to **Justin Diamond, JEPAfish** when sharing. [Commercial use requires a separate license](mailto:justindiamondhq@gmail.com?subject=JEPAfish%20commercial%20license). Third-party marks retain their own terms.
+
 The dashboard uses project artwork to identify the engines in the comparison. The images below are unchanged copies. Each project or artist retains its rights. These links document the source of the artwork. They do not imply sponsorship or grant separate permission to reuse the marks.
 
 | Engine | Displayed image | Source and credit |

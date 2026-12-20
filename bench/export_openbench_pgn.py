@@ -37,6 +37,12 @@ The moves, move annotations, results and remaining PGN tags are preserved.
 The JEPAfish Arena replay archive supplies these local OpenBench games.
 Only verified matches in the active standings are included. The separate
 calibrations, retired pairings and unrated experiments are excluded.
+
+JEPAfish Arena by Justin Diamond · https://github.com/Justin-Diamond/JEPAfish
+Credit Justin Diamond when sharing the original analysis. Link to the
+source and license and note any changes. This applies to the original
+analysis only. The individual moves and game results remain freely usable.
+Creative Commons Attribution 4.0 · https://creativecommons.org/licenses/by/4.0/
 """
 
 

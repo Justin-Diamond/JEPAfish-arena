@@ -134,7 +134,7 @@ class Paper:
             if (node.get("class") in ("diagram","bars") or
                 node.tag == "svg" and node.getparent().tag != "g" and not node.xpath("ancestor::svg")):
                 self.figures[node] = FIG / f"figure-{len(self.figures)}.png"
-        assert len(self.figures)==15
+        assert len(self.figures)==20
         self.tables = {t:i for i,t in enumerate(self.body.xpath(".//table"))}
         assert len(self.tables)==9
         d.core_properties.author = "Justin Diamond"
@@ -227,7 +227,8 @@ class Paper:
     def board(self,e,width):
         gallery=width==COLUMN
         closeup=e.getparent().get("id")=="finishes"
-        side=36 if closeup else 32 if gallery else 46 if "tactic" in e.get("class") else 60
+        install="install" in e.get("class").split()
+        side=36 if closeup else 32 if gallery or install else 46 if "tactic" in e.get("class") else 60
         gap=3 if gallery else 5
         table=frame(self.doc,1,[side,gap,width-side-gap],0)
         left,right=table.cell(0,0),table.cell(0,2)
@@ -242,7 +243,7 @@ class Paper:
                 title(para(right,after=1 if gallery else 3),item.text_content(),10 if gallery else 12)
             else:
                 byline=item.get("class")=="byline"
-                size=(8 if byline else 9) if gallery else (9 if byline else 11)
+                size=(8 if byline else 9) if gallery or install else (9 if byline else 11)
                 if closeup:
                     size+=.5
                 p=para(right,after=1.5 if gallery else 3,spacing=1)

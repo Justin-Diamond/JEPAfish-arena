@@ -8,7 +8,7 @@ DEST = PUBLIC / "JEPAfish-source.zip"
 LOCAL_LINKS = ("study384.css", "contact.css", "site-nav.css", "jepafish.png")
 FILES = ("JEPAfish-Study.docx", "JEPAfish-Study.html", *LOCAL_LINKS,
          "site-nav-inter.woff2", "site-nav-inter-LICENSE.txt", "site-nav-lucide-LICENSE.txt",
-         "jepafish-paper.png", "arena-study.png")
+         "jepafish-paper.png", "arena-study.png", "logos/README.md")
 SITE = "https://justin-diamond.github.io/JEPAfish/"
 
 
@@ -24,7 +24,15 @@ def contents():
             for asset in LOCAL_LINKS:
                 data = data.replace((SITE + asset).encode(), ("./" + asset).encode())
         yield name, data
+    yield "LICENSE", (PUBLIC.parent / "LICENSE").read_bytes()
     yield "README.txt", (
+        "JEPAfish by Justin Diamond · " + SITE + "JEPAfish-Study.html\n"
+        "Original paper, figures and analysis © 2026 Justin Diamond.\n"
+        "Creative Commons Attribution 4.0 · https://creativecommons.org/licenses/by/4.0/\n"
+        "Credit Justin Diamond when sharing, link to the study and license, and indicate changes.\n"
+        "See LICENSE for the separate JEPAfish software terms. Commercial use of the engine\n"
+        "requires a separate license from justindiamondhq@gmail.com. See logos/README.md\n"
+        "for artwork credits. Third-party materials retain their own terms.\n\n"
         "Open JEPAfish-Study.docx for editing or JEPAfish-Study.html for reading.\n"
         "Navigation, replay, data and download links open the public Arena online.\n"
         "Paper generator and engine code at https://github.com/Justin-Diamond/JEPAfish\n"

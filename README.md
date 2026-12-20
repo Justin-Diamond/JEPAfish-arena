@@ -251,6 +251,15 @@ New local matches stay in runs, feed.json and the OpenBench database. The public
 
 ## License and credits
 
-The original JEPAfish code and trained weights use the [ISC license](LICENSE). The bundled chess library has its own [MIT license](engine/vendor/LICENSE). Training games came from the [Lichess open database](https://database.lichess.org/). Third-party engine names and artwork belong to their respective owners. See the [artwork credits](public/logos/README.md).
+**JEPAfish by [Justin Diamond](https://github.com/Justin-Diamond).** The source is available for personal use and research. [Request a commercial license](mailto:justindiamondhq@gmail.com?subject=JEPAfish%20commercial%20license).
+
+- **JEPAfish software and weights.** The [JEPAfish Personal and Research License](LICENSE) permits free personal play, research, study, modification and noncommercial sharing. Retain the license and copyright notice. Credit “JEPAfish by Justin Diamond” in the documentation, interface or credits of copies and adaptations you share or host.
+- **Commercial use.** Obtain a separate written license from Justin Diamond before selling, licensing for a fee, or integrating JEPAfish into a commercial product or service. This includes offering it as a free bot, opponent or analysis tool on a commercial chess site. Contact [justindiamondhq@gmail.com](mailto:justindiamondhq@gmail.com?subject=JEPAfish%20commercial%20license).
+- **Whitepaper, original figures and analysis.** These are available under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). When sharing, credit Justin Diamond, link to [the original study](https://justin-diamond.github.io/JEPAfish/JEPAfish-Study.html) and the license, and indicate changes. This covers my original work, leaving individual moves, results and third-party material outside the grant.
+- **JEPAfish artwork.** The original project artwork follows the [project license](LICENSE). See [artwork credits](public/logos/README.md) for third-party assets.
+
+The current terms preserve permissions already granted for earlier releases, including the [previous ISC license](https://github.com/Justin-Diamond/JEPAfish/blob/18704b63f00f0747c56c786e0e1a56d0c110b6b7/LICENSE).
+
+The bundled chess library has its own [MIT license](engine/vendor/LICENSE). Training games came from the [Lichess open database](https://database.lichess.org/). Third-party engine names and artwork belong to their respective owners.
 
 The separate, on-demand [Stockfish 19 Lite](public/opponents/stockfish/index.html) and [Smallbrain 7](public/opponents/smallbrain/index.html) browser ports include their source and GPL licenses. [TinyPawn v1](public/opponents/tinypawn/README.txt) uses the [MIT license](public/opponents/tinypawn/LICENSE.txt). David and Goliath choose moves in a single policy pass. Their browser builds can produce different scores or moves from the native Arena builds. The standalone JEPAfish download excludes all of these opponents.

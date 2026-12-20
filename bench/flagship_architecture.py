@@ -2,6 +2,7 @@
 from html import escape
 import chess
 import chess.svg
+from home_paper import COPY, install
 from types import SimpleNamespace
 
 REPO = "https://github.com/Justin-Diamond/JEPAfish"
@@ -45,6 +46,7 @@ def references():
 <h3>How to inspect the results</h3>
 <div class="prose"><p><b>Implementation.</b> The <a href="{REPO}">JEPAfish repository</a> contains the engine, training scripts and Arena. The training objective is in training/train.py. The named channels and data pipeline are in training/dozen_width.py and training/dozen_million.py. The native build applies engine/super384.py to engine/search.hpp. The historical mode name “super” identifies the published engine.</p>
 <p><b>Evidence.</b> The <a href="./?openbench=1">public results</a> link to games with their recorded telemetry. The <a href="./study-data/flagship-curve.json">checkpoint manifest</a> includes hashes. The <a href="./study-data/flagship-mae.json">error measurements</a> and <a href="./study-data/flagship-ladder.json">calibration matches</a> are separate from the ranked tournament. My earlier <a href="./study-data/trials.json">pilot matches</a> document the alternatives I tried.</p></div>
+<p class="caption"><b>Reuse and credit.</b> © 2026 Justin Diamond. Original paper, figures and analysis · <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. Credit Justin Diamond, link to the study and license, and indicate changes. The engine and weights have separate terms. <a href="{REPO}/blob/main/LICENSE">{COPY["credit"]}</a>. Third-party terms still apply.</p>
 <footer><a href="./?play=1">Play JEPAfish</a><a href="{REPO}">Source code</a><a href="./JEPAfish-Windows-x64.zip">Windows x64 engine</a><a href="./Championship.xlsx">Results workbook</a><a href="./JEPAfish-OpenBench-PGN.zip">Portable Game Notation (PGN) archive</a></footer></section>"""
 
 
@@ -75,11 +77,11 @@ class Diagram:
 
 def train_figure():
     d = Diagram("train", "The current board feeds the NNUE encoder and both supervised tasks. Its masked vector predicts a stop-gradient target encoded from the observed board four plies later.")
-    d.box(1, 8, 163, "net", "Board at t", "One recorded", "position")
+    d.box(1, 8, 163, "net", "Context view", "Board at t", "Current position")
     d.box(200, 8, 190, "net", "Online NNUE", "384 features z", "Gradient updates")
     d.box(426, 8, 240, "jepa", "Mask and predict", "Zero 12% in expectation", "384 → 64 → 384 + skip")
     d.box(708, 8, 231, "ink", "Predictive loss", "Mean squared error", "over all 384 features")
-    d.box(1, 140, 163, "net", "Board at t + 4", "Same game", "Same side to move")
+    d.box(1, 140, 163, "net", "Target view", "Board at t + 4", "Same game")
     d.box(200, 140, 190, "jepa", "Target NNUE", "Moving average", "No gradient")
     d.box(426, 140, 240, "jepa", "Target vector", "384 unmasked features", "Training only")
     d.box(708, 140, 231, "rules", "Current supervision", "Value and 24 labels", "from z before masking")
@@ -114,16 +116,17 @@ def search_figure():
     d.box(1, 140, 176, "ink", "Play 13.dxc5", "Depth 6", "+86 cp")
     for path in ("M177 52H208","M410 52H442","M663 52H695","M818 96V137","M698 184H666","M445 184H413","M211 184H180"):
         d.arrow(path)
-    return d.figure('<b>Figure 4. One prediction, three window attempts.</b> In <a href="./?test=632&amp;game=1&amp;ply=24">game 1 against NNUE Benchmark</a>, one attempt reached or exceeded the upper bound. After one retry, JEPAfish finished six plies and 14,215 nodes in 11 ms. The search score came from examining legal continuations.')
+    return d.figure('<b>Figure 4a. One prediction, three window attempts.</b> In <a href="./?test=632&amp;game=1&amp;ply=24">game 1 against NNUE Benchmark</a>, one attempt reached or exceeded the upper bound. After one retry, JEPAfish finished six plies and 14,215 nodes in 11 ms. The search score came from examining legal continuations.')
 
 
 def training():
     return f"""<section class="full architecture" id="training-method"><h2>1 · What should a chess engine learn to predict?</h2>
-<div class="prose"><p>Chess gives a programmer an exact model of how a legal move changes the board. The difficult part is deciding which replies matter before the clock runs out. My hypothesis is that a small engine can use prediction to spend less effort on that decision while preserving playing strength.</p>
+<div class="prose"><p>Chess rules already specify how a move changes the board. My hypothesis is that JEPA can make existing engine components more efficient. A small evaluator might learn which features matter later, and a forecast might help search spend less time rechecking a position. Either gain would matter if the engine maintained its strength.</p>
 <p>I use a joint-embedding predictive architecture (JEPA) to forecast how a position will look to the evaluator after four half-moves {cite(1)}. This gives the encoder a reason to retain features that matter later. It also gives search a cheap estimate of how much the position might change.</p></div>
 {train_figure()}
 <div class="prose"><h3>Which kind of JEPA?</h3>
-<p>I trained a <b>single-horizon, action-free temporal JEPA</b> jointly with a supervised chess evaluator. I-JEPA predicts representations of hidden image regions and V-JEPA predicts masked video features {cite(2,3)}. I borrow their slowly updated target encoder. I mask individual feature values and predict a whole future vector. Action-conditioned models such as V-JEPA 2-AC take a proposed action as input {cite(4)}. My predictor sees one board. It cannot compare two proposed moves directly.</p>
+<p>I call this a <b>single-horizon, action-free temporal JEPA</b>. These terms describe my chess adaptation. It predicts one future encoding directly, always four plies ahead, using only the present board. It receives no candidate move or intervening move sequence. Alpha-beta compares the legal alternatives.</p>
+<p>I use the slowly updated target encoder found in I-JEPA and V-JEPA {cite(2,3)}. I mask individual features and predict the whole future vector. V-JEPA 2-AC also takes actions as input {cite(4)}. My forecast task is self-supervised. I train the same NNUE encoder on position scores and labeled chess concepts.</p>
 <p>The online encoder produces z. I independently zero each coordinate with probability 0.12 to form m. A residual network computes the forecast below. The skip connection lets it concentrate on changes. I clip the result to [0, 1].</p>
 <p class="equation">P(m) = clip(m + W₂ ReLU(W₁m + b₁) + b₂)</p>
 <p>The target is the unmasked encoding of the observed position four plies later. I initialize the teacher as a copy and stop gradients at its output. After each step the teacher keeps 97.5% of its previous weights and takes 2.5% of the updated online weights. Only the online model ships.</p>
@@ -242,9 +245,95 @@ def effects(attribution, trials, gaps):
 <p class="caption">I sampled one board per game from 500 games and cleared the cache before each search. Stockfish 19 judged moves at 60,000 nodes. I assigned its first choice zero loss and compared other forced candidates with its unrestricted score, capping loss at 1,000 cp. Position intervals reflect paired boards. One training seed leaves variability across training runs unknown.</p></section>"""
 
 
+def range_example():
+    d = Diagram("bounds", "The last completed score was +0.30 pawns. A deeper score of +0.80 falls outside the fixed window and inside the wider window.", 209)
+    def label(x, y, value, color="#302b26", weight=400, align="middle"):
+        d.parts.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-weight="{weight}" fill="{color}" font-size="17">{value}</text>')
+    # Every 0.10 pawn spans 45 units. Both windows have the same center.
+    label(460, 24, "Previous score  +0.30", weight=700)
+    label(685, 24, "Deeper score  +0.80", "#854b11", 700)
+    for y, half, title, lo, hi, color, result in (
+        (72, 180, "Fixed   ±0.40", "−0.10", "+0.70", "#465d68", "Retry"),
+        (151, 270, "JEPA   ±0.60", "−0.30", "+0.90", "#985c1e", "Fits on first try"),
+    ):
+        label(12, y+6, title, color, 700, "start")
+        d.parts.append(f'<path d="M164 {y}H760" stroke="#d8d5ce" stroke-width="2"/>'
+                       f'<rect x="{460-half}" y="{y-9}" width="{2*half}" height="18" rx="3" fill="{color}"/>')
+        label(460-half, y+33, lo, color)
+        label(460+half, y+33, hi, color)
+        label(784, y+6, result, color, 700, "start")
+    d.parts.append('<path d="M460 34V170" stroke="#28231c" stroke-width="2"/>'
+                   '<path d="M685 34V170" stroke="#854b11" stroke-width="2" stroke-dasharray="5 4"/>'
+                   '<g stroke="#201d1a" stroke-width="2.5" fill="white"><circle cx="685" cy="72" r="7"/><circle cx="685" cy="151" r="7"/></g>')
+    return d.figure("<b>How a wider window can avoid a retry.</b> In this example the last score was +0.30 pawns. A deeper search finds +0.80. The fixed window stops at +0.70 and triggers another search at the same depth. The wider window reaches +0.90, so one pass suffices. Alpha-beta finds the score. JEPA selects the width.")
+
+
+def replay_effects():
+    return f"""<section class="full experiments" id="replay-effects"><h2>5.1 · How often did the forecast change a move?</h2>
+<p><b>JEPA changed the search range on nearly half the turns.</b> To measure how often that could change the move, I replayed each decision twice with equal search budgets. The two searches chose different moves in <b>3.56% of positions</b>. I measured game results separately in the timed match.</p>
+{range_example()}
+<div class="prose"><h3>What happened on the clock?</h3>
+<p>In 500 games I recorded 34,829 JEPAfish decisions after the opening moves. The forecast selected ±20 centipawns on 3,763 turns, the default ±40 on 17,338 and ±60 on 13,728. It selected a different width on 50.22% of turns.</p>
+<p>The engine only tries a window if it reaches an eligible search depth. It actually tried a nondefault width on 16,782 turns (48.18%). In 1,068 decisions it never tried any window.</p>
+<h3>What changed under equal budgets?</h3>
+<p>I restored the recorded history before every JEPAfish turn, cleared the 16 MiB cache and allowed each search 16,000 nodes. I kept the evaluator fixed. The only setting I changed was whether the window followed JEPA or stayed at ±40 centipawns.</p>
+<p>The moves differed 1,240 times. Of these, 1,054 followed a wider window and 186 a narrower one. The two searches agreed on all 17,338 default-width decisions. The separate sample of 500 boards in Section 5 gave seven disagreements.</p>
+<p>At least one choice differed in 376 of the 500 games. I returned to the recorded game after each comparison. The new moves would lead to different positions, so I cannot count how many game outcomes would have changed.</p>
+<h3>Why did time barely change?</h3>
+<p>A wider first pass can examine more positions before a cutoff. A retry can reuse work from the first pass. With a flexible time target, the engine can also spend spare time on the next depth.</p>
+<p>Live JEPA triggered 17,671 retries across 34,829 moves. The fixed window triggered 21,922 across 34,822 moves. That saved about one retry every eight moves. The average number of nodes fell from 15,706 to 15,685, just 0.13%. The 95% interval for the difference ran from 121 fewer to 82 more nodes per move.</p>
+<p>Wall time fell from 25.821 to 25.693 ms per move, about 0.49%. Depth barely changed. With 170 wins, 165 draws and 165 losses, JEPAfish scored 50.5% [47.2%, 53.8%]. The clearest effect was fewer retries. I could not establish a consistent saving in total work or a gain in playing strength.</p></div>
+<p class="caption"><b>Scope.</b> The timed comparison used OpenBench tests 556 and 594 with a flexible 20 ms target. The replays used fresh caches and a fixed node budget. They isolate the effect of the window on those positions, without recreating the original clock or cache state.</p></section>"""
+
+
+def feature_error():
+    d = Diagram("feature-errors", "Four-ply mean squared feature error. JEPA beats copying on all groups. A simple per-feature average performs slightly better overall, while JEPA wins on the named features.", 244)
+    def label(x, y, value, weight=400, color="#302b26", align="start"):
+        d.parts.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-weight="{weight}" font-size="17" fill="{color}">{value}</text>')
+    # Three groups share the same zero baseline and maximum, 0.014.
+    series = [("Copy current values", "#797774"), ("JEPA forecast", "#995711"), ("Per-feature blend", "#315c67")]
+    for i, (name, color) in enumerate(series):
+        x = 126+i*259
+        d.parts.append(f'<rect x="{x}" y="9" width="16" height="16" fill="{color}"/>')
+        label(x+24, 23, name, 700, color)
+    for i, (title, values) in enumerate((
+        ("All 384 features", (.01320253, .01155744, .01141686)),
+        ("360 latent features", (.01325224, .01161334, .01141452)),
+        ("24 named features", (.01245700, .01071890, .01145189)),
+    )):
+        x = 12 + i*313
+        label(x+145, 70, title, 700, align="middle")
+        for j, (value, (_, color)) in enumerate(zip(values, series)):
+            y = 88 + j*42
+            length = 206 * value / .014
+            d.parts.append(f'<rect x="{x}" y="{y}" width="{length:.2f}" height="24" rx="2" fill="{color}"/>')
+            label(x+length+9, y+18, f"{value:.5f}", 700 if value == min(values) else 400, color)
+        d.parts.append(f'<path d="M{x} 82V204H{x+206}" stroke="#b4aaa0" fill="none"/>')
+        label(x, 229, "0")
+        label(x+206, 229, "0.014", align="middle")
+    return d.figure("<b>Four-ply forecast error.</b> Lower is better. I compared each prediction with the features the same frozen encoder produced from the actual board four plies later. All panels show mean squared error on the same scale. Twelve named concepts per side account for 24 of the 384 values.")
+
+
+def representation_checks():
+    return f"""<section class="full experiments" id="forecast-checks"><h2>5.2 · What did the predictor learn?</h2>
+<p><b>The encoder distinguished positions, but the predictor used only part of its capacity.</b> A model that maps every board to nearly the same features can appear to predict the future accurately. I checked for this failure, called representation collapse, on <a href="./study-data/forecast-readout.json">106,199 positions from 2,000 validation games</a>.</p>
+{feature_error()}
+<div class="prose"><h3>Did the representation collapse?</h3>
+<p>All 384 current features and all 384 forecast values varied across positions. Among the 360 latent features, the smallest standard deviation was 0.041 and the median was 0.115 on a scale from zero to one.</p>
+<p>Features can vary together. I measured effective rank, the number of equally variable directions that would give the same spread of variance. For the latent features it was 110.8 in JEPAfish, 82.2 in Tiny NNUE Benchmark and 71.7 in the JEPA forecast. I found little evidence of wholesale collapse. These numbers cannot tell us how many chess concepts the engine understands.</p>
+<p>The predictor adds a correction to the current vector. That shortcut can preserve variation even if the correction is weak. On unmasked inputs, 31 of 64 hidden units never activated. Six directions explained 90% of the correction’s variance before clipping. A smaller predictor is worth testing.</p>
+<h3>Could a simple average do as well?</h3>
+<p>JEPA reduced feature error by 12.46% [12.22%, 12.71%] relative to copying the current board’s features. I also tried moving each feature partway toward its average future value. I fitted each fraction on three groups of 500 games and tested it on the fourth, rotating through all four groups.</p>
+<p>This simple blend had 1.2% less error overall than JEPA. JEPA did better on the named concepts. This exploratory comparison reused the validation set. Neither error measure establishes which method plays better.</p>
+<h3>Could search use a cheaper signal?</h3>
+<p>I took the larger of the two absolute score changes over depths one to three. This needs no extra neural computation. In 99 of <a href="./study-data/window-rule.json">500 positions</a>, the full-window score changed by at least 40 centipawns from depth three to four or four to five.</p>
+<p>Given one such position and one stable position, the simple rule ranked the unstable one higher 74.9% of the time, versus 70.9% for JEPA. The difference was uncertain. I would play the two methods head to head under identical budgets before attributing the retry reduction specifically to learned prediction.</p></div>
+<p class="caption"><b>Methods.</b> I computed effective rank by exponentiating the entropy of the normalized eigenvalues of the centered covariance matrix. I resampled whole games for forecast error. For the score test I counted ties as half and resampled paired boards 10,000 times. The 95% interval for the simple rule’s advantage was −4.1 to +11.6 percentage points.</p></section>"""
+
+
 def size(table, bars, footprint, rows):
     return f"""<section class="full experiments" id="size"><h2>7 · Where the 197,633 parameters go</h2>
-<p>JEPAfish reached {rows["Super JEPAfish"]["elo"]:,} local Elo with a 1.57 MB tournament package. It led all 12 entries below 2 MB in this field. Among neural players below a million parameters, Smallbrain 7 finished higher at {rows["Smallbrain 7"]["elo"]:,} with 394,753 parameters, almost exactly twice as many.</p>
+<p>At {rows["Super JEPAfish"]["elo"]:,} local Elo, JEPAfish ranked first among the 12 engines under 2 MB and first among the 11 with fewer than 300,000 learned parameters. The groups overlap. Smallbrain 7 scored higher at {rows["Smallbrain 7"]["elo"]:,} with 394,753 parameters, almost twice as many.</p>
 {table(["Component","Dimensions including biases","Learned parameters","Storage (bytes)"],[
     ["Shared piece-square table","768 × 192 + 192","147,648","590,592"],
     ["Scalar value","384 + 1","385","1,540"],
@@ -257,21 +346,22 @@ def size(table, bars, footprint, rows):
 <div><h3>File size and playing strength</h3><p>TinyPawn David stores 880,538 parameters in a smaller package (1.19 MB) and reached {rows["TinyPawn David"]["elo"]:,}. A file’s size depends on the number format, program and runtime it ships with. The alpha-beta code adds no learned parameters.</p>
 <p>Smaller neural downloads exist outside this field, including <a href="https://github.com/jw1912/akimbo/releases/tag/v0.6.0">Akimbo 0.6.0</a>. Its <a href="https://computerchess.org.uk/4040/rating_list_all.html">Computer Chess Rating Lists (CCRL) rating</a> belongs to a different pool and time control. My size claim applies to this Arena.</p></div></div>
 <div class="prose">{footprint}
-<h3>What would demonstrate efficiency?</h3>
-<p>I would compare the smallest networks that reach the same score under matched processor loads, train several seeds and include a fixed-window control at each size. A convincing gain would require lower total time, memory or energy at the same strength. Here the strongest evidence is a reduction in one kind of repeated work.</p></div></section>"""
+<h3>{COPY["efficiency"]}</h3>
+<p>I would compare the smallest networks that reach the same score under matched processor loads, train several seeds and include a fixed-window control at each size. A convincing gain would require lower total time, memory or energy at the same strength. Here the strongest evidence is a reduction in one kind of repeated work.</p></div>{install()}</section>"""
 
 
 def discussion():
     return f"""<section class="full discussion" id="dashboard"><h2>8 · Reading a decision in the Arena</h2>
 <figure><a class="snapshot" href="./?test=632&amp;game=1&amp;ply=24&amp;overview=1"><img src="./arena-study.png" alt="JEPAfish and NNUE Benchmark assess the board after 12…Bxd7. The display includes the main board, searched continuations, four-ply forecast, score history and piece contributions."></a>
-<figcaption><b>Figure 7. OpenBench match 632, game 1.</b> Select the image to replay. The large board shows the current position. JEPAfish scores it −0.61 pawns and NNUE Benchmark −0.42. The bar shows the recorded search score, +0.86. The smaller boards follow the moves each engine actually searched. A predicted feature vector cannot supply a chess diagram.</figcaption></figure>
-<div class="prose"><h3>What does the forecast mean?</h3>
+<figcaption><b>Figure 7. OpenBench match 632, game 1.</b> {COPY["explore"]} The large board shows the current position. JEPAfish scores it −0.61 pawns and NNUE Benchmark −0.42. The bar shows the recorded search score, +0.86. The smaller boards follow the moves each engine actually searched. A predicted feature vector cannot supply a chess diagram.</figcaption></figure>
+<div class="prose"><h3>{COPY["inside"]}</h3>
+<p>{COPY["features"]}</p>
 <p>After 12…Bxd7 the value head reads −0.87 pawns from current features and −0.67 from the predicted features four plies ahead. It makes the latter estimate without playing any moves. A future classical score would require a concrete board, so I display the predicted neural value alone. It never enters search as a score.</p>
 <p>Compared with copying the current vector, prediction reduced four-ply embedding error by 12.46%. Yet on <a href="./study-data/forecast-readout.json">106,199 validation starts</a>, future score error rose from 2.030 to 2.094 pawns. The more accurate feature forecast gave a less accurate scalar estimate.</p>
 <h3>What can I infer about a piece?</h3>
 <p>The heatmap measures how the current score changes when I remove a piece’s inputs while fixing turn and phase. After <a href="./?test=632&amp;game=1&amp;ply=16">8…O-O</a>, White’s queen on f3 contributed +9.49 pawns under the blend. The queen has no classical placement bonus. Its learned contribution was +9.98. These effects can overlap.</p>
 <h3>Implications for chess</h3>
-<p>AlphaZero also combined learned evaluation with search, using policy-guided Monte Carlo tree search {cite(12)}. RePAIR used game context to reconstruct missing positions {cite(13)}. Here I use a single observation and measure how its predicted change affects an alpha-beta decision. The useful signal so far is an indication of search instability. Checking replies remains essential in my tests.</p></div>
+<p>AlphaZero combined learned evaluation with Monte Carlo tree search {cite(12)}. RePAIR reconstructed missing positions from game context {cite(13)}. In my tests, I see more promise in using JEPA to improve evaluation and guide search than in training it to play end to end. My forecast could flag unstable positions, yet Oracle missed forcing replies. I did not test a pure end-to-end JEPA player.</p></div>
 <h2 id="roadmap">9 · Research roadmap</h2>
 <div class="prose"><h3>1. How much classical evaluation?</h3>
 <p>The 50% blend beat both endpoints in my tests. That leaves the optimum open. I would test neural weights of 25%, 50% and 75%, then refine the best interval. I would also test whether the balance should change in endgames, where the placement rules change.</p>
@@ -279,7 +369,7 @@ def discussion():
 <p>I would train equal-size predictors for two, four, six and eight plies. I would calibrate each one on held-out positions to predict when a narrow search window will fail. I would keep search depth independent of the forecast horizon and include a fixed-window control.</p>
 <h3>3. Can unnamed features do more?</h3>
 <p>I would compare the current encoder with one trained without concept labels and one trained solely to predict future features. For the latter I would freeze the encoder before fitting a score to its features. This isolates what prediction learned on its own.</p>
-<p>I would repeat training with several seeds, then test on fresh paired openings. I would report Elo intervals, time per move, nodes, retries and model size. Fewer retries alone would not justify a larger model.</p></div></section>"""
+<p>The timed results lean slightly in JEPA’s favor. Tuning the forecast horizon and search window could strengthen that signal. I would repeat training with several seeds and fresh opening pairs to see whether the gain holds up and justifies the extra 49,600 parameters.</p></div></section>"""
 
 
 def arena_details(data, rows, omitted):
@@ -288,7 +378,7 @@ def arena_details(data, rows, omitted):
     sf = rows["Stockfish 19"]["elo"]
     return f"""<p class="caption">The table counts learned parameters. Classical engines have explicit coefficients. Unknown denotes an unverified training count. The units differ across sources. <a href="https://github.com/Xtardy/tinypawn/blob/v1/README.md#L149-L152">TinyPawn</a> reports 418 million positions, <a href="https://github.com/Disservin/Smallbrain/blob/7.0.0/README.md#L10">Smallbrain 7</a> over a billion and <a href="https://github.com/official-stockfish/Stockfish/releases/tag/sf_19">Stockfish 19</a> hundreds of billions. I used 54.76 million eligible starts for ten epochs.</p>
 <div class="prose"><h3>Tournament protocol</h3>
-<p>I used OpenBench {cite(17)} to play 50 openings in both colors per pairing with a 20 ms move request and a 16 MiB hash where supported. JEPAfish averaged {rows["Super JEPAfish"]["ms"]:.1f} ms including overhead. Games stopped at 300 plies without score adjudication. I retained 120 earlier pairings and added {data["counts"]["newPairings"]}. I counted each pairing once.</p>
+<p>I used OpenBench {cite(17)} with 50 openings in both colors and a 16 MiB hash where supported. The Arena requested 20 ms per move and accepted late moves without a time penalty. JEPAfish averaged {rows["Super JEPAfish"]["ms"]:.1f} ms including overhead. Games stopped at 300 plies without score adjudication. I counted 120 earlier and {data["counts"]["newPairings"]} new pairings once each.</p>
 <p>I fit Bradley–Terry ratings with a small draw prior and 5,000 opening-pair resamples. A separate 400-game calibration against limited Stockfish 19 anchored Tiny JEPAfish at 2,347 [2,302, 2,391]. Both ranked Stockfish 19 entries earned their Elo in play. The <a href="https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish">rating scale</a> depends on the clock, opponents and anchor.</p>
 <p>Against <a href="./?games=840">Stockfish 19 set to 2,400</a>, JEPAfish won 59, drew 17 and lost 24, scoring 67.5% [59.0%, 75.5%]. {measured}Unrestricted Stockfish ranked first at {sf:,} local Elo and won all 100 against JEPAfish.</p>
 <p>Stockfish 19 judged up to two decisions per player per game at 12,000 nodes. Wall time includes communication. Parallel load varied. As a post hoc check, omitting RubiChess and Weiss reduced the field lead over NNUE Benchmark to {interval(omitted["flagshipVsNNUE"])}. Both remain in the official standings.</p>

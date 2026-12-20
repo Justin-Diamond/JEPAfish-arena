@@ -23,3 +23,11 @@ footer.author-footer a:hover,footer.author-footer a:focus-visible {text-decorati
 @media print {footer.author-footer {display:none}}
 footer.author-footer .author-license {display:flex;flex:1 0 100%;justify-content:center;gap:5px 18px;flex-wrap:wrap;font-size:12px}
 footer.author-footer .author-license a {color:#c6bbad}
+footer.author-footer .author-license .license-summary {
+  flex-basis:100%;
+  justify-content:center;
+  white-space:normal;
+  text-align:center;
+  text-wrap:balance;
+  color:#e8c08a;
+}

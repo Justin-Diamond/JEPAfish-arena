@@ -17,6 +17,8 @@ const work = path.join(root, 'tmp', 'championship');
 const preview = process.argv.includes('--preview');
 const file = path.join(work, 'Championship.xlsx');
 const site = 'https://justin-diamond.github.io/JEPAfish/';
+const project = 'https://github.com/Justin-Diamond/JEPAfish';
+const attribution = 'https://creativecommons.org/licenses/by/4.0/';
 const py = process.env.PYTHON || 'python';
 const tools = path.join(process.env.SPREADSHEETS_SKILL, 'container_tools');
 const run = (args, input) => execFileSync(py, ['-B', ...args], {
@@ -124,7 +126,7 @@ function mark(s, ref) {
   range.format.font = {name:family,size:10,bold:true,color:ink};
 }
 function link(s,ref,url) {
-  assert(url.startsWith(site));
+  assert(url.startsWith(site) || url===project || url===attribution);
   views[sheets.indexOf(s)].links[ref] = url;
   region(s,ref).format.font = {name:family,size:10,underline:'single',color:'#085B78'};
 }
@@ -218,6 +220,9 @@ const notes = [
   ['Engine data','Public engine names, training data and measurements (CSV)','study-data/field.csv'],
   ['Game records','Download the OpenBench PGNs and match index (ZIP)','JEPAfish-OpenBench-PGN.zip'],
   ['Replay','Open the public OpenBench match browser','?openbench=1'],
+  ['Original analysis','JEPAfish Arena by Justin Diamond on GitHub',project],
+  ['Reuse','CC BY 4.0 allows commercial reuse. Credit Justin Diamond, link the license and note any changes.',attribution],
+  ['Scope','The license covers the original analysis only. Facts and third-party work are outside its scope.'],
 ];
 layout(methods,'Schedule, measurement and sources',[25,119],notes.length+4,0);
 region(methods,'B5:C'+(notes.length+4)).values = notes.map(([k,v])=>[k,v]);
@@ -228,7 +233,7 @@ notes.forEach(([,v,url],i)=>{
   const line = i+5;
   if (i%2) region(methods,`B${line}:C${line}`).format.fill = '#FAF9F6';
   if (v.length>104) region(methods,'C'+line).format.wrapText=true;
-  if(url) link(methods,'C'+line,site+url);
+  if(url) link(methods,'C'+line,new URL(url,site).href);
 });
 
 // Use opponent rank as a compact category so each score has a readable label.

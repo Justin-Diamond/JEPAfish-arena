@@ -6,6 +6,7 @@ import json
 import time
 import flagship_architecture as architecture
 import site_nav
+import home_paper
 from statistics import median
 from study384_tables import table_field,table_opponents,write_csv,display,FISH
 from study384_evidence import compact_rank
@@ -62,7 +63,7 @@ def footprint(data):
 
 def diagram():
     paths=[
-        ("1 · Training","Current board|24 named, 360 latent","*Masked input|Hide about 12%","*JEPA predictor|Estimate all 384 units","*Compare at +4|Update encoder and predictor"),
+        ("1 · Training","Context view|24 named, 360 latent","*Masked encoding|Hide about 12%","*JEPA predictor|Estimate all 384 units","*Target at +4 plies|Compare encodings"),
         ("2 · Live JEPA","Root board|Encode once per turn","*JEPA predictor|Forecast four plies","*Expected change|Mean squared difference","+Initial window|±20, ±40 or ±60 cp"),
         ("Static evaluation","Searched board|Update changed pieces","Two parallel scores|NNUE and classical rules","+Equal weighting|Average in centipawns","+Static score|From the mover’s side"),
         ("Move selection","+Alpha-beta|Search legal replies","+Evaluate|Score frontier positions","+Check bounds|Retry if outside window","+Choose move|Last completed iteration")]
@@ -78,8 +79,8 @@ def diagram():
 
 def mechanism():
     return """<section class="mechanism"><h2>Two roles for prediction</h2><div class="methods">
-    <div><h3>1 · Learn what to notice</h3><p>I train JEPA to predict the NNUE’s 384 features four plies ahead. Prediction errors update the same encoder that scores positions. JEPAfish has extra interpretability because it predicts 12 explicit chess heuristics all chess players are familiar with.</p></div>
-    <div><h3>2 · Decide where to start the search</h3><p>Once per turn, the predictor estimates how much the representation will change. From depth four, small changes suggest a narrow range around the previous score. Large changes widen it. Alpha-beta searches legal replies and retries if the score falls outside that range. It chooses the move.</p></div>
+    <div><h3>1 · Learn what to notice</h3><p>I treat the current board as the <b>context view</b> and the board four plies later in the same game as the <b>target view</b>. From the partially masked context encoding, JEPA predicts the 384 features of the target encoding. Prediction errors train both the predictor and the NNUE encoder that scores positions.</p></div>
+    <div><h3>2 · Decide where to start the search</h3><p>Once per turn, the predictor estimates how much the representation will change. From depth four, small changes suggest a narrow range around the previous score. Large changes widen it. Alpha-beta searches legal replies and chooses the move. Scores are in centipawns (cp), with 100 cp per pawn.</p></div>
     </div></section>"""
 def attribution():
     trained=read("runs/single/controls384_four.json")["boards"]
@@ -121,6 +122,10 @@ def report(data,final):
     start = index.index('<footer class="author-footer"')
     contact = index[start:index.index("</footer>", start)+9]
     rows = {r["name"]: r for r in data["rows"]}
+    size_chart = [(display(key), rows[key]["parameters"]) for key in (
+        "JEPAfish 384 (1M)", FISH, "Classic Benchmark NNUE",
+        "Smallbrain 7", "ChessDux", "TinyPawn David",
+    )]
     interaction = read("public/study-data/concept-interaction.json")
     assert interaction["full"]["engines"] == len(rows)
     omitted = next(item for item in interaction["sensitivity"] if set(item["omitted"]) == {"RubiChess 20240817","Weiss 2"})
@@ -140,20 +145,20 @@ def report(data,final):
 {architecture.BYLINE}
 <p class="edition">JEPAfish v0.1.0 · {status} · {c["games"]:,} round-robin games</p></header>
 {compact_rank(data,fish)}
-<section class=abstract><h2>Abstract</h2>
-<p><b>With only ~198k parameters, JEPAfish is one of the smallest models over 2,400 Elo in the Arena.</b> I built a JEPA-boosted hybrid that uses a Joint-Embedding Predictive Architecture (JEPA) to train an efficiently updatable neural network (NNUE) for evaluation and guide alpha-beta search. I measure evaluations in centipawns (cp), with 100 cp per pawn. Trained on one million games, the 1.57 MB engine reached {fish["elo"]:,} local Elo and ranked {fish["rank"]} of {len(data["rows"])} in a {c["games"]:,}-game OpenBench round robin.</p>
-<p>My hypothesis was that prediction could help a compact engine spend less time searching while preserving strength. In 500 timed games, the live predictor reduced full-window retries by 19.4% and scored 50.5% against the same evaluator with a fixed window. It added 49,600 parameters and changed 7 of 500 moves in a separate equal-node test. Retries rose in fixed-depth tests. I found no statistically clear gain in speed or strength.</p>
-<p>I retained classical evaluation and search. The blend scored 58.5% against its neural component alone. JEPAfish <a href="./?games=632">won 38, drew 37 and lost 25</a> against a similarly sized NNUE Benchmark. Its 56.5% score suggests a modest advantage for the complete engine. Matched tests could not establish a gain from JEPA training alone.</p></section>
+{home_paper.abstract(fish, len(rows), c["games"])}
 {mechanism()}
 {diagram()}
-<div class="paper-links"><a href="./?play=1">Play JEPAfish</a><a href="./?window=H0887">Inspect seven changed moves</a><a href="./?games=best">Best Games</a><a href="{architecture.REPO}">Source on GitHub</a></div>
+<div class="paper-links"><a href="./?play=1">Play JEPAfish</a><a href="./?window=H0887">Inspect seven changed moves</a><a href="#features">Feature maps</a><a href="./?games=best">Best Games</a><a href="{architecture.REPO}">Source on GitHub</a></div>
 {architecture.training()}
 {architecture.evaluation()}
 {architecture.search_path(fish)}
+{home_paper.walkthrough()}
 {architecture.choices(table,data,interaction,omitted)}
 {architecture.effects(attribution(),search(data),data["poolGaps"])}
+{architecture.replay_effects()}
+{architecture.representation_checks()}
 {training_study(table,fish["elo"],rows["Stockfish 19 (2400)"]["elo"])}
-{architecture.size(table,barred([("Tiny Latent JEPAfish",148033),("Tiny NNUE Benchmark",148033),("JEPAfish",197633),("NNUE Benchmark",201481),("Smallbrain 7",394753),("ChessDux",424512),("TinyPawn David",880538)]),footprint(data),rows)}
+{architecture.size(table,barred(size_chart),footprint(data),rows)}
 {architecture.discussion()}
 {architecture.references()}
 <section class="full standings"><h2>Appendix A · Arena standings</h2>

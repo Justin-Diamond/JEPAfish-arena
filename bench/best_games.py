@@ -138,6 +138,14 @@ def panel(v, feature=False):
 def report_games(limited_elo):
     data = json.loads(OUTPUT.read_text(encoding="utf-8"))
     assert [r['test'] for r in data] == [r[0] for r in GAMES]
+    highlights = json.loads((ROOT / "home-copy.json").read_bytes())["highlights"]
+    details = {
+        635: "The push f5+ uncovers a rook check and attacks the bishop on e6. The second queen protects the first as it delivers mate.",
+        632: "White’s queen takes on d4, leaving f1 open for the rook. The knight on c4 covers b2.",
+        637: "After checking on h2, the bishop steps to g3, opening the h-file for the queen and guarding f2.",
+    }
+    for game, headline in zip(data[:3], highlights, strict=True):
+        game["note"] = f"{headline} {details[game['test']]}"
     return panel(data[0],True) + """</section><section class="full best-gallery" id="best-games">
     <h2>Best Games</h2><p class=caption>Each diagram faces JEPAfish, with the arrow marking its next move. Records give wins, draws and losses from JEPAfish’s side. These are selected wins. They cannot isolate the effect of the predictor. <a href="./?games=best">Open the library</a></p>""" + "".join(panel(r) for r in data[1:6]) + """
     </section><section class="full quick-finishes" id="finishes">

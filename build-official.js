@@ -172,6 +172,15 @@ const catalogue = arenaCatalogue(tests, supplement.tests, batches, [...pilots, .
 assert(current.dashboardComplete && current.poolComplete);
 assert.equal(current.rows.length, 27);
 const topFish = current.rows.find(row => row.name === "Super JEPAfish");
+// Check both size claims separately, including classical entries with zero learned parameters.
+for (const [metric, cutoff, count] of [["mb", 2, 12], ["parameters", 300000, 11]]) {
+  const eligible = current.rows.filter(r => Number.isFinite(r[metric]) && r[metric] < cutoff);
+  assert.equal(eligible.length, count, "Recheck the published size comparison for " + metric);
+  assert(eligible.includes(topFish) && eligible.every(r => r.rank >= topFish.rank));
+}
+const benchmarkMatch = current.matches.find(m => m.id === 632);
+assert.deepEqual([benchmarkMatch.dev, benchmarkMatch.base, benchmarkMatch.w, benchmarkMatch.d,
+  benchmarkMatch.l, benchmarkMatch.scorePct], [topFish.name, "Classic Benchmark NNUE", 38, 37, 25, 56.5]);
 const homepage = JSON.parse(readFileSync("arena-summary.json", "utf8"));
 assert.deepEqual(homepage, {elo: topFish.elo, rank: topFish.rank, games: current.counts.games,
   players: current.rows.length, stockfish2400: true,
