@@ -14,13 +14,11 @@ body:has(.fish-welcome[open]) {overflow:hidden}
     radial-gradient(ellipse at top,#8d5b24,transparent 74%);
   mask-image:linear-gradient(black,transparent);
 }
-.welcome-mascot {display:flex;justify-content:center;gap:16px;color:#eabc76;font-size:19px}
+.welcome-mascot {display:flex;justify-content:center}
 .welcome-mascot img {
   width:clamp(74px,13dvh,108px);height:auto;border-radius:50%;
   box-shadow:0 0 0 4px #241d14,0 0 0 5px #c79a54,0 4px 30px #f3b24a33;
 }
-.welcome-mascot span:first-child {align-self:end;margin-bottom:9px;font-size:14px}
-.welcome-mascot span:last-child {margin-top:12px}
 .home-inner .fish-welcome h2 {
   font-size:clamp(25px,7.5vw,36px);margin:20px 0 14px;letter-spacing:-.045em
 }
@@ -34,9 +32,9 @@ body:has(.fish-welcome[open]) {overflow:hidden}
   width:44px;height:44px;position:absolute;top:5px;right:5px;border-radius:50%;
   color:#e7d6bc;justify-content:center;
 }
-.welcome-links {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin:10px 0;gap:0 14px}
-.fish-welcome .welcome-links a {
-  display:inline-flex;min-height:44px;gap:7px;padding:4px;color:var(--gold);font-size:14px;
+.fish-welcome .welcome-contact {margin-bottom:20px;text-wrap:balance}
+.fish-welcome .welcome-contact a {
+  display:inline;color:var(--gold);font-size:inherit;text-decoration:underline;text-underline-offset:3px;
 }
 .fish-welcome .welcome-explore {
   width:100%;min-height:48px;justify-content:center;gap:10px;
@@ -51,13 +49,10 @@ body:has(.fish-welcome[open]) {overflow:hidden}
 @media(max-width:480px),(max-height:650px) {
   .welcome-content {padding:18px}
   .fish-welcome p {font-size:14px;line-height:1.45}
-  .welcome-links {gap:0 6px;margin:6px 0}
-  .fish-welcome .welcome-links a {font-size:13px;gap:5px}
   .fish-welcome .welcome-tip {margin-top:12px}
 }
 @media(max-width:355px) {
   .welcome-content {padding-inline:12px}
-  .fish-welcome .welcome-links a {font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference) {
   .fish-welcome[open] .welcome-mascot img {animation:fish-hello .6s ease-out}
