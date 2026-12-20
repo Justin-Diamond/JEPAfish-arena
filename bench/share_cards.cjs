@@ -74,7 +74,7 @@ a svg{width:70px;height:70px;padding:13px}
 <article>
 <header>${digits(player.parameters)} parameters · ${executableMB} MB DOWNLOAD</header>
 <h1>JEPA<i>fish</i></h1>
-<p><strong>Tiny engine. Tough opponent.</strong>JEPAfish uses JEPA to train its NNUE evaluator and guide alpha-beta search, while using labeled neurons and light architecture to improve interpretability.</p>
+<p><strong>Tiny engine. Tough opponent.</strong>A single JEPA predictor trains an NNUE evaluator and guides alpha-beta search, with labeled neurons to improve interpretability.</p>
 <section>
 <div><b>${digits(player.elo)}</b><small>Arena Elo</small></div>
 <div><b>${game.w}W &nbsp;${game.d}D &nbsp;${game.l}L</b><small>vs. ${match.opponent} (${digits(match.setting)} setting)</small></div>
