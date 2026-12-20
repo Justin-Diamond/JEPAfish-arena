@@ -42,7 +42,7 @@ import "./game-explorer.css";
 import bestGames from "./best-games.json";
 import Home from "./Home";
 import "./replay.css";
-import { ReplayBar, MoveList } from "./ReplayBar";
+import { ReplayBar, MoveList, WatchLiveGame } from "./ReplayBar";
 import { ArenaDownloads } from "./GameExport";
 import EvaluationBar from "./EvaluationBar";
 import { firstDecision } from "./match-view";
@@ -50,6 +50,7 @@ import "./review-layout.css";
 import {
   demos,
   engineName,
+  arenaPlayerLabel,
   ratedLabel,
   playerKey,
   archivePlayers,
@@ -82,7 +83,7 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
       <div className={"player box" + (active ? " to-move" : "")}>
         <EngineBadge name={g.names[j]} />
         <div>
-          <strong>{g.testId ? ratedLabel(g.names[j]) : engineName(g.names[j])}</strong>
+          <strong>{g.testId ? arenaPlayerLabel(g.names[j]) : engineName(g.names[j])}</strong>
           <small>
             {j ? "Black" : "White"}
             {g.sample ? (
@@ -220,13 +221,13 @@ function OfficialBench({ tests }) {
           <label>Engine
             <select value={engine} onChange={e => { setEngine(e.target.value); setOpponent(""); }}>
               <option value="">All engines</option>
-              {players.map(p => <option key={p} value={p}>{engineName(p)}</option>)}
+              {players.map(p => <option key={p} value={p}>{arenaPlayerLabel(p)}</option>)}
             </select>
           </label>
           <label>Opponent
             <select value={opponent} disabled={!engine} onChange={e => setOpponent(e.target.value)}>
               <option value="">All opponents</option>
-              {players.filter(p => p !== engine).map(p => <option key={p} value={p}>{engineName(p)}</option>)}
+              {players.filter(p => p !== engine).map(p => <option key={p} value={p}>{arenaPlayerLabel(p)}</option>)}
             </select>
           </label>
           <span role="status">{rows.length} {rows.length === 1 ? "match" : "matches"} · Results for the first engine</span>
@@ -242,7 +243,7 @@ function OfficialBench({ tests }) {
               <tr key={t.id}>
                 <th scope="row">#{t.id}</th>
                 {[t.dev, t.base].map(name => (
-                  <td key={name}><div className="ob-engine"><EngineBadge name={name} compact />{ratedLabel(name)}</div></td>
+                  <td key={name}><div className="ob-engine"><EngineBadge name={name} compact />{arenaPlayerLabel(name)}</div></td>
                 ))}
                 <td>{t.wins}–{t.draws}–{t.losses}</td>
                 <td>{(100 * (t.wins + t.draws / 2) / t.games).toFixed(1)}%</td>
@@ -448,7 +449,7 @@ function BestGames({ replay }) {
           <section className="best-win" key={test}>
             <div className="best-opponent">
               <EngineBadge name={opponent} compact />
-              <strong>{ratedLabel(opponent)}</strong>
+              <strong>{arenaPlayerLabel(opponent)}</strong>
               <small>{color === "White" ? "1–0" : "0–1"}</small>
             </div>
             <a href={href} onClick={event=>{
@@ -669,7 +670,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
     const id = localLabel || v.id;
     const current =
       saved && saved.selected === id && saved.filter === filter && saved.outcome === outcome;
-    const names = v.names.map(official && !localLabel ? ratedLabel : engineName);
+    const names = v.names.map(name => official && !localLabel ? arenaPlayerLabel(name) : engineName(name));
     const winner = v.result === "1-0" ? 0 : v.result === "0-1" ? 1 : -1;
     const result =
       winner === 0
@@ -831,7 +832,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
                       <option value="">All engines</option>
                       {[...players].map(([key, name]) => (
                         <option key={key} value={key}>
-                          {ratedLabel(name)}
+                          {arenaPlayerLabel(name)}
                         </option>
                       ))}
                     </select>
@@ -850,7 +851,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
                       <option value="">All opponents</option>
                       {opponents.map((o) => (
                         <option key={o.id} value={o.id}>
-                          {ratedLabel(o.name)} · #{o.id}
+                          {arenaPlayerLabel(o.name)} · #{o.id}
                           {o.pending ? " · Publishing" : ""}
                         </option>
                       ))}
@@ -1402,10 +1403,7 @@ function App() {
       )}
       {tab==="Arena" && reviewing ?
         <ReplayBar g={g} max={maxGames} back={()=>filterGames(filter)} replay={replay} busy={loadingGame}
-          pos={pos} playing={playing} togglePlayback={restart=>{
-            if (restart) seek(0);
-            A(!playing);
-          }} /> :
+          pos={pos} /> :
         (tab === "Games" || (tab === "Arena" && !waiting && (!official || selected))) && (
         <div className="toolbar">
           {tab === "Arena" ? (
@@ -1472,6 +1470,7 @@ function App() {
             accept=".pgn,.json,.txt"
             onChange={upload}
           />
+          {tab === "Arena" && <WatchLiveGame/>}
         </div>
       )}
       {showLauncher && <MatchLauncher {...launcher} view={() => open(null)} />}

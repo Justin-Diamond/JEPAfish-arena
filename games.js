@@ -1,4 +1,5 @@
 import arenaNames from "./arena-names.json" with { type: "json" };
+import arena from "./arena-summary.json" with { type: "json" };
 import { Chess } from "chess.js";
 
 // Keep PGNs, match presets and OpenBench labels unchanged for historical lookups.
@@ -20,6 +21,12 @@ export function ratedLabel(name) {
   if (name === "Stockfish 19 (2400)") return "Stockfish 19 · 2,400 setting";
   const limited=/^Stockfish 19 \((\d+)\)$/.exec(name);
   return limited ? "Stockfish 19 · "+Number(limited[1]).toLocaleString("en-US")+" limit" : engineName(name);
+}
+// Look up the exact entrant before applying display aliases. Older checkpoints
+// can share today's display name without sharing the same Arena rating.
+export function arenaPlayerLabel(name, label = ratedLabel(name)) {
+  const elo = arena.ratings[name];
+  return Number.isFinite(elo) ? label + " (" + elo + ")" : label;
 }
 export function playerKey(name) {
   if (name === "JEPAfish") return "fish";

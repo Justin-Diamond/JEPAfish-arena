@@ -10,7 +10,7 @@ export default function OpponentPicker({ player, other, color, change, children 
   return <>
     <label className="opponent-picker" title={"Change "+color+" engine"}>
       {children}
-      <strong>{stock ? "Stockfish 19 Lite" : player.name}</strong>
+      <strong>{stock ? "Stockfish 19 Lite" : opponentLabel(player)}</strong>
       <ChevronDown size={16} aria-hidden="true"/>
       <select aria-label={color+" engine"} value={player.id} onChange={e=>change(e.target.value)}>
         {["JEPAfish","Benchmarks","Other engines"].map(group=>{
@@ -27,6 +27,6 @@ export default function OpponentPicker({ player, other, color, change, children 
         onChange={e=>change("stockfish",Number(e.target.value))}>
         {stockfishLevels.map(n=><option key={n} value={n}>{n ? n.toLocaleString("en-US")+" target" : "Full strength"}</option>)}
       </select>
-    </label> : player.elo && <small className="seat-rating" title="Arena Elo">{player.elo.toLocaleString("en-US")}</small>}
+    </label> : null}
   </>;
 }

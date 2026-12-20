@@ -3,10 +3,8 @@
 .arena-header:has(.home-community-link) a.dashboard-report {margin-left:0}
 @media(min-width:1261px) {
   .arena-header:has(.home-community-link) {gap:12px}
-  .arena-header:has(.home-community-link) .arena-play-links {gap:20px}
   .arena-header:has(.home-community-link) .arena-tabs {flex:1;justify-content:space-around;gap:6px}
   .arena-header:has(.home-community-link) .arena-tabs :is(a,button) {padding-inline:10px}
-  .arena-header:has(.home-community-link) .watch-link {font-size:15px;padding-inline:10px}
 }
 @media (min-width:1261px) and (max-width:1400px) {
   .arena-header:has(.home-community-link) {gap:8px;font-size:13px}
@@ -19,12 +17,14 @@
   .arena-header:has(.home-community-link) .arena-tabs :is(a,button) {height:42px;flex:auto}
 }
 @media(min-width:1020px) and (max-width:1260px) {
-  .arena-header:has(.home-community-link) .arena-play-links {margin-inline:auto;gap:18px}
+  .arena-header:has(.home-community-link) .arena-play-links {margin-inline:auto}
   .arena-header .home-community-link {margin-left:0}
 }
 @media(max-width:1019px) {
   .arena-header:has(.home-community-link) .arena-play-links {order:2;width:100%}
-  .arena-header:has(.home-community-link) .arena-play-links a {flex:auto}
+  .arena-header:has(.home-community-link) .arena-play-links .dashboard-play {
+    flex:1;min-height:46px;font-size:clamp(14px,4vw,16px)
+  }
   .arena-header:has(.home-community-link) :is(.home-community-link, .dashboard-report) {
     flex:1 1 0;margin-left:0;min-height:42px;max-width:none;
     padding-inline:3px;white-space:nowrap;font-size:14px;

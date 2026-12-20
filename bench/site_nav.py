@@ -27,14 +27,13 @@ def navigation(*, report=True, final=True, base="./"):
     return f"""<div class="site-nav-band">
 <header class="arena-header">
   <strong><a class="arena-brand" href="{home}"><img src="{home}jepafish.png" width="38" height="38" alt=""><span class="arena-wordmark">JEPA<i>fish</i> Arena</span></a></strong>
-  <nav class="arena-play-links" aria-label="Play and watch">
+  <nav class="arena-play-links" aria-label="Play">
     <a class="dashboard-play" href="{home}?play=1">{SWORDS}Challenge JEPAfish</a>
-    <a class="watch-link" href="{home}?watch=1">Watch</a>
   </nav>
   <nav class="arena-tabs" aria-label="Main">
     <a href="{home}?arena=1">Arena</a>
-    <a href="{home}?games=">Games</a>
     <a href="{home}?leaderboard=1">Leaderboard</a>
+    <a href="{home}?games=">Games</a>
     <a href="{home}?openbench=1">OpenBench</a>
   </nav>
   <a class="dashboard-report" href="{home}JEPAfish-Study.html"{current}>Read the Whitepaper</a>

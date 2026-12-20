@@ -19,6 +19,7 @@ import {
 import {
   demos,
   engineName,
+  arenaPlayerLabel,
   adaptiveEngine,
   leaderboardRows,
   leaderboardCsv,
@@ -41,6 +42,17 @@ import {
   projectedLine,
   projectionNote,
 } from "./preview.js";
+
+test("Arena seats identify the entrant's Elo independently of its display name or UCI target", () => {
+  const {ratings} = JSON.parse(readFileSync(new URL("./arena-summary.json", import.meta.url)));
+  for (const [raw, elo] of Object.entries(ratings)) {
+    assert.ok(arenaPlayerLabel(raw).endsWith(" (" + elo + ")"), raw);
+  }
+  assert.equal(arenaPlayerLabel("Super JEPAfish"), "JEPAfish (2414)");
+  assert.equal(arenaPlayerLabel("Stockfish 19 (2400)"), "Stockfish 19 · 2,400 setting (2298)");
+  assert.equal(arenaPlayerLabel("HQ flex6 foresight"), "JEPAfish");
+  assert.equal(engineName("Super JEPAfish"), "JEPAfish");
+});
 
 test("supplemental filters use the original PGN labels independently of official entrants", () => {
   const dev = "JEPAfish (supplement)";

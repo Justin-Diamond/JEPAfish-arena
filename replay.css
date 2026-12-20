@@ -11,8 +11,14 @@
 .replay-details { gap:12px; min-width:0; border-left:1px solid var(--line);padding-left:16px;white-space:nowrap; }
 .replay-details span { overflow:hidden; text-overflow:ellipsis; }
 .replay-details b { border-radius:5px; background:#3a3125; color:var(--mint); padding:4px 8px; }
-.replay-bar .replay-playback {margin-left:auto; min-width:96px; justify-content:center; color:var(--mint); border-color:#816645; white-space:nowrap;}
-.replay-share { white-space:nowrap; }
+.replay-live {
+  flex:none; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:34px; padding:6px 12px; border:1px solid #957343; border-radius:7px;
+  background:#302619; color:var(--mint); font-size:13px; font-weight:650;
+  text-decoration:none; white-space:nowrap;
+}
+.replay-live:hover {background:#41311e;border-color:var(--mint);text-decoration:none}
+.replay-share { margin-left:auto; white-space:nowrap; }
 .arena-downloads {display:inline-flex;align-items:center;flex-shrink:0;gap:5px;white-space:nowrap;position:relative}
 .arena-downloads button {display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--mint);font-size:13px}
 .arena-export-notice {position:absolute;top:calc(100% + 6px);right:0;z-index:10;display:grid;gap:7px;width:min(270px,80vw);padding:12px;white-space:normal;font-size:13px;line-height:1.45;background:#28231e;color:#ffe4bb;border:1px solid #84653d;border-radius:8px}
@@ -66,12 +72,13 @@ main .dashboard-options .analysis-help { display:block; color:#c8bdaf; font-size
   main:has(.arena) .dashboard-options.pe-options {margin-bottom:8px;padding-block:0}
 }
 @media(max-width:1023px) {
-  .replay-bar {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:7px 0}
-  .replay-page {justify-content:center}
+  .replay-bar {display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px;padding:7px 0}
+  .replay-page {grid-column:1/4;grid-row:1;justify-self:start}
+  .replay-live {grid-column:4;grid-row:1;min-height:38px}
+  .replay-bar .replay-back, .replay-bar .replay-share {grid-row:3;min-height:36px}
   .replay-details {grid-column:1/-1;grid-row:2;gap:8px;border:0;padding:0;min-height:25px}
   .replay-details b {margin-left:auto}
-  .replay-bar .replay-playback {grid-column:1;grid-row:3;margin:0;min-width:0;min-height:36px}
-  .replay-bar .arena-downloads {grid-column:2/-1;grid-row:3}
+  .replay-bar .arena-downloads {grid-column:3/-1;grid-row:3}
   .replay-bar .arena-downloads button {flex:1;min-height:36px}
 }
 @media(max-width:940px) {
@@ -80,7 +87,8 @@ main .dashboard-options .analysis-help { display:block; color:#c8bdaf; font-size
   .replay-bar button {min-width:34px;justify-content:center}
 }
 @media(max-width:660px){
-  .replay-bar .replay-playback, .replay-details {font-size:12px}
+  .replay-live, .replay-details {font-size:12px}
+  .replay-live {padding-inline:9px;gap:5px}
   .replay-details b {padding:2px 6px}
   .replay-page {gap:3px}
   main .dashboard-options.pe-options { display:grid;grid-template-columns:1fr 1fr 1.3fr;padding:3px;gap:3px;margin-bottom:9px}
@@ -95,6 +103,7 @@ main .dashboard-options .analysis-help { display:block; color:#c8bdaf; font-size
 }
 @media(max-width:380px){
   .replay-bar {gap:4px;}
+  .replay-live {padding-inline:6px;gap:4px}
   .replay-page span {min-width:83px;font-size:12px;}
   .replay-bar button {padding:5px;}
   main .dashboard-options.pe-options button {font-size:10px;flex-direction:column}

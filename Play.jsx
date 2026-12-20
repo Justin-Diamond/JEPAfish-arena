@@ -8,7 +8,7 @@ import GameExport, { PgnDownload } from "./GameExport";
 import { readGameLink } from "./share-game";
 import { liveSearchHistory } from "./search-score";
 import OpponentPicker from "./OpponentPicker";
-import { browserMatch, resolveOpponent, setMatchParams } from "./browser-engines";
+import { browserMatch, opponentLabel, resolveOpponent, setMatchParams } from "./browser-engines";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -422,7 +422,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       david:"tinypawn/README.txt",goliath:"tinypawn/README.txt"
     }[bot.id];
     const active = started && ((!end || view.reviewing) ? view.turn === color : color === side);
-    const displayName=replay && !bot ? "Player" : names[color];
+    const displayName=bot && bot.id!=="stockfish" ? opponentLabel(bot) : replay && !bot ? "Player" : names[color];
     return <div className={"play-player box"+(active?" to-move":"")} data-side={color}>
       {(watch || started) && <i className={color === "w" ? "white-side" : "black-side"} />}
       {bot && allowChange ?
@@ -586,8 +586,8 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
 const playTitle = "Challenge JEPAfish";
 const arenaPages = [
   ["Arena", "./?arena=1"],
-  ["Games", "./?games="],
   ["Leaderboard", "./?leaderboard=1"],
+  ["Games", "./?games="],
   ["OpenBench", "./?openbench=1"],
 ];
 
@@ -595,17 +595,12 @@ export function ArenaHeader({ page, navigate, children }) {
   return (
     <header className="arena-header">
       <strong><a className="arena-brand" href="./">{logo}<span className="arena-wordmark">JEPA<i>fish</i> Arena</span></a></strong>
-      <nav className="arena-play-links" aria-label="Play and watch">
+      <nav className="arena-play-links" aria-label="Play">
         <a className="dashboard-play" href="./?play=1"
            aria-current={page === "Play" ? "page" : undefined}
            onClick={page === "Play" && !new URLSearchParams(location.search).has("opponent") ? e => e.preventDefault() : undefined}>
           <Swords size={18} aria-hidden="true" />
           {playTitle}
-        </a>
-        <a className="watch-link" href="./?watch=1"
-           aria-current={page === "Watch" ? "page" : undefined}
-           onClick={page === "Watch" ? e => e.preventDefault() : undefined}>
-          Watch
         </a>
       </nav>
       <nav className="arena-tabs" aria-label="Main">
@@ -732,9 +727,9 @@ export default function PlayPage({ watch = false }) {
     const choice=resolveOpponent(id,false,level);
     updateMatch(watch && color==="w" ? {challenger:choice,opponent} : {challenger,opponent:choice});
   }
-  const page = watch ? "Watch" : "Play";
+  const page = watch ? "Arena" : "Play";
   useEffect(() => {
-    document.title = (shared ? "Shared replay" : watch ? "Watch" : playTitle) + " · JEPAfish Arena";
+    document.title = (shared ? "Shared replay" : watch ? "Watch Live Game" : playTitle) + " · JEPAfish Arena";
   }, [watch,shared]);
   return (
     <main className="play-page">
