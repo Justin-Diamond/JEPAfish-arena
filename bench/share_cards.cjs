@@ -15,8 +15,9 @@ assert.deepEqual([game.w, game.d, game.l], [match.wins, match.draws, match.losse
 assert.equal(match.conditions.UCI_LimitStrength, true);
 const digits = n => n.toLocaleString("en-US");
 const site = "https://jepafish.com/";
-// Compressed Windows x64 release, distinct from the unpacked Arena build.
-const downloadMB = (1_021_928 / 1_000_000).toFixed(2);
+// Size of JEPAfish.exe in the Windows x64 v0.1.0 release, excluding the
+// separate README and licenses. The Arena uses a different build.
+const executableMB = (1_460_736 / 1_000_000).toFixed(2);
 const qr = new QRCode(-1, levels.M);
 qr.addData(site);
 qr.make();
@@ -54,7 +55,7 @@ main{display:flex;flex-direction:column;justify-content:center}
 main:before{background-size:200px 200px;mask-image:linear-gradient(black,transparent 51%,transparent 86%,#0006)}
 img{width:580px;margin:0 0 10px 28px}
 article{width:898px;text-align:center;margin:0}
-header{font-size:28px;justify-content:center;gap:21px}
+header{font-size:26px;justify-content:center;gap:18px}
 header:after{content:"";width:49px;height:5px;background:#ed9400}
 h1{font-size:178px;margin:12px 0 22px}
 p{font-size:44px;margin:0 0 46px}
@@ -71,9 +72,9 @@ a svg{width:70px;height:70px;padding:13px}
 <main>
 <img src="data:image/png;base64,${base64("jepafish-paper.png")}" alt="">
 <article>
-<header>${digits(player.parameters)} parameters · ${downloadMB} MB download</header>
+<header>${digits(player.parameters)} parameters · ${executableMB} MB Windows EXE</header>
 <h1>JEPA<i>fish</i></h1>
-<p><strong>Tiny engine. Tough opponent.</strong>JEPA trains its NNUE evaluator and guides alpha-beta search.</p>
+<p><strong>Tiny hybrid engine. Tough opponent.</strong>JEPA trains its NNUE evaluator and guides alpha-beta search.</p>
 <section>
 <div><b>${digits(player.elo)}</b><small>Arena Elo</small></div>
 <div><b>${game.w}W &nbsp;${game.d}D &nbsp;${game.l}L</b><small>vs. ${match.opponent} (${digits(match.setting)} setting)</small></div>
@@ -100,6 +101,10 @@ a svg{width:70px;height:70px;padding:13px}
       });
       console.log(name, "margins", margins);
       assert(margins.every(n => n > 0));
+      assert(await page.evaluate(() => {
+        const label = document.querySelector("header");
+        return label.offsetHeight < parseFloat(getComputedStyle(label).fontSize) * 1.6;
+      }), "Keep the parameter count and executable size on one line");
       await page.screenshot({path:path.join(root,"logos","jepafish-"+name+".png")});
     }
   } finally {
