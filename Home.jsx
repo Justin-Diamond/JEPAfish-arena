@@ -102,7 +102,6 @@ export default function Home(){
         </div>
         <Tactic/>
       </div>
-      <Highlights/>
       <EngineDiagram/>
       <section className="home-learning">
         <div className="home-copy">
@@ -122,6 +121,7 @@ export default function Home(){
           <img loading="lazy" src="./arena-study.png" width="2840" height="2290" alt="Three-column Arena after 12…Bxd7. Evaluation history and moves are on the left, the board and search lines in the center, and the position scores and 384 neurons on the right."/>
         </a>
       </section>
+      <Highlights/>
       <div className="home-research">
         <section>
           <div className="home-eyebrow">OpenBench results</div>
