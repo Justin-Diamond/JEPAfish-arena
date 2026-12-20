@@ -65,7 +65,7 @@ def diagram():
     paths=[
         ("1 · Training","Context view|24 named, 360 latent","*Masked encoding|Hide about 12%","*JEPA predictor|Estimate all 384 units","*Target at +4 plies|Compare encodings"),
         ("2 · Live JEPA","Root board|Encode once per turn","*JEPA predictor|Forecast four plies","*Expected change|Mean squared difference","+Initial window|±20, ±40 or ±60 cp"),
-        ("Static evaluation","Searched board|Update changed pieces","Two parallel scores|NNUE and classical rules","+Equal weighting|Average in centipawns","+Static score|From the mover’s side"),
+        ("Static evaluation","Searched board|Update changed pieces","JEPA-trained NNUE|+ classical evaluation","+Equal weighting|Average in centipawns","+Static score|From the mover’s side"),
         ("Move selection","+Alpha-beta|Search legal replies","+Evaluate|Score frontier positions","+Check bounds|Retry if outside window","+Choose move|Last completed iteration")]
     s='<figure><div class="diagram">'
     for name,*steps in paths:
@@ -75,11 +75,11 @@ def diagram():
             title,desc=step.lstrip("*+").split("|")
             if i:s+="<i>→</i>"
             s+=f'<div class="{tag}"><b>{title}</b>{desc}</div>'
-    return s+"""</div><figcaption><b>Figure 1. Decision process in the main JEPAfish.</b> Gold marks the JEPA training task and live prediction. Slate marks the incremental NNUE representation and value. Green marks deterministic rules and alpha-beta search. The predicted representation sets a search window. It contributes no extra centipawns, generates no moves and adds no plies to the search.</figcaption></figure>"""
+    return s+"""</div><figcaption><b>Figure 1. Decision process in the main JEPAfish.</b> Gold marks the JEPA training task and live prediction. Slate marks the JEPA-trained NNUE and its score. Green marks deterministic rules and alpha-beta search. The predicted representation sets a search window. It contributes no extra centipawns, generates no moves and adds no plies to the search.</figcaption></figure>"""
 
 def mechanism():
     return """<section class="mechanism"><h2>Two roles for prediction</h2><div class="methods">
-    <div><h3>1 · Learn what to notice</h3><p>I treat the current board as the <b>context view</b> and the board four plies later in the same game as the <b>target view</b>. From the partially masked context encoding, JEPA predicts the 384 features of the target encoding. Prediction errors train both the predictor and the NNUE encoder that scores positions.</p></div>
+    <div><h3>1 · Learn what to notice</h3><p>I treat the current board as the <b>context view</b> and the board four plies later in the same game as the <b>target view</b>. From the partially masked context encoding, JEPA predicts the 384 features of the target encoding. Prediction errors update both the predictor and the encoder of the JEPA-trained NNUE.</p></div>
     <div><h3>2 · Decide where to start the search</h3><p>Once per turn, the predictor estimates how much the representation will change. From depth four, small changes suggest a narrow range around the previous score. Large changes widen it. Alpha-beta searches legal replies and chooses the move. Scores are in centipawns (cp), with 100 cp per pawn.</p></div>
     </div></section>"""
 def attribution():

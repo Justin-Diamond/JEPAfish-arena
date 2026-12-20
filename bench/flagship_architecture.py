@@ -76,32 +76,32 @@ class Diagram:
 
 
 def train_figure():
-    d = Diagram("train", "The current board feeds the NNUE encoder and both supervised tasks. Its masked vector predicts a stop-gradient target encoded from the observed board four plies later.")
+    d = Diagram("train", "The JEPA-trained NNUE encodes the current board. Forecast error updates its encoder and the predictor. A moving average of the encoder supplies the target four plies later.")
     d.box(1, 8, 163, "net", "Context view", "Board at t", "Current position")
-    d.box(200, 8, 190, "net", "Online NNUE", "384 features z", "Gradient updates")
+    d.box(200, 8, 190, "net", "JEPA-trained NNUE", "Online encoder · z", "384 features")
     d.box(426, 8, 240, "jepa", "Mask and predict", "Zero 12% in expectation", "384 → 64 → 384 + skip")
     d.box(708, 8, 231, "ink", "Predictive loss", "Mean squared error", "over all 384 features")
     d.box(1, 140, 163, "net", "Target view", "Board at t + 4", "Same game")
-    d.box(200, 140, 190, "jepa", "Target NNUE", "Moving average", "No gradient")
+    d.box(200, 140, 190, "jepa", "Target encoder", "Moving average", "No gradient")
     d.box(426, 140, 240, "jepa", "Target vector", "384 unmasked features", "Training only")
     d.box(708, 140, 231, "rules", "Current supervision", "Value and 24 labels", "from z before masking")
     for path in ("M164 52H197","M390 52H423","M666 52H705","M164 184H197","M390 184H423",
                  "M666 184H684V79H705","M296 96V116H823V137"):
         d.arrow(path)
-    return d.figure("<b>Figure 2. Two observations from one game.</b> Only the current encoder and predictor receive gradients from the forecast error. I update the target encoder from the current encoder after each step. The predictor receives no move sequence, opponent identity or candidate action.")
+    return d.figure("<b>Figure 2. Two observations from one game.</b> Forecast errors update the online encoder of the JEPA-trained NNUE and the predictor. The target encoder tracks a moving average of the online weights. The predictor receives no move sequence, opponent identity or candidate action.")
 
 
 def eval_figure():
     d = Diagram("eval", "Evaluation of the board after 12…Bxd7. The neural and rule branches independently produce minus 87 and minus 36 centipawns. Integer averaging gives minus 61.")
     d.box(1, 74, 164, "ink", "12…Bxd7", "White to move", "Ply 24")
-    d.box(201, 8, 222, "net", "NNUE features", "Two views of 192", "24 named, 360 latent")
+    d.box(201, 8, 222, "net", "JEPA-trained NNUE", "Two views of 192", "24 named, 360 latent")
     d.box(460, 8, 222, "net", "Learned value", "Linear readout of z", "−87 cp")
     d.box(201, 140, 222, "rules", "Piece inventory", "Material and location", "Phase from piece count")
     d.box(460, 140, 222, "rules", "Classical value", "White minus Black", "−36 cp")
     d.box(726, 74, 213, "ink", "Static evaluation", "Half of each score", "−61 cp")
     for path in ("M165 118H182V52H198","M165 118H182V184H198","M423 52H457","M423 184H457","M682 52H703V101H723","M682 184H703V135H723"):
         d.arrow(path)
-    return d.figure('<b>Figure 3. Two independent scores for <a href="./?test=632&amp;game=1&amp;ply=24">the same board</a>.</b> Predictive training changes the blue path through its learned weights. The green path uses explicit rules. At a searched position the engine can compute both scores without calling the predictor.')
+    return d.figure('<b>Figure 3. Two independent scores for <a href="./?test=632&amp;game=1&amp;ply=24">the same board</a>.</b> The JEPA-trained NNUE learns from four-ply prediction errors, position scores and concept labels. The green path uses explicit rules. At a searched position the engine can compute both scores without calling the predictor.')
 
 
 def search_figure():
@@ -126,7 +126,7 @@ def training():
 {train_figure()}
 <div class="prose"><h3>Which kind of JEPA?</h3>
 <p>I call this a <b>single-horizon, action-free temporal JEPA</b>. These terms describe my chess adaptation. It predicts one future encoding directly, always four plies ahead, using only the present board. It receives no candidate move or intervening move sequence. Alpha-beta compares the legal alternatives.</p>
-<p>I use the slowly updated target encoder found in I-JEPA and V-JEPA {cite(2,3)}. I mask individual features and predict the whole future vector. V-JEPA 2-AC also takes actions as input {cite(4)}. My forecast task is self-supervised. I train the same NNUE encoder on position scores and labeled chess concepts.</p>
+<p>I use the slowly updated target encoder found in I-JEPA and V-JEPA {cite(2,3)}. I mask individual features and predict the whole future vector. V-JEPA 2-AC also takes actions as input {cite(4)}. My forecast task is self-supervised. The JEPA-trained NNUE also learns from position scores and labeled chess concepts.</p>
 <p>The online encoder produces z. I independently zero each coordinate with probability 0.12 to form m. A residual network computes the forecast below. The skip connection lets it concentrate on changes. I clip the result to [0, 1].</p>
 <p class="equation">P(m) = clip(m + W₂ ReLU(W₁m + b₁) + b₂)</p>
 <p>The target is the unmasked encoding of the observed position four plies later. I initialize the teacher as a copy and stop gradients at its output. After each step the teacher keeps 97.5% of its previous weights and takes 2.5% of the updated online weights. Only the online model ships.</p>
@@ -140,7 +140,7 @@ def training():
 
 def evaluation():
     return f"""<section class="full architecture" id="evaluation"><h2>2 · How JEPAfish evaluates a position</h2>
-<p>Each time the engine needs a static score it combines two independent estimates. The first comes from a neural network with efficiently updatable inputs (NNUE) {cite(6,7)}. The second comes from material and piece placement. JEPA influences the first estimate through training.</p>
+<p>JEPAfish gives equal weight to the JEPA-trained NNUE {cite(6,7)} and a classical score for material and piece placement. The network uses the features it learned during training to score the current board.</p>
 {eval_figure()}
 <div class="prose"><h3>One shared table, two views</h3>
 <p>Each piece selects one of 768 rows by color, piece type and square. Each row holds 192 learned values. I sum the occupied rows and a shared bias vector from each side’s perspective. For Black I swap the colors and mirror ranks. Moving a piece subtracts its previous row and adds its new one. Captures also subtract the captured piece’s row.</p>
@@ -231,9 +231,9 @@ def choices(table, data, interaction, omitted):
 
 def effects(attribution, trials, gaps):
     return f"""<section class="full experiments" id="effects"><h2>5 · What can I attribute to JEPA?</h2>
-<p><b>The full engine scored 56.5% against NNUE Benchmark.</b> With <a href="./?games=632">38 wins, 37 draws and 25 losses</a>, the direct estimate was +45 Elo [−11, +104]. Its 95% interval includes zero. Across the field the difference was {interval(gaps["superVsRegularBenchmark"])}. NNUE Benchmark spends 201,481 parameters on 512 features with four labels per side and full search bounds. That comparison changes several things at once.</p>
+<p><b>The full engine scored 56.5% against NNUE Benchmark.</b> With <a href="./?games=632">38 wins, 37 draws and 25 losses</a>, the direct estimate was +45 Elo [−11, +104]. Its 95% interval includes zero. Across the field the difference was {interval(gaps["superVsRegularBenchmark"])}. NNUE Benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four labels per side and full search bounds. That comparison changes several things at once.</p>
 {attribution}
-<div class="prose"><p><b>Training.</b> I paired Tiny JEPAfish with Tiny NNUE Benchmark at 148,033 parameters. I held data order, initialization, labels, rules and search fixed. The difference is the masked forecast objective and variance penalty. They changed many scores, with learned validation errors of 1.2051 and 1.2023 pawns respectively. Tiny JEPAfish scored 49% directly, with a field difference of {interval(gaps["jepaVsNnue"])}.</p>
+<div class="prose"><p><b>Training.</b> I compared Tiny JEPAfish’s JEPA-trained NNUE with Tiny NNUE Benchmark at 148,033 parameters each. I held data order, initialization, labels, rules and search fixed. The difference is the masked forecast objective and variance penalty. They changed many scores, with learned validation errors of 1.2051 and 1.2023 pawns respectively. Tiny JEPAfish scored 49% directly, with a field difference of {interval(gaps["jepaVsNnue"])}.</p>
 <p><b>Play.</b> I then held every evaluator weight fixed and compared live JEPA with an ordinary ±40 cp window. This matters because a <a href="./?games=743">fixed window alone</a> scored 58% against full bounds with the same supervised weights. Giving JEPA credit for the entire difference from full bounds would overstate its effect.</p></div>
 <h3>Does the predictor save work?</h3>
 {trials}

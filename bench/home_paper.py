@@ -20,7 +20,7 @@ def abstract(fish, count, games):
     c = COPY
     rank = c["rank"].format(rank=fish["rank"], players=count)
     return f"""<section class="abstract"><h2>Abstract</h2>
-<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} I trained a <b>single-horizon, action-free temporal JEPA</b> to predict a board representation four plies ahead. This self-supervised task shares an encoder with supervised position scoring and 12 chess heuristics per side.</p>
+<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} I trained a <b>single-horizon, action-free temporal JEPA</b> to predict a board representation four plies ahead. The JEPA-trained NNUE learns from this self-supervised task, supervised position scores and 12 chess heuristics per side.</p>
 <p>Trained on one million games, the 1.57 MB engine reached {fish["elo"]:,} local Elo in {games:,} OpenBench games. The Arena used 20 ms per move as a flexible target. Engines could finish earlier or run over.</p>
 <p>{rank} {c["record"]}</p>
 <p>{c["hypothesis"]}<b>{c["finding"]}</b>{c["limits"]}</p></section>"""
