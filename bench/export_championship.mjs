@@ -163,7 +163,7 @@ region(stats,'B7:O'+end).values = rows.map(r => {
   const training = /^\d+$/.test(games) ? +games : games.replace(/^(\d+) /,(_,v) => Number(v).toLocaleString('en-US')+' ');
   return [display(r.name),r.parameters,training,r.weightMB,r.mb,r.depth,r.nodes,r.nps,r.ms,r.acpl,...r.acplCI,r.bestPct/100,r.n];
 });
-numbers(stats,end,{B:'left',C:int,D:int,E:'0.000',F:'0.000',G:two,H:int,I:int,J:ms,K:two,L:two,M:two,N:pct,O:int});
+numbers(stats,end,{B:'left',C:int,D:int,E:'0.000',F:two,G:two,H:int,I:int,J:ms,K:two,L:two,M:two,N:pct,O:int});
 mark(stats,'B'+(main.rank+6)+':O'+(main.rank+6));
 region(stand,'B7:B'+end).values = rows.map(r=>[r.rank]);
 region(stand,'D7:F'+end).values = rows.map(r=>[r.elo,r.eloLo,r.eloHi]);

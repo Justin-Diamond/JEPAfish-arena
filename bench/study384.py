@@ -48,7 +48,8 @@ def footprint(data):
     if not sample:
         return "<p>The highest-ranked JEPAfish variant has no verified hardware probe yet.</p>"
     name=display(row["name"])
-    assert round(sample["package_bytes"]/1e6,5)==row["mb"]
+    assert round(sample["package_bytes"]/1e6,5)==row["arenaPackageMB"]
+    assert round(row["engineBytes"]/1e6,5)==row["mb"]
     web = read("public/study-data/portable-memory.json")
     assert web["engine"] == name and web["parameters"] == row["parameters"]
     cache = read("public/study-data/flagship-cache.json")
@@ -56,7 +57,7 @@ def footprint(data):
     assert cache["sameMoves"] == cache["sameWindows"] == cache["sameDepths"] == cache["positions"] == 8
     normal, late, compact = [r["memory"] for r in cache["probes"]]
     return f"""<h3>How small can JEPAfish run?</h3>
-    <p>The Arena used a 768,000-byte executable and 802,852 bytes of weights ({sample['package_bytes']:,} bytes total) on one Haswell-class CPU thread, without a GPU. The <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">1.02 MB ZIP</a> contains a 1.46 MB Windows executable with the same weights embedded. It reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
+    <p>The <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">1.02 MB ZIP</a> contains the {row["mb"]:.2f} MB engine file ({row["engineBytes"]:,} bytes), including both trained networks. The Arena loaded the same weights separately on one Haswell-class CPU thread without a GPU. The released engine reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
     <p><b>The search cache accounts for most of the native footprint.</b> With the standard 16 MiB cache, the median peak was {normal["medianPeakMiB"]:.2f} MiB. Changing to 1 MiB after startup still peaked at {late["medianPeakMiB"]:.2f} MiB. Allocating 1 MiB from startup cut that to <b>{compact["medianPeakMiB"]:.2f} MiB</b> (range {compact["rangeMiB"][0]:.2f}–{compact["rangeMiB"][1]:.2f}). Across <a href="./study-data/flagship-cache.json">five launches per setting</a>, all eight 8,000-node searches kept the same move, depth and window. Playing strength at 1 MiB remains untested.</p>
     <p>These process peaks exclude the operating system and Arena. The <a href="https://wiki.friendlyelec.com/wiki/index.php/NanoPi_NEO2">40 × 40 mm NanoPi NEO2</a> could host the portable engine under <a href="https://armbian.com/boards/nanopineo2">Linux</a> with ARM64 vector instructions. The <a href="https://docs.m5stack.com/en/core/Stamp-P4">29.8 × 22 mm Stamp-P4</a> has a <a href="https://documentation.espressif.com/esp32-p4_datasheet_en.pdf">10 × 10 mm chip with 32 MB of memory</a> and needs a RISC-V port. Neither board has been tested. The hardware minimum is unknown.</p>"""
 

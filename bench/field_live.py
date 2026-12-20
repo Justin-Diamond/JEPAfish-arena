@@ -3,6 +3,7 @@ import argparse
 import json
 import time
 import traceback
+from zipfile import ZipFile
 
 from four_telemetry import build, DEST, read
 from four_ratings import ACTIVE, field_trials
@@ -73,11 +74,30 @@ def profiles_ready(data, profiles):
     return ready
 
 
+def apply_release_size(data):
+    """Keep the match snapshot intact, and measure the public engine with its embedded weights."""
+    fish = next(row for row in data["rows"] if row["name"] == "Super JEPAfish")
+    with ZipFile(WEB.parent / "JEPAfish-Windows-x64.zip") as release:
+        engine = release.read("JEPAfish.exe")
+    networks = [(WEB.parent / "engine" / name).read_bytes()
+                for name in ("JEPAfish-384.nnue", "JEPAfish-live.pred")]
+    assert all(weights and weights in engine for weights in networks)
+    assert round(sum(map(len, networks)) / 1e6, 5) == fish["weightMB"]
+    fish["arenaPackageMB"] = fish["mb"]
+    fish["engineBytes"] = len(engine)
+    fish["mb"] = round(len(engine) / 1e6, 5)
+    data["methods"]["size"] += (
+        " For JEPAfish (Super JEPAfish), mb measures the uncompressed release file with both networks embedded."
+        " arenaPackageMB records the tournament program and its separate weights."
+    )
+
+
 def publish_summary(data, check=False):
     """Keep the landing page lightweight and in sync with the ranked field."""
     fish = next(row for row in data["rows"] if row["name"] == "Super JEPAfish")
     info = dict(elo=fish["elo"], rank=fish["rank"], games=data["counts"]["games"],
                 players=len(data["rows"]), stockfish2400=any(m["id"] == 840 for m in data["matches"]))
+    info["engineBytes"] = fish["engineBytes"]
     info["ratings"] = {r["name"]: r["elo"] for r in data["rows"]}
     path = WEB.parent.parent / "arena-summary.json"
     raw = (json.dumps(info, indent=2)+"\n").encode()
@@ -108,6 +128,7 @@ def refresh(check=False,final=False):
     data["training"]=active_status()
     data["pilotRatings"]=estimates(data,profiles)
     assert not set(ACTIVE).intersection(data["pilotRatings"])
+    apply_release_size(data)
     if check:assert TARGET.read_bytes()==payload(data)
     else:write(TARGET,payload(data))
     if data["dashboardComplete"]:

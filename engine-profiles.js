@@ -1,4 +1,5 @@
 import { arenaName, FISH, rankedStockfish, STOCKFISH_2400 } from "./four-leaderboard.js";
+import arena from "./arena-summary.json" with { type: "json" };
 
 export const fieldRoles = {
   "Classical Benchmark": "How well does the rule score play on its own? The research study also compares this engine with a supervised 50/50 blend under the same fixed search window.",
@@ -122,7 +123,7 @@ const specs = {
 };
 
 const pilots = [
-  ["Super JEPAfish", 197633, 1570852, "Classic Benchmark NNUE"],
+  ["Super JEPAfish", 197633, arena.engineBytes, "Classic Benchmark NNUE"],
   ["Super Blind JEPAfish", 197633, 1570852],
   ["Searchless JEPAfish", 148033, 1301284, "Searchless Benchmark NNUE"],
   ["Searchless Benchmark NNUE", 148033, 1301284],

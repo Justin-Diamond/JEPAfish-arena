@@ -12,5 +12,5 @@ def compact_rank(data, fish):
     assert rows[fish["rank"] - 1]["name"] == fish["name"]
     return f"""<div class="key-results" aria-label="JEPAfish results">
     <div><b>{fish["elo"]:,}</b>Local Elo</div><div><b>{fish["parameters"]:,}</b>Parameters</div>
-    <div><b>1.46 MB</b>Windows EXE</div><div><b>1 million</b>Training games</div>
+    <div><b>{fish["mb"]:.2f} MB</b>Engine file size</div><div><b>1 million</b>Training games</div>
     </div>"""

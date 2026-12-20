@@ -182,8 +182,10 @@ const benchmarkMatch = current.matches.find(m => m.id === 632);
 assert.deepEqual([benchmarkMatch.dev, benchmarkMatch.base, benchmarkMatch.w, benchmarkMatch.d,
   benchmarkMatch.l, benchmarkMatch.scorePct], [topFish.name, "Classic Benchmark NNUE", 38, 37, 25, 56.5]);
 const homepage = JSON.parse(readFileSync("arena-summary.json", "utf8"));
+assert.equal(topFish.engineBytes, 1460736, "Check the uncompressed v0.1.0 engine file size");
+assert.equal(topFish.mb, Number((topFish.engineBytes / 1e6).toFixed(5)));
 assert.deepEqual(homepage, {elo: topFish.elo, rank: topFish.rank, games: current.counts.games,
-  players: current.rows.length, stockfish2400: true,
+  players: current.rows.length, stockfish2400: true, engineBytes: topFish.engineBytes,
   ratings: Object.fromEntries(current.rows.map(r=>[r.name,r.elo]))});
 assert.equal(catalogue.tests.length, pairs(current.rows.length));
 assert.equal(current.matches.length, catalogue.tests.length);

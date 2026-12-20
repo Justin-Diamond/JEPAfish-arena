@@ -68,7 +68,7 @@ function ColumnHeaders({ order, setOrder, complete, name }) {
     ...metrics.map(([key, label, , title]) => [
       key, label, "lb-mean", name ? title + " · Sort by " + name + " (first number)" : title,
     ]),
-    ["mb", "MB", "", "Deployed size in decimal megabytes"],
+    ["mb", "MB", "", "Engine file size including weights, in decimal megabytes"],
     ["parameters", "Neural params", "", "Neural weights and biases used during play"],
     ["training", "Training games", "", "Reported games, including labeled caps and pool sizes"],
   ];
@@ -561,7 +561,7 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
         moves sampled by Stockfish 19.
         {data.acplComplete === false &&
           " An asterisk marks partial ACPL coverage."}{" "}
-        MB includes the engine and weights. Neural params count network weights
+        MB includes the engine and weights. For JEPAfish this is the unzipped engine file. Neural params count network weights
         and biases used during play. Classical engines use evaluation terms. Training games count distinct source games when documented. Unknown means that the checkpoint’s game count could not be verified. A
         dash means unavailable.
       </p>

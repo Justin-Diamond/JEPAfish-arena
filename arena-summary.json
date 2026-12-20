@@ -4,6 +4,7 @@
   "games": 35100,
   "players": 27,
   "stockfish2400": true,
+  "engineBytes": 1460736,
   "ratings": {
     "Stockfish 19": 3089,
     "Berserk 14": 2961,
