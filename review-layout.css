@@ -2,12 +2,22 @@
    on desktop, so inspecting a lower panel doesn't scroll the board away. */
 main:has(.review-grid) {max-width:1920px;padding-inline:clamp(12px,1.55vw,32px)}
 main:has(.review-grid) .dashboard-options.pe-options {gap:3px clamp(6px,1vw,20px);flex-wrap:wrap}
-main .dashboard-options .review-reset {margin-left:auto;white-space:nowrap;color:#dec6a5;gap:6px;font-size:12px}
+main .dashboard-options .review-reset {white-space:nowrap;color:#dec6a5;gap:6px;font-size:12px}
+.dashboard-options .panel-picker {margin-left:auto;position:relative}
+.panel-picker [aria-expanded=true] {color:var(--mint);background:#403527}
+.panel-picker [aria-expanded=true] svg {transform:rotate(180deg)}
+.panel-switches {position:absolute;right:0;top:calc(100% + 4px);z-index:10;width:min(216px,100vw - 36px);
+  overflow:auto;max-height:60dvh;scrollbar-width:thin;background:#27231e;border:1px solid #6f5c43;
+  border-radius:9px;box-shadow:0 6px 30px #0008;padding:6px}
+main .dashboard-options.pe-options .panel-switches button {width:100%;justify-content:flex-start;
+  gap:9px;font-size:12px;padding:6px 10px;text-align:left;flex-direction:row}
+main .dashboard-options.pe-options .panel-switches .show-panels {color:var(--mint);justify-content:center;
+  border-top:1px solid var(--line);border-radius:0;margin-top:4px}
 .arena.review-grid {display:grid;gap:0;position:relative;align-items:stretch;isolation:isolate;
   height:max(485px, calc(100dvh - var(--review-top,168px) - 6px));margin-bottom:8px}
 .review-column {min-width:0;display:flex;align-items:flex-start;align-content:flex-start;flex-wrap:wrap;
   gap:10px;overflow:auto;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:#635745 transparent;padding-bottom:8px}
-.review-column:not(:has(.review-slot > :nth-child(2)))::after {
+.review-column:not(:has(.review-slot:not([hidden]) > :nth-child(2)))::after {
   content:"Drag a panel here";color:#aea395;font-size:13px;border:1px dashed #594f40;
   text-align:center;padding:28px 0;flex:1;border-radius:9px}
 .review-divider {position:relative;cursor:col-resize;touch-action:none}
@@ -89,5 +99,9 @@ main .dashboard-options .review-reset {margin-left:auto;white-space:nowrap;color
   main .dashboard-options.pe-options {grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
   main:has(.review-grid) .dashboard-options.pe-options {gap:2px 5px}
   main .dashboard-options.pe-options button {justify-content:flex-start;min-height:31px;padding:4px;flex-direction:row}
-  main .dashboard-options .review-reset {margin:0}
+  main .dashboard-options.pe-options {position:relative}
+  .dashboard-options .panel-picker {position:static;margin:0}
+  .dashboard-options .panel-picker>button {width:100%}
+  .panel-switches {right:4px}
+  .panel-picker:nth-child(even) .panel-switches {left:4px;right:auto}
 }

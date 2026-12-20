@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { restoreLayout, movePanel, resizeColumns, fitWidths, defaultWidths } from "./review-layout.js";
+import { restoreLayout, movePanel, resizeColumns, fitWidths, defaultWidths, togglePanel } from "./review-layout.js";
 
 test("review starts with three columns, and keeps the board first on a phone",()=>{
   const {columns}=restoreLayout(null,false);
@@ -23,6 +23,27 @@ test("moving a panel preserves unavailable slots and doesn't change the defaults
   assert.deepEqual(restoreLayout(JSON.parse(JSON.stringify({columns:last})),false).columns,last);
   assert.equal(columns[2].at(-1),"neurons");
   assert.deepEqual(last.flat().sort(),columns.flat().sort());
+});
+
+test("visibility survives rearranging, sizing and reloading without changing panel order",()=>{
+  const initial=restoreLayout(null,false);
+  const hidden=togglePanel(togglePanel(initial.hidden,"neurons"),"line1");
+  const changed={hidden,columns:movePanel(initial.columns,"moves",2,"neurons"),
+    widths:resizeColumns(initial.widths,0,60,1500)};
+  const restored=restoreLayout(JSON.parse(JSON.stringify(changed)),false);
+  assert.deepEqual(restored,changed);
+  assert.deepEqual(restored.columns[2].slice(-2),["moves","neurons"]);
+  assert.deepEqual(togglePanel(restored.hidden,"neurons"),["line1"]);
+  assert.deepEqual(restoreLayout(null,false).hidden,[]);
+  assert.deepEqual(initial.hidden,[]);
+});
+
+test("old or invalid visibility preferences cannot hide the board or unknown panels",()=>{
+  assert.deepEqual(restoreLayout({hidden:"history"},false).hidden,[]);
+  assert.deepEqual(restoreLayout({columns:restoreLayout(null,true).columns},true).hidden,[]);
+  const hidden=restoreLayout({hidden:["board","history","history",null,"unknown",["moves"]]},true).hidden;
+  assert.deepEqual(hidden,["history"]);
+  for(const id of ["board","unknown","__proto__"]) assert.deepEqual(togglePanel(hidden,id),["history"]);
 });
 
 test("invalid saved data resets safely and width clamps prevent collapsed columns",()=>{

@@ -1,8 +1,8 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {createPortal} from "react-dom";
-import {GripVertical, RotateCcw} from "lucide-react";
+import {ChevronDown, GripVertical, RotateCcw} from "lucide-react";
 import AnalysisControls from "./AnalysisControls";
-import {columnNames, panelNames, fitWidths, movePanel, resizeColumns, restoreLayout} from "./review-layout";
+import {columnNames, panelNames, fitWidths, movePanel, resizeColumns, restoreLayout, togglePanel} from "./review-layout";
 
 const narrowScreen="(max-width: 1019px)";
 const storageKey=compact=>"jepafish.review."+(compact?"stack":"desktop")+".v1";
@@ -13,11 +13,60 @@ const load=compact=>{
 };
 const visibleSlots=col=>[...col.children].filter(n=>n.offsetHeight);
 
+function PanelPicker({slots,hidden,onChange}) {
+  const [open,setOpen]=useState(false);
+  const [available,setAvailable]=useState([]);
+  const picker=useRef(null), trigger=useRef(null);
+  const id=React.useId();
+  useLayoutEffect(()=>{
+    if(!open)return;
+    // A component may render nothing until a model or a search line arrives.
+    // Count content alongside each handle, including panels the user hid.
+    const update=()=>setAvailable(Object.keys(slots).filter(key=>
+      key!=="board" && slots[key].childElementCount>1));
+    const observer=new MutationObserver(update);
+    for(const slot of Object.values(slots)) observer.observe(slot,{childList:true});
+    update();
+    const outside=e=>{if(!picker.current.contains(e.target))setOpen(false)};
+    const escape=e=>{
+      if(e.key==="Escape"){
+        setOpen(false);
+        trigger.current.focus();
+      }
+    };
+    document.addEventListener("pointerdown",outside);
+    document.addEventListener("focusin",outside);
+    document.addEventListener("keydown",escape);
+    return ()=>{
+      observer.disconnect();
+      document.removeEventListener("pointerdown",outside);
+      document.removeEventListener("focusin",outside);
+      document.removeEventListener("keydown",escape);
+    };
+  },[open,slots]);
+  return <div className="panel-picker" ref={picker}>
+    <button type="button" ref={trigger} aria-expanded={open} aria-controls={open?id:undefined}
+      title="Show or hide panels" onClick={()=>setOpen(!open)}>
+      Panels <ChevronDown size={14} aria-hidden="true"/>
+    </button>
+    {open && <div className="panel-switches" role="group" id={id} aria-label="Panel visibility">
+      {available.map(key=><button type="button" key={key} role="switch" aria-checked={!hidden.includes(key)}
+        onClick={()=>onChange(togglePanel(hidden,key))}>
+        <i aria-hidden="true"/>{panelNames[key]}
+      </button>)}
+      <button type="button" className="show-panels" disabled={!hidden.length} onClick={()=>onChange([])}>
+        Show all panels
+      </button>
+    </div>}
+  </div>;
+}
+
 export default function ReviewLayout({controls,panels}) {
   const root=useRef(null), columns=useRef([]), action=useRef(null);
   const [compact,setCompact]=useState(()=>matchMedia(narrowScreen).matches);
   const [layouts,setLayouts]=useState(()=>({true:load(true),false:load(false)}));
-  const {columns:order,widths}=layouts[compact];
+  const layout=layouts[compact];
+  const {columns:order,widths,hidden}=layout;
   const [menu,setMenu]=useState(null);
   const [upward,setUpward]=useState(false);
   const [space,setSpace]=useState(window.innerWidth-64);
@@ -31,6 +80,10 @@ export default function ReviewLayout({controls,panels}) {
     el.dataset.panel=id;
     return [id,el];
   })));
+  useLayoutEffect(()=>{
+    // Keep the panel mounted, including pinned neurons and line selections.
+    for(const [id,slot] of Object.entries(slots))slot.hidden=hidden.includes(id);
+  },[slots,hidden]);
   useLayoutEffect(()=>{
     order.forEach((list,c)=>{
       const col=columns.current[c];
@@ -68,13 +121,14 @@ export default function ReviewLayout({controls,panels}) {
       document.removeEventListener("keydown",cancel);
     };
   },[]);
-  function save(next) {
+  function save(changes) {
+    const next={...layout,...changes};
     setLayouts(prev=>({...prev,[compact]:next}));
     try {localStorage.setItem(storageKey(compact),JSON.stringify(next))} catch {}
     setMenu(null);
   }
   function place(id,col,before) {
-    save({columns:movePanel(order,id,col,before),widths});
+    save({columns:movePanel(order,id,col,before)});
     requestAnimationFrame(()=>{
       const panel=slots[id], column=panel.parentElement;
       if(!panel.isConnected)return;
@@ -121,7 +175,7 @@ export default function ReviewLayout({controls,panels}) {
     if(!a || a.pointer!==e.pointerId)return;
     if(a.divider!=null){
       const next=resizeColumns(a.initial,a.divider,e.clientX-a.x,space);
-      save({columns:order,widths:next});
+      save({widths:next});
       return;
     }
     if(!a.moved && Math.hypot(e.clientX-a.x,e.clientY-a.y)<5)return;
@@ -174,7 +228,8 @@ export default function ReviewLayout({controls,panels}) {
   }
   return <>
     <AnalysisControls controls={controls}>
-      <button className="review-reset" title="Restore the default panel order and column widths"
+      <PanelPicker slots={slots} hidden={hidden} onChange={hidden=>save({hidden})}/>
+      <button className="review-reset" title="Restore the default panel order, visibility and column widths"
         onClick={()=>{save(restoreLayout(null,compact));columns.current.forEach(c=>c?.scrollTo(0,0))}}>
         <RotateCcw size={14}/> Reset layout
       </button>
@@ -189,7 +244,7 @@ export default function ReviewLayout({controls,panels}) {
           onKeyDown={e=>{
             if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
             e.preventDefault();
-            save({columns:order,widths:resizeColumns(actual,c-1,e.key==="ArrowLeft"?-24:24,space)});
+            save({widths:resizeColumns(actual,c-1,e.key==="ArrowLeft"?-24:24,space)});
           }}/>}
         <div className="review-column" ref={el=>{columns.current[c]=el}} data-column={columnNames[c]}/>
       </React.Fragment>)}

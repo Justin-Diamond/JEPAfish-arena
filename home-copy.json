@@ -22,7 +22,7 @@
     "Black lures the defender away from the back rank.",
     "A discovered check sets up a forced mate in four."
   ],
-  "map": "The 24 outlined cells track the 12 heuristics for White and Black. The other 360 features are latent, learned without individual labels.",
+  "map": "The 12 larger cells at the bottom of each side’s grid track the named heuristics. The other 360 features are latent, learned without individual labels.",
   "color": "Gold shows increases and violet shows decreases. Brighter cells changed more.",
   "brightness": "Brighter cells have higher values.",
   "forecast": "JEPAfish has extra interpretability because it predicts 12 explicit chess heuristics all chess players are familiar with. From this board alone, it forecasts that White’s king safety will fall from {current} to {predicted} over the next four plies.",

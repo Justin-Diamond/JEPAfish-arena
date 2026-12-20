@@ -19,7 +19,6 @@ function vertical(index, direction, grouped) {
 
 export default function FeatureGrid({values,named,change,index,inspect,description,pin,pinned,describe}) {
   const [hover,setHover]=useState(null);
-  const grouped=!!pin && named;
   function move(e) {
     if(pin && (e.key===" " || e.key==="Enter" || (e.key==="Escape" && pinned))){
       e.preventDefault();
@@ -27,7 +26,7 @@ export default function FeatureGrid({values,named,change,index,inspect,descripti
       setHover(null);
       return;
     }
-    const next={ArrowLeft:index-1,ArrowRight:index+1,ArrowUp:vertical(index,-1,grouped),ArrowDown:vertical(index,1,grouped),
+    const next={ArrowLeft:index-1,ArrowRight:index+1,ArrowUp:vertical(index,-1,named),ArrowDown:vertical(index,1,named),
       PageUp:index-192,PageDown:index+192,Home:0,End:383}[e.key];
     if(next!==undefined){
       e.preventDefault();
@@ -45,20 +44,23 @@ export default function FeatureGrid({values,named,change,index,inspect,descripti
       setHover({i,x:cell.offsetLeft+cell.offsetWidth/2,y:cell.offsetTop});
     }
   }
-  return <div className={"ed-map"+(grouped?" grouped":"")} role="slider" aria-label="Inspect a feature" tabIndex={0}
-    onPointerLeave={()=>setHover(null)}
-    aria-valuenow={index+1} aria-valuemin={1} aria-valuemax={384}
-    aria-valuetext={description+(pinned?", pinned":"")} onKeyDown={move}>
-    {values.map((v,i)=>{
-      const tint = v<0 ? "169,146,255" : "246,193,116";
-      const opacity = .06 + .94 * Math.min(1,Math.sqrt(Math.abs(v) * (change ? 5 : 1)));
-      return <i key={i} data-neuron={i+1} className={(named && featureLabels.has(i%192)?"named ":"")+(i===index?"selected":"")}
-        style={{backgroundColor:"rgba("+tint+","+opacity+")"}} aria-hidden="true"
-        onPointerMove={e=>preview(e,i)} onClick={()=>{setHover(null);(pin ?? inspect)(i)}}/>;
-    })}
-    {pinned && hover && hover.i!==index && <span className="fm-tip" role="tooltip"
-      style={{left:"clamp(100px, "+hover.x+"px, 100% - 100px)",top:hover.y}}>
-      {describe(hover.i)}
-    </span>}
+  return <div className="fm-body">
+    <div className="fm-sides"><span>White</span><span>Black</span></div>
+    <div className={"ed-map"+(named?" grouped":"")} role="slider" aria-label="Inspect a feature" tabIndex={0}
+      onPointerLeave={()=>setHover(null)}
+      aria-valuenow={index+1} aria-valuemin={1} aria-valuemax={384}
+      aria-valuetext={description+(pinned?", pinned":"")} onKeyDown={move}>
+      {values.map((v,i)=>{
+        const tint = v<0 ? "169,146,255" : "246,193,116";
+        const opacity = .06 + .94 * Math.min(1,Math.sqrt(Math.abs(v) * (change ? 5 : 1)));
+        return <i key={i} data-neuron={i+1} className={(named && featureLabels.has(i%192)?"named ":"")+(i===index?"selected":"")}
+          style={{backgroundColor:"rgba("+tint+","+opacity+")"}} aria-hidden="true"
+          onPointerMove={e=>preview(e,i)} onClick={()=>{setHover(null);(pin ?? inspect)(i)}}/>;
+      })}
+      {pinned && hover && hover.i!==index && <span className="fm-tip" role="tooltip"
+        style={{left:"clamp(100px, "+hover.x+"px, 100% - 100px)",top:hover.y}}>
+        {describe(hover.i)}
+      </span>}
+    </div>
   </div>;
 }

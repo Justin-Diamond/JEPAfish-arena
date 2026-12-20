@@ -101,7 +101,7 @@ def diagram():
 
 def mechanism():
     return """<section class="mechanism"><h2>Two roles for prediction</h2><div class="methods">
-    <div><h3>1 · Learn what to notice</h3><p>I treat the current board as the <b>context view</b> and the board four plies later in the same game as the <b>target view</b>. From the partially masked context encoding, JEPA predicts the 384 features of the target encoding. Prediction errors update both the predictor and the encoder of the JEPA-trained NNUE.</p></div>
+    <div><h3>1 · Learn what to notice</h3><p>The current board is the <b>context view</b>. The board four plies later in the same game is the <b>target view</b>. From the partially masked context encoding, JEPA predicts the 384 features of the target encoding. Prediction errors update both the predictor and the encoder of the JEPA-trained NNUE.</p></div>
     <div><h3>2 · Decide where to start the search</h3><p>Once per turn, the predictor estimates how much the representation will change. From depth four, small changes suggest a narrow range around the previous score. Large changes widen it. Alpha-beta searches legal replies and chooses the move. Scores are in centipawns (cp), with 100 cp per pawn.</p></div>
     </div></section>"""
 def attribution():

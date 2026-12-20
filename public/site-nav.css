@@ -14,8 +14,8 @@
   margin: 0 auto;
   padding-inline: 3%;
 }
-/* Keep the header aligned when Play and Watch use a narrower board layout. */
-main.play-page > .arena-header {
+/* The standalone position study still uses a narrower layout. */
+main.play-page#explain > .arena-header {
   margin-inline: clamp(-155px, 605px - 50vw, 0px);
 }
 .arena-header, .whitepaper-files {
@@ -159,7 +159,7 @@ main.play-page > .arena-header {
 }
 @media (max-width: 940px) {
   .site-nav-band > .arena-header { max-width: 740px; }
-  main.play-page > .arena-header { margin-inline: clamp(-10px, 360px - 50vw, 0px); }
+  main.play-page#explain > .arena-header { margin-inline: clamp(-10px, 360px - 50vw, 0px); }
 }
 @media (max-width: 655px) {
   .arena-header { gap: 6px; }

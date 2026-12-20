@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Chess } from "chess.js";
-import { firstDecision, matchPlayer, recordedRoot, reportConcepts, staticReading } from "./match-view.js";
+import { firstDecision, liveRoots, matchPlayer, recordedRoot, reportConcepts, staticReading } from "./match-view.js";
 
 test("Super JEPAfish and its 48k control read identical weights with distinct static scores",()=>{
   const neural=matchPlayer("Neural JEPAfish (48k)",true);
@@ -52,6 +52,30 @@ test("one-ply policies have a real static scorer but no principal variation",()=
     assert.equal(matchPlayer(name,true).model,"fish");
     assert.equal(matchPlayer(name,false).rules,false);
   }
+});
+
+test("live panels show verified lines for the selected board and preserve the search telemetry",()=>{
+  const {positions}=replay();
+  const white={side:"w",ply:1,move:"e2e4",before:positions[0],after:positions[1],
+    pv:"1. e4 e5",info:{depth:2,pv:["e2e4","e7e5"],nodes:352,score:21}};
+  const black={side:"b",ply:2,move:"e7e5",before:positions[1],after:positions[2],
+    pv:"1... e5 2. Nf3",info:{depth:2,pv:["e7e5","g1f3"],score:35,tt:4,timeMs:20}};
+  assert.deepEqual(liveRoots(positions[0],null,null),[]);
+  const [a,b]=liveRoots(positions[1],black,white);
+  assert.equal(a.previous,true);
+  assert.equal(a.frames[0].fen,positions[1]);
+  assert.equal(a.frames[1].fen,positions[2]);
+  assert.equal(a.report.nodes,352);
+  assert.equal(b.report.pv,black.pv);
+  assert.equal(b.report.ply,1);
+  assert.equal(b.report.eval,-.35);
+  assert.equal(b.report.timeMs,20);
+  assert.equal(b.report.tt,4);
+  assert.equal(b.frames.at(-1).fen,positions[3]);
+  assert.deepEqual(liveRoots(positions[3],null,white)[0].frames,[]);
+  const single={...white,info:{...white.info,mode:"greedy",pv:["e2e4"],candidates:20}};
+  assert.deepEqual(liveRoots(positions[0],single,null)[0].frames,[]);
+  assert.equal(liveRoots(positions[0],single,null)[0].report.candidates,20);
 });
 
 test("player profiles enforce archive identity even for a familiar name",()=>{

@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight, Pin, PinOff } from "lucide-react";
 import FeatureGrid from "./FeatureGrid";
 import { featureLabels } from "./dozen";
 import { Diagram } from "./Lookahead";
@@ -15,11 +15,18 @@ const modes = ["Current", "Forecast +4 plies", "Change"];
 function FeatureMap() {
   const [mode, setMode] = useState(0);
   const [index, inspect] = useState(191);
+  const [pinned, setPinned] = useState(false);
+  function pin(i) {
+    setPinned(!pinned || i!==index);
+    inspect(i);
+  }
   const value = i => mode === 2 ? game.predicted[i] - game.current[i]
     : mode === 1 ? game.predicted[i] : game.current[i];
   const label = i => (i < 192 ? "White" : "Black") + " · " +
     (featureLabels.get(i % 192)?.label || "Latent feature " + (i % 192 + 1));
   const number = i => (mode === 2 && value(i)>0 ? "+" : "") + value(i).toFixed(3);
+  const describe = i => label(i)+" · "+number(i);
+  const Icon=pinned ? PinOff : Pin;
   return <div className="ed-encoder">
     <h3>384 features</h3>
     <div className="ed-modes" role="group" aria-label="Feature map">
@@ -27,8 +34,14 @@ function FeatureMap() {
         onClick={()=>setMode(k)}>{name}</button>)}
     </div>
     <FeatureGrid values={game.current.map((_,i)=>value(i))} named change={mode===2}
-      index={index} inspect={inspect} description={label(index)+" "+number(index)}/>
-    <div className="ed-readout"><strong>{label(index)}</strong><output>{number(index)}</output></div>
+      {...{index,inspect,pinned,pin,describe}} description={describe(index)}/>
+    <div className="ed-readout">
+      <button type="button" aria-pressed={pinned} onClick={()=>pin(index)}
+        title={pinned?"Unpin neuron":"Pin neuron"} aria-label={pinned?"Unpin neuron":"Pin neuron"}>
+        <Icon size={14}/><strong>{label(index)}</strong>
+      </button>
+      <output>{number(index)}</output>
+    </div>
     <p>{copy.map}{" "}
       {mode===2 ? copy.color :
       copy.brightness}</p>
@@ -36,6 +49,10 @@ function FeatureMap() {
 }
 
 export default function EngineDiagram(){
+  // The whitepaper links here before React has mounted the anchor target.
+  useEffect(()=>{
+    if (location.hash==="#ed-title") document.getElementById("ed-title")?.scrollIntoView();
+  },[]);
   return <section className="engine-diagram" aria-labelledby="ed-title">
     <div className="home-eyebrow">JEPAfish vs NNUE Benchmark · Game 1</div>
     <div className="home-heading">

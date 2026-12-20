@@ -76,7 +76,7 @@ const ActivationRow=React.memo(function ActivationRow({i,named,active,views,pin}
   </tr>;
 });
 
-function Inspector({player,weights,fen,line,oracleChild,locked,lock}) {
+function Inspector({player,weights,fen,line,oracleChild,locked,lock,projecting}) {
   const named=!!weights.named;
   const [preview,inspect]=useState(()=>initialFeature(named));
   const pinned=locked!==null;
@@ -87,7 +87,7 @@ function Inspector({player,weights,fen,line,oracleChild,locked,lock}) {
   }
   const [selected,select]=useState("now");
   const [details,showDetails]=useState(false);
-  const head=featurePredictor(player);
+  const head=player.regular && !projecting ? null : featurePredictor(player);
   const opponentsTurn=!player.overlay && player.side!==Number(fen.split(" ")[1]==="b");
   // Oracle sees each child board, while the other live predictors see the root.
   const predictor=head==="oracle" && !oracleChild ? null : head;
@@ -120,11 +120,8 @@ function Inspector({player,weights,fen,line,oracleChild,locked,lock}) {
       </button>)}
       {views.length>1 && <span className="fm-relative">Change<br/>from now</span>}
     </div>
-    <div className="fm-body">
-      <div className="fm-sides"><span>White</span><span>Black</span></div>
-      <FeatureGrid {...{named,index,inspect,pinned,describe}} change={view.delta} pin={toggle}
-        values={view.values} description={describe(index)+" "+view.label}/>
-    </div>
+    <FeatureGrid {...{named,index,inspect,pinned,describe}} change={view.delta} pin={toggle}
+      values={view.values} description={describe(index)+" "+view.label}/>
     <div className="fm-legend">
       <span>{unit ? (unit.unit==="points" ? "0–100" : unit.unit==="pair" ? "0–1" : unit.unit) : "Activation"}
         {named && " · 12 named per side"}</span>
@@ -151,7 +148,7 @@ function Inspector({player,weights,fen,line,oracleChild,locked,lock}) {
   </>;
 }
 
-export default function GameFeatures({entries,assets,fen,roots,lines}) {
+export default function GameFeatures({entries,assets,fen,roots,lines,projecting}) {
   const [preferred,choose]=useState("");
   const [locked,lock]=useState(null);
   const models=entries.filter(p=>assets[p.model]?.width===192);
@@ -167,6 +164,6 @@ export default function GameFeatures({entries,assets,fen,roots,lines}) {
       <select aria-label="Neuron model" value={playerName(player)} onChange={e=>choose(e.target.value)}>
         {models.map(p=><option key={playerName(p)}>{playerName(p)}</option>)}
       </select>}
-    <Inspector {...{player,fen,line,oracleChild,locked,lock}} weights={assets[player.model]}/>
+    <Inspector {...{player,fen,line,oracleChild,locked,lock,projecting}} weights={assets[player.model]}/>
   </FoldPanel>;
 }

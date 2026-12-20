@@ -36,27 +36,36 @@ def replay(position):
 
 
 def feature_maps():
-    # Mirror the 24-by-16 layout, palette and transfer functions of FeatureMap.
+    # Match the landing page and Arena. Each 192-feature perspective has
+    # nine rows of 20 latent features followed by 12 larger concept cells.
     now, future = GAME["current"], GAME["predicted"]
+    assert (GAME["match"], GAME["game"], GAME["ply"], GAME["horizon"]) == (632, 1, 24, 4)
     assert len(now) == len(future) == 384
     change = [b - a for a, b in zip(now, future)]
-    parts = ['<figure class="network"><svg viewBox="0 0 940 266" font-family="Arial, sans-serif" role="img" '
-             'aria-label="384 features before 13.dxc5, the four-ply forecast and the change. The white outline marks White’s king safety.">']
+    parts = ['<figure class="network"><svg viewBox="0 0 940 364" font-family="Arial, sans-serif" role="img" '
+             'aria-label="After 12…Bxd7. Each map shows 180 latent features and 12 larger concept cells per side. The white outline marks White’s king safety.">']
     for col, (title, values) in enumerate((("Current", now), ("Forecast +4 plies", future), ("Change", change))):
-        parts.append(f'<g transform="translate({col*316},0)"><rect width="308" height="266" rx="7" fill="#201d19"/>'
+        parts.append(f'<g transform="translate({col*316},0)"><rect width="308" height="364" rx="7" fill="#201d19"/>'
                      f'<text x="11" y="23" fill="#fff7eb" font-weight="700" font-size="18">{title}</text>')
+        for side, label in enumerate(("WHITE","BLACK")):
+            parts.append(f'<text transform="translate(19,{106+side*151}) rotate(-90)" text-anchor="middle" '
+                         f'font-weight="600" font-size="12" letter-spacing="1" fill="#d1c7ba">{label}</text>')
         for i, value in enumerate(values):
-            x, y = 11 + i%24*12, 35 + i//24*12 + 5*(i//192)
+            side, slot = divmod(i, 192)
+            named = slot >= 180
+            width = 20 if named else 11.2
+            x = 34 + ((slot-180)*22 if named else slot%20*13.2)
+            y = 35 + side*151 + (122 if named else slot//20*13.2)
             color = "#a992ff" if value < 0 else "#f6c174"
             opacity = .06 + .94 * min(1, math.sqrt(abs(value)*(5 if col==2 else 1)))
-            border = ' stroke="#efdAB0" stroke-width="1"' if i%192 >= 180 else ""
-            parts.append(f'<rect x="{x}" y="{y}" width="9.3" height="9.3" rx="1.5" fill="{color}" fill-opacity="{opacity:.3f}"{border}/>')
+            border = ' stroke="#efdab0" stroke-width="1"' if named else ""
+            parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{width}" height="{width}" rx="2" fill="{color}" fill-opacity="{opacity:.3f}"{border}/>')
             if i == 191:
-                parts.append(f'<rect x="{x-1.3}" y="{y-1.3}" width="12" height="12" rx="2" stroke="white" stroke-width="2.3" fill="none"/>')
+                parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{width}" rx="2" stroke="white" stroke-width="2.6" fill="none"/>')
         value = (f'{values[191]:+.3f}' if col == 2 else f'{values[191]:.3f}').replace("-", "−")
-        parts.append('<g font-size="16" font-weight="600" fill="#f6c174"><text x="11" y="253">White · King safety</text>'
-                     f'<text x="297" y="253" text-anchor="end">{value}</text></g></g>')
-    parts.append(f'''</svg><figcaption><b>Figure 4b. The 384 features in the same position.</b> White occupies the top eight rows and Black the bottom eight. <b>Current and forecast.</b> {COPY["map"]} {COPY["brightness"]} <b>Change.</b> {COPY["color"]} I computed changes before rounding and magnified them fivefold for display.</figcaption></figure>''')
+        parts.append('<g font-size="16" font-weight="600" fill="#f6c174"><text x="11" y="352">White · King safety</text>'
+                     f'<text x="297" y="352" text-anchor="end">{value}</text></g></g>')
+    parts.append(f'''</svg><figcaption><b>Figure 4b. The 384 features after 12…Bxd7.</b> {COPY["map"]} The white outline marks White’s king safety. <b>Current and forecast.</b> {COPY["brightness"]} <b>Change.</b> {COPY["color"]} Changes use the values before display rounding and a fivefold color scale.</figcaption></figure>''')
     return "".join(parts)
 
 

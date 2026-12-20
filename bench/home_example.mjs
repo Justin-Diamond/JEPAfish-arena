@@ -19,6 +19,8 @@ const { White, Black } = board.getHeaders();
 const white = engineName(White), black = engineName(Black);
 assert.deepEqual([match, game, white, black], [632, 1, "JEPAfish", "NNUE Benchmark"]);
 const { before: fen, after, color, san, lan: uci } = board.history({ verbose: true })[ply];
+const prior = board.history({ verbose: true })[ply - 1];
+assert.deepEqual([prior.color, prior.san, prior.after], ["b", "Bxd7", fen]);
 const move = previewMove(ply, 0, san);
 assert.deepEqual([rootPly(fen), color, move, uci], [24, "w", "13. dxc5", "d4c5"]);
 

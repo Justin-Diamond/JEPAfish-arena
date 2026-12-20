@@ -167,15 +167,6 @@
 .play-options button:hover {
   background: #f2d2a8;
 }
-.play-layout {
-  display: grid;
-  grid-template-columns:
-    minmax(430px, min(57%, max(430px, 100dvh - 295px)))
-    minmax(330px, 1fr);
-  gap: 28px;
-  max-width: 1120px;
-  margin: 0 auto;
-}
 .play-page button:disabled,
 .play-page select:disabled {
   opacity: 0.48;
@@ -339,93 +330,6 @@
 .promotions svg {
   width: clamp(42px, 11vw, 64px);
 }
-.play-layout aside {
-  padding-top: 4px;
-  gap: 16px;
-}
-.play-layout .play-analysis h2,
-.play-layout .play-moves h2 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0;
-}
-.play-report {
-  margin-top: 15px;
-}
-.play-report-title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
-  gap: 6px;
-}
-.play-line {
-  color: #cec5b8;
-  font-size: 12px;
-  padding-top: 7px;
-  overflow-wrap: anywhere;
-  line-height: 1.5;
-}
-.play-line b {
-  color: var(--mint);
-  margin-right: 6px;
-}
-.play-layout p {
-  font-size: 13px;
-  line-height: 1.55;
-  margin: 14px 0 0;
-}
-.play-layout h3 small,
-.play-layout h2 small {
-  font-size: 12px;
-}
-.readings {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: #191714;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  margin-top: 7px;
-  padding: 11px 4px;
-}
-.readings div {
-  text-align: center;
-  font-size: 12px;
-  color: #bfb6a8;
-}
-.readings div + div {
-  border-left: 1px solid var(--line);
-}
-.readings strong {
-  display: block;
-  color: #faf6ee;
-  font-size: 17px;
-  margin-top: 5px;
-  font-weight: 600;
-}
-.readings div:first-child strong {
-  color: var(--mint);
-}
-.play-moves h2 a {
-  color: var(--mint);
-  font-size: 13px;
-  padding: 4px 8px;
-  gap: 5px;
-}
-.notation {
-  display: grid;
-  grid-template-columns: 3em 1fr 1fr;
-  row-gap: 8px;
-  align-items: center;
-  max-height: 140px;
-  overflow: auto;
-  margin-top: 10px;
-}
-.notation strong {
-  color: var(--mint);
-}
 @media (max-width: 1120px) {
   .arena-play-links a,
   .arena-play-links .dashboard-play {
@@ -436,23 +340,6 @@
 @media (max-width: 940px) {
   .play-page {
     max-width: 720px;
-  }
-  .play-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-}
-@media (max-width: 660px) {
-  main.play-page .dashboard-options.pe-options:has(button:nth-of-type(4)) {
-    grid-template-columns: 1fr 1fr;
-  }
-  main.play-page .dashboard-options.pe-options:has(button:nth-of-type(4)) button {
-    min-height: 34px;
-    flex-direction: row;
-    justify-content: flex-start;
-    padding-left: 6px;
-    text-wrap: balance;
   }
 }
 @media (max-width: 600px) {
@@ -506,19 +393,10 @@
   .play-player {
     gap: 6px;
   }
-  .play-layout section {
-    gap: 5px;
-  }
-  .play-layout aside {
-    gap: 12px;
-  }
-  .readings strong {
-    font-size: 15px;
-  }
 }
 .play-options.engine-options {
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 auto;
-  border:0;padding:9px 0;max-width:1120px;font-size:12px
+  border:0;padding:9px 0;font-size:12px
 }
 .play-options.engine-options label {flex-direction:row;align-items:center;gap:5px;white-space:nowrap;font-size:12px}
 .play-options.engine-options select,.play-options button.swap-colors {
@@ -566,14 +444,6 @@
 .play-page .watch-steps small {min-width:80px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
 .play-page .watch-steps button {padding:6px;min-height:31px;min-width:31px;justify-content:center}
 .play-page .watch-steps button:disabled {opacity:.35}
-.play-page .watch-notation {position:relative;gap:2px 5px;max-height:185px;padding-right:3px}
-.play-page .watch-notation button {
-  padding:6px 9px;text-align:left;justify-content:flex-start;font-weight:500;
-  min-height:32px;background:transparent;border-radius:5px;color:#f8efe0
-}
-.play-page .watch-notation button:hover {background:#3a3126}
-.play-page .watch-notation button[aria-current="step"] {background:var(--mint);color:#211a11;font-weight:650}
-.play-page .watch-notation button:focus-visible {outline:2px solid #fff;outline-offset:-2px}
 @media(max-width:420px) {
   .play-page .play-actions {gap:4px}
   .play-page .play-actions>button {padding-inline:2px;font-size:12px}
@@ -584,3 +454,38 @@
 }
 .play-player .engine-credit {padding:4px;color:#c1b39e;flex:none}
 .play-player .engine-credit:hover {color:var(--mint)}
+
+/* Live games use the same movable board and analysis columns as replays. */
+.live-board .play-player {padding:5px 9px;min-height:46px}
+.live-board .play-player:first-child {padding-left:27px}
+.live-board .play-player.to-move {border-color:#816645}
+.live-board .play-actions {padding:3px 5px;gap:4px}
+.live-board .play-actions button {font-size:13px;padding:7px;white-space:nowrap}
+.live-board .play-actions .return-live {color:var(--mint);font-weight:600}
+@container (max-width:390px) {
+  .live-board .play-player {gap:4px;font-size:13px;padding-inline:6px}
+  .live-board .opponent-picker {padding:2px 3px;gap:4px}
+  .live-board .seat-rating {display:none}
+  .live-board .play-player>b {font-size:11px;max-width:35%}
+  .live-board .play-actions button {font-size:12px;padding-inline:4px}
+  .live-board .watch-steps {gap:1px}
+  .live-board .watch-steps small {min-width:67px;font-size:11px}
+}
+.play-page .moves-empty,.play-page .eh-empty,.review-grid .sf-empty,.review-grid .search-empty {
+  font-size:12px;color:#bfb6a8;text-align:center;
+}
+.play-page .eh-empty,.play-page .moves-empty,.review-grid .sf-empty {
+  display:grid;place-items:center;min-height:56px;
+  background:#1b1916;border:1px solid #39332b;border-radius:6px;margin:0;
+}
+.play-page .history .eh-empty {
+  min-height:clamp(100px,14vh,155px);
+  background:
+    linear-gradient(#1b1916,#1b1916) center/172px 26px no-repeat,
+    linear-gradient(#75654e,#75654e) center/100% 1px no-repeat,
+    repeating-linear-gradient(to right,transparent 0 calc(20% - 1px),#373129 calc(20% - 1px) 20%),
+    repeating-linear-gradient(transparent 0 calc(25% - 1px),#373129 calc(25% - 1px) 25%),#1b1916;
+}
+.review-grid .search-empty {padding:14px 4px 6px}
+.review-grid .pv-forecast span.sf-title {display:grid;gap:4px}
+.review-grid .pv-forecast span.sf-title small {color:var(--mint);font-size:11px}

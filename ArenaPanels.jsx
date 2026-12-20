@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { initialsFor, logoFor } from "./badges";
 import { formatSearch, searchValue } from "./search-score";
 import "./evaluation-history.css";
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -38,7 +39,7 @@ export function FoldPanel({ title, className, extra, children }) {
   );
 }
 
-export function EvaluationHistory({ points: reports, names, i, seek }) {
+export function EvaluationHistory({ points: reports, names, i, seek, live = false }) {
   const [preview, setPreview] = useState(null);
   const help = React.useId();
   const last = reports.length - 1;
@@ -141,7 +142,9 @@ export function EvaluationHistory({ points: reports, names, i, seek }) {
 
   return (
     <FoldPanel title="Evaluation history" className="history" extra={badge}>
-      {!visible.length ? (
+      {!visible.length && live ? (
+        <div className="eh-empty">Waiting for the first evaluation</div>
+      ) : !visible.length ? (
         <p>
           {!names.some(Boolean)
             ? "Choose a player to show evaluations."
@@ -236,6 +239,130 @@ export function EvaluationHistory({ points: reports, names, i, seek }) {
           </span>
         </div>
       )}
+    </FoldPanel>
+  );
+}
+
+export const short = (n) =>
+  n == null
+    ? "—"
+    : Intl.NumberFormat("en", {
+        notation: "compact",
+        maximumFractionDigits: 2,
+      }).format(n);
+const signedCp = (value) => (value > 0 ? "+" : "") + value + " cp";
+
+export function EngineBadge({ name, compact = false }) {
+  const src = logoFor(name);
+  const [failed, fail] = useState("");
+  return (
+    <span
+      className={"engine-badge" + (compact ? " compact" : "")}
+      aria-hidden="true"
+    >
+      {src && failed !== src ? (
+        <img src={src} loading="lazy" alt="" onError={() => fail(src)} />
+      ) : (
+        initialsFor(name)
+      )}
+    </span>
+  );
+}
+
+export function RecordedSearch({names, reports, visible, sample}) {
+  if (!visible.some(Boolean)) return null;
+  return (
+    <FoldPanel className="recorded-search" title="Recorded search"
+      extra={<small>{sample ? "Simulated" : visible.every(Boolean) ? "Last search by each side" : "Selected player"}</small>}>
+      <div className="duo">
+        {visible.map((name, j) => {
+          if (!name) return null;
+          const e = reports?.[j] || {};
+          const policy = name === "LeWM-Chess";
+          const onePly = ["oracle", "multioracle", "greedy"].includes(e.mode);
+          return (
+            <div className="engine" key={j}>
+              <strong>
+                <EngineBadge name={names[j]} compact />
+                <span title={name}>{name}</span>
+                {e.ply != null && <small>Ply {e.ply}</small>}
+              </strong>
+              {!reports?.[j] ?
+                <div className="search-empty">Awaiting a move</div> : <>
+                  <div className="stats">
+                      {(onePly
+                        ? [
+                            ["Candidates", e.candidates],
+                            ["Replies", 0],
+                            ["Forecasts", e.predictions],
+                            ["Move score", formatSearch(e)],
+                          ]
+                        : policy
+                      ? [
+                          ["Policy calls", short(e.nodes)],
+                          ["Time", e.timeMs != null ? e.timeMs + " ms" : null],
+                        ]
+                      : [
+                          ["Search", formatSearch(e)],
+                          [
+                            "Depth",
+                            e.seldepth != null
+                              ? (e.depth ?? "—") + "/" + e.seldepth
+                              : e.depth,
+                          ],
+                          ["Nodes", short(e.nodes)],
+                          [e.estimatedNps ? "≈NPS" : "NPS", short(e.nps)],
+                          [
+                            "TT hits",
+                            e.tt != null ? +e.tt.toFixed(1) + "%" : null,
+                          ],
+                          ["Time", e.timeMs != null ? e.timeMs + " ms" : null],
+                          ...(e.predictions > 0
+                            ? [["Forecasts", short(e.predictions)]]
+                            : []),
+                          ...(e.horizon && e.predictions
+                            ? [["Horizon", e.horizon + " plies"]]
+                            : []),
+                          ...(e.hashfull != null
+                            ? [["Hash", +(e.hashfull / 10).toFixed(1) + "%"]]
+                            : []),
+                          ...(e.tbhits != null
+                            ? [["TB hits", short(e.tbhits)]]
+                            : []),
+                        ]
+                    ).filter(([,v])=>v!=null && v!=="—").map(([label, v]) => (
+                      <span key={label}>
+                        {label}
+                        <b>{v ?? "—"}</b>
+                      </span>
+                    ))}
+                    {e.forecastBiasCp != null && (
+                      <span
+                        className="forecast-bias"
+                        title={
+                          "Chosen move’s search adjustment from White’s perspective." +
+                          (e.forecastDeltaCp == null
+                            ? ""
+                            : " Predicted change over " +
+                              e.horizon +
+                              " plies after the move is " +
+                              signedCp(e.forecastDeltaCp) +
+                              ".")
+                        }
+                      >
+                        Forecast bias (White)
+                        <b>{signedCp(e.forecastBiasCp)}</b>
+                      </span>
+                    )}
+                  </div>
+                  <div className="pv" title={e.pv}>
+                      {policy || onePly ? "Move" : "PV"}　{e.pv || "—"}
+                  </div>
+              </>}
+            </div>
+          );
+        })}
+      </div>
     </FoldPanel>
   );
 }

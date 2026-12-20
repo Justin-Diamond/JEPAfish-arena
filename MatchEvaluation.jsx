@@ -7,9 +7,8 @@ import ReviewLayout from "./ReviewLayout";
 import GameFeatures from "./GameFeatures";
 import RuleHeatmap from "./RuleHeatmap";
 import { ruleScore } from "./rule-score";
-import { matchPlayer, recordedRoot, reportConcepts, staticReading } from "./match-view";
+import { liveRoots, matchPlayer, recordedRoot, reportConcepts, staticReading } from "./match-view";
 import { loadMatchWeights, readMatchWeights, loadForecastWeights, readForecast } from "./match-weights";
-import { principalFrames } from "./preview";
 import "./match-evaluation.css";
 
 const format = cp => !Number.isFinite(cp) ? "—" : (cp>0?"+":"")+(cp/100).toFixed(2);
@@ -106,13 +105,19 @@ function EngineScores({participants,entries,reports,ply,projecting,forecast,unav
   </div>
 }
 
-function CandidateScores({players, visible, roots, net}) {
+function CandidateScores({players, visible, roots, net, latest}) {
   const reports=roots.filter(({side,report})=>visible[side] && report?.chosen &&
     ["greedy","oracle","multioracle"].includes(report.mode));
   const [selected,select]=useState({});
-  if(!reports.length)return null;
+  const policySide=players.findIndex((p,side)=>visible[side] && p.browserEngine?.id==="searchless");
+  if(!reports.length && policySide<0)return null;
+  // Keep the last completed choice visible between a browser policy's turns.
+  // It is not a search continuation from the position now on the board.
+  if(!reports.length && latest?.[policySide]?.chosen)
+    reports.push({side:policySide,report:latest[policySide],previous:true});
   return <FoldPanel title="How the move was scored" className="choice-scores"
     extra={<small>One ply · No replies searched</small>}>
+    {!reports.length && <p className="moves-empty">Waiting for {players[policySide].name} to choose a move</p>}
     {reports.map(({side,report:r,previous})=>{
       const chosen=r.chosen;
       const predictions=chosen.forecastCps ?? (Number.isFinite(chosen.forecastCp)?[chosen.forecastCp]:[]);
@@ -210,27 +215,32 @@ export function MatchPanels({fen, players, roots, flip, controls, reports, revie
       },[]).map(group=><Concepts key={group[0].raw} entries={group} net={net} projecting={projecting} forecast={forecast}
         step={focus?.step}/>)}
     </FoldPanel>;
-  const neurons=<GameFeatures {...{fen,entries,roots,assets,lines}}/>;
-  const choices=<CandidateScores {...{players,visible,roots,net}}/>;
+  const neurons=<GameFeatures {...{fen,entries,roots,assets,lines,projecting}}/>;
+  const choices=<CandidateScores {...{players,visible,roots,net}} latest={reports}/>;
   const heatmap=!!entries.length && <RuleHeatmap {...{fen,flip,score,entries,assets,net}}/>;
-  const previews=lines.map(line=>{
-        const scores=entries.flatMap(p=>{
-          if(p.rulesOnly)return [{name:p.name,cp:ruleScore(line.position).total}];
-          const score=staticReading(p,null,readMatchWeights(line.position,assets[p.model]));
-          return score?[{name:p.name,cp:score[2],overlay:p.overlay}]:[];
-        });
-        return <SearchForecast key={line.side} recordedOnly playerName={players[line.side].name}
-          rootLabel={["White","Black"][line.side]+" · ply "+line.ply} line={line} scores={scores} flip={flip}/>;
-  });
-  if (review) return <ReviewLayout controls={controls} panels={{
-    ...review, position, concepts, heatmap, neurons, choices,
-    ...Object.fromEntries(lines.map((line,i)=>["line"+line.side,previews[i]])),
+  // Live games reserve a slot for each engine that searches replies, even
+  // before its first move. Never substitute a past line on an unrelated board.
+  const previews={};
+  for(const {side,name,browserEngine} of participants) {
+    const line=lines.find(l=>l.side===side);
+    const color=side===0 ? "White" : "Black";
+    if(!line) {
+      if(browserEngine?.timed && !gameOver)
+        previews["line"+side]=<SearchForecast recordedOnly playerName={name} rootLabel={color}
+          empty={ply ? "No line for this position" : "Waiting for the first search"}/>;
+      continue;
+    }
+    const scores=entries.flatMap(p=>{
+      if(p.rulesOnly)return [{name:p.name,cp:ruleScore(line.position).total}];
+      const score=staticReading(p,null,readMatchWeights(line.position,assets[p.model]));
+      return score?[{name:p.name,cp:score[2],overlay:p.overlay}]:[];
+    });
+    previews["line"+side]=<SearchForecast recordedOnly playerName={name}
+      rootLabel={color+" · ply "+line.ply} line={line} scores={scores} flip={flip}/>;
+  }
+  return <ReviewLayout controls={controls} panels={{
+    ...review, position, concepts, heatmap, neurons, choices, ...previews,
   }}/>;
-  return <>
-    {position}{concepts}{choices}
-    {lines.length>0 && <div className="recorded-lines">{previews}</div>}
-    {heatmap}{neurons}
-  </>;
 }
 
 export default function MatchEvaluation({g,i,flip,controls,reports,review}) {
@@ -250,15 +260,11 @@ export default function MatchEvaluation({g,i,flip,controls,reports,review}) {
     gameOver={i===g.moves.length && g.result!=="*"} />;
 }
 
-export function LiveEvaluation({fen, flip, controls, reports, pending,played,gameOver,engines}) {
+export function LiveEvaluation({fen, flip, controls, reports, current,played,gameOver,engines,review}) {
   const players=["w","b"].map(color=>{
     const engine=engines[color];
-    return {...matchPlayer(engine?.raw ?? "You",true), name:engine?.name ?? "You"};
+    return {...matchPlayer(engine?.raw ?? "You",true), name:engine?.name ?? "You", browserEngine:engine};
   });
-  const roots=useMemo(()=>[pending,played].filter(Boolean).map(search=>({
-    side:Number(search.side==="b"),previous:search===played,
-    frames:principalFrames(fen,search,search===played),
-    report:{...search.info,ply:search.ply-1},
-  })).sort((a,b)=>a.side-b.side),[fen,pending,played]);
-  return <MatchPanels {...{players,roots,flip,controls,reports,fen,gameOver}}/>;
+  const roots=useMemo(()=>liveRoots(fen,current,played),[fen,current,played]);
+  return <MatchPanels {...{players,roots,flip,controls,reports,fen,gameOver,review}}/>;
 }

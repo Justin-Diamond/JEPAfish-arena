@@ -1,5 +1,6 @@
-import AnalysisControls, {useAnalysisControls} from "./AnalysisControls";
-import { FoldPanel, EvaluationHistory } from "./ArenaPanels";
+import {useAnalysisControls} from "./AnalysisControls";
+import { FoldPanel, EvaluationHistory, RecordedSearch } from "./ArenaPanels";
+import { MoveList } from "./ReplayBar";
 import EvaluationBar from "./EvaluationBar";
 import { liveSearchHistory } from "./search-score";
 import OpponentPicker from "./OpponentPicker";
@@ -37,7 +38,6 @@ import {
   playWorkers,
   playerNames,
   previewMoves,
-  whiteScore,
 } from "./play-game";
 import { Chess } from "chess.js";
 import "./play.css";
@@ -68,11 +68,6 @@ const squares = Array.from(
   { length: 64 },
   (_, k) => "abcdefgh"[k % 8] + (8 - (k >> 3)),
 );
-const compact = new Intl.NumberFormat("en", {
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
-
 export function PlayBoard({ board, last, flipped, active, onMove }) {
   const [selected, select] = useState(null);
   const [promotions, promote] = useState(null);
@@ -220,64 +215,6 @@ export function PlayBoard({ board, last, flipped, active, onMove }) {
   );
 }
 
-function Readings({ report }) {
-  const info = report?.info;
-  return (
-    <>
-      <div className="readings">
-        <div>
-          Evaluation<strong>{whiteScore(info, report?.side)}</strong>
-        </div>
-        <div>
-          Depth<strong>{info?.depth ?? "—"}</strong>
-        </div>
-        <div>
-          Nodes
-          <strong>
-            {info?.nodes == null ? "—" : compact.format(info.nodes)}
-          </strong>
-        </div>
-        <div>
-          Time
-          <strong>{info?.timeMs == null ? "—" : info.timeMs + " ms"}</strong>
-        </div>
-      </div>
-      {report?.pv && (
-        <div className="play-line">
-          <b>Line</b> {report.pv}
-        </div>
-      )}
-    </>
-  );
-}
-
-function Search({ report, opponent, rival, showEngine, engine }) {
-  return (
-    <FoldPanel className="play-analysis" title="Engine analysis" extra={
-      <small>{opponent ? "Last search by each side" : engine}</small>}>
-      {[
-        [report, showEngine && engine],
-        [rival, opponent],
-      ].map(
-        ([entry, name]) =>
-          name && (
-            <div key={name} className="play-report">
-              <div className="play-report-title">
-                {name}{" "}
-                <small>
-                  {entry
-                    ? "Before " + entry.san + " · ply " + (entry.ply - 1)
-                    : "Awaiting move"}
-                </small>
-              </div>
-              <Readings report={entry} />
-            </div>
-          ),
-      )}
-    </FoldPanel>
-  );
-}
-
 function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, colorChoice, setColorChoice }) {
   const [started, setStarted] = useState(false);
   const [drawnSide, setDrawnSide] = useState("w");
@@ -309,7 +246,6 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const [retry, setRetry] = useState(0);
   const workers = useRef({});
   const seq = useRef(0);
-  const moveList = useRef(null);
   const { board, history, result } = useMemo(
     () => buildGame(moves, side, rivalName, engine),
     [moves, side, rivalName, engine],
@@ -319,11 +255,15 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const {visible}=controls;
   const points = useMemo(() => liveSearchHistory(reports, moves.length), [reports, moves.length]);
   const barReports = points[view.ply];
+  const notation = useMemo(() => ({
+    moves: history, result: result === "*" ? "" : result,
+    variations: new Set(reports.filter(r=>r.info?.openingVariation).map(r=>r.ply)),
+  }), [history, result, reports]);
   const end = outcome(board);
   function seek(ply) {
     const target = Math.max(0, Math.min(moves.length, ply));
     if (target === view.ply) return;
-    if (!end) setPaused(true);
+    if (!end) setPaused(watch || target < moves.length);
     setCursor(target === moves.length ? null : target);
   }
   function togglePause() {
@@ -335,7 +275,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     setPaused(!paused);
   }
   useEffect(() => {
-    if (!watch || !started) return;
+    if (!started) return;
     function step(e) {
       if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey ||
           e.target.closest?.("select,textarea,input,[contenteditable=true],[role=slider]")) return;
@@ -446,16 +386,6 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     );
     return () => clearTimeout(timer);
   }, [pending, paused, error]);
-  useEffect(() => {
-    const list = moveList.current;
-    if (!list) return;
-    if (!view.reviewing) { list.scrollTop = list.scrollHeight; return; }
-    const active = list.querySelector('[aria-current="step"]');
-    if (!active) { list.scrollTop = 0; return; }
-    const top = active.offsetTop;
-    if (top < list.scrollTop || top + active.offsetHeight > list.scrollTop + list.clientHeight)
-      list.scrollTop = Math.max(0,top - (list.clientHeight - active.offsetHeight)/2);
-  }, [view.ply,view.reviewing]);
   function undo() {
     const line = moves.slice(0, history.at(-1).color === side ? -1 : -2);
     setMoves(line);
@@ -486,7 +416,8 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       smallbrain:"smallbrain/index.html",stockfish:"stockfish/index.html",
       david:"tinypawn/README.txt",goliath:"tinypawn/README.txt"
     }[bot.id];
-    return <div className="play-player" data-side={color}>
+    const active = started && ((!end || view.reviewing) ? view.turn === color : color === side);
+    return <div className={"play-player box"+(active?" to-move":"")} data-side={color}>
       {(watch || started) && <i className={color === "w" ? "white-side" : "black-side"} />}
       {bot && allowChange ?
         <OpponentPicker player={bot} other={engines[color==="w"?"b":"w"]} color={watch ? colorName(color) : "Opponent"}
@@ -496,7 +427,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
         aria-label={bot.name+" source and license"} title="Source and license" target="_blank" rel="noopener">
         <ExternalLink size={13}/></a>}
       {!bot && <small>{started || colorChoice !== "random" ? colorName(color) : "Random color"}</small>}
-      {started && ((!end || view.reviewing) ? view.turn === color : color === side) && (
+      {active && (
         <b className={thinking ? "thinking" : ""} role="status">{status}</b>
       )}
     </div>;
@@ -574,99 +505,76 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           </button>
         </article>
       )}
-      <AnalysisControls controls={controls}/>
-      <div className="play-layout">
-        <section>
-          {player(flipped ? "w" : "b")}
-          <EvaluationBar names={visible} reports={barReports} flip={flipped}>
-          {watch ? (
-            <div className="play-board">
-              <Diagram
-                fen={view.fen}
-                move={view.move}
-                flip={flipped}
-                coordinates
-              />
-            </div>
-          ) : (
-            <PlayBoard
-              key={moves.length}
-              board={board}
-              flipped={flipped}
-              active={ready && !engineTurn && !end && !error}
-              last={history.at(-1)}
-              onMove={(move) => setMoves([...moves, move])}
-            />
-          )}
-          </EvaluationBar>
-          {player(flipped ? "b" : "w")}
-          {started && <>
-          <div className="play-actions">
-            <button onClick={() => flip(!flipped)}>
-              <ArrowDownUp size={15} /> Flip board
-            </button>
-            {watch ? (
-              <div className="watch-steps" role="group" aria-label="Review position">
-                <button aria-label="Previous move" title="Previous move (←)" onClick={()=>seek(view.ply-1)} disabled={!view.ply}><ArrowLeft size={16}/></button>
-                <small>Ply {view.ply} / {moves.length}</small>
-                <button aria-label="Next move" title="Next move (→)" onClick={()=>seek(view.ply+1)} disabled={!view.reviewing}><ArrowRight size={16}/></button>
-                <button aria-label="Latest position" title="Latest position" disabled={!view.reviewing} onClick={()=>seek(moves.length)}><ChevronsRight size={16}/></button>
-              </div>
-            ) : (
-              <button
-                disabled={!!thinking || !history.some((m) => m.color === side)}
-                onClick={undo}
-              >
-                <Undo2 size={16} /> Undo turn
+      <LiveEvaluation reports={barReports} engines={engines} controls={controls} fen={view.fen}
+        gameOver={!view.reviewing && !!end} flip={flipped} current={view.reviewing ? view.next : null}
+        played={view.played} review={{
+          board: <section className="review-board live-board">
+            {player(flipped ? "w" : "b")}
+            <EvaluationBar names={visible} reports={barReports} flip={flipped}>
+              {watch || view.reviewing ? (
+                <div className="play-board">
+                  <Diagram
+                    fen={view.fen}
+                    move={view.move}
+                    flip={flipped}
+                    coordinates
+                  />
+                </div>
+              ) : (
+                <PlayBoard
+                  key={moves.length}
+                  board={board}
+                  flipped={flipped}
+                  active={ready && !engineTurn && !end && !error}
+                  last={history.at(-1)}
+                  onMove={(move) => setMoves([...moves, move])}
+                />
+              )}
+            </EvaluationBar>
+            {player(flipped ? "b" : "w")}
+            {started && <div className="play-actions box">
+              <button onClick={() => flip(!flipped)}>
+                <ArrowDownUp size={15} /> Flip board
               </button>
-            )}
-          </div>
-          <EvaluationHistory points={points} names={visible} i={view.ply} seek={watch && reports.length ? seek : undefined} />
-          <FoldPanel className="play-moves" title="Moves" extra={moves.length > 0 && (
-                <a
-                  href={
-                    "data:text/plain;charset=utf-8," +
-                    encodeURIComponent(board.pgn())
-                  }
-                  download={watch ? "jepafish-exhibition.pgn" : "jepafish.pgn"}
+              {watch ? (
+                <div className="watch-steps" role="group" aria-label="Review position">
+                  <button aria-label="Previous move" title="Previous move (←)" onClick={()=>seek(view.ply-1)} disabled={!view.ply}><ArrowLeft size={16}/></button>
+                  <small>Ply {view.ply} / {moves.length}</small>
+                  <button aria-label="Next move" title="Next move (→)" onClick={()=>seek(view.ply+1)} disabled={!view.reviewing}><ArrowRight size={16}/></button>
+                  <button aria-label="Latest position" title="Latest position" disabled={!view.reviewing} onClick={()=>seek(moves.length)}><ChevronsRight size={16}/></button>
+                </div>
+              ) : view.reviewing ? (
+                <button className="return-live" onClick={()=>seek(moves.length)}>
+                  <ChevronsRight size={16} /> {end ? "Final position" : "Return to game"}
+                </button>
+              ) : (
+                <button
+                  disabled={!!thinking || !history.some((m) => m.color === side)}
+                  onClick={undo}
                 >
-                  <Download size={15} /> PGN
-                </a>
-              )}>
-            {!moves.length ? (
-              <p>
-                {watch ? "Waiting for the first move…"
-                  : "Drag a piece or select it and tap a highlighted square."}
-              </p>
-            ) : (
-              <div ref={moveList} className={watch ? "notation watch-notation" : "notation"}>
-                {history.map((m, i) => (
-                  <React.Fragment key={i}>
-                    {i % 2 === 0 && <small>{i / 2 + 1}.</small>}
-                    {watch ? <button type="button" onClick={()=>seek(i+1)}
-                      aria-label={"Go to "+(Math.floor(i/2)+1)+(i%2 ? "... " : ". ")+m.san}
-                      aria-current={view.ply===i+1 ? "step" : undefined}
-                      title={reports[i]?.info?.openingVariation ? "Opening variation" : undefined}>
-                      {m.san}
-                    </button> : <span>{m.san}</span>}
-                  </React.Fragment>
-                ))}
-                {end && <strong>{result}</strong>}
-              </div>
-            )}
-          </FoldPanel>
-          </>}
-        </section>
-        <aside>
-          {visible.some(Boolean) && <Search engine={engine} showEngine={!!visible[engineSide==="w" ? 0 : 1]}
-            report={view.last[engineSide]}
-            opponent={visible[engineSide==="w" ? 1 : 0] ? rivalName : null}
-            rival={watch ? view.last.b : null}
-          />}
-          <LiveEvaluation reports={barReports} engines={engines} controls={controls} fen={view.fen} gameOver={!view.reviewing && !!end} flip={flipped}
-            pending={view.next} played={view.played} />
-        </aside>
-      </div>
+                  <Undo2 size={16} /> Undo turn
+                </button>
+              )}
+            </div>}
+          </section>,
+          history: visible.some(Boolean) && <EvaluationHistory points={points} names={visible} i={view.ply}
+            seek={reports.length ? seek : undefined} live />,
+          moves: <FoldPanel className="replay-moves" title="Moves" extra={moves.length > 0 && (
+              <a
+                href={
+                  "data:text/plain;charset=utf-8," +
+                  encodeURIComponent(board.pgn())
+                }
+                download={watch ? "jepafish-exhibition.pgn" : "jepafish.pgn"}
+              >
+                <Download size={15} /> PGN
+              </a>
+            )}>
+            {moves.length ? <MoveList game={notation} pos={view.ply} seek={seek}/> :
+              <p className="moves-empty">Waiting for the first move</p>}
+          </FoldPanel>,
+          recorded: <RecordedSearch names={[names.w,names.b]} reports={barReports} visible={visible}/>,
+        }}/>
     </>
   );
 }

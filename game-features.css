@@ -19,22 +19,6 @@
 .fm-relative {grid-area:2 / 1;align-self:center;text-align:center;font-size:11px;line-height:1.25;color:#b8aea1}
 .fm-metrics button[aria-pressed=true],.fm-metrics button:hover {border-color:#bc955e;color:#ffdb9b;background:#372e22}
 .fm-metrics button[aria-pressed=true] b {color:var(--gold)}
-.fm-body {display:grid;grid-template-columns:15px minmax(0,1fr);gap:8px;max-width:372px;margin:14px auto 0}
-.fm-sides {display:grid;grid-template-rows:1fr 1fr;color:#d1c7ba;font-size:10px;font-weight:600;
-  letter-spacing:.09em;text-transform:uppercase;place-items:center}
-.fm-sides span {writing-mode:vertical-rl;transform:rotate(180deg)}
-.game-features .ed-map {max-width:none;width:100%;position:relative;cursor:pointer;gap:2px}
-.game-features .ed-map i {width:100%}
-.game-features .ed-map i:hover {box-shadow:inset 0 0 0 1px white}
-.game-features .ed-map:not(.grouped) i:nth-child(n+193):nth-child(-n+216),
-.game-features .ed-map.grouped i:nth-child(n+193):nth-child(-n+212) {margin-top:8px}
-/* 20 latent neurons per row, then 12 larger labeled neurons per side. */
-.game-features .ed-map.grouped {grid-template-columns:repeat(60,minmax(0,1fr))}
-.game-features .ed-map.grouped i {grid-column:span 3}
-.game-features .ed-map.grouped .named {grid-column:span 5;margin-top:3px;border-radius:3px}
-.game-features .fm-tip {pointer-events:none;position:absolute;z-index:1;transform:translate(-50%,calc(-100% - 6px));
-  color:#ffdfab;background:#110f0df5;border:1px solid #8a6c47;box-shadow:0 2px 8px #0006;
-  border-radius:6px;width:max-content;max-width:200px;padding:5px 8px;font-size:11px;line-height:1.4;text-align:center}
 .fm-legend {flex-wrap:wrap}
 .fm-legend span {display:flex;align-items:center;gap:5px}
 .fm-legend i {height:6px;width:64px;border-radius:2px;background:linear-gradient(90deg,#393228,#f6c174)}

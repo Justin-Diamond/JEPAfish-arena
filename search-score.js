@@ -26,14 +26,21 @@ export function whiteSearch(info, side) {
   };
 }
 
+// Keep search telemetry and the readable principal variation alongside the
+// normalized White score. The worker's raw UCI line is still used for replay.
+export function liveReport(entry) {
+  return {
+    ...entry.info, ply: entry.ply - 1, pv: entry.pv,
+    ...whiteSearch(entry.info, entry.side),
+  };
+}
+
 export function liveSearchHistory(reports, moveCount) {
   const points = Array.from({ length: moveCount + 1 }, () => [null, null]);
   for (const entry of reports) {
     const ply = entry.ply - 1;
     if (!points[ply]) continue;
-    points[ply][entry.side === "b" ? 1 : 0] = {
-      ply, mode: entry.info?.mode, ...whiteSearch(entry.info, entry.side),
-    };
+    points[ply][entry.side === "b" ? 1 : 0] = liveReport(entry);
   }
   // Score the board before the move and carry each report, including its
   // original ply, until the next report from that player. A gap stays a gap.

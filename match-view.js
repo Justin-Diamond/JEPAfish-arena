@@ -1,5 +1,6 @@
 import { engineName, searchFen } from "./games.js";
-import { searchLine } from "./preview.js";
+import { principalFrames, searchLine } from "./preview.js";
+import { liveReport } from "./search-score.js";
 
 // A checkpoint is only assigned to an identified Arena player. Imported PGN
 // names alone don't establish the engine build, weights or search options.
@@ -51,6 +52,19 @@ export function firstDecision(game) {
   return recordedRoot(game,previous).report ? previous : Math.min(at,game.moves.length);
 }
 
+function hasSearch(report) {
+  return report?.depth > 0 && !["greedy","oracle","multioracle"].includes(report.mode);
+}
+
+export function liveRoots(fen, current, played) {
+  return [current,played].filter(Boolean).map(entry=>{
+    const previous=entry===played;
+    const report=liveReport(entry);
+    return {side:Number(entry.side==="b"), previous, report,
+      frames:hasSearch(report) ? principalFrames(fen,entry,previous) : []};
+  }).sort((a,b)=>a.side-b.side);
+}
+
 export function recordedRoot(game, index) {
   const fen = game.positions[index];
   const side = Number(fen.split(" ")[1] === "b");
@@ -61,8 +75,7 @@ export function recordedRoot(game, index) {
   const report = [game.frames[index + 1],game.frames[index]]
     .map((frame) => frame?.engines?.[side])
     .find((item) => item?.ply === ply && searchFen(game,item) === fen);
-  const one = ["greedy","oracle","multioracle"].includes(report?.mode);
-  const frames = report?.pv && !one && report.depth > 0 ? searchLine(fen, report.pv) : [];
+  const frames = report?.pv && hasSearch(report) ? searchLine(fen, report.pv) : [];
   return {side, report, frames};
 }
 

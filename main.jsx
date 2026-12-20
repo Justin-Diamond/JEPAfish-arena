@@ -1,5 +1,5 @@
 import {useAnalysisControls} from "./AnalysisControls";
-import { FoldPanel, EvaluationHistory } from "./ArenaPanels";
+import { FoldPanel, EvaluationHistory, EngineBadge, RecordedSearch, short } from "./ArenaPanels";
 import React, { useState as state, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -23,7 +23,6 @@ import PlayPage, { PositionStudy, ArenaHeader } from "./Play";
 import { paperStudies } from "./insight";
 import MatchEvaluation from "./MatchEvaluation";
 import Leaderboard from "./ArenaLeaderboard";
-import { logoFor, initialsFor } from "./badges";
 import {
   Upload,
   SkipBack,
@@ -46,7 +45,6 @@ import "./replay.css";
 import { ReplayBar, MoveList } from "./ReplayBar";
 import EvaluationBar from "./EvaluationBar";
 import { firstDecision } from "./match-view";
-import { formatSearch } from "./search-score";
 import "./review-layout.css";
 import {
   demos,
@@ -61,32 +59,8 @@ import {
   playerLimit,
 } from "./games";
 const fmt = (n) => (n == null ? "—" : (n > 0 ? "+" : "") + n.toFixed(2));
-const short = (n) =>
-  n == null
-    ? "—"
-    : Intl.NumberFormat("en", {
-        notation: "compact",
-        maximumFractionDigits: 2,
-      }).format(n);
 const number = (i) => String(i + 1).padStart(2, "0");
-const signedCp = (value) => (value > 0 ? "+" : "") + value + " cp";
 const duration = (ms) => (ms >= 1000 ? ms / 1000 + " s" : ms + " ms");
-function EngineBadge({ name, compact = false }) {
-  const src = logoFor(name);
-  const [failed, fail] = state("");
-  return (
-    <span
-      className={"engine-badge" + (compact ? " compact" : "")}
-      aria-hidden="true"
-    >
-      {src && failed !== src ? (
-        <img src={src} loading="lazy" alt="" onError={() => fail(src)} />
-      ) : (
-        initialsFor(name)
-      )}
-    </span>
-  );
-}
 function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, playbackRate, setPlaybackRate }) {
   const move = g.moves[i - 1],
     turn = +(g.positions[i].split(" ")[1] === "b");
@@ -200,100 +174,6 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
 function History({ g, i, seek, visible }) {
   const points = g.positions.map((_, k) => frame(g, k).engines || []);
   return <EvaluationHistory points={points} names={visible} i={i} seek={seek} />;
-}
-function RecordedSearch({g,f,visible}) {
-  if (!visible.some(Boolean)) return null;
-  return (
-      <FoldPanel className="recorded-search" title="Recorded search"
-        extra={<small>{g.sample ? "Simulated" : visible.every(Boolean) ? "Last search by each side" : "Selected player"}</small>}>
-        <div className="duo">
-          {visible.map((name, j) => {
-            if (!name) return null;
-            const e = f.engines?.[j] || {};
-            const policy = name === "LeWM-Chess";
-              const onePly = ["oracle", "multioracle", "greedy"].includes(e.mode);
-            return (
-              <div className="engine" key={j}>
-                <strong>
-                  <EngineBadge name={g.names[j]} compact />
-                  <span title={name}>{name}</span>
-                  {e.ply != null && <small>Ply {e.ply}</small>}
-                </strong>
-                <div className="stats">
-                    {(onePly
-                      ? [
-                          ["Candidates", e.candidates],
-                          ["Replies", 0],
-                          ["Forecasts", e.predictions],
-                          ["Move score", formatSearch(e)],
-                        ]
-                      : policy
-                    ? [
-                        ["Policy calls", short(e.nodes)],
-                        ["Time", e.timeMs != null ? e.timeMs + " ms" : null],
-                      ]
-                    : [
-                        ["Search", formatSearch(e)],
-                        [
-                          "Depth",
-                          e.seldepth != null
-                            ? (e.depth ?? "—") + "/" + e.seldepth
-                            : e.depth,
-                        ],
-                        ["Nodes", short(e.nodes)],
-                        [e.estimatedNps ? "≈NPS" : "NPS", short(e.nps)],
-                        [
-                          "TT hits",
-                          e.tt != null ? +e.tt.toFixed(1) + "%" : null,
-                        ],
-                        ["Time", e.timeMs != null ? e.timeMs + " ms" : null],
-                        ...(e.predictions > 0
-                          ? [["Forecasts", short(e.predictions)]]
-                          : []),
-                        ...(e.horizon && e.predictions && e.horizon
-                          ? [["Horizon", e.horizon + " plies"]]
-                          : []),
-                        ...(e.hashfull != null
-                          ? [["Hash", +(e.hashfull / 10).toFixed(1) + "%"]]
-                          : []),
-                        ...(e.tbhits != null
-                          ? [["TB hits", short(e.tbhits)]]
-                          : []),
-                      ]
-                  ).filter(([,v])=>v!=null && v!=="—").map(([label, v]) => (
-                    <span key={label}>
-                      {label}
-                      <b>{v ?? "—"}</b>
-                    </span>
-                  ))}
-                  {e.forecastBiasCp != null && (
-                    <span
-                      className="forecast-bias"
-                      title={
-                        "Chosen move’s search adjustment from White’s perspective." +
-                        (e.forecastDeltaCp == null
-                          ? ""
-                          : " Predicted change over " +
-                            e.horizon +
-                            " plies after the move is " +
-                            signedCp(e.forecastDeltaCp) +
-                            ".")
-                      }
-                    >
-                      Forecast bias (White)
-                      <b>{signedCp(e.forecastBiasCp)}</b>
-                    </span>
-                  )}
-                </div>
-                  <div className="pv" title={e.pv}>
-                    {policy || onePly ? "Move" : "PV"}　{e.pv || "—"}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </FoldPanel>
-  );
 }
 const elo = (value) =>
   Number.isFinite(value)
@@ -1650,7 +1530,7 @@ function App() {
                 visible,
               }}
             />,
-            history: <History {...{g,i:pos,seek,visible}}/>,
+            history: visible.some(Boolean) && <History {...{g,i:pos,seek,visible}}/>,
             moves: <FoldPanel title="Moves" className="replay-moves" extra={
               <a
                 download={
@@ -1670,7 +1550,7 @@ function App() {
             }>
             <MoveList game={g} pos={pos} seek={seek}/>
           </FoldPanel>,
-            recorded: <RecordedSearch {...{g,f,visible}}/>,
+            recorded: <RecordedSearch names={g.names} reports={f.engines} sample={g.sample} visible={visible}/>,
             projection: query.get("view")==="projection" && <details className="historic-projection">
               <summary>Historical projection from the original engine</summary>
               <Lookahead game={g} reports={f.engines} flip={flip} />

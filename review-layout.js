@@ -11,6 +11,12 @@ const desktop=[
 ];
 const narrow=[["board","history","moves","position","concepts","line0","line1","choices","heatmap","neurons","recorded","projection"]];
 export const defaultWidths=[29,38,33];
+const canHide=id=>typeof id==="string" && id!=="board" && Object.hasOwn(panelNames,id);
+
+export function togglePanel(hidden,id) {
+  if(!canHide(id))return hidden;
+  return hidden.includes(id) ? hidden.filter(p=>p!==id) : [...hidden,id];
+}
 
 export function restoreLayout(saved,compact) {
   const defaults=compact?narrow:desktop;
@@ -21,7 +27,8 @@ export function restoreLayout(saved,compact) {
   const widths=saved?.widths;
   const sized=Array.isArray(widths) && widths.length===3 && widths.every(n=>Number.isFinite(n) && n>0)
     && Math.abs(widths[0]+widths[1]+widths[2]-100)<0.01;
-  return {columns:valid ? list : defaults, widths:sized ? widths : defaultWidths};
+  const hidden=Array.isArray(saved?.hidden) ? [...new Set(saved.hidden.filter(canHide))] : [];
+  return {columns:valid ? list : defaults, widths:sized ? widths : defaultWidths, hidden};
 }
 
 // Keep slots for unavailable panels, so changing games or hiding an engine

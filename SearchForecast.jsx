@@ -241,12 +241,13 @@ function ForecastPanel({
   rootLabel,
   scores,
   preference,
+  empty,
 }) {
   const [view, setView] = useState(() => storedView(preference));
   const panel = useId();
   const { frames, step, source, depth, nodes, error } = line ?? {};
   const select = line?.choose ?? line?.select;
-  if (recordedOnly && (!frames?.[step]?.move || !playerName)) return null;
+  if (recordedOnly && (!playerName || (!empty && !frames?.[step]?.move))) return null;
   const expanded = view === "expanded";
   const hidden = view.startsWith("minimized-");
   const root = frames ? rootPly(frames[0].fen) : 0;
@@ -278,7 +279,9 @@ function ForecastPanel({
       data-root-label={rootLabel}
     >
       <h2>
-        <button
+        {empty ? <span className="sf-title sf-player">{playerName}
+          <small>Search line · {rootLabel}</small>
+        </span> : <button
           type="button"
           className="sf-title"
           title={resize}
@@ -304,7 +307,7 @@ function ForecastPanel({
           ) : (
             <Maximize2 size={15} aria-hidden="true" />
           )}
-        </button>
+        </button>}
         {hidden && frames && !rootLabel && <small>{distance(step)}</small>}
         <button
           type="button"
@@ -324,7 +327,7 @@ function ForecastPanel({
         </button>
       </h2>
       <div id={panel} hidden={hidden}>
-        {!frames ? (
+        {empty ? <div className="sf-empty">{empty}</div> : !frames ? (
           <div className="preview-placeholder" role="status">
             {error
               ? "No verified line for this position."

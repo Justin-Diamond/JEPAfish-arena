@@ -72,6 +72,7 @@ export function MoveList({game,pos,seek}) {
       const last=game.moves[k+1];
       if(k && move.color==="b")return null;
       const link=(m,i,pfx)=><button className={pos===i?"on":""} aria-current={pos===i?"step":undefined}
+        title={game.variations?.has(i) ? "Opening variation" : undefined}
         aria-label={"Go to "+pfx+m.san} onClick={()=>seek(i)}>{m.san}</button>;
       return <div className="notation-pair" key={k}>
         <small>{num}.</small>
@@ -79,6 +80,6 @@ export function MoveList({game,pos,seek}) {
         {move.color==="b" ? link(move,k+1,prefix) : last && link(last,k+2,num+"... ")}
       </div>;
     })}
-    <strong>{game.result}</strong>
+    {game.result && <strong>{game.result}</strong>}
   </div>
 }
