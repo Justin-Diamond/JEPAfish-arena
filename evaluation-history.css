@@ -91,6 +91,18 @@
   text-align: right;
 }
 
+.history .eh-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.history .eh-score small {
+  color: var(--eh-dim);
+  font-size: 10px;
+}
+
 .history .graph.eh-plot {
   position: relative;
   margin: 13px 10px 20px 30px;
@@ -206,7 +218,7 @@
   white-space: nowrap;
 }
 
-@container (max-width: 400px) {
+@container (max-width: 500px) {
   .history .eh-units {
     display: none;
   }

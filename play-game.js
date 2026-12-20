@@ -1,5 +1,6 @@
 import { Chess } from "chess.js";
 import { resolveOpponent } from "./browser-engines.js";
+import { formatSearch, whiteSearch } from "./search-score.js";
 
 // Start only the selected workers, with independent transposition tables.
 export function playWorkers(engineSide, watch, opponent=resolveOpponent(null,watch), challenger=resolveOpponent()) {
@@ -123,10 +124,5 @@ export function legalDestinations(board, from) {
 }
 
 export function whiteScore(info, side) {
-  const sign = side === "w" ? 1 : -1;
-  if (Number.isFinite(info?.mate))
-    return (sign * info.mate < 0 ? "−M" : "M") + Math.abs(info.mate);
-  if (!Number.isFinite(info?.score)) return "—";
-  const value = (sign * info.score) / 100;
-  return (value > 0 ? "+" : "") + value.toFixed(2);
+  return formatSearch(whiteSearch(info, side));
 }

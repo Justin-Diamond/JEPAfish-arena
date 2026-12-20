@@ -1,0 +1,202 @@
+import React, {useEffect, useLayoutEffect, useRef, useState} from "react";
+import {createPortal} from "react-dom";
+import {GripVertical, RotateCcw} from "lucide-react";
+import AnalysisControls from "./AnalysisControls";
+import {columnNames, panelNames, fitWidths, movePanel, resizeColumns, restoreLayout} from "./review-layout";
+
+const narrowScreen="(max-width: 1019px)";
+const storageKey=compact=>"jepafish.review."+(compact?"stack":"desktop")+".v1";
+const load=compact=>{
+  let saved;
+  try { saved=JSON.parse(localStorage.getItem(storageKey(compact))); } catch {}
+  return restoreLayout(saved,compact);
+};
+const visibleSlots=col=>[...col.children].filter(n=>n.offsetHeight);
+
+export default function ReviewLayout({controls,panels}) {
+  const root=useRef(null), columns=useRef([]), action=useRef(null);
+  const [compact,setCompact]=useState(()=>matchMedia(narrowScreen).matches);
+  const [layouts,setLayouts]=useState(()=>({true:load(true),false:load(false)}));
+  const {columns:order,widths}=layouts[compact];
+  const [menu,setMenu]=useState(null);
+  const [upward,setUpward]=useState(false);
+  const [space,setSpace]=useState(window.innerWidth-64);
+  const [drag,setDrag]=useState(null);
+  const actual=fitWidths(widths,space);
+  // Each portal keeps its own component state, including pinned neurons,
+  // when its host moves to a different parent column.
+  const [slots]=useState(()=>Object.fromEntries(Object.keys(panelNames).map(id=>{
+    const el=document.createElement("div");
+    el.className="review-slot";
+    el.dataset.panel=id;
+    return [id,el];
+  })));
+  useLayoutEffect(()=>{
+    order.forEach((list,c)=>{
+      const col=columns.current[c];
+      list.forEach((id,i)=>{
+        if(col.children[i]!==slots[id]) col.insertBefore(slots[id],col.children[i]??null);
+      });
+    });
+  },[order,slots]);
+  useLayoutEffect(()=>{
+    const grid=root.current, media=matchMedia(narrowScreen);
+    function measure(){
+      setCompact(media.matches);
+      setSpace(Math.max(1,grid.clientWidth-28));
+      grid.style.setProperty("--review-top",grid.offsetTop+"px");
+    }
+    const resize=new ResizeObserver(measure);
+    for(const el of grid.parentElement.children)resize.observe(el);
+    window.addEventListener("resize",measure);
+    measure();
+    return ()=>{resize.disconnect();window.removeEventListener("resize",measure)};
+  },[]);
+  useEffect(()=>{
+    const outside=e=>{if(!e.target.closest(".panel-options"))setMenu(null)};
+    function cancel(e) {
+      if(e.key==="Escape"){
+        setMenu(null);
+        setDrag(null);
+        action.current=null;
+      }
+    }
+    document.addEventListener("pointerdown",outside);
+    document.addEventListener("keydown",cancel);
+    return ()=>{
+      document.removeEventListener("pointerdown",outside);
+      document.removeEventListener("keydown",cancel);
+    };
+  },[]);
+  function save(next) {
+    setLayouts(prev=>({...prev,[compact]:next}));
+    try {localStorage.setItem(storageKey(compact),JSON.stringify(next))} catch {}
+    setMenu(null);
+  }
+  function place(id,col,before) {
+    save({columns:movePanel(order,id,col,before),widths});
+    requestAnimationFrame(()=>{
+      const panel=slots[id], column=panel.parentElement;
+      if(!panel.isConnected)return;
+      if(compact)panel.scrollIntoView({block:"start"});
+      else {
+        const box=column.getBoundingClientRect(), rect=panel.getBoundingClientRect();
+        if(rect.top<box.top || rect.bottom>box.bottom)
+          column.scrollTop+=rect.top-box.top;
+      }
+      slots[id].querySelector(".panel-handle")?.focus({preventScroll:true});
+    });
+  }
+  function start(e,fields) {
+    if(e.button!==0 || !e.isPrimary)return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    action.current={...fields,x:e.clientX,y:e.clientY,initial:actual,pointer:e.pointerId};
+  }
+  function toggleMenu(id){
+    const button=slots[id].querySelector(".panel-handle").getBoundingClientRect();
+    const parent=slots[id].parentElement.getBoundingClientRect();
+    setUpward(Math.min(innerHeight,parent.bottom)-button.bottom<190 && button.top-Math.max(0,parent.top)>190);
+    setMenu(menu===id?null:id);
+  }
+  function locate(x,y,id) {
+    const col=columns.current.findIndex(el=>{
+      if(!el)return false;
+      const r=el.getBoundingClientRect();
+      return x>=r.left-7 && x<=r.right+7 && y>=r.top-15 && y<=r.bottom+15;
+    });
+    if(col<0)return {x,y,id,col};
+    const el=columns.current[col];
+    const items=visibleSlots(el).filter(s=>s!==slots[id]);
+    const target=items.find(s=>{
+      const r=s.getBoundingClientRect();
+      return y<r.y+r.height/2 && (r.width>el.clientWidth*.6 || x<r.right || y<r.y);
+    });
+    const rect=el.getBoundingClientRect();
+    const top=target?.getBoundingClientRect().top ?? (items.at(-1)?.getBoundingClientRect().bottom??rect.top)+8;
+    return {id,x,y,col,before:target?.dataset.panel,top:Math.min(rect.bottom-2,Math.max(rect.top,top-5)),left:rect.left,width:el.clientWidth};
+  }
+  function move(e) {
+    const a=action.current;
+    if(!a || a.pointer!==e.pointerId)return;
+    if(a.divider!=null){
+      const next=resizeColumns(a.initial,a.divider,e.clientX-a.x,space);
+      save({columns:order,widths:next});
+      return;
+    }
+    if(!a.moved && Math.hypot(e.clientX-a.x,e.clientY-a.y)<5)return;
+    a.moved=true;
+    setMenu(null);
+    setDrag(locate(e.clientX,e.clientY,a.id));
+  }
+  useEffect(()=>{
+    if(!drag || drag.col<0)return;
+    const col=columns.current[drag.col], r=col.getBoundingClientRect();
+    const dy=drag.y<Math.max(0,r.top)+48 ? -13 : drag.y>Math.min(window.innerHeight,r.bottom)-48 ? 13 : 0;
+    if(!dy)return;
+    const timer=setInterval(()=>{
+      (compact?window:col).scrollBy(0,dy);
+      setDrag(d=>d ? locate(d.x,d.y,d.id) : null);
+    },24);
+    return ()=>clearInterval(timer);
+  },[drag,compact]);
+  function finish(e) {
+    const a=action.current;
+    if(!a || a.pointer!==e.pointerId)return;
+    action.current=null;
+    setDrag(null);
+    if(e.type==="pointercancel" || a.divider!=null)return;
+    if(!a.moved) {toggleMenu(a.id);return;}
+    const dest=locate(e.clientX,e.clientY,a.id);
+    if(dest.col>=0)place(a.id,dest.col,dest.before);
+  }
+  const pointer={onPointerMove:move,onPointerUp:finish,onPointerCancel:finish};
+  function handle(id){
+    const name=panelNames[id];
+    const col=order.findIndex(arr=>arr.includes(id));
+    const visible=menu===id ? visibleSlots(columns.current[col]).map(n=>n.dataset.panel) : [];
+    const at=visible.indexOf(id);
+    return <div className="panel-options">
+      <button className="panel-handle" type="button" aria-expanded={menu===id}
+        aria-label={"Move "+name} title={"Drag "+name+" or click to move"}
+        onPointerDown={e=>start(e,{id})} {...pointer}
+        onClick={e=>{if(e.detail===0)toggleMenu(id)}}>
+        <GripVertical size={16}/>
+      </button>
+      {menu===id && <div className="panel-menu" data-up={upward} role="group" aria-label={"Move "+name}>
+        <button disabled={at<=0} onClick={()=>place(id,col,visible[0])}>Move to top</button>
+        <button disabled={at<=0} onClick={()=>place(id,col,visible[at-1])}>Move up</button>
+        <button disabled={at>=visible.length-1} onClick={()=>place(id,col,visible[at+2])}>Move down</button>
+        {order.length>1 && columnNames.map((label,c)=>c!==col &&
+          <button key={label} onClick={()=>place(id,c,order[c][0])}>{label} column</button>)}
+      </div>}
+    </div>;
+  }
+  return <>
+    <AnalysisControls controls={controls}>
+      <button className="review-reset" title="Restore the default panel order and column widths"
+        onClick={()=>{save(restoreLayout(null,compact));columns.current.forEach(c=>c?.scrollTo(0,0))}}>
+        <RotateCcw size={14}/> Reset layout
+      </button>
+    </AnalysisControls>
+    <div className="arena review-grid" ref={root} data-moving={drag?.id}
+      style={{gridTemplateColumns:compact ? "minmax(0,1fr)" : actual.map(v=>v+"fr").join(" 14px ")}}>
+      {order.map((_,c)=><React.Fragment key={c}>
+        {c>0 && <div role="separator" aria-label={"Resize "+columnNames[c-1]+" and "+columnNames[c]+" columns"}
+          className="review-divider" tabIndex={0} aria-orientation="vertical"
+          aria-valuenow={Math.round(actual.slice(0,c).reduce((a,b)=>a+b,0))}
+          onPointerDown={e=>start(e,{divider:c-1})} {...pointer}
+          onKeyDown={e=>{
+            if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
+            e.preventDefault();
+            save({columns:order,widths:resizeColumns(actual,c-1,e.key==="ArrowLeft"?-24:24,space)});
+          }}/>}
+        <div className="review-column" ref={el=>{columns.current[c]=el}} data-column={columnNames[c]}/>
+      </React.Fragment>)}
+      {Object.entries(slots).map(([id,slot])=>createPortal(
+        <>{handle(id)}{panels[id]}</>,slot,id))}
+      {drag && <div className="review-ghost" style={{left:drag.x+12,top:drag.y+8}}>{panelNames[drag.id]}</div>}
+      {drag?.col>=0 && <div className="review-insert" style={{left:drag.left,top:drag.top,width:drag.width}}/>}
+    </div>
+  </>;
+}

@@ -5,20 +5,37 @@
 .fm-selection,.fm-legend {display:flex;justify-content:space-between;align-items:center;gap:6px;margin:10px 0}
 .fm-selection small,.fm-legend,.fm-origin {font-size:11px;color:#c6bdb0;line-height:1.5}
 .fm-selection select {font-weight:600;color:var(--gold);flex:1}
-.fm-metrics {display:flex;gap:5px}
-.fm-metrics button {flex:1;min-width:0;display:grid;text-align:center;justify-content:center;gap:3px;
-  padding:7px 0;font-size:11px;color:#c9bfb0;background:#1b1916;border:1px solid var(--line);border-radius:6px}
-.fm-metrics b {font-size:16px;color:#faf6ee;font-weight:600}
+.fm-selection .fm-pin {font-size:11px;justify-content:center;align-items:center;display:inline-flex;gap:4px;
+  min-width:64px;min-height:30px;padding:4px 6px;color:#d4c8b7;background:#191714;border:1px solid var(--line);border-radius:6px}
+.fm-selection .fm-pin:hover,.fm-selection .fm-pin[aria-pressed=true] {border-color:#ac8957;color:var(--gold);background:#352b1f}
+.fm-metrics {display:grid;gap:4px}
+.fm-metrics button {min-width:0;min-height:64px;display:grid;align-content:center;text-align:center;justify-content:center;gap:2px;
+  padding:5px 0;font-size:11px;color:#c9bfb0;background:#1b1916;border:1px solid var(--line);border-radius:6px;line-height:1.2}
+.fm-metrics b {font-size:16px;color:#faf6ee;font-weight:600;font-variant-numeric:tabular-nums}
 .fm-metrics small {font-size:10.5px}
 .fm-metrics:not(.decoded) b {font-size:13px}
+.fm-metrics .fm-difference {grid-row:2;min-height:43px}
+.fm-metrics .fm-difference b {font-size:13px}
+.fm-relative {grid-area:2 / 1;align-self:center;text-align:center;font-size:11px;line-height:1.25;color:#b8aea1}
 .fm-metrics button[aria-pressed=true],.fm-metrics button:hover {border-color:#bc955e;color:#ffdb9b;background:#372e22}
 .fm-metrics button[aria-pressed=true] b {color:var(--gold)}
-.fm-body {display:grid;grid-template-columns:15px minmax(0,1fr);gap:8px;max-width:404px;margin:16px auto 0}
+.fm-body {display:grid;grid-template-columns:15px minmax(0,1fr);gap:8px;max-width:372px;margin:14px auto 0}
 .fm-sides {display:grid;grid-template-rows:1fr 1fr;color:#d1c7ba;font-size:10px;font-weight:600;
   letter-spacing:.09em;text-transform:uppercase;place-items:center}
 .fm-sides span {writing-mode:vertical-rl;transform:rotate(180deg)}
-.game-features .ed-map {max-width:none;width:100%}
-.game-features .ed-map i:nth-child(n+193):nth-child(-n+216) {margin-top:6px}
+.game-features .ed-map {max-width:none;width:100%;position:relative;cursor:pointer;gap:2px}
+.game-features .ed-map i {width:100%}
+.game-features .ed-map i:hover {box-shadow:inset 0 0 0 1px white}
+.game-features .ed-map:not(.grouped) i:nth-child(n+193):nth-child(-n+216),
+.game-features .ed-map.grouped i:nth-child(n+193):nth-child(-n+212) {margin-top:8px}
+/* 20 latent neurons per row, then 12 larger labeled neurons per side. */
+.game-features .ed-map.grouped {grid-template-columns:repeat(60,minmax(0,1fr))}
+.game-features .ed-map.grouped i {grid-column:span 3}
+.game-features .ed-map.grouped .named {grid-column:span 5;margin-top:3px;border-radius:3px}
+.game-features .fm-tip {pointer-events:none;position:absolute;z-index:1;transform:translate(-50%,calc(-100% - 6px));
+  color:#ffdfab;background:#110f0df5;border:1px solid #8a6c47;box-shadow:0 2px 8px #0006;
+  border-radius:6px;width:max-content;max-width:200px;padding:5px 8px;font-size:11px;line-height:1.4;text-align:center}
+.fm-legend {flex-wrap:wrap}
 .fm-legend span {display:flex;align-items:center;gap:5px}
 .fm-legend i {height:6px;width:64px;border-radius:2px;background:linear-gradient(90deg,#393228,#f6c174)}
 .fm-legend b,.fm-legend em {font:inherit;color:var(--gold)}
@@ -27,17 +44,20 @@
 .game-features details {font-size:12px;border-top:1px solid var(--line)}
 .game-features summary {padding-top:10px;color:var(--mint);cursor:pointer}
 .fm-table {margin-top:10px;max-height:340px;overflow:auto;overscroll-behavior:contain}
-.fm-table table {font-size:11px;width:100%;border-spacing:0;white-space:nowrap}
-.fm-table th,.fm-table td {text-align:right;padding:5px}
+.fm-table table {font-size:11px;width:100%;border-spacing:0;white-space:nowrap;line-height:1.35}
+.fm-table th,.fm-table td {text-align:right;padding:5px 3px;border-bottom:1px solid var(--line)}
 .fm-table thead th {position:sticky;top:0;background:#302c26;z-index:1}
-.fm-table th:first-child {text-align:left;position:sticky;left:0;background:#24211c}
-.fm-table thead th:first-child {z-index:2;background:#302c26}
-.fm-table button {padding:0;border:0;font:inherit;background:transparent;color:inherit}
+.fm-table th:first-child {text-align:left;white-space:normal}
+.fm-table button {display:block;text-align:left;padding:0;border:0;font:inherit;background:transparent;color:inherit;white-space:normal}
+.fm-table button span,.fm-table td small {display:block;font-size:10px;font-weight:400;color:#c6bdb0}
 .fm-table .active,.fm-table tbody tr:hover {background:#352e23;color:var(--gold)}
+@container(max-width:310px) {
+  .fm-table table {font-size:10px}
+  .fm-table th,.fm-table td {padding:4px 2px}
+}
 @container(max-width:370px) {
   .fm-metrics {gap:3px}
   .fm-metrics b {font-size:13px}
   .fm-metrics:not(.decoded) b {font-size:11px}
   .fm-metrics button {font-size:10px}
-  .game-features .ed-map {gap:2px}
 }

@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { FoldPanel } from "./ArenaPanels";
 import ConceptComparison, { ConceptGrid } from "./ConceptComparison";
 import SearchForecast, { distance } from "./SearchForecast";
+import { formatSearch } from "./search-score";
+import ReviewLayout from "./ReviewLayout";
 import GameFeatures from "./GameFeatures";
 import RuleHeatmap from "./RuleHeatmap";
 import { ruleScore } from "./rule-score";
@@ -49,9 +51,10 @@ function Concepts({ entries, net, step, projecting, forecast }) {
     ? Number(y.regular)-Number(x.regular) : y.channels.length-x.channels.length);
   if(!a)return null;
   const current=conceptPair(a.channels,b?.channels);
-  const line=projecting ? (a.regular && forecast?.concepts) : conceptPair(a.future?.concepts,b?.future?.concepts);
-  const props={compare:!!b, net, showLine:!!line, ahead:distance(projecting ? 4 : step),
-    futureLabel:projecting ? "JEPAfish forecast" : undefined, forecastOnly:projecting,
+  const line=conceptPair(a.future?.concepts,b?.future?.concepts);
+  const props={compare:!!b, net, showLine:!!line, ahead:distance(step),
+    prediction:projecting && a.regular ? forecast?.concepts : null,
+    futureLabel:!b ? "Search" : undefined,
     playerLabel:a.name,comparisonLabel:b?.name};
   return <div className="match-concepts">
     <ConceptGrid {...props} current={current.slice(0,4)} line={line ? line.slice(0,4) : null}/>
@@ -59,16 +62,47 @@ function Concepts({ entries, net, step, projecting, forecast }) {
   </div>;
 }
 
-function EngineScore({entry}) {
-  const {name,blend,overlay,recorded,blind,model,side,missing}=entry;
-  const source=overlay ? "Optional analysis" : recorded ? "Recorded" :
-    model && blend ? "Recalculated with match weights" : model ? (missing ? "Weights unavailable" : "Loading weights…") : entry.rulesOnly ? "Classical evaluation" : "No score recorded at this ply";
-  return <div className="match-static">
-    <div className="match-score-head">
-      <strong>{overlay ? "Analysis" : side===0?"White":"Black"} · {name}</strong>
-      <small>{source}{blind && " · No concept labels"}</small>
+function EngineScores({participants,entries,reports,ply,projecting,forecast,unavailable}) {
+  const [help,showHelp]=useState(false);
+  const explanation="JEPAfish’s evaluator estimates the future score without searching any moves.";
+  // The timeline holds the last decision by each player. Only the board
+  // column can use a newly computed score for a player who didn't move here.
+  const rows=[...participants, ...entries.filter(e=>e.overlay)];
+  const readings=rows.map(p=>{
+    const entry=p.overlay ? p : entries.find(e=>e.side===p.side);
+    const report=p.overlay ? null : reports?.[p.side];
+    return {p,entry,report};
+  });
+  const hasBoard=readings.some(({entry})=>entry);
+  const policy=readings.some(({report})=>["greedy","oracle","multioracle"].includes(report?.mode));
+  return <div className="match-ratings">
+    <div className="mr-row mr-head">
+      <span>Engine</span>
+      <span title="Latest score used in evaluation history">{policy ? "Last decision":"Last search"}</span>
+      {hasBoard && <span title="Evaluation of the displayed board before searching replies">Board only</span>}
+      {projecting && <button className="forecast-tip" type="button" title={explanation}
+        aria-expanded={help} onClick={()=>showHelp(!help)}>JEPA +4 ⓘ</button>}
     </div>
-    <b className="engine-value">{format(blend?.[2])}</b>
+    {readings.map(({p,entry,report})=>{
+      const label=p.overlay ? "Analysis" : p.side===0 ? "White":"Black";
+      const board=entry?.blend?.[2];
+      const source=entry?.overlay ? "Optional analysis" : entry?.recorded ? "Recorded board score" :
+        entry?.rulesOnly ? "Classical evaluation" : "Recomputed with match weights";
+      return <div className="mr-row" key={p.side??p.raw}>
+        <strong><small>{label}</small>{p.name}</strong>
+        <span className="mr-search">{formatSearch(report)}
+          {report?.ply!=null && <small>Ply {report.ply}</small>}
+        </span>
+        {hasBoard && <span className="mr-board" title={Number.isFinite(board)?source:"No board-only score available"}>
+          {format(board)}
+          {Number.isFinite(board) && <small>Ply {ply}</small>}
+        </span>}
+        {projecting && <span className="mr-future" title={p.regular?explanation:undefined}>
+          {p.regular ? unavailable ? "N/A" : forecast ? format(forecast.neuralCp) : "…" : "—"}
+        </span>}
+      </div>;
+    })}
+    {projecting && help && <p className="mr-explain">{explanation}</p>}
   </div>
 }
 
@@ -111,7 +145,7 @@ function CandidateScores({players, visible, roots, net}) {
 
 // Replay only the lines the players actually supplied. A move by one side
 // can leave a usable continuation of the other player's previous search.
-export function MatchPanels({fen, players, roots, flip, controls, gameOver=false}) {
+export function MatchPanels({fen, players, roots, flip, controls, reports, review, gameOver=false}) {
   const [cursors, setCursors] = useState({});
   const [preferred, prefer] = useState(null);
   const {visible,fish,benchmark,hasFish,hasBenchmark,net}=controls;
@@ -147,32 +181,27 @@ export function MatchPanels({fen, players, roots, flip, controls, gameOver=false
       horizon:stored?.horizon,future:focus?readMatchWeights(focus.position,assets[p.model]):null};
   });
   const named=entries.filter(r=>r.channels);
-  return <>
-    {entries.length>0 && <FoldPanel title="Position evaluation" className="position-eval match-evaluation"
-      extra={<small>Pawns · Positive favors White</small>}>
-      <div className="static-list">{entries.map(entry=><EngineScore key={entry.side ?? entry.raw} entry={entry}/>)}</div>
-      {projecting && <div className="match-static forecast-score">
-        <div className="match-score-head">
-          <strong>JEPAfish forecast · +4 plies</strong>
-          <small>{unavailable ? "Forecast unavailable" : !forecast ? "Loading forecast…" :
-            "JEPAfish’s evaluator estimates the score from this board without searching any moves."}</small>
-        </div>
-        <b className="engine-value">{format(forecast?.neuralCp)}</b>
-      </div>}
+  const [,turn,,,,move]=fen.split(" ");
+  const ply=(Number(move)-1)*2+Number(turn==="b");
+  const position=(participants.length>0 || entries.length>0) &&
+    <FoldPanel title="Position evaluation" className="position-eval match-evaluation"
+      extra={<small>Pawns · White’s view</small>}>
+      <EngineScores {...{participants,entries,reports,ply,projecting,forecast,unavailable}}/>
+    </FoldPanel>;
+  const concepts=named.length>0 && <FoldPanel title="Concepts" className="concept-panel match-evaluation"
+    extra={<small>{net ? "White − Black" : "White / Black"}</small>}>
       {named.filter(p=>p.classic).map(p=><div className="match-concepts" key={p.name}>
         <strong>{p.name} · recorded concepts</strong>
         <ConceptGrid current={p.channels} line={p.forecast} compare={false} playerLabel="Position"
           futureLabel="Forecast" net={net} showLine={!!p.forecast} ahead={distance(p.horizon)}/>
       </div>)}
       {named.some(p=>!p.classic) && <div className="pe-key match-concept-head">
-        <strong>Learned concepts</strong>
-        {projecting ? <small>4 plies · Two moves per side</small> : focus && (lines.length>1 ? <label>Line
+        {focus && (lines.length>1 ? <label>Line
           <select aria-label="Recorded line for concept comparison" value={focus.side}
             onChange={e=>prefer({fen,side:+e.target.value})}>
             {lines.map(l=><option key={l.side} value={l.side}>{players[l.side].name} · {distance(l.step)}</option>)}
           </select>
         </label> : <small>{players[focus.side].name}’s search line · {distance(focus.step)}</small>)}
-        <span><b>White</b> {net ? "−" : "/"} <b>Black</b></span>
       </div>}
       {named.filter(p=>!p.classic).reduce((groups,item,i)=>{
         if(i%2===0)groups.push([]);
@@ -180,11 +209,11 @@ export function MatchPanels({fen, players, roots, flip, controls, gameOver=false
         return groups;
       },[]).map(group=><Concepts key={group[0].raw} entries={group} net={net} projecting={projecting} forecast={forecast}
         step={focus?.step}/>)}
-    </FoldPanel>}
-    <GameFeatures {...{fen,entries,roots,assets,lines}}/>
-    <CandidateScores {...{players,visible,roots,net}}/>
-    {lines.length>0 && <div className="recorded-lines">
-      {lines.map(line=>{
+    </FoldPanel>;
+  const neurons=<GameFeatures {...{fen,entries,roots,assets,lines}}/>;
+  const choices=<CandidateScores {...{players,visible,roots,net}}/>;
+  const heatmap=!!entries.length && <RuleHeatmap {...{fen,flip,score,entries,assets,net}}/>;
+  const previews=lines.map(line=>{
         const scores=entries.flatMap(p=>{
           if(p.rulesOnly)return [{name:p.name,cp:ruleScore(line.position).total}];
           const score=staticReading(p,null,readMatchWeights(line.position,assets[p.model]));
@@ -192,13 +221,19 @@ export function MatchPanels({fen, players, roots, flip, controls, gameOver=false
         });
         return <SearchForecast key={line.side} recordedOnly playerName={players[line.side].name}
           rootLabel={["White","Black"][line.side]+" · ply "+line.ply} line={line} scores={scores} flip={flip}/>;
-      })}
-    </div>}
-    {!!entries.length && <RuleHeatmap {...{fen,flip,score,entries,assets,net}}/>}
+  });
+  if (review) return <ReviewLayout controls={controls} panels={{
+    ...review, position, concepts, heatmap, neurons, choices,
+    ...Object.fromEntries(lines.map((line,i)=>["line"+line.side,previews[i]])),
+  }}/>;
+  return <>
+    {position}{concepts}{choices}
+    {lines.length>0 && <div className="recorded-lines">{previews}</div>}
+    {heatmap}{neurons}
   </>;
 }
 
-export default function MatchEvaluation({g,i,flip,controls}) {
+export default function MatchEvaluation({g,i,flip,controls,reports,review}) {
   const trusted=!!g.testId && !g.sample;
   const players=g.names.map(n=>matchPlayer(n,trusted));
   const roots=useMemo(()=>{
@@ -211,11 +246,11 @@ export default function MatchEvaluation({g,i,flip,controls}) {
     }
     return rows.sort((a,b)=>a.side-b.side);
   },[g,i]);
-  return <MatchPanels {...{players,roots,flip,controls}} fen={g.positions[i]}
+  return <MatchPanels {...{players,roots,flip,controls,reports,review}} fen={g.positions[i]}
     gameOver={i===g.moves.length && g.result!=="*"} />;
 }
 
-export function LiveEvaluation({fen, flip, controls, pending,played,gameOver,engines}) {
+export function LiveEvaluation({fen, flip, controls, reports, pending,played,gameOver,engines}) {
   const players=["w","b"].map(color=>{
     const engine=engines[color];
     return {...matchPlayer(engine?.raw ?? "You",true), name:engine?.name ?? "You"};
@@ -225,5 +260,5 @@ export function LiveEvaluation({fen, flip, controls, pending,played,gameOver,eng
     frames:principalFrames(fen,search,search===played),
     report:{...search.info,ply:search.ply-1},
   })).sort((a,b)=>a.side-b.side),[fen,pending,played]);
-  return <MatchPanels {...{players,roots,flip,controls,fen,gameOver}}/>;
+  return <MatchPanels {...{players,roots,flip,controls,reports,fen,gameOver}}/>;
 }

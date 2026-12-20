@@ -55,9 +55,15 @@ export function MoveList({game,pos,seek}) {
     const el=view.current;
     const active=el.querySelector('[aria-current="step"]');
     if(!active){el.scrollTop=0;return;}
-    const top=active.offsetTop;
-    if(top<el.scrollTop || top+active.offsetHeight>el.scrollTop+el.clientHeight)
-      el.scrollTop=Math.max(0,top-(el.clientHeight-active.offsetHeight)/2);
+    function reveal(){
+      const top=active.offsetTop;
+      if(top<el.scrollTop || top+active.offsetHeight>el.scrollTop+el.clientHeight)
+        el.scrollTop=Math.max(0,top-(el.clientHeight-active.offsetHeight)/2);
+    }
+    reveal();
+    const observer=new ResizeObserver(reveal);
+    observer.observe(el);
+    return ()=>observer.disconnect();
   },[game,pos]);
   return <div ref={view} className="replay-notation" aria-label="Move list">
     {game.moves.map((move,k)=>{

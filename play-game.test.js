@@ -11,6 +11,37 @@ import {
   whiteScore,
 } from "./play-game.js";
 import { parse } from "./games.js";
+import { formatSearch, liveSearchHistory, searchValue } from "./search-score.js";
+
+test("search labels use the recorded score even when a board-only value is present", () => {
+  const root = { ply: 28, eval: 4.79, blendCp: [-17, 106, 44] };
+  assert.equal(formatSearch(root), "+4.79");
+  assert.equal(searchValue(root, 15), 4.79);
+  assert.equal(formatSearch({ eval: 0 }), "0.00");
+  assert.equal(formatSearch(-0.0001), "0.00");
+  assert.equal(formatSearch({ blendCp: root.blendCp }), "—");
+  assert.equal(formatSearch({ eval: 16.85 }), "+16.85");
+  assert.equal(formatSearch({ mate: 3 }), "M3");
+  assert.equal(formatSearch({ mate: -2 }), "−M2");
+  assert.equal(searchValue({ mate: 3 }), null);
+  assert.equal(searchValue({ mate: 3 }, 1.5), 1.5);
+  assert.equal(searchValue({ mate: -2 }, 15), -15);
+});
+
+test("browser history preserves the source ply, missing scores, and actual mate distance", () => {
+  const history = liveSearchHistory([
+    { side: "b", ply: 2, info: { score: -57 } },
+    { side: "w", ply: 3, info: { score: 479 } },
+    { side: "b", ply: 4, info: { mate: 2 } },
+    { side: "w", ply: 5, info: {} },
+  ], 5);
+  assert.deepEqual(history.map(row => row.map(formatSearch)), [
+    ["—", "—"], ["—", "+0.57"], ["+4.79", "+0.57"],
+    ["+4.79", "−M2"], ["—", "−M2"], ["—", "−M2"],
+  ]);
+  assert.equal(history[3][0].ply, 2);
+  assert.equal(history[5][1].ply, 3);
+});
 
 test("Watch starts the million-game 512 NNUE on either side, Play loads only JEPAfish", () => {
   for (const side of ["w", "b"]) {

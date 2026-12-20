@@ -96,38 +96,35 @@ export function ConceptGrid({
   playerLabel = "JEPAfish",
   comparisonLabel,
   futureLabel,
-  forecastOnly = false,
+  prediction,
 }) {
   const models = compare ? ["fish", "benchmark"] : ["fish"];
-  const columns = [current, ...(showLine ? [line] : [])];
-  const columnsFor = j => j && forecastOnly ? ["fish"] : models;
-  const count = models.length + (showLine ? columnsFor(1).length : 0);
+  const columns = models.flatMap(model=>[
+    {model,rows:current,label:"Now",title:model==="fish"?playerLabel:comparisonLabel||"NNUE Benchmark"},
+    ...(prediction && model==="fish" ? [{model,rows:prediction,label:"+4 plies",title:"JEPA",style:"pe-predict"}] : []),
+    ...(showLine ? [{model,rows:line,label:ahead,title:futureLabel||"Search",style:"pe-focus"}] : []),
+  ]);
+  const grouped=compare && (showLine || !!prediction);
   return (
     <table
-      className={"pe-grid pe-cols-" + count}
+      className={"pe-grid pe-cols-" + columns.length}
       aria-label={
         (extra ? "Additional concepts" : "Position concepts") +
         (net ? ", White minus Black" : ", White and Black")
       }
     >
       <thead>
+        {grouped && <tr className="pe-models">
+          <th rowSpan={2} scope="col">Concept</th>
+          <th colSpan={1+Number(!!showLine)+Number(!!prediction)} scope="colgroup">{playerLabel}</th>
+          <th colSpan={1+Number(!!showLine)} scope="colgroup">{comparisonLabel || "NNUE Benchmark"}</th>
+        </tr>}
         <tr>
-          <th scope="col">Concept</th>
-          {columns.map((_, j) =>
-            columnsFor(j).map((name) => (
-              <th scope="col" className={j ? "pe-focus" : ""} key={j + name}>
-                {name === "fish" ? (
-                  j && futureLabel ? futureLabel : playerLabel
-                ) : comparisonLabel ? comparisonLabel : (
-                  <>
-                    <span className="pe-long">Benchmark </span>NNUE
-                  </>
-                )}
-                <br />
-                {j ? ahead : "Now"}
-              </th>
-            )),
-          )}
+          {!grouped && <th scope="col">Concept</th>}
+          {columns.map(({label,title,style},j)=><th scope="col" className={style} key={j}>
+            {!grouped ? <>{title}<br/>{label}</> :
+              style==="pe-predict" ? "JEPA +4" : style==="pe-focus" ? "Line "+label.split(" ")[0] : label}
+          </th>)}
         </tr>
       </thead>
       <tbody>
@@ -137,13 +134,12 @@ export function ConceptGrid({
               {label}
               <small>({range==="centipawns" ? "pawns" : net ? range.replace("0–", "±") : range})</small>
             </th>
-            {columns.map((rows, j) =>
-              columnsFor(j).map((name) => (
-                <td key={j + name}>
-                  <Pair pair={range==="centipawns" ? rows?.[i]?.[name]?.map(v=>v/100) : rows?.[i]?.[name]} range={range==="centipawns" ? "pawns" : range} net={net} />
-                </td>
-              )),
-            )}
+            {columns.map(({rows,model,style},j)=>{
+              const pair=rows?.[i]?.[model];
+              return <td className={style} key={j}>
+                <Pair pair={range==="centipawns" ? pair?.map(v=>v/100) : pair} range={range==="centipawns" ? "pawns" : range} net={net}/>
+              </td>;
+            })}
           </tr>
         ))}
       </tbody>
@@ -164,7 +160,7 @@ export default function ConceptComparison({
   playerLabel,
   comparisonLabel,
   futureLabel,
-  forecastOnly,
+  prediction,
 }) {
   const [open, setOpen] = useState(false);
   const panel = useId();
@@ -204,7 +200,8 @@ export default function ConceptComparison({
               <ConceptGrid
                 current={current.slice(4)}
                 line={line?.slice(4)}
-                {...{ compare, net, showLine, ahead, playerLabel, comparisonLabel, futureLabel, forecastOnly }}
+                prediction={prediction?.slice(4)}
+                {...{ compare, net, showLine, ahead, playerLabel, comparisonLabel, futureLabel }}
                 extra
               />
             </>

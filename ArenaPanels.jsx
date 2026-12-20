@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { formatSearch, searchValue } from "./search-score";
 import "./evaluation-history.css";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
@@ -37,27 +38,24 @@ export function FoldPanel({ title, className, extra, children }) {
   );
 }
 
-export function EvaluationHistory({ points, names, i, seek }) {
+export function EvaluationHistory({ points: reports, names, i, seek }) {
   const [preview, setPreview] = useState(null);
   const help = React.useId();
-  const last = points.length - 1;
+  const last = reports.length - 1;
   const clamp = (ply) => Math.max(0, Math.min(last, ply));
   const current = clamp(i);
   // Preserve source gaps. A disabled engine must not contribute to the scale,
   // the labels, or the screen reader's description of the selected position.
   const sides = ["White", "Black"];
-  const visible = [0, 1].filter((j) => names[j] && points.some((p) => Number.isFinite(p?.[j])));
+  const visible = [0, 1].filter((j) => names[j] && reports.some((row) => searchValue(row?.[j], 1) != null));
   const focus = preview?.current === current && preview.last === last ? preview.ply : current;
-  const score = (n) =>
-    !Number.isFinite(n)
-      ? "—"
-      : (n >= 0.005 ? "+" : n <= -0.005 ? "−" : "") + Math.abs(n).toFixed(2);
-  const peak = points.reduce(
-    (high, p) =>
-      visible.reduce((v, j) => (Number.isFinite(p?.[j]) ? Math.max(v, Math.abs(p[j])) : v), high),
+  const peak = reports.reduce(
+    (high, row) =>
+      visible.reduce((v, j) => Math.max(v, Math.abs(searchValue(row?.[j]) ?? 0)), high),
     0,
   );
   const max = [1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 15].find((v) => v >= peak) ?? 15;
+  const points = reports.map(row => row?.map(report => searchValue(report, max)));
   const x = (k) => (100 * k) / (last || 1);
   const y = (v) => 50 - (50 * Math.max(-max, Math.min(max, v))) / max;
   const at = (ply) => ({ left: x(ply) + "%" });
@@ -65,18 +63,18 @@ export function EvaluationHistory({ points, names, i, seek }) {
   const ticks = Array.from({ length: intervals + 1 }, (_, n) =>
     Math.round((last * n) / (intervals || 1)),
   );
+  const describeScore = j => {
+    const report = reports[focus]?.[j];
+    const label = formatSearch(report);
+    if (label === "—") return "no evaluation";
+    const value = Number.isFinite(report?.mate)
+      ? (report.mate < 0 ? "Black" : "White") + " mates in " + Math.abs(report.mate)
+      : label + " pawns for White";
+    return value + (report?.ply != null ? " at ply " + report.ply : "");
+  };
   const describe = [
     "Ply " + focus + " of " + last,
-    ...visible.map((j) => {
-      const value = points[focus]?.[j];
-      return (
-        sides[j] +
-        ", " +
-        names[j] +
-        ", " +
-        (Number.isFinite(value) ? score(value) + " pawns" : "no evaluation")
-      );
-    }),
+    ...visible.map((j) => [sides[j], names[j], describeScore(j)].join(", ")),
   ].join(". ");
   const path = (j) =>
     points
@@ -135,7 +133,8 @@ export function EvaluationHistory({ points, names, i, seek }) {
   }
   const badge = visible.length ? (
     <span className="eh-ply" data-preview={focus !== current || undefined}>
-      <span className="eh-units">Pawns · White’s view</span>
+      <span className="eh-units">White’s view</span>
+      {focus !== current && <span>Preview</span>}
       Ply <b>{focus}</b> / {last}
     </span>
   ) : null;
@@ -157,11 +156,15 @@ export function EvaluationHistory({ points, names, i, seek }) {
               <div
                 key={j}
                 className={"eh-side eh-" + j}
-                title={sides[j] + " · " + names[j] + " · Pawns from White’s perspective"}
+                title={sides[j] + " · " + names[j] + " · " + describeScore(j)}
               >
                 <span className="eh-color">{sides[j]}</span>
                 <span className="eh-name">{names[j]}</span>
-                <b>{score(points[focus]?.[j])}</b>
+                <span className="eh-score">
+                  {points[focus]?.[j] != null && reports[focus]?.[j]?.ply != null &&
+                    <small>Ply {reports[focus][j].ply}</small>}
+                  <b>{formatSearch(reports[focus]?.[j])}</b>
+                </span>
               </div>
             ))}
           </div>
@@ -223,7 +226,7 @@ export function EvaluationHistory({ points, names, i, seek }) {
             </div>
           </div>
           <span id={help} className="eh-help">
-            Latest scores in pawns from White’s perspective. A dash means no evaluation.
+            Latest reported scores in pawns from White’s perspective. M indicates mate at the edge of the chart. A dash means no evaluation.
             {peak > max &&
               " The chart clips scores beyond 15 pawns. The labels show the full scores."}
             {last > 0 &&

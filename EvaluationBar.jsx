@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { initialsFor, logoFor } from "./badges";
+import { formatSearch, searchValue } from "./search-score";
 import "./evaluation-bar.css";
 
 // Only participants with visible search telemetry are sources. The two
@@ -16,12 +17,10 @@ export default function EvaluationBar({ names, reports, flip, children }) {
   const source = available.includes(preferred) ? preferred
     : available.includes("JEPAfish") ? "JEPAfish" : available[0];
   const report = source ? reports?.[sources.indexOf(source)] : null;
-  const mate = report?.mate;
   // Scores are already normalized to match the evaluation history. Flipping
   // the diagram moves the fill origin, never the source or the score sign.
-  const score = mate == null ? report?.eval : Math.sign(mate) * 8;
-  const value = mate != null ? (mate < 0 ? "−M" : "M") + Math.abs(mate)
-    : score == null ? "—" : (score > 0 ? "+" : "") + score.toFixed(2);
+  const score = searchValue(report, 8);
+  const value = formatSearch(report);
   const stamp = score == null ? "No score"
     : report.ply != null ? "Ply " + report.ply : "Last score";
   const label = source + " · " + stamp + " · " + value;

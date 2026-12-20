@@ -1,4 +1,4 @@
-import AnalysisControls, {useAnalysisControls} from "./AnalysisControls";
+import {useAnalysisControls} from "./AnalysisControls";
 import { FoldPanel, EvaluationHistory } from "./ArenaPanels";
 import React, { useState as state, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -46,6 +46,8 @@ import "./replay.css";
 import { ReplayBar, MoveList } from "./ReplayBar";
 import EvaluationBar from "./EvaluationBar";
 import { firstDecision } from "./match-view";
+import { formatSearch } from "./search-score";
+import "./review-layout.css";
 import {
   demos,
   engineName,
@@ -196,16 +198,12 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
   );
 }
 function History({ g, i, seek, visible }) {
-  const points = g.positions.map((_, k) =>
-    (frame(g, k).engines || []).map((e, j) => visible[j] ? e?.eval : null),
-  );
+  const points = g.positions.map((_, k) => frame(g, k).engines || []);
   return <EvaluationHistory points={points} names={visible} i={i} seek={seek} />;
 }
-function Analysis({ g, f, i, flip, controls, visible }) {
+function RecordedSearch({g,f,visible}) {
+  if (!visible.some(Boolean)) return null;
   return (
-    <aside>
-      <MatchEvaluation key={[g.testId,g.gameNumber].join("-")} {...{g,i,flip,controls}}/>
-      {!visible.some(Boolean) ? <article className="analysis-empty">Turn on JEPAfish or NNUE Benchmark above to see its evaluation and recorded moves.</article> :
       <FoldPanel className="recorded-search" title="Recorded search"
         extra={<small>{g.sample ? "Simulated" : visible.every(Boolean) ? "Last search by each side" : "Selected player"}</small>}>
         <div className="duo">
@@ -227,7 +225,7 @@ function Analysis({ g, f, i, flip, controls, visible }) {
                           ["Candidates", e.candidates],
                           ["Replies", 0],
                           ["Forecasts", e.predictions],
-                          ["Move score", fmt(e.eval)],
+                          ["Move score", formatSearch(e)],
                         ]
                       : policy
                     ? [
@@ -235,7 +233,7 @@ function Analysis({ g, f, i, flip, controls, visible }) {
                         ["Time", e.timeMs != null ? e.timeMs + " ms" : null],
                       ]
                     : [
-                        ["Search", e.mate != null ? "M" + e.mate : fmt(e.eval)],
+                        ["Search", formatSearch(e)],
                         [
                           "Depth",
                           e.seldepth != null
@@ -294,12 +292,7 @@ function Analysis({ g, f, i, flip, controls, visible }) {
             );
           })}
         </div>
-      </FoldPanel>}
-      {new URLSearchParams(location.search).get("view")==="projection" && <details className="historic-projection">
-        <summary>Historical projection from the original engine</summary>
-        <Lookahead game={g} reports={f.engines} flip={flip} />
-      </details>}
-    </aside>
+      </FoldPanel>
   );
 }
 const elo = (value) =>
@@ -1440,7 +1433,7 @@ function App() {
     function key(e) {
       if (tab !== "Arena" || e.defaultPrevented ||
           e.isComposing || e.altKey || e.metaKey || e.ctrlKey ||
-          e.target.closest?.('dialog, textarea, [contenteditable="true"], input:not([type="range"])')) return;
+          e.target.closest?.('[role="separator"], dialog, textarea, [contenteditable="true"], input:not([type="range"])')) return;
       // Take horizontal arrows before a focused chart, selector or analysis
       // board can step its own cursor. Always start at the actual replay ply.
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -1639,11 +1632,9 @@ function App() {
           </p>
         </article>
       ) : tab === "Arena" ? (
-        <>
-          <AnalysisControls controls={controls}/>
-          <div className="arena">
-            <div className="replay-left">
-            <Board
+        <MatchEvaluation key={[g.testId,g.gameNumber].join("-")} {...{g,i:pos,flip,controls}}
+          reports={f.engines} review={{
+            board: <Board
               {...{
                 g,
                 i: pos,
@@ -1658,9 +1649,9 @@ function App() {
                 tc: g.limit || test?.tc,
                 visible,
               }}
-            />
-            <History {...{ g, i: pos, seek, visible }} />
-          <FoldPanel title="Moves" className="replay-moves" extra={
+            />,
+            history: <History {...{g,i:pos,seek,visible}}/>,
+            moves: <FoldPanel title="Moves" className="replay-moves" extra={
               <a
                 download={
                   "game-" +
@@ -1678,11 +1669,13 @@ function App() {
               </a>
             }>
             <MoveList game={g} pos={pos} seek={seek}/>
-          </FoldPanel>
-          </div>
-            <Analysis {...{ g, f, i: pos, flip, controls, visible }} />
-          </div>
-        </>
+          </FoldPanel>,
+            recorded: <RecordedSearch {...{g,f,visible}}/>,
+            projection: query.get("view")==="projection" && <details className="historic-projection">
+              <summary>Historical projection from the original engine</summary>
+              <Lookahead game={g} reports={f.engines} flip={flip} />
+            </details>,
+          }}/>
       ) : tab === "Games" ? (
         <GameExplorer
           {...{ games, live, open, replay, tests, filter, field }}

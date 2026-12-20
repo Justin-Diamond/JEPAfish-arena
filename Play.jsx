@@ -1,6 +1,7 @@
 import AnalysisControls, {useAnalysisControls} from "./AnalysisControls";
 import { FoldPanel, EvaluationHistory } from "./ArenaPanels";
 import EvaluationBar from "./EvaluationBar";
+import { liveSearchHistory } from "./search-score";
 import OpponentPicker from "./OpponentPicker";
 import { browserMatch, resolveOpponent, setMatchParams } from "./browser-engines";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -316,28 +317,8 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const view = reviewPosition(board, history, reports, pending, cursor);
   const controls=useAnalysisControls(["w","b"].map(c=>c===engineSide ? engine : rivalName),true,engineSide);
   const {visible}=controls;
-  const points = Array.from({ length: moves.length + 1 }, () => [null, null]);
-  const barReports = [null, null];
-  for (const entry of reports) {
-    const j = entry.side === "w" ? 0 : 1;
-    const { score, mate } = entry.info || {};
-    const sign = j === 0 ? 1 : -1;
-    const reading = {
-      ply: entry.ply - 1,
-      mate: Number.isFinite(mate) ? sign * mate : null,
-      eval: Number.isFinite(score) ? sign * score / 100 : null,
-    };
-    if (reading.ply <= view.ply) barReports[j] = reading;
-    const value = reading.mate == null ? reading.eval : Math.sign(reading.mate) * 8;
-    if (visible[j] && Number.isFinite(value) && points[entry.ply - 1]) {
-      points[entry.ply - 1][j] = value;
-    }
-  }
-  // Search reports score the board before the move. Hold each value until
-  // that side reports again, including the initial gaps in human games.
-  for (let i = 1; i < points.length; i++) {
-    for (let j = 0; j < 2; j++) points[i][j] ??= points[i - 1][j];
-  }
+  const points = useMemo(() => liveSearchHistory(reports, moves.length), [reports, moves.length]);
+  const barReports = points[view.ply];
   const end = outcome(board);
   function seek(ply) {
     const target = Math.max(0, Math.min(moves.length, ply));
@@ -682,7 +663,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
             opponent={visible[engineSide==="w" ? 1 : 0] ? rivalName : null}
             rival={watch ? view.last.b : null}
           />}
-          <LiveEvaluation engines={engines} controls={controls} fen={view.fen} gameOver={!view.reviewing && !!end} flip={flipped}
+          <LiveEvaluation reports={barReports} engines={engines} controls={controls} fen={view.fen} gameOver={!view.reviewing && !!end} flip={flipped}
             pending={view.next} played={view.played} />
         </aside>
       </div>
