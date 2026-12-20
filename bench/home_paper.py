@@ -20,10 +20,11 @@ def abstract(fish, count, games):
     c = COPY
     rank = c["rank"].format(rank=fish["rank"], players=count)
     return f"""<section class="abstract"><h2>Abstract</h2>
-<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} One predictor serves both roles. Its four-ply forecast errors train the NNUE. Predicted feature changes set the search window. The NNUE also learns scores and 12 explicit heuristics per side that players and researchers can inspect.</p>
-<p>After one million training games, JEPAfish reached {fish["elo"]:,} local Elo in {games:,} OpenBench games at a flexible 20 ms per move. The {fish["mb"]:.2f} MB Arena build stores weights separately.</p>
+<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} One predictor forecasts 384 features four plies ahead without predicting moves. At every search depth, the NNUE uses 360 latent features and 12 explicit heuristics per side.</p>
+<p><b>The theory behind this use of JEPA is that it can use latent and heuristic concepts to help predict how a position will develop, to assist traditional chess search in exploiting that development.</b> Alpha-beta searches for attacks using scores that reflect king safety. The forecast sets the search window’s width.</p>
+<p>The {fish["mb"]:.2f} MB Arena build reached {fish["elo"]:,} local Elo in {games:,} OpenBench games at a flexible 20 ms per move.</p>
 <p>{rank} {c["record"]}</p>
-<p>{c["hypothesis"]} <b>{c["approach"]}</b>{c["finding"]} {c["nextTests"]}</p></section>"""
+<p><b>{c["approach"]}</b>{c["finding"]} {c["nextTests"]}</p></section>"""
 
 
 def board(position):
