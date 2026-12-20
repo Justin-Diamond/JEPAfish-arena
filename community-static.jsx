@@ -3,11 +3,11 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import CommunityLink from "./CommunitySignup";
+import "./site-nav.js";
+import { communityEndpoint } from "./community-api.js";
 
-const report = document.querySelector(".arena-header .dashboard-report");
-if (report) {
-  const slot = document.createElement("span");
-  slot.className = "community-slot";
-  report.before(slot);
+const slot = document.querySelector(".arena-header .community-slot");
+if (slot && communityEndpoint) {
+  const report = document.querySelector(".arena-header .dashboard-report");
   createRoot(slot).render(<CommunityLink base={new URL(".", report.href).href}/>);
 }

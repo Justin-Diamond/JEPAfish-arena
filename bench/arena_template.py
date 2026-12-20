@@ -26,7 +26,7 @@ SearchForecast.jsx Welcome.jsx WindowStudy.jsx main.jsx
 active384.js badges.js browser-engines.js dozen.js engine-profiles.js four-leaderboard.js
 game-export.js games.js insight.js match-view.js match-weights.js official.js play-game.js
 preview.js replay-archive.js review-layout.js rule-score.js search-forecast.js search-score.js
-share-game.js training-games.js
+share-game.js site-nav.js training-games.js
 arena-names.json arena-summary.json best-games.json championship.json home-copy.json
 home-example.json home-puzzle.json window-examples.json calibration/index.json supplement/index.json
 arena-progress.css concept-comparison.css engine-diagram.css engine-profile.css

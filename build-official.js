@@ -372,7 +372,12 @@ for (const [file, prefix] of [
   assert(page.includes(anchor));
   const tags = [...styles].map(css=>`<link rel="stylesheet" href="${prefix}${css}">`);
   tags.push(`<script type="module" src="${prefix}${signup.fileName}"></script>`);
-  writeFileSync("dist/"+file, page.replace(anchor,[anchor,...tags].join("\n")));
+  // Keep the link available before the dialog loads, including on slow phones.
+  const reportLink = '<a class="dashboard-report"';
+  assert(page.includes(reportLink));
+  const community = `<span class="community-slot"><a class="home-community-link" href="${prefix}#community">Join the Community</a></span>`;
+  writeFileSync("dist/"+file, page.replace(anchor,[anchor,...tags].join("\n"))
+    .replace(reportLink, community + "\n  " + reportLink));
 }
 // Maintain historical Pages URLs with the current public artifacts. The root
 // files on the source branch are inputs to verification of the first event.

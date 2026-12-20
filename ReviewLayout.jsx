@@ -92,7 +92,8 @@ function ReviewJumps({slots,hidden,order,settings}) {
         current=id;
         if(!atEnd && rect.bottom>marker)break;
       }
-      anchor=current && !atEnd && bar.current.getBoundingClientRect().top<=1
+      const stickyTop=parseFloat(getComputedStyle(bar.current).top) || 0;
+      anchor=current && !atEnd && bar.current.getBoundingClientRect().top<=stickyTop+1
         ? {node:slots[current],y:window.scrollY,top:slots[current].offsetTop}
         : null;
       setActive(current);
@@ -211,6 +212,7 @@ export default function ReviewLayout({controls,panels,steps}) {
     }
     const resize=new ResizeObserver(measure);
     for(const el of grid.parentElement.children)resize.observe(el);
+    resize.observe(document.querySelector(".site-nav-band"));
     window.addEventListener("resize",measure);
     measure();
     return ()=>{resize.disconnect();window.removeEventListener("resize",measure)};
@@ -296,7 +298,8 @@ export default function ReviewLayout({controls,panels,steps}) {
   useEffect(()=>{
     if(!drag || drag.col<0)return;
     const col=columns.current[drag.col], r=col.getBoundingClientRect();
-    const dy=drag.y<Math.max(0,r.top)+48 ? -13 : drag.y>Math.min(window.innerHeight,r.bottom)-48 ? 13 : 0;
+    const navBottom=document.querySelector(".site-nav-band").getBoundingClientRect().bottom;
+    const dy=drag.y<Math.max(navBottom,r.top,0)+48 ? -13 : drag.y>Math.min(window.innerHeight,r.bottom)-48 ? 13 : 0;
     if(!dy)return;
     const timer=setInterval(()=>{
       (compact?window:col).scrollBy(0,dy);

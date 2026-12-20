@@ -1,4 +1,6 @@
 import {useAnalysisControls} from "./AnalysisControls";
+import { createPortal } from "react-dom";
+import "./site-nav.js";
 import CommunityLink from "./CommunitySignup";
 import "./community-visit.js";
 import { FoldPanel, EvaluationHistory, RecordedSearch } from "./ArenaPanels";
@@ -592,7 +594,7 @@ const arenaPages = [
 ];
 
 export function ArenaHeader({ page, navigate, children }) {
-  return (
+  return createPortal(
     <header className="arena-header">
       <strong><a className="arena-brand" href="./">{logo}<span className="arena-wordmark">JEPA<i>fish</i> Arena</span></a></strong>
       <nav className="arena-play-links" aria-label="Play">
@@ -621,7 +623,8 @@ export function ArenaHeader({ page, navigate, children }) {
       {children}
       <CommunityLink/>
       <a className="dashboard-report" href="./JEPAfish-Study.html">Read the Whitepaper</a>
-    </header>
+    </header>,
+    document.querySelector(".site-nav-band")
   );
 }
 

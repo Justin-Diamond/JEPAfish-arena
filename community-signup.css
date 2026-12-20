@@ -1,5 +1,9 @@
 .arena-header .community-slot {display:contents}
 .arena-header .home-community-link {margin-left:auto;color:var(--nav-gold);font-weight:550;gap:6px}
+.arena-header .home-community-link svg {width:16px}
+@media(min-width:581px) {
+  .arena-header .community-slot a.home-community-link::before {content:"";width:16px}
+}
 .arena-header:has(.home-community-link) a.dashboard-report {margin-left:0}
 @media(min-width:1261px) {
   .arena-header:has(.home-community-link) {gap:12px}
