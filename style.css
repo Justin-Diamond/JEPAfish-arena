@@ -293,11 +293,6 @@ img[src$="jepafish.png"] {
 .game-filters select:first-of-type {
   margin-left: auto;
 }
-.watch-link {
-  color: var(--mint);
-  border: 1px solid #68533b;
-  font-weight: 600;
-}
 .c0 {
   background-color: var(--mint);
 }

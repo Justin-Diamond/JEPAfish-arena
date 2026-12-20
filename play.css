@@ -352,9 +352,6 @@
     flex: 1;
     font-size: 14px;
   }
-  .arena-play-links .watch-link {
-    min-width: 25%;
-  }
 }
 @media (max-width: 565px) {
   .dashboard-report {
@@ -419,9 +416,8 @@
 }
 .opponent-picker:focus-within,.engine-target:focus-within {outline:2px solid var(--mint);outline-offset:1px}
 .opponent-picker:hover,.engine-target:hover {border-color:#caa269;background:#332b22}
-.play-page .play-player strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.play-page .play-player strong {min-width:0;white-space:normal;line-height:1.25}
 .play-page .play-player>b {max-width:47%;font-weight:550;font-size:12px}
-.play-page .seat-rating {white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-width:760px){
   .play-options.engine-options {gap:4px 10px}
 }
@@ -432,7 +428,6 @@
   .engine-options .play-buttons button {font-size:12px;padding:5px 8px}
   .engine-options .play-buttons button svg {display:none}
   .play-page .play-player {gap:5px}
-  .play-page .seat-rating {display:none}
   .play-page .play-player>b {font-size:11px;max-width:33%}
   .play-page .opponent-picker {gap:4px;font-size:13px;padding:3px 4px}
 }
@@ -465,7 +460,6 @@
 @container (max-width:390px) {
   .live-board .play-player {gap:4px;font-size:13px;padding-inline:6px}
   .live-board .opponent-picker {padding:2px 3px;gap:4px}
-  .live-board .seat-rating {display:none}
   .live-board .play-player>b {font-size:11px;max-width:35%}
   .live-board .play-actions button {font-size:12px;padding-inline:4px}
   .live-board .watch-steps {gap:1px}

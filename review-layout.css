@@ -63,7 +63,7 @@ main .dashboard-options.pe-options .panel-switches .show-panels {color:var(--min
 .review-board .controls button {min-width:0;padding-inline:2px}
 .review-board .controls select {min-width:0}
 .review-board .controls {gap:4px;padding:4px}
-.review-grid .replay-notation {max-height:clamp(125px,20vh,268px);gap:1px 6px}
+.review-grid .replay-notation {max-height:clamp(149px,20vh + 24px,292px);gap:1px 6px}
 .review-grid .notation-pair button {padding:2px;line-height:1.5}
 .review-grid .duo {gap:7px}
 .review-grid .engine {padding:8px}

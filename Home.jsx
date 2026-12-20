@@ -93,7 +93,7 @@ export default function Home(){
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
-            <a href="./?watch=1"><Eye size={19}/>Watch a game</a>
+            <a href="./?watch=1"><Eye size={19}/>Watch Live Game</a>
           </div>
           <div className="home-quick-links">
             <div className="home-download">

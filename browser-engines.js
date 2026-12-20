@@ -1,5 +1,5 @@
 import arena from "./arena-summary.json" with { type: "json" };
-import { engineName } from "./games.js";
+import { arenaPlayerLabel, engineName } from "./games.js";
 import { fishWorker } from "./active384.js";
 
 // Only fixed, locally hosted entry points are eligible. A query parameter
@@ -58,6 +58,5 @@ export function setMatchParams(params, {challenger, opponent}) {
 
 export function opponentLabel(engine) {
   if(engine.id==="stockfish")return "Stockfish 19 Lite · Adjustable";
-  if(!engine.elo)return engine.name;
-  return engine.name+" · "+engine.elo.toLocaleString("en-US")+" Arena Elo";
+  return arenaPlayerLabel(engine.raw, engine.name);
 }
