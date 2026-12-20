@@ -304,22 +304,15 @@ main section>h2 {letter-spacing:-.01em}
   main .discussion .snapshot {width:107mm}
   main .experiments .scroll table,main .experiments .scroll table th {font-size:7.9pt}
   main .standings .prose {font-size:10pt;line-height:1.22}
-  main .full.best-gallery,main .full.quick-finishes {
+  main .full.best-gallery {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5mm 6mm;align-items:start
   }
-  main .best-gallery>h2,main .best-gallery>.caption,main .best-gallery>figure:last-child,
-  main .quick-finishes>h2,main .quick-finishes>p:first-of-type,main .quick-finishes>.caption {grid-column:1/-1}
-  main .quick-finishes {break-before:auto;margin-top:3mm;font-size:9.6pt;line-height:1.16}
-  main .quick-finishes>figure:nth-of-type(2){grid-column:2;grid-row:3}
-  main .quick-finishes>h3 {grid-row:4;font-size:10pt;margin:0}
-  main .quick-finishes>p {margin:0}
-  main .quick-finishes>p:nth-of-type(2),main .quick-finishes>p:nth-of-type(3) {grid-row:5}
-  main .quick-finishes>h2:first-child {font-size:13pt;margin-bottom:0}
-  main :is(.best-gallery,.quick-finishes) .boards {margin:0;display:block;border-top:.5pt solid #b3a797;padding:2mm 0 0;font:9.35pt/1.15 'Times New Roman',serif}
-  main :is(.best-gallery,.quick-finishes) .boards svg {float:left;width:34mm;height:34mm;margin:0 3mm 1mm 0}
-  main :is(.best-gallery,.quick-finishes) .boards h3 {margin:0 0 1mm;font-size:10.6pt}
-  main :is(.best-gallery,.quick-finishes) .boards p {margin:0 0 .8mm}
-  main :is(.best-gallery,.quick-finishes) .byline {font:italic 8.7pt/1.13 'Times New Roman',serif}
+  main .best-gallery>h2,main .best-gallery>.caption {grid-column:1/-1}
+  main .best-gallery .boards {margin:0;display:block;border-top:.5pt solid #b3a797;padding:2mm 0 0;font:9.35pt/1.15 'Times New Roman',serif}
+  main .best-gallery .boards svg {float:left;width:34mm;height:34mm;margin:0 3mm 1mm 0}
+  main .best-gallery .boards h3 {margin:0 0 1mm;font-size:10.6pt}
+  main .best-gallery .boards p {margin:0 0 .8mm}
+  main .best-gallery .byline {font:italic 8.7pt/1.13 'Times New Roman',serif}
   main .best-gallery>h2:first-child, main .best-gallery .caption {margin:0}
 }
 main #roadmap {border-bottom:1px solid #b4ab9d;padding-bottom:.4em}

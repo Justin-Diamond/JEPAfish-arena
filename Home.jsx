@@ -61,13 +61,13 @@ function Highlights(){
   return <section className="home-library" aria-labelledby="library">
     <div className="home-heading"><h2 id="library">Best games</h2>
       <a href="./?games=best">See all {games.length} <ArrowRight size={17}/></a></div>
-    <div className="home-picks">{games.slice(0,3).map((g,i)=>{
+    <div className="home-picks">{games.slice(0,3).map(g=>{
       const mark = logoFor(g.opponent);
       return <a href={url(g)} key={g.test}>
         <div className="pick-title"><span>{mark?<img src={mark} alt=""/>:initialsFor(g.opponent)}</span>
           <b>vs {g.opponent}</b><ArrowUpRight size={19}/></div>
         <h3>{g.title}</h3>
-        <p>{copy.highlights[i]}</p>
+        <p>{copy.highlights[g.test]}</p>
         <small>{g.color} to move <span>{g.color==='White'?'1–0':'0–1'}</span></small>
       </a>
     })}</div>
