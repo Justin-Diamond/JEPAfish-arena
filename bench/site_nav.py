@@ -26,7 +26,7 @@ def navigation(*, report=True, final=True, base="./"):
 </div>"""
     return f"""<div class="site-nav-band">
 <header class="arena-header">
-  <strong><a class="arena-brand" href="{home}"><img src="{home}jepafish.png" width="38" height="38" alt=""> JEPAfish Arena</a></strong>
+  <strong><a class="arena-brand" href="{home}"><img src="{home}jepafish.png" width="38" height="38" alt=""><span class="arena-wordmark">JEPA<i>fish</i> Arena</span></a></strong>
   <nav class="arena-play-links" aria-label="Play and watch">
     <a class="dashboard-play" href="{home}?play=1">{SWORDS}Challenge JEPAfish</a>
     <a class="watch-link" href="{home}?watch=1">Watch</a>

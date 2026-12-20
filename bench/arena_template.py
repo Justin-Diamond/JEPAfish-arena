@@ -38,7 +38,7 @@ rule-heatmap.css search-forecast.css style.css welcome.css window-study.css
 
 ASSETS = """
 arena-study.png arena-neuron.png Championship.xlsx contact.css jepafish-320.webp jepafish-icon.png
-jepafish-paper.png jepafish.png JEPAfish-Engine-Source.zip JEPAfish-OpenBench-PGN.zip
+jepafish-paper.png jepafish.png jepafish-white.png JEPAfish-Engine-Source.zip JEPAfish-OpenBench-PGN.zip
 JEPAfish-Study.docx JEPAfish-Study.html JEPAfish-Study.pdf
 JEPAfish-Windows-x64.sha256 JEPAfish-Windows-x64.zip site-nav-inter-LICENSE.txt
 site-nav-inter.woff2 site-nav-lucide-LICENSE.txt site-nav.css study384.css

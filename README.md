@@ -1,4 +1,4 @@
-<img src="public/jepafish.png" alt="Spotted leopardfish" width="84">
+<a href="https://jepafish.com/"><img src="public/logos/jepafish-share.png" alt="Play JEPAfish, the gold leopardfish holding a black pawn. 2,414 Arena Elo with 197,633 parameters." width="800"></a>
 
 # JEPAfish Arena
 
@@ -12,7 +12,9 @@ To refresh the template from this checkout, run `python bench/arena_template.py`
 
 **[Download JEPAfish for Windows x64](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip)** · [SHA-256](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.sha256) · [All 35,100 games in PGN](https://jepafish.com/JEPAfish-OpenBench-PGN.zip)
 
-Extract the ZIP and select `JEPAfish.exe` as a UCI engine in your chess GUI. The standalone 1.46 MB executable embeds both trained networks. It requires Windows x64 with AVX2, BMI2 and FMA. The unsigned package contains the UCI engine, instructions and licenses. [Rebuildable source and model weights](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip) are separate. [Transparent logo](public/jepafish-paper.png) · [Arena logo](public/jepafish.png). The 1.57 MB figure in the study covers the tournament executable and separate weight files. All 82 reference searches agreed on moves, scores, principal variations, node counts and window selection.
+Extract the ZIP and select `JEPAfish.exe` as a UCI engine in your chess GUI. The standalone 1.46 MB executable embeds both trained networks. It requires Windows x64 with AVX2, BMI2 and FMA. The unsigned package contains the UCI engine, instructions and licenses. [Rebuildable source and model weights](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip) are separate. The 1.57 MB figure in the study covers the tournament executable and separate weight files. All 82 reference searches agreed on moves, scores, principal variations, node counts and window selection.
+
+**Artwork** · [Transparent](public/jepafish-paper.png) · [White](public/jepafish-white.png) · [Cream](public/jepafish.png) · [X card](public/logos/jepafish-share.png) · [Instagram Story](public/logos/jepafish-story.png) · [Credits](public/logos/README.md)
 
 The public [Arena](https://jepafish.com/) serves a read-only snapshot of the results. Play and Watch use WebAssembly on your own device. The public site never needs a connection to the private training machine or its OpenBench database. Each pairing links to the game records. [Standings CSV](public/study-data/field.csv) · [JEPAfish vs. field CSV](public/study-data/opponents.csv) · [Word paper](https://jepafish.com/JEPAfish-Study.docx)
 

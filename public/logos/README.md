@@ -1,8 +1,12 @@
 # Engine artwork and dashboard markers
 
-**JEPAfish logos** · [Transparent PNG for papers and print](../jepafish-paper.png) · [Cream background for the Arena](../jepafish.png)
+**JEPAfish logos** · [Transparent](../jepafish-paper.png) · [White](../jepafish-white.png) · [Cream](../jepafish.png)
 
-Both images are 1,254 × 1,254 pixels. The Windows engine download contains no logo files.
+All three PNGs use the same 1,254 × 1,254 artwork. The Arena uses cream and the whitepaper uses the transparent original. The engine downloads contain no logo files.
+
+**Share JEPAfish** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepafish-share.png) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepafish-story.png)
+
+Link to [jepafish.com](https://jepafish.com/) when posting. Both graphics include a QR code to the Arena. The record covers [100 games against Stockfish 19 at its 2,400 setting](https://jepafish.com/?games=840).
 
 The original JEPAfish artwork and Arena markers follow the [JEPAfish Personal and Research License](https://github.com/Justin-Diamond/JEPAfish/blob/main/LICENSE). Retain credit to **Justin Diamond, JEPAfish** when sharing. [Commercial use requires a separate license](mailto:justindiamondhq@gmail.com?subject=JEPAfish%20commercial%20license). Third-party marks retain their own terms.
 
@@ -10,7 +14,7 @@ The dashboard uses project artwork to identify the engines in the comparison. Th
 
 | Engine | Displayed image | Source and credit |
 | --- | --- | --- |
-| JEPAfish and local research variants | [Spotted fish](../jepafish.png) | The JEPAfish project uses one family icon. The adjacent name identifies the exact model. |
+| JEPAfish and local research variants | [Leopardfish holding a pawn](../jepafish.png) | The JEPAfish project uses one family icon. The adjacent name identifies the exact model. |
 | Stockfish 16, 19, Lite and rating settings | [Stockfish icon](stockfish.png) | [Stockfish](https://stockfishchess.org/) credits Klein Maetschke. The [official README](https://github.com/official-stockfish/Stockfish#readme) uses this [128 px icon](https://stockfishchess.org/images/logo/icon_128x128.png). |
 | Arasan | [Arasan wordmark](arasan.gif) | Jon Dart, [Arasan](https://www.arasanchess.org/). [Site header](https://www.arasanchess.org/arasan2.gif). |
 | Koivisto | [Koivisto logo](koivisto.png) | [Koivisto project](https://github.com/Luecx/Koivisto). [Logo file in the project repository](https://github.com/Luecx/Koivisto/blob/6de225ad856d35c365ec5dd5789351ba1374bf59/logo/KoivistoLogo.png). |

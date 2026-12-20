@@ -80,6 +80,12 @@ main.play-page#explain > .arena-header {
   outline-offset: -2px;
 }
 .arena-header a.arena-brand { padding: 0; }
+.arena-wordmark {
+  font: 400 1.18em/1.12 Georgia, "Times New Roman", serif;
+  letter-spacing: -.04em;
+  color: #faf2e2;
+}
+.arena-wordmark i { font-style: italic; color: #edc48c; }
 .arena-header .arena-brand img { width: 38px; height: 38px; border-radius: 7px; }
 .arena-header .arena-brand:hover { color: var(--nav-gold); background: none; }
 .arena-header a.dashboard-play {

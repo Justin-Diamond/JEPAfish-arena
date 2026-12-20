@@ -8,7 +8,7 @@ DEST = PUBLIC / "JEPAfish-source.zip"
 LOCAL_LINKS = ("study384.css", "contact.css", "site-nav.css", "jepafish.png")
 FILES = ("JEPAfish-Study.docx", "JEPAfish-Study.html", *LOCAL_LINKS,
          "site-nav-inter.woff2", "site-nav-inter-LICENSE.txt", "site-nav-lucide-LICENSE.txt",
-         "jepafish-paper.png", "arena-study.png", "arena-neuron.png", "logos/README.md")
+         "jepafish-paper.png", "jepafish-white.png", "arena-study.png", "arena-neuron.png", "logos/README.md")
 SITE = "https://jepafish.com/"
 
 

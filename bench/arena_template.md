@@ -1,5 +1,7 @@
 # JEPAfish Arena template
 
+<a href="https://jepafish.com/"><img src="public/logos/jepafish-share.png" alt="Play JEPAfish at jepafish.com" width="800"></a>
+
 **JEPAfish by Justin Diamond** · [Original project](https://github.com/Justin-Diamond/JEPAfish-arena) · [Live Arena](https://jepafish.com/)
 
 This source-available React and Vite project runs the chess engines, analysis and replay viewer in the browser. Challenge an engine, watch two engines play, share a game link or export PGN and JSON files. The archive includes the leaderboard, recorded OpenBench matches and the whitepaper. The tournament results are a snapshot. There is no OpenBench server, admin panel, contact database, signup or traffic tracking.

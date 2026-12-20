@@ -276,8 +276,9 @@ class Paper:
             title(p,e.text_content(),(15 if width==W else 12) if major else 11.5,not major)
         elif tag in ("p","figcaption"):
             cap=tag=="figcaption" or "caption" in classes
-            size=9.5 if cap else 11
-            p=para(parent,"Caption" if cap else "Normal",after=5 if cap else 4)
+            abstract=e.getparent().get("class")=="abstract"
+            size=9.5 if cap else (10.5 if abstract else 11)
+            p=para(parent,"Caption" if cap else "Normal",after=5 if cap else (2 if abstract else 4))
             p.alignment=Align.CENTER if "equation" in classes else Align.JUSTIFY
             p.paragraph_format.widow_control=True
             if "equation" in classes and width==W:
@@ -333,8 +334,8 @@ class Paper:
         blank_cell(right)
         p=para(right,"Title",after=0,spacing=1)
         p.alignment=Align.CENTER
-        style_run(p.add_run(self.heading.text),25,True)
-        style_run(p.add_run(self.italic_title),25,True).italic = True
+        style_run(p.add_run(self.heading.text),27,True)
+        style_run(p.add_run(self.italic_title),27,True).italic = True
         p=para(right,after=5,spacing=1)
         p.alignment=Align.CENTER
         style_run(p.add_run(self.subtitle),15,True)

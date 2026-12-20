@@ -148,7 +148,8 @@ export default function Home(){
         <section>
           <div className="home-eyebrow">Research</div>
           <h2>{copy.efficiency}</h2>
-          <p>{copy.hypothesis}<strong>{copy.finding}</strong>{copy.limits}</p>
+          <p>{copy.hypothesis} <strong>{copy.approach}</strong>{copy.finding}</p>
+          <p>{copy.nextTests}</p>
           <a className="home-row" href={report}>Read the Whitepaper <FileText size={17}/></a>
           <a className="home-row" href="./?window=H0887">Inspect the seven changed moves <ChevronRight size={17}/></a>
           <a className="home-row" href={report+"#training"}>Training data and loss curve <ChevronRight size={17}/></a>
@@ -169,9 +170,10 @@ export default function Home(){
           <a className="home-text-link" href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip" download>Engine source and weights <Download size={14}/></a>
         </div>
       </section>
-      <div className="home-footer"><strong>JEPAfish Arena</strong>
+      <div className="home-footer"><strong className="arena-wordmark">JEPA<i>fish</i> Arena</strong>
         <Welcome elo={field.elo}/>
         <a href={source}>JEPAfish source code <ArrowUpRight size={15}/></a>
+        <a href={source+"-arena"}>JEPAfish Arena code <ArrowUpRight size={15}/></a>
         <a href="./?openbench=1">OpenBench</a>
       </div>
     </div>
