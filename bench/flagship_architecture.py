@@ -6,7 +6,7 @@ from home_paper import COPY, install
 from types import SimpleNamespace
 
 REPO = "https://github.com/Justin-Diamond/JEPAfish"
-BYLINE = f"""<p class="author"><b>Justin Diamond</b> · <a href="https://x.com/justindiamondhq">X Account</a> · <a href="https://www.linkedin.com/in/justin-s-diamond/">LinkedIn</a> · <a href="https://github.com/Justin-Diamond">GitHub</a></p>
+BYLINE = f"""<p class="author"><b>Justin Diamond</b> · <a href="https://jepafish.com/">jepafish.com</a> · <a href="https://x.com/justindiamondhq">X Account</a> · <a href="https://www.linkedin.com/in/justin-s-diamond/">LinkedIn</a> · <a href="https://github.com/Justin-Diamond">GitHub</a></p>
 <p class="contact"><a href="mailto:justindiamondhq@gmail.com">justindiamondhq@gmail.com</a> · <a href="tel:+15165261021">516-526-1021</a> · <a href="{REPO}">JEPAfish source code</a></p>"""
 
 SOURCES = [
@@ -125,8 +125,8 @@ def training():
 <p>JEPAfish uses a joint-embedding predictive architecture (JEPA) to forecast how a position will look to the evaluator after four half-moves {cite(1)}. This gives the encoder a reason to retain features that matter later. It also gives search a cheap estimate of how much the position might change.</p></div>
 {train_figure()}
 <div class="prose"><h3>Which kind of JEPA?</h3>
-<p>This is a <b>single-horizon, action-free temporal JEPA</b>. It predicts one future encoding, always four plies ahead, from the present board alone. Alpha-beta compares legal moves.</p>
-<p>Image-based JEPA (I-JEPA) {cite(2)} and video JEPA (V-JEPA) {cite(3)} use a slowly updated target encoder. JEPAfish adopts that method for chess. The action-conditioned video model V-JEPA 2-AC {cite(4)} also receives actions as input. JEPAfish’s predictor receives no moves.</p>
+<p>This is a <b>single-horizon, action-free temporal JEPA</b>. It predicts the board encoding four plies ahead. Alpha-beta compares legal moves.</p>
+<p>Like image JEPA (I-JEPA) {cite(2)} and video JEPA (V-JEPA) {cite(3)}, JEPAfish uses a slowly updated target encoder. V-JEPA 2-AC {cite(4)} also takes actions as input. During play, JEPAfish’s predictor receives only the NNUE’s 384 features for the current position. They encode piece placement and whose turn it is. The predictor sees no move history or candidate moves.</p>
 <p>During training, a random mask independently sets each feature of the current encoding z to zero with probability 0.12. The predictor takes this masked vector m, adds a learned change and clips the result to [0, 1]. The rectified linear unit (ReLU) sets negative inputs to zero.</p>
 <p class="equation">P(m) = clip(m + W₂ ReLU(W₁m + b₁) + b₂)</p>
 <p>The target encoder starts as a copy of the online encoder. It encodes the unmasked board four plies later and receives no gradients. At each step it keeps 97.5% of its weights and takes 2.5% from the updated online encoder.</p>
@@ -142,7 +142,7 @@ def training():
 
 def evaluation():
     return f"""<section class="full architecture" id="evaluation"><h2>2 · How JEPAfish evaluates a position</h2>
-<p>JEPAfish gives equal weight to the JEPA-trained NNUE {cite(6,7)} and a classical score for material and piece placement. The network uses the features it learned during training to score the current board.</p>
+<p>When alpha-beta needs a static evaluation of a position it reaches, JEPAfish averages the JEPA-trained NNUE score {cite(6,7)} and a classical score for material and piece placement. The four-ply predictor runs only at the root, before search explores replies.</p>
 {eval_figure()}
 <div class="prose"><h3>One shared table, two views</h3>
 <p>Each piece selects one of 768 rows by color, piece type and square. Each row holds 192 learned values. The encoder sums the occupied rows and a shared bias vector for each side. For Black it swaps the colors and mirrors the ranks. Moving a piece subtracts its previous row and adds its new one. Captures also subtract the captured piece’s row.</p>

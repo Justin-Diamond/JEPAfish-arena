@@ -97,7 +97,7 @@ def diagram():
                 connector = "+" if name == "Static evaluation" and i == 1 else "→"
                 s += f'<i>{connector}</i>'
             s += f'<div class="{role}"><b>{title}</b>{desc}</div>'
-    return s + """</div><figcaption><b>Figure 1. Where JEPA contributes.</b> Purple marks the hybrid components. In step 1, forecast errors, position scores and explicit heuristics train the NNUE. In step 2, predicted change guides the initial search window from depth four. Alpha-beta applies its own cutoff rules. The forecast adds no points or plies.</figcaption></figure>"""
+    return s + """</div><figcaption><b>Figure 1. Where JEPA contributes.</b> Blue marks the hybrid components. In step 1, forecast errors, position scores and explicit heuristics train the NNUE. In step 2, predicted change guides the initial search window from depth four. Alpha-beta applies its own cutoff rules. The forecast adds no points or plies.</figcaption></figure>"""
 
 def mechanism():
     return """<section class="mechanism"><h2>Two roles for prediction</h2><div class="methods">
