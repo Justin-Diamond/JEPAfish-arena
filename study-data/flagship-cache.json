@@ -1,0 +1,379 @@
+{
+  "engine": "JEPAfish",
+  "os": "Windows-11-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "match": 672,
+  "parameters": 197633,
+  "sha256": {
+    "engine/super384.exe": "707563f4399ebda06f36b252e6a60ffb4fa002dc4c48b4222eb281af68eaa86b",
+    "models/super384/live.nnue": "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1",
+    "models/super384/live.nnue.pred": "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8"
+  },
+  "originalPeakMiB": 22.324,
+  "book": "bench/confirmation50.txt",
+  "bookSha256": "e45db31d874e77ee6a8842b925387bb1591bacda868ea3b7fc74e845047b76a7",
+  "nodes": 8000,
+  "threads": 1,
+  "positions": 8,
+  "method": "Windows PeakWorkingSet64 for a fresh native process per configuration, measured after eight 8,000-node searches with a fresh UCI game for each position. The compact build changes only the startup hash allocation and advertised default. Setting Hash=1 after startup cannot undo the original 16 MiB allocation peak. Process peaks exclude the controller, Arena and OS. These positions cannot establish equal playing strength, hardware compatibility or minimum system RAM.",
+  "sameMoves": 8,
+  "sameDepths": 8,
+  "sameWindows": 8,
+  "probes": [
+    {
+      "startupMiB": 16,
+      "activeMiB": 16,
+      "exeSha256": "707563f4399ebda06f36b252e6a60ffb4fa002dc4c48b4222eb281af68eaa86b",
+      "results": [
+        {
+          "fen": "rnbq1rk1/pp1pppbp/2p2np1/8/3P4/2P2NP1/PP2PPBP/RNBQK2R w KQ - 0 6",
+          "move": "b1d2",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rnbq1rk1/ppppb1pp/4pn2/5p2/3P4/3Q1NPB/PPP1PP1P/RNB2RK1 b - - 4 6",
+          "move": "b8c6",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1bq1rk1/p1pn1pbp/1p1p1np1/4p3/4P3/3P1NP1/PPPN1PBP/R1BQR1K1 w - - 0 9",
+          "move": "a2a4",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/3P4/2P1PNB1/PP1N1PPP/R2QKB1R b KQ - 0 8",
+          "move": "c7c5",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1bq1rk1/pp1nnppp/4p3/2pp4/1bPP1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 0 8",
+          "move": "e1g1",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 40
+        },
+        {
+          "fen": "r2qkb1r/pbpn1ppp/1p1ppn2/8/3PP3/2NBBN2/PPP2PPP/R2QK2R w KQkq - 0 7",
+          "move": "d1e2",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rn1qkbnr/1p3ppp/p3p3/3p1b2/3P1B2/2N2N2/PPP2PPP/R2QKB1R w KQkq - 0 7",
+          "move": "f1d3",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1b1kbnr/pp2pppp/2n5/q3P3/3N4/2N5/PP3PPP/R1BQKB1R b KQkq - 0 8",
+          "move": "a5e5",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 40
+        }
+      ],
+      "memory": {
+        "medianPeakMiB": 22.324,
+        "rangeMiB": [
+          22.32,
+          22.328
+        ],
+        "launches": [
+          {
+            "peakMiB": 22.32,
+            "peak_working_set_bytes": 23404544,
+            "working_set_bytes": 23355392,
+            "private_bytes": 20520960
+          },
+          {
+            "peakMiB": 22.328,
+            "peak_working_set_bytes": 23412736,
+            "working_set_bytes": 23359488,
+            "private_bytes": 20529152
+          },
+          {
+            "peakMiB": 22.324,
+            "peak_working_set_bytes": 23408640,
+            "working_set_bytes": 23355392,
+            "private_bytes": 20525056
+          },
+          {
+            "peakMiB": 22.324,
+            "peak_working_set_bytes": 23408640,
+            "working_set_bytes": 23359488,
+            "private_bytes": 20525056
+          },
+          {
+            "peakMiB": 22.32,
+            "peak_working_set_bytes": 23404544,
+            "working_set_bytes": 23355392,
+            "private_bytes": 20525056
+          }
+        ]
+      }
+    },
+    {
+      "startupMiB": 16,
+      "activeMiB": 1,
+      "exeSha256": "707563f4399ebda06f36b252e6a60ffb4fa002dc4c48b4222eb281af68eaa86b",
+      "results": [
+        {
+          "fen": "rnbq1rk1/pp1pppbp/2p2np1/8/3P4/2P2NP1/PP2PPBP/RNBQK2R w KQ - 0 6",
+          "move": "b1d2",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rnbq1rk1/ppppb1pp/4pn2/5p2/3P4/3Q1NPB/PPP1PP1P/RNB2RK1 b - - 4 6",
+          "move": "b8c6",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1bq1rk1/p1pn1pbp/1p1p1np1/4p3/4P3/3P1NP1/PPPN1PBP/R1BQR1K1 w - - 0 9",
+          "move": "a2a4",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/3P4/2P1PNB1/PP1N1PPP/R2QKB1R b KQ - 0 8",
+          "move": "c7c5",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1bq1rk1/pp1nnppp/4p3/2pp4/1bPP1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 0 8",
+          "move": "e1g1",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 40
+        },
+        {
+          "fen": "r2qkb1r/pbpn1ppp/1p1ppn2/8/3PP3/2NBBN2/PPP2PPP/R2QK2R w KQkq - 0 7",
+          "move": "d1e2",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rn1qkbnr/1p3ppp/p3p3/3p1b2/3P1B2/2N2N2/PPP2PPP/R2QKB1R w KQkq - 0 7",
+          "move": "f1d3",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1b1kbnr/pp2pppp/2n5/q3P3/3N4/2N5/PP3PPP/R1BQKB1R b KQkq - 0 8",
+          "move": "a5e5",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 40
+        }
+      ],
+      "memory": {
+        "medianPeakMiB": 22.328,
+        "rangeMiB": [
+          22.324,
+          22.332
+        ],
+        "launches": [
+          {
+            "peakMiB": 22.332,
+            "peak_working_set_bytes": 23416832,
+            "working_set_bytes": 23363584,
+            "private_bytes": 20529152
+          },
+          {
+            "peakMiB": 22.328,
+            "peak_working_set_bytes": 23412736,
+            "working_set_bytes": 23363584,
+            "private_bytes": 20533248
+          },
+          {
+            "peakMiB": 22.324,
+            "peak_working_set_bytes": 23408640,
+            "working_set_bytes": 23359488,
+            "private_bytes": 20525056
+          },
+          {
+            "peakMiB": 22.328,
+            "peak_working_set_bytes": 23412736,
+            "working_set_bytes": 23359488,
+            "private_bytes": 20529152
+          },
+          {
+            "peakMiB": 22.332,
+            "peak_working_set_bytes": 23416832,
+            "working_set_bytes": 23363584,
+            "private_bytes": 20529152
+          }
+        ]
+      }
+    },
+    {
+      "startupMiB": 1,
+      "activeMiB": 1,
+      "exeSha256": "68d2a3eaa47112fcad541a5fc06ce1fac935977b627a77a38541ffa18eec0ae9",
+      "results": [
+        {
+          "fen": "rnbq1rk1/pp1pppbp/2p2np1/8/3P4/2P2NP1/PP2PPBP/RNBQK2R w KQ - 0 6",
+          "move": "b1d2",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rnbq1rk1/ppppb1pp/4pn2/5p2/3P4/3Q1NPB/PPP1PP1P/RNB2RK1 b - - 4 6",
+          "move": "b8c6",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1bq1rk1/p1pn1pbp/1p1p1np1/4p3/4P3/3P1NP1/PPPN1PBP/R1BQR1K1 w - - 0 9",
+          "move": "a2a4",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rnbq1rk1/p1p1bpp1/1p2pn1p/3p4/3P4/2P1PNB1/PP1N1PPP/R2QKB1R b KQ - 0 8",
+          "move": "c7c5",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1bq1rk1/pp1nnppp/4p3/2pp4/1bPP1B2/2NBPN2/PP3PPP/R2QK2R w KQ - 0 8",
+          "move": "e1g1",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 40
+        },
+        {
+          "fen": "r2qkb1r/pbpn1ppp/1p1ppn2/8/3PP3/2NBBN2/PPP2PPP/R2QK2R w KQkq - 0 7",
+          "move": "d1e2",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "rn1qkbnr/1p3ppp/p3p3/3p1b2/3P1B2/2N2N2/PPP2PPP/R2QKB1R w KQkq - 0 7",
+          "move": "f1d3",
+          "depth": 4,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 20
+        },
+        {
+          "fen": "r1b1kbnr/pp2pppp/2n5/q3P3/3N4/2N5/PP3PPP/R1BQKB1R b KQkq - 0 8",
+          "move": "a5e5",
+          "depth": 5,
+          "nodes": 8000,
+          "predictions": 1,
+          "horizon": 4,
+          "windowCp": 40
+        }
+      ],
+      "memory": {
+        "medianPeakMiB": 7.324,
+        "rangeMiB": [
+          7.32,
+          9.289
+        ],
+        "launches": [
+          {
+            "peakMiB": 9.289,
+            "peak_working_set_bytes": 9740288,
+            "working_set_bytes": 9740288,
+            "private_bytes": 4829184
+          },
+          {
+            "peakMiB": 7.324,
+            "peak_working_set_bytes": 7680000,
+            "working_set_bytes": 7630848,
+            "private_bytes": 4771840
+          },
+          {
+            "peakMiB": 7.324,
+            "peak_working_set_bytes": 7680000,
+            "working_set_bytes": 7626752,
+            "private_bytes": 4767744
+          },
+          {
+            "peakMiB": 7.32,
+            "peak_working_set_bytes": 7675904,
+            "working_set_bytes": 7626752,
+            "private_bytes": 4767744
+          },
+          {
+            "peakMiB": 7.324,
+            "peak_working_set_bytes": 7680000,
+            "working_set_bytes": 7630848,
+            "private_bytes": 4767744
+          }
+        ]
+      }
+    }
+  ],
+  "launchesPerConfiguration": 5
+}

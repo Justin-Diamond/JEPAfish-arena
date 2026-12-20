@@ -1,5 +1,9 @@
 # Engine artwork and dashboard markers
 
+**JEPAfish logos** · [Transparent PNG for papers and print](../jepafish-paper.png) · [Cream background for the Arena](../jepafish.png)
+
+Both images are 1,254 × 1,254 pixels. The Windows engine download contains no logo files.
+
 The dashboard uses project artwork to identify the engines in the comparison. The images below are unchanged copies. Each project or artist retains its rights. These links document the source of the artwork. They do not imply sponsorship or grant separate permission to reuse the marks.
 
 | Engine | Displayed image | Source and credit |
@@ -15,11 +19,11 @@ The dashboard uses project artwork to identify the engines in the comparison. Th
 
 ## Dashboard-only markers
 
-The [network rook](benchmark-nnue.svg) is an original JEPAfish Arena marker for Benchmark NNUE and earlier supervised baselines. Its three linked nodes represent the neural evaluator.
+The [network rook](benchmark-nnue.svg) is an original JEPAfish Arena marker for NNUE Benchmark and earlier supervised baselines. Its three linked nodes represent the neural evaluator.
 
 The [ChessDux marker](chessgpt.svg) identifies the autoregressive Transformer in JEPAfish Arena.
 
-The [masked bishop](lewm.svg) is an original Arena marker for LeWM-Chess in the supplemental games.
+The [masked bishop](lewm.svg) is an original Arena marker for LeWM-Chess in the Arena.
 
 The JEPAfish dashboard uses its own geometric indicators for [TinyPawn](https://github.com/Xtardy/tinypawn). The [D pawn](tinypawn-david.svg) indicates David and the [G pawn](tinypawn-goliath.svg) indicates Goliath. These are unofficial interface symbols.
 

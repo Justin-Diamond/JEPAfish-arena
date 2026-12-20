@@ -1,0 +1,18 @@
+{
+  "positions": 106199,
+  "games": 2000,
+  "horizon": 4,
+  "metrics": {
+    "copyToAnnotation": 2.0301031,
+    "forecastToAnnotation": 2.0935052,
+    "copyToHead": 1.526428,
+    "forecastToHead": 1.6036811,
+    "copyEmbeddingMse": 0.0132025,
+    "forecastEmbeddingMse": 0.0115574
+  },
+  "sha256": [
+    "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1",
+    "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8"
+  ],
+  "method": "Mean absolute errors in pawns against the annotated position four plies later (targets clipped to \u00b114), or against the same learned head run on that board. Copy carries the current learned value forward. No search, future rules or blended score is used. These are descriptive validation measurements. Overlapping positions are correlated."
+}
