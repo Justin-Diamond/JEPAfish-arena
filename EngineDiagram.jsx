@@ -70,7 +70,7 @@ export default function EngineDiagram(){
       <div className="ed-branches">
         <div>
           <h3>Evaluate the board <strong>{signed(game.blendCp)}</strong></h3>
-          <p>The JEPA-trained network scores this position at {signed(game.neuralCp)} pawns. Material and placement rules give {signed(game.ruleCp)}. Each supplies half the static score.</p>
+          <p>The JEPA-trained network scores this position at {signed(game.neuralCp)} pawns. Classical evaluation logic gives {signed(game.ruleCp)}. Each supplies half the static score.</p>
         </div>
         <div>
           <h3>Guide the search <strong>±{(game.windowCp/100).toFixed(2)}</strong></h3>
