@@ -592,7 +592,7 @@ const arenaPages = [
 export function ArenaHeader({ page, navigate, children }) {
   return (
     <header className="arena-header">
-      <strong><a className="arena-brand" href="./">{logo} JEPAfish Arena</a></strong>
+      <strong><a className="arena-brand" href="./">{logo}<span className="arena-wordmark">JEPA<i>fish</i> Arena</span></a></strong>
       <nav className="arena-play-links" aria-label="Play and watch">
         <a className="dashboard-play" href="./?play=1"
            aria-current={page === "Play" ? "page" : undefined}
