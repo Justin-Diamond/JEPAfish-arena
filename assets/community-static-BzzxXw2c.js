@@ -1,0 +1,1 @@
+import{a as e,l as t,r as n,t as r}from"./CommunitySignup-DGfpQFBI.js";t();var i=n(),a=e(),o=document.querySelector(`.arena-header .dashboard-report`);if(o){let e=document.createElement(`span`);e.className=`community-slot`,o.before(e),i.createRoot(e).render(a.jsx(r,{base:new URL(`.`,o.href).href}))}

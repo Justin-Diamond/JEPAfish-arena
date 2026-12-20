@@ -173,7 +173,6 @@ main.play-page:is(#explain,.window-study) > .arena-header {
   .arena-header .arena-brand img { width: 32px; height: 32px; }
   .arena-header .arena-play-links { width: 100%; order: 2; padding-top: 0; }
   .arena-header .arena-play-links a.dashboard-play { flex: 1; font-size: 14px; }
-  .arena-header .arena-play-links .watch-link { min-width: 25%; }
   .arena-header a.dashboard-report { padding-inline: 6px; font-size: 12px; }
 }
 @media (max-width: 540px) {
