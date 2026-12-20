@@ -30,14 +30,3 @@ export default function OpponentPicker({ player, other, color, change, children 
     </label> : player.elo && <small className="seat-rating" title="Arena Elo">{player.elo.toLocaleString("en-US")}</small>}
   </>;
 }
-
-export function RatingNote({engines}) {
-  const ids=Object.values(engines).filter(Boolean).map(p=>p.id);
-  return <div className="opponent-note">
-    {ids.includes("stockfish") && <>Stockfish 19 Lite uses a target Elo. <a href="./opponents/stockfish/index.html">Source and license</a>. </>}
-    {ids.includes("smallbrain") && <>Smallbrain 7 runs single-threaded. <a href="./opponents/smallbrain/index.html">Source and license</a>. </>}
-    {ids.some(id=>id==="david" || id==="goliath") && <>TinyPawn v1 chooses a move in one pass. Its browser build can differ from the Arena build. <a href="./opponents/tinypawn/README.txt">Source and license</a>. </>}
-    {ids.includes("searchless") && <>Searchless JEPAfish scores each legal move once. </>}
-    <a href="./?leaderboard=all">Arena Elo</a> uses a 20 ms move budget. Browser strength varies with your device and move time.
-  </div>;
-}

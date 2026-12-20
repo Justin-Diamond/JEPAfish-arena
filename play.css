@@ -528,7 +528,6 @@
 .play-options.engine-options select:hover,.play-options button.swap-colors:hover {border-color:#544838;background:#26211c}
 .play-options select option,.play-player select option,.play-player optgroup {background:#28231f;color:#f4e7d3}
 .play-options .play-buttons button {min-height:32px;font-size:13px;padding:6px 12px;white-space:nowrap}
-.engine-options .choose-tip {font-size:12px;color:#bfb4a4}
 .play-page .play-player {gap:7px;min-height:36px;height:auto;min-width:0}
 .play-player i,.play-player img,.play-player b,.play-player svg {flex:none}
 .play-player i {width:12px;height:12px}
@@ -545,14 +544,8 @@
 .play-page .play-player strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .play-page .play-player>b {max-width:47%;font-weight:550;font-size:12px}
 .play-page .seat-rating {white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
-.play-page .opponent-note {color:#bfb5a8;font-size:12px;line-height:1.55;margin-top:2px}
-.opponent-note a {color:var(--mint);text-decoration:underline;padding:0;display:inline}
-.play-page .exhibition-info {padding:20px;background:#211e1a;border:1px solid var(--line);border-radius:10px;margin-top:5px}
-.play-page .exhibition-info h2 {font:400 28px/1.2 Georgia,serif;color:var(--mint);margin:0}
-.play-page .exhibition-info p {line-height:1.55;font-size:14px;margin:10px 0 0}
 @media(max-width:760px){
   .play-options.engine-options {gap:4px 10px}
-  .engine-options .choose-tip {flex-basis:100%;order:3;font-size:11px}
 }
 @media(max-width:565px){
   .play-options.engine-options {gap:5px}
@@ -564,7 +557,6 @@
   .play-page .seat-rating {display:none}
   .play-page .play-player>b {font-size:11px;max-width:33%}
   .play-page .opponent-picker {gap:4px;font-size:13px;padding:3px 4px}
-  .play-page .opponent-note {font-size:11px}
 }
 .play-options .draw-color {display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#dfd3c3;white-space:nowrap}
 @media(max-width:380px){.play-options .draw-color {font-size:11px}.play-options .draw-color svg{display:none}}
@@ -590,3 +582,5 @@
   .play-page .watch-steps button {padding:5px;min-width:28px}
   .play-options .draw-color select {padding-inline:0;font-size:11px}
 }
+.play-player .engine-credit {padding:4px;color:#c1b39e;flex:none}
+.play-player .engine-credit:hover {color:var(--mint)}

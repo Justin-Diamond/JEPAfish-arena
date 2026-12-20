@@ -1,8 +1,8 @@
 import AnalysisControls, {useAnalysisControls} from "./AnalysisControls";
 import { FoldPanel, EvaluationHistory } from "./ArenaPanels";
 import EvaluationBar from "./EvaluationBar";
-import OpponentPicker, { RatingNote } from "./OpponentPicker";
-import { browserMatch, resolveOpponent, setMatchParams, browserEngines } from "./browser-engines";
+import OpponentPicker from "./OpponentPicker";
+import { browserMatch, resolveOpponent, setMatchParams } from "./browser-engines";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -11,6 +11,7 @@ import {
   ChevronsRight,
   Clock3,
   Download,
+  ExternalLink,
   Pause,
   Play,
   RotateCcw,
@@ -500,12 +501,19 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const player = (color) => {
     const bot=engines[color];
     const logo=<PlayerLogo key={names[color]} name={names[color]}/>;
+    const credits = bot && {
+      smallbrain:"smallbrain/index.html",stockfish:"stockfish/index.html",
+      david:"tinypawn/README.txt",goliath:"tinypawn/README.txt"
+    }[bot.id];
     return <div className="play-player" data-side={color}>
       {(watch || started) && <i className={color === "w" ? "white-side" : "black-side"} />}
       {bot && allowChange ?
         <OpponentPicker player={bot} other={engines[color==="w"?"b":"w"]} color={watch ? colorName(color) : "Opponent"}
           change={(id,level)=>change(color,id,level)}>{logo}</OpponentPicker> :
         <>{logo}<strong title={names[color]}>{names[color]}</strong></>}
+      {credits && !started && <a className="engine-credit" href={"./opponents/"+credits}
+        aria-label={bot.name+" source and license"} title="Source and license" target="_blank" rel="noopener">
+        <ExternalLink size={13}/></a>}
       {!bot && <small>{started || colorChoice !== "random" ? colorName(color) : "Random color"}</small>}
       {started && ((!end || view.reviewing) ? view.turn === color : color === side) && (
         <b className={thinking ? "thinking" : ""} role="status">{status}</b>
@@ -542,7 +550,6 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
             </>}
           </select>
         </label>
-        {!started && !watch && <span className="choose-tip">Click the engine name to choose from {browserEngines.length} opponents</span>}
         <div className="play-buttons">
           {started && (
             <button
@@ -586,11 +593,11 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           </button>
         </article>
       )}
-      {(watch || started) && <AnalysisControls controls={controls}/>}
+      <AnalysisControls controls={controls}/>
       <div className="play-layout">
         <section>
           {player(flipped ? "w" : "b")}
-          <EvaluationBar names={watch || started ? visible : [null,null]} reports={barReports} flip={flipped}>
+          <EvaluationBar names={visible} reports={barReports} flip={flipped}>
           {watch ? (
             <div className="play-board">
               <Diagram
@@ -670,20 +677,13 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           </>}
         </section>
         <aside>
-          {!watch && !started && <div className="exhibition-info">
-            <h2>Play against {opponent.name}</h2>
-            <p>{colorChoice==="random" ? "Start the game to draw your color, or choose White or Black above the board." :
-              side==="w" ? "You play White and move first." : "You play Black. "+opponent.name+" moves first."}</p>
-            <p>Move by dragging a piece or tapping its starting and ending squares.</p>
-          </div>}
-          {(watch || started) && visible.some(Boolean) && <Search engine={engine} showEngine={!!visible[engineSide==="w" ? 0 : 1]}
+          {visible.some(Boolean) && <Search engine={engine} showEngine={!!visible[engineSide==="w" ? 0 : 1]}
             report={view.last[engineSide]}
             opponent={visible[engineSide==="w" ? 1 : 0] ? rivalName : null}
             rival={watch ? view.last.b : null}
           />}
-          {(watch || started) && <LiveEvaluation engines={engines} controls={controls} fen={view.fen} gameOver={!view.reviewing && !!end} flip={flipped}
-            pending={view.next} played={view.played} />}
-          {!watch && <RatingNote engines={engines}/>}
+          <LiveEvaluation engines={engines} controls={controls} fen={view.fen} gameOver={!view.reviewing && !!end} flip={flipped}
+            pending={view.next} played={view.played} />
         </aside>
       </div>
     </>
