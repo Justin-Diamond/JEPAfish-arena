@@ -56,7 +56,7 @@ def footprint(data):
     assert cache["sameMoves"] == cache["sameWindows"] == cache["sameDepths"] == cache["positions"] == 8
     normal, late, compact = [r["memory"] for r in cache["probes"]]
     return f"""<h3>How small can JEPAfish run?</h3>
-    <p>The Windows x64 engine and weights occupy {sample['package_bytes']:,} bytes. It uses one Haswell-class processor thread and needs no graphics processor. The <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">standalone Windows release</a> embeds the same weights in a 1.46 MB executable. It reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
+    <p>The Arena used a 768,000-byte executable and 802,852 bytes of weights ({sample['package_bytes']:,} bytes total) on one Haswell-class CPU thread, without a GPU. The <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">1.02 MB ZIP</a> contains a 1.46 MB Windows executable with the same weights embedded. It reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
     <p><b>The search cache accounts for most of the native footprint.</b> With the standard 16 MiB cache, the median peak was {normal["medianPeakMiB"]:.2f} MiB. Changing to 1 MiB after startup still peaked at {late["medianPeakMiB"]:.2f} MiB. Allocating 1 MiB from startup cut that to <b>{compact["medianPeakMiB"]:.2f} MiB</b> (range {compact["rangeMiB"][0]:.2f}–{compact["rangeMiB"][1]:.2f}). Across <a href="./study-data/flagship-cache.json">five launches per setting</a>, all eight 8,000-node searches kept the same move, depth and window. Playing strength at 1 MiB remains untested.</p>
     <p>These process peaks exclude the operating system and Arena. The <a href="https://wiki.friendlyelec.com/wiki/index.php/NanoPi_NEO2">40 × 40 mm NanoPi NEO2</a> could host the portable engine under <a href="https://armbian.com/boards/nanopineo2">Linux</a> with ARM64 vector instructions. The <a href="https://docs.m5stack.com/en/core/Stamp-P4">29.8 × 22 mm Stamp-P4</a> has a <a href="https://documentation.espressif.com/esp32-p4_datasheet_en.pdf">10 × 10 mm chip with 32 MB of memory</a> and needs a RISC-V port. Neither board has been tested. The hardware minimum is unknown.</p>"""
 
@@ -165,11 +165,11 @@ def report(data,final):
 <meta property="og:type" content="article">
 <meta property="og:title" content="JEPAfish · Predictive learning for chess evaluation and search">
 <meta property="og:description" content="How a 197,633-parameter chess engine uses JEPA to train its evaluator and guide alpha-beta search.">
-<meta property="og:image" content="https://jepafish.com/logos/jepafish-share.png">
+<meta property="og:image" content="https://jepafish.com/logos/jepafish-share.png?v=4">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="JEPAfish, 2,414 Arena Elo. 59 wins, 17 draws and 24 losses against Stockfish 19 at its 2,400 setting.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@justindiamondhq">
-<meta name="twitter:image" content="https://jepafish.com/logos/jepafish-share.png">
+<meta name="twitter:image" content="https://jepafish.com/logos/jepafish-share.png?v=4">
 <link rel="icon" href="./jepafish.png"><link rel="stylesheet" href="./study384.css"><link rel="stylesheet" href="./contact.css">
 <link rel="stylesheet" href="./site-nav.css">
 {site_nav.navigation(final=final)}
@@ -180,7 +180,7 @@ def report(data,final):
 {home_paper.abstract(fish, len(rows), c["games"])}
 {mechanism()}
 {diagram()}
-<div class="paper-links"><a href="./?play=1">Play JEPAfish</a><a href="./?window=H0887">Inspect seven changed moves</a><a href="#features">Feature maps</a><a href="./?games=best">Best Games</a><a href="{architecture.REPO}">JEPAfish source code</a><a href="{architecture.REPO}-arena">JEPAfish Arena code</a></div>
+<div class="paper-links"><a href="./?play=1">Play JEPAfish</a><a href="#features">Feature maps</a><a href="./?games=best">Best Games</a><a href="{architecture.REPO}">JEPAfish source code</a><a href="{architecture.REPO}-arena">JEPAfish Arena code</a></div>
 {architecture.training()}
 {architecture.evaluation()}
 {architecture.search_path(fish)}

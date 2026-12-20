@@ -133,7 +133,7 @@ def field_rows(data):
 def table_field(data: dict) -> str:
     """Show every entrant, sorted by the latest available field rank."""
     return table("Round-robin standings",
-                 ("Rank", "Engine", "Elo [95% CI]", "Neural params", "Training games", "MB", "W/D/L", "Score %",
+                 ("Rank", "Engine", "Elo [95% CI]", "Neural params", "Training games", "Arena MB", "W/D/L", "Score %",
                   "ms/move", "Depth", "Nodes", "NPS", "ACPL"), field_rows(data))
 
 

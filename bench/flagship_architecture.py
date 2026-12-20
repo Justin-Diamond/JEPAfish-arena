@@ -121,8 +121,8 @@ def search_figure():
 
 def training():
     return f"""<section class="full architecture" id="training-method"><h2>1 · What should a chess engine learn to predict?</h2>
-<div class="prose"><p>Chess rules already specify how a move changes the board. This study tests whether JEPA can make existing engine components more efficient. A small evaluator might learn which features matter later, and a forecast might help search spend less time rechecking a position. Either gain would matter if the engine maintained its strength.</p>
-<p>JEPAfish uses a joint-embedding predictive architecture (JEPA) to forecast how a position will look to the evaluator after four half-moves {cite(1)}. This gives the encoder a reason to retain features that matter later. It also gives search a cheap estimate of how much the position might change.</p></div>
+<div class="prose"><p>Chess rules already specify how a move changes the board. JEPAfish learns how the evaluator’s representation will change {cite(1)}. Training rewards features that help predict the future. Search reuses the same predictor weights to estimate how much the position might change.</p>
+<p>Among public engines reviewed, JEPAfish is the first to train its NNUE with one JEPA predictor and use that predictor’s estimated feature changes to set alpha-beta windows. <a href="https://github.com/vash-001/Saccadion/blob/521e7d6708574657a0fb607407f01ad1cc6a88d7/crates/saccadion-nn/src/stream_b.rs#L992-L1014">Saccadion</a> used forecasts to rank moves and a <a href="https://github.com/vash-001/Saccadion/blob/521e7d6708574657a0fb607407f01ad1cc6a88d7/crates/saccadion-search/src/search.rs#L1784-L1804">separate sharpness estimate</a> to set the window.</p></div>
 {train_figure()}
 <div class="prose"><h3>Which kind of JEPA?</h3>
 <p>This is a single-horizon, action-free temporal JEPA. It predicts the board encoding four plies ahead. Alpha-beta compares legal moves.</p>
@@ -234,7 +234,7 @@ def choices(table, data, interaction, omitted):
 <p>JEPAfish scored <a href="./?games=758">94.5% against classical evaluation alone</a>. That comparison also changed window selection. A second match isolated the classical term by removing it from one player’s static score. Both players kept the same learned weights and live search. The blend <a href="./?games=816">won 43, drew 31 and lost 26</a> at 8,000 nodes, scoring 58.5% (+60 match Elo, 95% interval −4 to +127).</p>
 <p>The blend responds immediately to exchanges through the classical rules. The network distinguishes positions with similar material. The neural score alone fit the annotations better, and the match interval includes a tie. The best mixing weight remains open.</p></div>
 <h3>The strongest smaller alternative</h3>
-{table(["JEPA-trained player","Explicit heuristics","Search","Parameters","MB","Local Elo"],cells)}
+{table(["JEPA-trained player","Explicit heuristics","Search","Parameters","Arena MB","Local Elo"],cells)}
 <p class="caption">All four players learned from the same million games and use the same classical rules. Models with the same explicit heuristics share an evaluator, as do the two latent models. Full bounds omit both the live predictor and aspiration windows.</p>
 <div class="prose"><p><b>Tiny Latent JEPAfish</b> used 25.1% fewer parameters than JEPAfish and finished {gap:.0f} local Elo behind it. It learned a scalar value with JEPA training and no explicit heuristic targets. In their <a href="./?games=628">direct match</a> JEPAfish scored 54% (40 wins, 28 draws, 32 losses). Tiny Latent is a strong first choice under a strict size limit.</p>
 <p>The field Elo gap between models with explicit heuristics and their latent counterparts was {signed(effects["labelsFull"]["estimate"])} with full bounds and {signed(effects["labelsLive"]["estimate"])} with live guidance. The direct scores were <a href="./?games=575">50.5%</a> and <a href="./?games=672">49%</a>. Omitting two outlier opponents reduced the apparent interaction from {signed(effects["interaction"]["estimate"])} to <a href="./study-data/concept-interaction.json">{interval(omitted["poolElo"]["interaction"])}</a>. The heuristics guide training and help players and researchers interpret the evaluation. Their strength benefit remains uncertain.</p></div></section>"""
@@ -376,12 +376,14 @@ def discussion():
 <p>AlphaZero combined learned evaluation with Monte Carlo tree search {cite(12)}. RePAIR reconstructed missing positions from game context {cite(13)}. The forecast flagged unstable positions, yet Oracle missed forcing replies. These results suggest that JEPA can help train the evaluator and guide search. The study did not test a pure end-to-end JEPA player.</p></div>
 <h2 id="roadmap">9 · Research roadmap</h2>
 <div class="prose"><h3>1. How much classical evaluation?</h3>
-<p>The 50% blend beat both endpoints in these matches. The optimum remains open. A follow-up could compare neural weights of 25%, 50% and 75%, then narrow the best interval. Endgames merit a separate test because the placement rules change.</p>
+<p>The 50% blend beat both endpoints. Test neural weights of 25%, 50% and 75%, then refine the best range. Check endgames separately because the placement rules change.</p>
 <h3>2. How far ahead should JEPA predict?</h3>
-<p>A controlled comparison could train equal-size predictors for two, four, six and eight plies. The experiment would calibrate each predictor on held-out positions to anticipate when a narrow window will fail. It should keep search depth independent of the forecast horizon and include a fixed-window control.</p>
+<p>Train equal-size predictors for two, four, six and eight plies. Calibrate each on held-out positions to anticipate narrow-window failures. Vary search depth independently and include a fixed-window control.</p>
 <h3>3. Can latent features do more?</h3>
-<p>A comparison could test two alternatives to the current encoder. One would drop the explicit heuristic targets. The other would learn solely to predict future features. Freezing the second encoder before fitting a score to its features would isolate what prediction alone taught it.</p>
-<p>The timed results lean slightly in JEPA’s favor. Tuning the forecast horizon and search window could strengthen that signal. Repeated training with several seeds and matches on fresh opening pairs could show whether the gain holds up and justifies the extra 49,600 parameters.</p></div></section>"""
+<p>Compare an encoder trained without explicit heuristics with one trained only to predict future features. Freeze the second encoder before fitting its value head to test what prediction alone taught it.</p>
+<h3>4. Other inquiries</h3>
+<p>Vary the mix of training games, learning-rate schedule and sets of explicit heuristics one at a time. Give both players more thinking time per move. Does the small edge in timed games persist as search deepens?</p>
+<p>Repeat each test with several seeds and fresh opening pairs. Compare Elo, retries and time per move to see which improvements justify the predictor’s 49,600 parameters.</p></div></section>"""
 
 
 def arena_details(data, rows, omitted):

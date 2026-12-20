@@ -20,8 +20,8 @@ def abstract(fish, count, games):
     c = COPY
     rank = c["rank"].format(rank=fish["rank"], players=count)
     return f"""<section class="abstract"><h2>Abstract</h2>
-<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} A single-horizon, action-free temporal JEPA predicts the board encoding four plies ahead. The NNUE learns from this self-supervised task, position scores and 12 explicit heuristics per side. These targets help players and researchers interpret the network’s evaluation.</p>
-<p>Trained on one million games, the 1.57 MB engine reached {fish["elo"]:,} local Elo in {games:,} OpenBench games. The Arena used 20 ms per move as a flexible target. Engines could finish earlier or run over.</p>
+<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} One predictor serves both roles. Its four-ply forecast errors train the NNUE. Predicted feature changes set the search window. The NNUE also learns scores and 12 explicit heuristics per side that players and researchers can inspect.</p>
+<p>After one million training games, JEPAfish reached {fish["elo"]:,} local Elo in {games:,} OpenBench games at a flexible 20 ms per move. The {fish["mb"]:.2f} MB Arena build stores weights separately.</p>
 <p>{rank} {c["record"]}</p>
 <p>{c["hypothesis"]} <b>{c["approach"]}</b>{c["finding"]} {c["nextTests"]}</p></section>"""
 

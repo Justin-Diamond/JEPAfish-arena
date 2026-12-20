@@ -8,7 +8,7 @@
   "hypothesis": "This study tests whether a small engine can spend less time searching while maintaining its playing strength.",
   "approach": "JEPA trains the evaluator and guides alpha-beta search",
   "finding": ", which checks the opponent’s replies. In 500 timed games, the forecast cut repeat searches by 19.4%. Against the same evaluator with a fixed search window, JEPAfish scored 50.5% and averaged 0.13 ms less per move. Both estimates suggest a marginal improvement, though ordinary match variation could explain either result.",
-  "nextTests": "Future tests will vary the training data and schedule, tune the forecast horizon and compare sets of explicit heuristics to see when a hybrid JEPA design makes traditional chess engines stronger or more efficient.",
+  "nextTests": "Future tests will vary training data, schedules and thinking time per move, tune the forecast horizon, compare sets of explicit heuristics and explore other ways to improve strength and efficiency.",
   "features": "The JEPA-trained NNUE learns 12 explicit chess heuristics per side. These training targets help players and researchers interpret the engine’s evaluation. The four main heuristics are material, space, activity and king safety. JEPA forecasts how they will change without playing out any moves.",
   "explore": "Open the Arena to compare those estimates with the moves the engine actually searched. Try the forecast toggle, inspect a piece on the heatmap or step through the game with the arrow keys.",
   "install": "Extract the ZIP and add JEPAfish.exe to a chess app that supports the Universal Chess Interface (UCI). The 1.46 MB executable includes the evaluator and predictor. You can also play directly in your browser on any supported device.",
