@@ -63,14 +63,12 @@ def member(data, now):
             return None
         item[field] = value.strip()
     email, phone = item["email"], item["phone"]
-    if not email and not phone:
-        return None
-    if email and not re.fullmatch(r"[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+", email):
+    if not re.fullmatch(r"[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+", email):
         return None
     digits = re.sub("[^0-9]", "", phone)
     if phone and (not re.fullmatch(r"\+?[0-9(). -]+", phone) or not 7 <= len(digits) <= 15):
         return None
-    identity = "email:" + email.casefold() if email else "phone:" + digits
+    identity = "email:" + email.casefold()
     item.update(pk="member", sk=hashlib.sha256(identity.encode()).hexdigest(),
                 joinedAt=now.isoformat(), consent="jepafish-updates-v1")
     return item

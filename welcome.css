@@ -27,7 +27,8 @@ body:has(.fish-welcome[open]) {overflow:hidden}
 .fish-welcome h2 i {color:var(--gold)}
 .fish-welcome p {font-size:15px;line-height:1.5;text-wrap:pretty;color:#dbd3c7}
 .fish-welcome p+p {margin-top:10px}
-.fish-welcome strong {color:var(--cream);font-weight:650;white-space:nowrap}
+.fish-welcome strong {color:var(--cream);font-weight:650}
+.fish-welcome strong:last-child {white-space:nowrap}
 .home-inner .fish-welcome .welcome-close:focus-visible {outline-offset:-6px;outline-width:1px}
 .fish-welcome .welcome-close {
   width:44px;height:44px;position:absolute;top:5px;right:5px;border-radius:50%;

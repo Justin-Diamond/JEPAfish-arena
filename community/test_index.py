@@ -93,7 +93,16 @@ class CommunityAPI(unittest.TestCase):
         self.assertEqual(self.call("/join", 200, data={**MEMBER, "website": "bot"}), {"ok": True})
         self.assertEqual(self.db.method_calls, [])
 
-    def test_email_and_phone_duplicates_have_same_reply_and_cannot_overwrite(self):
+    def test_phone_cannot_replace_a_valid_email(self):
+        data = {"consent": True, "phone": "+1 (202) 555-0100"}
+        self.call("/join", 400, data=data)
+        for email in (None, "", "  ", "oops", "one@@example.invalid", "taylor@example",
+                      "taylor@.example.invalid", "two names@example.invalid"):
+            with self.subTest(email=email):
+                self.call("/join", 400, data={**data, "email": email})
+        self.assertEqual(self.db.method_calls, [])
+
+    def test_email_duplicates_have_same_reply_and_cannot_overwrite_optional_details(self):
         stored = {}
 
         def insert(Item, ConditionExpression):
@@ -103,14 +112,18 @@ class CommunityAPI(unittest.TestCase):
 
         self.db.put_item.side_effect = insert
         for data in (
-            MEMBER, {**MEMBER, "email": " taylor@EXAMPLE.invalid ", "name": "Replacement"},
-            {"phone": "+1 (202) 555-0100", "consent": True},
-            {"phone": "12025550100", "consent": True, "name": "Replacement"},
+            MEMBER, {**MEMBER, "email": " taylor@EXAMPLE.invalid ", "name": "Replacement",
+                     "phone": "12025550100"},
+            {"email": " second+chess@example.invalid ", "phone": "+1 (202) 555-0100", "consent": True},
+            {"email": "SECOND+chess@example.invalid", "phone": "12025550101", "consent": True},
         ):
             raw = base64.b64encode(json.dumps(data).encode()).decode()
             self.assertEqual(self.call("/join", 200, raw=raw, encoded=True), {"ok": True})
         self.assertEqual(len(stored), 2)
         self.assertEqual([row["name"] for row in stored.values()], ["Taylor", ""])
+        self.assertEqual([row["email"] for row in stored.values()], [MEMBER["email"], "second+chess@example.invalid"])
+        self.assertEqual([row["phone"] for row in stored.values()], ["", "+1 (202) 555-0100"])
+        self.assertIn(hashlib.sha256(b"email:taylor@example.invalid").hexdigest(), stored)
         for row in stored.values():
             self.assertEqual(row["pk"], "member")
             self.assertEqual(row["consent"], "jepafish-updates-v1")
@@ -132,14 +145,17 @@ class CommunityAPI(unittest.TestCase):
 
     def test_admin_reads_all_pages_but_excludes_internal_fields(self):
         item = api.member(MEMBER, NOW)
+        legacy = {"pk": "member", "sk": "legacy-phone-only", "name": "", "email": "",
+                  "phone": "+1 (202) 555-0100", "joinedAt": NOW.isoformat()}
         cursor = {"pk": "member", "sk": item["sk"]}
         self.db.query.side_effect = [
-            {"Items": [], "LastEvaluatedKey": cursor}, {"Items": [item]},
+            {"Items": [item], "LastEvaluatedKey": cursor}, {"Items": [legacy]},
             {"Items": [{"sk": "2026-03-04", "hits": 3}, {"sk": "2026-03-05", "hits": 8}]},
         ]
         self.assertEqual(self.call("/admin", 200, auth="Bearer " + TOKEN), {
             "members": [{"name": "Taylor", "email": MEMBER["email"], "phone": "",
-                         "joinedAt": NOW.isoformat()}],
+                         "joinedAt": NOW.isoformat()},
+                        {"name": "", "email": "", "phone": legacy["phone"], "joinedAt": NOW.isoformat()}],
             "days": [{"date": "2026-03-04", "views": 3}, {"date": "2026-03-05", "views": 8}],
             "totalViews": 11,
         })

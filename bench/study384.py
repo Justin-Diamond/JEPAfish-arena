@@ -127,7 +127,7 @@ def attribution():
     return """<h3>Does JEPA change the evaluation?</h3>"""+table(
         ["Comparison on 500 boards","Neural scores changed","Static scores changed","Median |Δ static|","Moves changed"],rows)+"""
         <p class=caption>With both windows fixed at ±40 cp, predictive training changed 150 moves. Stockfish judged 71 better, 70 worse and nine tied. The change in mean loss was +0.24 cp [−4.84, +5.45].</p>
-        <p><b>Breaking a pin.</b> Against Lc0, JEPAfish played <a href="./?test=654&amp;game=6&amp;ply=17">9…g5!</a> Searchless and Oracle both chose 9…Nxe4, losing the queen to 10.Bxd8. After 9…g5! 10.fxg5, White’s own pawn blocks the bishop’s path to d8. Now 10…Nxe4 works. In a <a href="./study-data/lc0-replay.json">fixed-window replay</a> at 9,068 nodes the JEPA-trained engine found …g5 at depth five. The supervised control castled and only found …g5 at 12,235 nodes. The live forecast chose the same ±40 cp window. I selected this win after reviewing games. The average effect remains uncertain.</p>"""
+        <p><b>Breaking a pin.</b> Against Lc0, JEPAfish played <a href="./?test=654&amp;game=6&amp;ply=17">9…g5!</a> Searchless and Oracle both chose 9…Nxe4, losing the queen to 10.Bxd8. After 9…g5! 10.fxg5, White’s own pawn blocks the bishop’s path to d8. Now 10…Nxe4 works. In a <a href="./study-data/lc0-replay.json">fixed-window replay</a> at 9,068 nodes the JEPA-trained engine found …g5 at depth five. The supervised control castled and only found …g5 at 12,235 nodes. The live forecast chose the same ±40 cp window. This example comes from a review of completed games. It cannot establish the average effect.</p>"""
 
 def search(data):
     c=read("runs/super384/confirmation.json")

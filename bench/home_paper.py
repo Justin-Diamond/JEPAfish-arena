@@ -20,7 +20,7 @@ def abstract(fish, count, games):
     c = COPY
     rank = c["rank"].format(rank=fish["rank"], players=count)
     return f"""<section class="abstract"><h2>Abstract</h2>
-<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} A <b>single-horizon, action-free temporal JEPA</b> predicts the board encoding four plies ahead. The NNUE learns from this self-supervised task and position scores. I added 12 explicit heuristics per side for interpretability and learning.</p>
+<p><b>{c["tagline"]}</b> {c["intro"]} {c["jepa"]} {c["purpose"]} A <b>single-horizon, action-free temporal JEPA</b> predicts the board encoding four plies ahead. The NNUE learns from this self-supervised task, position scores and 12 explicit heuristics per side. These targets help players interpret the network’s evaluation.</p>
 <p>Trained on one million games, the 1.57 MB engine reached {fish["elo"]:,} local Elo in {games:,} OpenBench games. The Arena used 20 ms per move as a flexible target. Engines could finish earlier or run over.</p>
 <p>{rank} {c["record"]}</p>
 <p>{c["hypothesis"]}<b>{c["finding"]}</b>{c["limits"]}</p></section>"""
@@ -85,7 +85,7 @@ def walkthrough():
 <h3>Guide the search · ±{g["windowCp"]/100:.2f}</h3><p>{c["search"]}</p>
 <h3>Play {escape(g["move"])} · {cp(g["searchCp"])}</h3><p>{c["play"].format(depth=g["depth"])}</p></div>
 <div><h3>{c["task"]}</h3><p>{c["train"]}</p><p>{predictor}</p></div></div>
-<p class="caption">The game record contains the search score and the selected window. I reconstructed the maps from the published weights and the board before White moved. The middle panel shows a forecast made without seeing the continuation.</p></section>"""
+<p class="caption">The game record supplies the search score and selected window. The maps use the published weights and the board before White moved. The middle panel shows what JEPAfish predicted without seeing the continuation.</p></section>"""
 
 
 def install():

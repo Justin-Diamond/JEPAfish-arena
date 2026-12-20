@@ -3,7 +3,7 @@
 GitHub Pages hosts the form and the owner sign-in page. The AWS function checks the admin password on every read. It keeps contact details and traffic counts in a private DynamoDB table. The site sends no replay payloads, game identifiers, paths or referrers to this service.
 
 - `/view` increments a daily UTC page-load count. Reloads count again. Clients with Global Privacy Control or Do Not Track enabled skip it. This measures loads of the main app, not unique people. Offline visits and blocked requests can be missed.
-- `/join` requires consent and either an email or a phone number. A name is optional. Repeating an email, or the phone number for a phone-only signup, never overwrites a previous submission. The service sends no messages.
+- `/join` requires consent and a valid email address. Name and phone number are optional. A supplied phone number must contain 7–15 digits. Repeating an email address, even with different capitalization or surrounding spaces, leaves the original contact details intact. Earlier phone-only contacts remain visible to the owner. The service sends no messages.
 - `/admin` returns the member list and daily totals only to an authenticated owner. The page keeps the password in memory and clears the session after 15 minutes of inactivity. Signup and sign-in throttling use a temporary keyed digest of the request IP in ten-minute intervals. The application does not save raw IPs.
 
 Run `python -m unittest community.test_index` for offline tests. The app enables the service only at the configured production origin. Forks should configure their own origin and endpoint before enabling it.

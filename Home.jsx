@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import { ArrowRight, ArrowUpRight, ChevronRight, Download, Eye, FileText, Lightbulb, RotateCcw, Swords } from "lucide-react";
 import { ArenaHeader, PlayBoard } from "./Play";
@@ -76,10 +76,12 @@ function Highlights(){
 }
 
 export default function Home(){
+  const signup = useRef(null);
   useEffect(()=>{document.title="JEPAfish · A tiny chess engine for play and research"},[]);
   return <main className="home">
-    <ArenaHeader/>
+    <ArenaHeader><CommunityLink dialog={signup}/></ArenaHeader>
     <div className="home-inner">
+      <CommunitySignup dialog={signup}/>
       <div className="home-hero">
         <div className="home-intro">
           <div className="home-eyebrow">Source-available chess engine</div>
@@ -102,7 +104,6 @@ export default function Home(){
               <span>Windows x64 · 1.02 MB ZIP</span>
             </div>
             <a className="home-mobile-explore" href="#ed-title">Explore the 384 neurons <ArrowRight size={16}/></a>
-            <CommunityLink/>
           </div>
           <dl className="home-facts">
             <div><dt>Local Elo</dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
@@ -112,7 +113,6 @@ export default function Home(){
         </div>
         <Tactic/>
       </div>
-      <CommunitySignup/>
       <Highlights/>
       <EngineDiagram/>
       <section className="home-learning">
