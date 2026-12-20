@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">ChessDux · Arena emblem</title>
+  <rect width="64" height="64" rx="15" fill="#272447"/>
+  <path d="M14 12h17c13 0 22 8 22 20s-9 20-22 20H14l5-7V19z" fill="#c5c0fe"/>
+  <path d="M25 18h6c9 0 15 5 15 14s-6 14-15 14h-6l2-5h9a14 14 0 0 0-1-11 7 7 0 1 0-9 0l-1 3z" fill="#272447"/>
+  <path d="M24 36h12l1 3H23zM23 41h15v3H22z" fill="#f4c87e"/>
+</svg>
