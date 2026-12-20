@@ -1,0 +1,1 @@
+import{a as e,l as t,n,r,t as i}from"./CommunitySignup-COB9RsVK.js";t();var a=r(),o=e(),s=document.querySelector(`.arena-header .community-slot`);if(s&&n){let e=document.querySelector(`.arena-header .dashboard-report`);a.createRoot(s).render(o.jsx(i,{base:new URL(`.`,e.href).href}))}
