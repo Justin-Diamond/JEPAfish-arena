@@ -193,8 +193,8 @@ function encode(fen, pieces, { width, values }) {
 
 // Accumulators and the predictor run mover-first. Both maps display White
 // first, even after four plies, and are plain arrays for JSX mapping.
-function whiteFirst(x, turn) {
-  const half = size / 2;
+export function whiteFirst(x, turn) {
+  const half = x.length / 2;
   return turn ? [...x.subarray(half), ...x.subarray(0, half)] : Array.from(x);
 }
 
@@ -253,13 +253,14 @@ export function readForecast(fen, weights, predictor, observe) {
 
 const blend = (neural, rules) => Math.trunc((neural + rules) / 2) || 0;
 
-/** Mirror Acc::reset and Acc::score in engine/nnue.hpp for one static position. */
-export function readMatchWeights(fen, weights) {
+/** Mirror Acc::reset and Acc::score. As in readForecast, observe receives mover-first activations. */
+export function readMatchWeights(fen, weights, observe) {
   if (!weights) return null;
   const { values, named, regular } = weights;
   const { pieces, total: ruleCp } = ruleScore(fen);
   const { embedding, turn, evaluate } = encode(fen, pieces, weights);
   const neuralCp = evaluate();
+  observe?.(embedding);
   return {
     blendCp: [neuralCp, ruleCp, blend(neuralCp, ruleCp)],
     concepts: regular ? regularConcepts(values, embedding, turn) : named ? displayedConcepts(fen, named) : null,

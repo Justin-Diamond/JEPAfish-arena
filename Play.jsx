@@ -2,6 +2,8 @@ import {useAnalysisControls} from "./AnalysisControls";
 import { FoldPanel, EvaluationHistory, RecordedSearch } from "./ArenaPanels";
 import { MoveList } from "./ReplayBar";
 import EvaluationBar from "./EvaluationBar";
+import GameExport, { PgnDownload } from "./GameExport";
+import { readGameLink } from "./share-game";
 import { liveSearchHistory } from "./search-score";
 import OpponentPicker from "./OpponentPicker";
 import { browserMatch, resolveOpponent, setMatchParams } from "./browser-engines";
@@ -12,7 +14,6 @@ import {
   ArrowDownUp,
   ChevronsRight,
   Clock3,
-  Download,
   ExternalLink,
   Pause,
   Play,
@@ -215,9 +216,9 @@ export function PlayBoard({ board, last, flipped, active, onMove }) {
   );
 }
 
-function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, colorChoice, setColorChoice }) {
-  const [started, setStarted] = useState(false);
-  const [drawnSide, setDrawnSide] = useState("w");
+function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, colorChoice, setColorChoice, replay }) {
+  const [started, setStarted] = useState(!!replay);
+  const [drawnSide, setDrawnSide] = useState(replay?.side ?? "w");
   const side = watch ? "w" : started ? drawnSide : colorChoice === "b" ? "b" : "w";
   function startGame() {
     if (!watch) {
@@ -228,8 +229,8 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     setStarted(true);
   }
   const untimed = !opponent.timed && !challenger?.timed;
-  const [paused, setPaused] = useState(false);
-  const [cursor, setCursor] = useState(null);
+  const [paused, setPaused] = useState(!!replay);
+  const [cursor, setCursor] = useState(replay?.ply ?? null);
   const resumeAt = useRef(0);
   const [pending, setPending] = useState(null);
   const engine = watch ? challenger.name : opponent.name;
@@ -237,10 +238,10 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const names = playerNames(side, rivalName, engine);
   const engineSide = watch ? side : side === "w" ? "b" : "w";
   const engines = { [engineSide]: watch ? challenger : opponent, [engineSide==="w"?"b":"w"]: watch ? opponent : null };
-  const [moves, setMoves] = useState([]);
-  const [orientation, flip] = useState(false);
+  const [moves, setMoves] = useState(replay?.moves ?? []);
+  const [orientation, flip] = useState(replay?.side === "b");
   const flipped = started ? orientation : !watch && side === "b";
-  const [reports, setReports] = useState([]);
+  const [reports, setReports] = useState(replay?.reports ?? []);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
@@ -263,7 +264,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   function seek(ply) {
     const target = Math.max(0, Math.min(moves.length, ply));
     if (target === view.ply) return;
-    if (!end) setPaused(watch || target < moves.length);
+    if (!end && !replay) setPaused(watch || target < moves.length);
     setCursor(target === moves.length ? null : target);
   }
   function togglePause() {
@@ -286,12 +287,13 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     window.addEventListener("keydown",step);
     return () => window.removeEventListener("keydown",step);
   }, [watch,started,view.ply,moves.length,end]);
-  const engineTurn = !end && (watch || board.turn() !== side);
+  const engineTurn = !replay && !end && (watch || board.turn() !== side);
   const searching = ready && engineTurn && !error;
   const thinking = searching && !paused;
-  const allowChange = !started || (!watch && !moves.length && !engineTurn);
+  const allowChange = !replay && (!started || (!watch && !moves.length && !engineTurn));
   useEffect(() => {
-    if (!started) return;
+    // Even a snapshot ending on an engine turn is a read-only replay.
+    if (!started || replay) return;
     const sources = playWorkers(engineSide, watch, opponent, challenger);
     const waiting = new Set(Object.keys(sources));
     const pool = {};
@@ -335,7 +337,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       for (const w of Object.values(pool)) w.terminate();
       workers.current = {};
     };
-  }, [retry, started, watch, engineSide, side, opponent, challenger]);
+  }, [retry, started, watch, engineSide, side, opponent, challenger, replay]);
   // Keep a single outstanding search. Pausing holds the finished reply until
   // resume and never launches a second search for the same position.
   useEffect(() => {
@@ -357,6 +359,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           move: data.move,
           ply: moves.length + 1,
           side: board.turn(),
+          budgetMs: engines[board.turn()]?.timed ? ms : null,
           info: data.info,
           san: reply.san,
           pv: previewMoves(board.fen(), data.info?.pv),
@@ -391,7 +394,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     setMoves(line);
     setReports(reports.filter((entry) => entry.ply <= line.length));
   }
-  const status = view.reviewing ? "Reviewing" : error
+  const status = view.reviewing ? "Reviewing" : replay ? end || "Last shared position" : error
     ? "Engine unavailable"
     : end ||
       (!started
@@ -417,12 +420,13 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       david:"tinypawn/README.txt",goliath:"tinypawn/README.txt"
     }[bot.id];
     const active = started && ((!end || view.reviewing) ? view.turn === color : color === side);
+    const displayName=replay && !bot ? "Player" : names[color];
     return <div className={"play-player box"+(active?" to-move":"")} data-side={color}>
       {(watch || started) && <i className={color === "w" ? "white-side" : "black-side"} />}
       {bot && allowChange ?
         <OpponentPicker player={bot} other={engines[color==="w"?"b":"w"]} color={watch ? colorName(color) : "Opponent"}
           change={(id,level)=>change(color,id,level)}>{logo}</OpponentPicker> :
-        <>{logo}<strong title={names[color]}>{names[color]}</strong></>}
+        <>{logo}<strong title={displayName}>{displayName}</strong></>}
       {credits && !started && <a className="engine-credit" href={"./opponents/"+credits}
         aria-label={bot.name+" source and license"} title="Source and license" target="_blank" rel="noopener">
         <ExternalLink size={13}/></a>}
@@ -435,7 +439,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   return (
     <>
       <div className={"play-options engine-options" + (watch ? " watch-options" : "")}>
-        {watch ? !started && <button type="button" className="swap-colors" onClick={swap} title="Swap the two engines">
+        {replay ? <strong>Shared replay</strong> : watch ? !started && <button type="button" className="swap-colors" onClick={swap} title="Swap the two engines">
           <ArrowDownUp size={14}/> Swap sides
         </button> : started ? <span className="draw-color">Playing as {colorName(side)}</span> :
           <label className="draw-color" title="Choose your color">
@@ -450,7 +454,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           <Clock3 size={15} aria-hidden="true"/>
           <select
             aria-label={watch ? "Think time" : "Time per move"}
-            disabled={(watch && started) || !!thinking || untimed}
+            disabled={!!replay || (watch && started) || !!thinking || untimed}
             value={untimed ? "single" : ms}
             onChange={e=>setMs(Number(e.target.value))}
           >
@@ -466,7 +470,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           {started && (
             <button
               onClick={restart}
-              className={watch && !end ? "secondary" : ""}
+              className={watch && !end && !replay ? "secondary" : ""}
             >
               <RotateCcw size={16} />
               New game
@@ -479,7 +483,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
             </button>
           )}
           {watch && end && view.reviewing && <button onClick={()=>seek(moves.length)}>Final position</button>}
-          {watch && started && !end && (
+          {watch && started && !end && !replay && (
             <button
               disabled={!ready || !!error}
               onClick={togglePause}
@@ -490,6 +494,9 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           )}
         </div>
       </div>
+      {moves.length>0 && (!watch || paused || end || error) && <GameExport game={{
+        watch,side,ms,engines,names,moves,reports,board,history,result,ply:view.ply,end,shared:!!replay,
+      }}/>}
       {error && (
         <article role="alert">
           {error}{" "}
@@ -514,7 +521,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           board: <section className="review-board live-board">
             {player(flipped ? "w" : "b")}
             <EvaluationBar names={visible} reports={barReports} flip={flipped}>
-              {watch || view.reviewing ? (
+              {replay || watch || view.reviewing ? (
                 <div className="play-board">
                   <Diagram
                     fen={view.fen}
@@ -539,7 +546,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
               <button onClick={() => flip(!flipped)}>
                 <ArrowDownUp size={15} /> Flip board
               </button>
-              {watch ? (
+              {watch || replay ? (
                 <div className="watch-steps" role="group" aria-label="Review position">
                   <button aria-label="Previous move" title="Previous move (←)" onClick={()=>seek(view.ply-1)} disabled={!view.ply}><ArrowLeft size={16}/></button>
                   <small>Ply {view.ply} / {moves.length}</small>
@@ -563,15 +570,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           history: visible.some(Boolean) && <EvaluationHistory points={points} names={visible} i={view.ply}
             seek={reports.length ? seek : undefined} live />,
           moves: <FoldPanel className="replay-moves" title="Moves" extra={moves.length > 0 && (
-              <a
-                href={
-                  "data:text/plain;charset=utf-8," +
-                  encodeURIComponent(board.pgn())
-                }
-                download={watch ? "jepafish-exhibition.pgn" : "jepafish.pgn"}
-              >
-                <Download size={15} /> PGN
-              </a>
+              <PgnDownload board={board} watch={watch} compact/>
             )}>
             {moves.length ? <MoveList game={notation} pos={view.ply} seek={seek}/> :
               <p className="moves-empty">Waiting for the first move</p>}
@@ -682,14 +681,46 @@ export function PositionStudy({ code }) {
   );
 }
 
+function SharedReplay({watch,fragment,restart}) {
+  const [replay,setReplay]=useState(null);
+  const [error,setError]=useState("");
+  useEffect(()=>{
+    let cancelled=false;
+    readGameLink(fragment,watch).then(
+      game=>{if(!cancelled)setReplay(game)},
+      err=>{if(!cancelled)setError(err.message)},
+    );
+    return ()=>{cancelled=true};
+  },[fragment,watch]);
+  if(error)return <article role="alert">
+    {error}
+    <a href={watch?"./?watch=1":"./?play=1"}>Start a new game</a>
+  </article>;
+  if(!replay)return <article role="status">Opening shared game…</article>;
+  const {engines,ms}=replay;
+  const match={opponent:engines.b ?? engines.w,challenger:watch ? engines.w : null};
+  return <Game {...match} replay={replay} watch={watch} ms={ms} restart={()=>restart(match,ms)}/>;
+}
+
 export default function PlayPage({ watch = false }) {
   const [ms, setMs] = useState(500);
+  const [fragment,setFragment]=useState(()=>location.hash);
+  const shared=fragment.startsWith("#replay=");
+  useEffect(()=>{
+    const changed=()=>setFragment(location.hash);
+    window.addEventListener("hashchange",changed);
+    return ()=>window.removeEventListener("hashchange",changed);
+  },[]);
   const [colorChoice, setColorChoice] = useState("random");
   const [session, reset] = useState(0);
   const [{opponent,challenger}, setMatch] = useState(()=>browserMatch(new URLSearchParams(location.search),watch));
   function updateMatch(match) {
     const url=new URL(location.href);
     setMatchParams(url.searchParams,match);
+    if(shared){
+      url.hash="";
+      setFragment("");
+    }
     history.replaceState(history.state,"",url);
     setMatch(match);
     reset(n=>n+1);
@@ -700,12 +731,13 @@ export default function PlayPage({ watch = false }) {
   }
   const page = watch ? "Watch" : "Play";
   useEffect(() => {
-    document.title = (watch ? "Watch" : playTitle) + " · JEPAfish Arena";
-  }, [watch]);
+    document.title = (shared ? "Shared replay" : watch ? "Watch" : playTitle) + " · JEPAfish Arena";
+  }, [watch,shared]);
   return (
     <main className="play-page">
-      <ArenaHeader page={page} />
-      <Game
+      <ArenaHeader page={shared ? undefined : page} />
+      {shared ? <SharedReplay key={fragment} fragment={fragment} watch={watch}
+        restart={(match,time)=>{setMs(time);updateMatch(match)}}/> : <Game
         key={session}
         colorChoice={colorChoice}
         setColorChoice={setColorChoice}
@@ -717,7 +749,7 @@ export default function PlayPage({ watch = false }) {
         ms={ms}
         setMs={setMs}
         restart={() => reset((n) => n + 1)}
-      />
+      />}
     </main>
   );
 }

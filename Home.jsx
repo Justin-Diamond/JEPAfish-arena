@@ -10,6 +10,7 @@ import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
 import Welcome from "./Welcome";
+import CommunitySignup, { CommunityLink } from "./CommunitySignup";
 
 
 const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
@@ -95,11 +96,14 @@ export default function Home(){
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
             <a href="./?watch=1"><Eye size={19}/>Watch a game</a>
           </div>
-          <div className="home-download">
-            <a href="./JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
-            <span>Windows x64 · 1.02 MB ZIP</span>
+          <div className="home-quick-links">
+            <div className="home-download">
+              <a href="./JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
+              <span>Windows x64 · 1.02 MB ZIP</span>
+            </div>
+            <a className="home-mobile-explore" href="#ed-title">Explore the 384 neurons <ArrowRight size={16}/></a>
+            <CommunityLink/>
           </div>
-          <a className="home-mobile-explore" href="#ed-title">Explore the 384 neurons <ArrowRight size={16}/></a>
           <dl className="home-facts">
             <div><dt>Local Elo</dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
             <div><dt>Parameters</dt><dd>197,633</dd></div>
@@ -108,6 +112,7 @@ export default function Home(){
         </div>
         <Tactic/>
       </div>
+      <CommunitySignup/>
       <Highlights/>
       <EngineDiagram/>
       <section className="home-learning">

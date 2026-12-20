@@ -24,7 +24,15 @@ Run `npm run dev` and open the printed address. Use `?leaderboard=1` for standin
 
 **[Watch](https://jepafish.com/?watch=1)** starts at the normal initial position. Choose either engine by clicking its name. To vary the first three moves per side, the JEPAfish models and benchmarks give each candidate a small random preference of up to ten centipawns in either direction. The displayed score excludes the preference. Other browser engines use their own search or policy to vary their openings. The six-ply variation applies only to unrated exhibitions. Select a move or a point on the evaluation chart to pause and review. Left and Right step through the game. **Resume** returns to the latest position and continues live play. Download the PGN to keep a game. **Replay** in the game archive plays recorded moves at your chosen speed.
 
+**Save a game** after the first move in Challenge, or pause or finish a Watch game. The controls above the board offer three options.
+
+- **Copy game link** opens a read-only replay at the selected move. Anyone with the link can see the whole game and the saved engine reports. The browser compresses the game into the URL fragment. No game goes into the Arena database. Some messaging apps truncate long links.
+- **PGN** saves the moves and result for a chess reader.
+- **Full download** saves a JSON file in the `jepafish.game.v1` format. It includes the PGN, every board, the recorded search reports and available position analyses. The `guide` explains the units, which readings were recorded, and which the browser reconstructed from weights. A missing reading is `null`. Shared games are user-supplied and unrated.
+
 On mobile, use **Board**, **Moves**, **Eval** and **Neurons** to jump between panels. **More** lists the other visible panels. Tap a square on the heatmap or pin a neuron, then step through the game with the arrows at the bottom. **Analysis & layout** lets you hide panels. Tap a panel’s grip to move it up or down. The phone layout is saved separately from the desktop layout.
+
+**Community** · [Join the list](https://jepafish.com/#community) with an email or phone number. The site stores contact details with permission. The separate [community service](community/README.md) keeps daily page-load counts and signup records private. Game analysis works without that service.
 
 In **vs field**, the highlighted first row gives the selected engine's record across all opponents. Each remaining row gives that engine's head-to-head results. Paired move statistics put the selected engine first. Select the game count to replay the match.
 

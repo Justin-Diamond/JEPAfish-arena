@@ -1,0 +1,33 @@
+.replay-moves h2 .pgn-download {font-size:13px;padding:4px 6px;gap:6px;color:var(--mint);background:transparent;border:0}
+.game-export {font-size:13px;margin:0 auto 7px}
+.export-actions, .export-manual {display:flex;gap:7px;align-items:center}
+.game-export :is(a,button) {
+  display:inline-flex;justify-content:center;align-items:center;gap:6px;
+  font-weight:550;min-height:34px;padding:6px 10px;white-space:nowrap;line-height:1.25;
+  background:#25211d;border:1px solid var(--line);border-radius:7px;color:#ebdcce;
+}
+.game-export .export-actions button:first-child {color:var(--mint);border-color:#735e42;background:#32291f}
+.game-export button:enabled:hover, .game-export a:hover {
+  color:#ffe2af;border-color:#b49261;background:#3c3023;
+}
+.game-export :focus-visible {outline:2px solid var(--mint);outline-offset:2px}
+.export-manual {margin-top:8px;align-items:end}
+.export-manual label {display:grid;gap:5px;flex:1;min-width:0;color:#dfd4c6}
+.export-manual input {
+  width:100%;min-width:0;border:1px solid #7d6649;border-radius:6px;
+  color:#fbf3e5;background:#1b1916;padding:8px;font-size:14px;
+}
+.play-page .game-export p {margin:7px 0;color:#f1cfa7}
+@media(max-width:1019px){
+  .game-export {margin-bottom:3px}
+  .game-export :is(a,button) {min-height:42px}
+  .export-manual input {font-size:16px;min-height:42px}
+}
+@media(max-width:490px){
+  .export-actions {gap:5px}
+  .export-actions :is(button,a) {flex:auto;font-size:12px;padding-inline:4px;gap:4px}
+}
+@media(max-width:360px){
+  .export-actions :is(button,a) {padding-inline:3px;font-size:11.5px}
+  .export-actions :not(:first-child)>svg {display:none}
+}

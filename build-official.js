@@ -343,6 +343,7 @@ const omitted = new Set(["public/dozen.nnue", "public/dozen.nnue.pred", "public/
 cpSync("public","dist",{recursive:true,filter:path=>!omitted.has(path.replaceAll("\\","/"))});
 for (const file of assets) cpSync(file, "dist/" + file);
 cpSync("LICENSE", "dist/LICENSE");
+cpSync("community-config.js","dist/community-config.js");
 // The app's counter must stay out of the standalone paper and its aliases.
 assert.doesNotMatch(readFileSync("dist/JEPAfish-Study.html", "utf8"), /community-config\.js|community-api\.js|<script\b/i);
 // Maintain historical Pages URLs with the current public artifacts. The root

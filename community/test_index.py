@@ -1,0 +1,168 @@
+"""Offline tests for the public signup and private owner API.
+
+Run with python -m unittest community.test_index. All records are synthetic.
+"""
+import base64
+import hashlib
+import json
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest.mock import Mock, patch
+
+if __package__:
+    from . import index as api
+else:
+    import index as api
+
+
+NOW = datetime(2026, 3, 5, 23, 59, tzinfo=timezone.utc)
+IP = "192.0.2.5"
+TOKEN = "synthetic-owner-test"
+MEMBER = {"name": "Taylor", "email": "Taylor@example.invalid", "consent": True}
+
+
+class AlreadyExists(Exception):
+    pass
+
+
+class CommunityAPI(unittest.TestCase):
+    def setUp(self):
+        self.db = Mock()
+        self.db.meta.client.exceptions.ConditionalCheckFailedException = AlreadyExists
+        self.db.update_item.return_value = {"Attributes": {"hits": 1}}
+        self.db.query.return_value = {"Items": []}
+        digest = hashlib.sha256(TOKEN.encode()).hexdigest()
+        for replacement in (
+            patch.object(api, "TABLE", self.db),
+            patch.object(api, "datetime"),
+            patch.dict(api.os.environ, {"ADMIN_DIGEST": digest}, clear=True),
+        ):
+            replacement.start()
+            self.addCleanup(replacement.stop)
+        api.datetime.now.return_value = NOW
+
+    def call(self, path, status, *, data=None, auth="", origin="https://jepafish.com",
+             method="POST", content="application/json", raw=None, encoded=False):
+        event = {
+            "requestContext": {"http": {"method": method, "sourceIp": IP}},
+            "headers": {"content-type": content, "origin": origin, "authorization": auth},
+            "rawPath": path,
+            "body": raw if raw is not None else json.dumps(data if data is not None else {}),
+            "isBase64Encoded": encoded,
+        }
+        response = api.handler(event, None)
+        self.assertEqual(response["statusCode"], status)
+        headers = response["headers"]
+        self.assertEqual(headers["Access-Control-Allow-Origin"], "https://jepafish.com")
+        self.assertEqual(headers["Cache-Control"], "private, no-store")
+        self.assertNotIn(TOKEN, str(response))
+        self.assertNotIn(IP, str(response))
+        return json.loads(response["body"]) if response["body"] else None
+
+    def test_request_boundaries_before_storage(self):
+        for path in ("/join", "/view", "/admin"):
+            self.call(path, 403, origin="https://example.invalid")
+            self.call(path, 403, origin="")
+            self.call(path, 204, method="OPTIONS")
+            self.call(path, 405, method="GET")
+            self.call(path, 415, content="text/plain")
+            self.call(path, 413, raw="x" * 4097)
+        self.call("/members", 404)
+        self.assertEqual(self.db.method_calls, [])
+
+    def test_admin_denies_unauthenticated_reads(self):
+        for auth in ("", "Basic " + TOKEN, "Bearer wrong"):
+            self.assertIsNone(self.call("/admin", 401, auth=auth))
+        with patch.dict(api.os.environ, {"ADMIN_DIGEST": ""}):
+            self.assertIsNone(self.call("/admin", 401, auth="Bearer " + TOKEN))
+        self.db.query.assert_not_called()
+
+    def test_consent_contact_and_input_validation(self):
+        for data in (
+            {"consent": True, "name": "Taylor"}, {"email": MEMBER["email"]},
+            {**MEMBER, "consent": 1}, {**MEMBER, "consent": False}, {**MEMBER, "name": []},
+            {**MEMBER, "email": "   "}, {**MEMBER, "email": "oops@"},
+            {**MEMBER, "phone": "1234"}, {**MEMBER, "phone": "+1-555-ABCD"},
+            {**MEMBER, "name": "x" * 81}, {**MEMBER, "name": "one\ntwo"},
+            {**MEMBER, "email": "a" * 250 + "@example.invalid"}, [],
+        ):
+            with self.subTest(data=data):
+                self.assertIsNone(self.call("/join", 400, data=data))
+        self.call("/join", 400, raw="{")
+        self.call("/join", 400, raw="not-base64", encoded=True)
+        self.assertEqual(self.call("/join", 200, data={**MEMBER, "website": "bot"}), {"ok": True})
+        self.assertEqual(self.db.method_calls, [])
+
+    def test_email_and_phone_duplicates_have_same_reply_and_cannot_overwrite(self):
+        stored = {}
+
+        def insert(Item, ConditionExpression):
+            if ConditionExpression == "attribute_not_exists(pk)" and Item["sk"] in stored:
+                raise AlreadyExists
+            stored[Item["sk"]] = Item
+
+        self.db.put_item.side_effect = insert
+        for data in (
+            MEMBER, {**MEMBER, "email": " taylor@EXAMPLE.invalid ", "name": "Replacement"},
+            {"phone": "+1 (202) 555-0100", "consent": True},
+            {"phone": "12025550100", "consent": True, "name": "Replacement"},
+        ):
+            raw = base64.b64encode(json.dumps(data).encode()).decode()
+            self.assertEqual(self.call("/join", 200, raw=raw, encoded=True), {"ok": True})
+        self.assertEqual(len(stored), 2)
+        self.assertEqual([row["name"] for row in stored.values()], ["Taylor", ""])
+        for row in stored.values():
+            self.assertEqual(row["pk"], "member")
+            self.assertEqual(row["consent"], "jepafish-updates-v1")
+            self.assertEqual(row["joinedAt"], NOW.isoformat())
+            self.assertNotIn(IP, str(row))
+
+    def test_page_loads_store_only_utc_day_and_atomic_increment(self):
+        for delta in (0, 2):
+            instant = NOW + timedelta(minutes=delta)
+            api.datetime.now.return_value = instant
+            self.assertIsNone(self.call("/view", 204, data=MEMBER))
+            self.db.update_item.assert_called_with(
+                Key={"pk": "day", "sk": instant.date().isoformat()},
+                UpdateExpression="ADD hits :one", ExpressionAttributeValues={":one": 1},
+            )
+        self.assertEqual(self.db.update_item.call_count, 2)
+        self.db.query.assert_not_called()
+        self.db.put_item.assert_not_called()
+
+    def test_admin_reads_all_pages_but_excludes_internal_fields(self):
+        item = api.member(MEMBER, NOW)
+        cursor = {"pk": "member", "sk": item["sk"]}
+        self.db.query.side_effect = [
+            {"Items": [], "LastEvaluatedKey": cursor}, {"Items": [item]},
+            {"Items": [{"sk": "2026-03-04", "hits": 3}, {"sk": "2026-03-05", "hits": 8}]},
+        ]
+        self.assertEqual(self.call("/admin", 200, auth="Bearer " + TOKEN), {
+            "members": [{"name": "Taylor", "email": MEMBER["email"], "phone": "",
+                         "joinedAt": NOW.isoformat()}],
+            "days": [{"date": "2026-03-04", "views": 3}, {"date": "2026-03-05", "views": 8}],
+            "totalViews": 11,
+        })
+        pages = self.db.query.call_args_list
+        self.assertEqual(pages[1].kwargs["ExclusiveStartKey"], cursor)
+        self.assertEqual([p.kwargs["ExpressionAttributeValues"][":pk"] for p in pages],
+                         ["member", "member", "day"])
+
+    def test_abuse_limits_hide_records_and_use_temporary_keys(self):
+        for path, hits in (("/join", 9), ("/admin", 31)):
+            self.db.update_item.return_value = {"Attributes": {"hits": hits}}
+            self.assertIsNone(self.call(path, 429, auth="Bearer " + TOKEN, data=MEMBER))
+            update = self.db.update_item.call_args.kwargs
+            self.assertNotIn(IP, str(update))
+            self.assertEqual(update["Key"]["pk"], "limit")
+            self.assertGreater(update["ExpressionAttributeValues"][":ttl"], NOW.timestamp())
+        self.db.query.assert_not_called()
+        self.db.put_item.assert_not_called()
+
+    def test_storage_errors_do_not_expose_details(self):
+        self.db.query.side_effect = RuntimeError(MEMBER["email"])
+        self.assertEqual(self.call("/admin", 503, auth="Bearer " + TOKEN), {"error": "Unavailable"})
+
+
+if __name__ == "__main__":
+    unittest.main()

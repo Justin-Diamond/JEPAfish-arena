@@ -1,0 +1,119 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "JEPAfish community API and private storage",
+  "Parameters": {
+    "AdminDigest": {
+      "Type": "String",
+      "NoEcho": true,
+      "MinLength": 1
+    }
+  },
+  "Resources": {
+    "CommunityTable": {
+      "Type": "AWS::DynamoDB::Table",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "TableName": "jepafish-community",
+        "BillingMode": "PAY_PER_REQUEST",
+        "DeletionProtectionEnabled": true,
+        "AttributeDefinitions": [
+          { "AttributeName": "pk", "AttributeType": "S" },
+          { "AttributeName": "sk", "AttributeType": "S" }
+        ],
+        "KeySchema": [
+          { "AttributeName": "pk", "KeyType": "HASH" },
+          { "AttributeName": "sk", "KeyType": "RANGE" }
+        ],
+        "TimeToLiveSpecification": {
+          "AttributeName": "expires",
+          "Enabled": true
+        }
+      }
+    },
+    "CommunityRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": { "Service": "lambda.amazonaws.com" },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "CommunityTableAccess",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:Query",
+                    "dynamodb:UpdateItem"
+                  ],
+                  "Resource": { "Fn::GetAtt": ["CommunityTable", "Arn"] }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "CommunityFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "jepafish-community",
+        "Runtime": "python3.13",
+        "Handler": "index.handler",
+        "Code": { "ZipFile": "PLACEHOLDER" },
+        "Role": { "Fn::GetAtt": ["CommunityRole", "Arn"] },
+        "MemorySize": 256,
+        "Timeout": 15,
+        "Environment": {
+          "Variables": {
+            "TABLE_NAME": { "Ref": "CommunityTable" },
+            "ADMIN_DIGEST": { "Ref": "AdminDigest" }
+          }
+        }
+      }
+    },
+    "CommunityUrl": {
+      "Type": "AWS::Lambda::Url",
+      "Properties": {
+        "TargetFunctionArn": { "Fn::GetAtt": ["CommunityFunction", "Arn"] },
+        "AuthType": "NONE"
+      }
+    },
+    "AllowPublicUrl": {
+      "Type": "AWS::Lambda::Permission",
+      "DependsOn": "CommunityUrl",
+      "Properties": {
+        "FunctionName": { "Ref": "CommunityFunction" },
+        "Principal": "*",
+        "Action": "lambda:InvokeFunctionUrl",
+        "FunctionUrlAuthType": "NONE"
+      }
+    },
+    "AllowInvokeThroughUrlOnly": {
+      "Type": "AWS::Lambda::Permission",
+      "DependsOn": "CommunityUrl",
+      "Properties": {
+        "FunctionName": { "Ref": "CommunityFunction" },
+        "Principal": "*",
+        "Action": "lambda:InvokeFunction",
+        "InvokedViaFunctionUrl": true
+      }
+    }
+  },
+  "Outputs": {
+    "ApiUrl": {
+      "Value": { "Fn::GetAtt": ["CommunityUrl", "FunctionUrl"] }
+    }
+  }
+}

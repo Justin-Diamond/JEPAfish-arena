@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://*.lambda-url.us-east-1.on.aws http://localhost:* http://127.0.0.1:*">
+  <meta name="theme-color" content="#141311">
+  <title>JEPAfish · Owner dashboard</title>
+  <link rel="icon" href="../jepafish-icon.png" type="image/png">
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../jepafish-320.webp" width="42" height="42" alt="">
+      <span>JEPA<i>fish</i></span>
+    </a>
+    <button id="sign-out" hidden>Sign out</button>
+  </header>
+  <main>
+    <section id="gate" aria-labelledby="sign-in-title">
+      <form id="login" autocomplete="off" method="post">
+        <img src="../jepafish-320.webp" width="86" height="86" alt="">
+        <h1 id="sign-in-title">Owner sign in</h1>
+        <p>View private site traffic and community signups.</p>
+        <label for="password">Admin password</label>
+        <input id="password" type="password" required autocomplete="off" spellcheck="false"
+          autocapitalize="none" disabled>
+        <button id="sign-in" class="primary" type="submit" disabled>Sign in</button>
+        <p class="notice" id="login-status" role="status">Waiting for the secure sign-in form…</p>
+        <noscript>Enable JavaScript to sign in.</noscript>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden aria-labelledby="overview">
+      <div class="toolbar">
+        <div>
+          <h1 id="overview" tabindex="-1">Owner dashboard</h1>
+          <p id="updated"></p>
+        </div>
+        <button id="refresh">Refresh</button>
+      </div>
+      <p class="notice" id="load-status" role="status"></p>
+      <dl id="metrics">
+        <div><dt>Page loads</dt><dd id="total-views"></dd><small>All time</small></div>
+        <div><dt>Page loads today</dt><dd id="today"></dd><small>Since midnight UTC</small></div>
+        <div><dt>Members</dt><dd id="members"></dd><small id="contacts"></small></div>
+        <div><dt>New members</dt><dd id="new-members"></dd><small>Last 30 days</small></div>
+      </dl>
+      <section class="traffic" aria-labelledby="traffic-title">
+        <div class="toolbar">
+          <h2 id="traffic-title">Daily page loads</h2>
+          <p id="month"></p>
+        </div>
+        <div id="bars" role="group" aria-label="Page loads by UTC day. Use left and right arrows to inspect dates."></div>
+        <div class="chart-caption">
+          <span id="first-day"></span>
+          <output id="reading"></output>
+          <span id="last-day"></span>
+        </div>
+        <p class="note">Each reload counts again. Dates use UTC.</p>
+      </section>
+
+      <section class="directory" aria-labelledby="directory-title">
+        <div class="toolbar">
+          <h2 id="directory-title">Community</h2>
+          <div class="filters">
+            <input type="search" id="search" aria-label="Search name, email or phone" placeholder="Name, email or phone"
+              autocomplete="off" spellcheck="false">
+            <select id="filter" aria-label="Filter by contact method">
+              <option value="">All members</option>
+              <option value="email">With email</option>
+              <option value="phone">With phone</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="Community members, newest first">
+            <thead><tr><th scope="col">Name</th><th scope="col">Email</th>
+              <th scope="col">Phone</th><th scope="col">Joined (UTC)</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="empty" hidden></p>
+        </div>
+        <div class="toolbar pages">
+          <span id="result-count" role="status"></span>
+          <div><button id="previous">Previous</button> <button id="next">Next</button></div>
+        </div>
+        <p class="note">Private contact details. You’ll be signed out after 15 minutes of inactivity.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
