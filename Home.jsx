@@ -105,7 +105,7 @@ export default function Home(){
           <dl className="home-facts">
             <div><dt>Local Elo</dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
             <div><dt>Parameters</dt><dd>197,633</dd></div>
-            <div><dt>Native engine</dt><dd>1.57 MB</dd></div>
+            <div><dt>Windows EXE</dt><dd>1.46 MB</dd></div>
           </dl>
         </div>
         <Tactic/>
