@@ -62,20 +62,42 @@ def footprint(data):
 
 
 def diagram():
-    paths=[
-        ("1 · Training","Context view|24 named, 360 latent","*Masked encoding|Hide about 12%","*JEPA predictor|Estimate all 384 units","*Target at +4 plies|Compare encodings"),
-        ("2 · Live JEPA","Root board|Encode once per turn","*JEPA predictor|Forecast four plies","*Expected change|Mean squared difference","+Initial window|±20, ±40 or ±60 cp"),
-        ("Static evaluation","Searched board|Update changed pieces","JEPA-trained NNUE|+ classical evaluation","+Equal weighting|Average in centipawns","+Static score|From the mover’s side"),
-        ("Move selection","+Alpha-beta|Search legal replies","+Evaluate|Score frontier positions","+Check bounds|Retry if outside window","+Choose move|Last completed iteration")]
-    s='<figure><div class="diagram">'
-    for name,*steps in paths:
-        s+=f"<strong>{name}</strong>"
-        for i,step in enumerate(steps):
-            tag="learn" if step.startswith("*") else "rules" if step.startswith("+") else ""
-            title,desc=step.lstrip("*+").split("|")
-            if i:s+="<i>→</i>"
-            s+=f'<div class="{tag}"><b>{title}</b>{desc}</div>'
-    return s+"""</div><figcaption><b>Figure 1. Decision process in the main JEPAfish.</b> Gold marks the JEPA training task and live prediction. Slate marks the JEPA-trained NNUE and its score. Green marks deterministic rules and alpha-beta search. The predicted representation sets a search window. It contributes no extra centipawns, generates no moves and adds no plies to the search.</figcaption></figure>"""
+    roles = {"learn": "Direct JEPA", "influenced": "Indirect JEPA influence", "rules": "Standard engine logic"}
+    paths = [
+        ("1 · Training", [
+            ("influenced", "JEPA-trained NNUE", "24 named, 360 latent"),
+            ("learn", "Masked encoding", "Hide about 12%"),
+            ("learn", "JEPA predictor", "Estimate all 384 features"),
+            ("learn", "Target at +4 plies", "Compare encodings")]),
+        ("2 · Live JEPA", [
+            ("influenced", "Root encoding", "JEPA-trained NNUE"),
+            ("learn", "JEPA predictor", "Forecast four plies"),
+            ("learn", "Expected change", "Mean squared difference"),
+            ("influenced", "JEPA-guided window", "±20, ±40 or ±60 cp")]),
+        ("Static evaluation", [
+            ("influenced", "JEPA-trained NNUE", "Neural position score"),
+            ("rules", "Classical score", "Material and placement"),
+            ("rules", "Equal weighting", "Average in centipawns"),
+            ("rules", "Static score", "From the mover’s side")]),
+        ("Move selection", [
+            ("rules", "Generate moves", "Use chess rules"),
+            ("influenced", "Alpha-beta pruning", "JEPA-guided window"),
+            ("rules", "Retry at full bounds", "If the window fails"),
+            ("rules", "Choose move", "Last completed depth")])]
+    alt = ("JEPA helps train the NNUE in step 1 and guides the initial alpha-beta window in step 2. "
+           "The engine averages the neural and classical scores. Alpha-beta makes the cutoffs.")
+    s = f'<figure><div class="diagram" aria-label="{alt}"><span class="diagram-key">'
+    for role, label in roles.items():
+        s += f'<span class="{role}">{label}</span>'
+    s += '</span>'
+    for name, steps in paths:
+        s += f"<strong>{name}</strong>"
+        for i, (role, title, desc) in enumerate(steps):
+            if i:
+                connector = "+" if name == "Static evaluation" and i == 1 else "→"
+                s += f'<i>{connector}</i>'
+            s += f'<div class="{role}"><b>{title}</b>{desc}</div>'
+    return s + """</div><figcaption><b>Figure 1. Where JEPA contributes.</b> Violet marks indirect influence. In step 1, forecast errors help train the NNUE alongside position scores and concept labels. In step 2, predicted change guides the initial search window from depth four. Alpha-beta applies its own cutoff rules. The forecast adds no points or plies.</figcaption></figure>"""
 
 def mechanism():
     return """<section class="mechanism"><h2>Two roles for prediction</h2><div class="methods">
