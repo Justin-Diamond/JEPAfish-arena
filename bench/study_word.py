@@ -12,7 +12,7 @@ from docx import Document
 from docx.shared import Mm, Pt, RGBColor
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT as VA
-from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
+from docx.enum.text import WD_ALIGN_PARAGRAPH as Align, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -24,6 +24,8 @@ FIG = ROOT / "tmp/study-word"
 OUT = ROOT / "output/docx/JEPAfish-Study.docx"
 INK, GOLD, GRAY = "221F1B", "854908", "625547"
 W = 182
+GUTTER = 6.5
+COLUMN = (W - GUTTER) / 2
 
 
 def elem(tag, **attrs):
@@ -41,7 +43,7 @@ def style_run(r, size, bold=False, color=INK, face="Times New Roman"):
     return r
 
 
-def para(parent, style="Normal", before=0, after=4, spacing=1.06):
+def para(parent, style="Normal", before=0, after=4, spacing=1.07):
     p = parent.add_paragraph(style=style)
     f = p.paragraph_format
     f.space_before, f.space_after = Pt(before), Pt(after)
@@ -67,6 +69,9 @@ def blank_cell(cell):
 def frame(parent, rows, widths, pad=22):
     table = parent.add_table(rows=rows, cols=len(widths))
     table.autofit = False
+    tw = table._tbl.tblPr.find(qn("w:tblW"))
+    tw.set(qn("w:type"),"dxa")
+    tw.set(qn("w:w"),str(Mm(sum(widths)).twips))
     for col, mm in zip(table.columns, widths):
         col.width = Mm(mm)
         for cell in col.cells:
@@ -132,20 +137,23 @@ class Paper:
         assert len(self.figures)==15
         self.tables = {t:i for i,t in enumerate(self.body.xpath(".//table"))}
         assert len(self.tables)==9
-        self.page = 1
         d.core_properties.author = "Justin Diamond"
-        d.core_properties.title = self.body[0][1].text_content()
+        self.heading = self.body[0].find("h1")
+        self.subtitle = self.heading.findtext("span")
+        d.core_properties.title = f"{self.heading.text} — {self.subtitle}"
         d.core_properties.subject = "OpenBench round robin, evaluation, representation learning and alpha-beta search"
         section = d.sections[0]
         section.page_width, section.page_height = Mm(210),Mm(297)
-        section.top_margin = Mm(15)
+        section.top_margin = Mm(17)
         section.bottom_margin = Mm(15)
         section.left_margin = section.right_margin = Mm(14)
         section.header_distance = section.footer_distance = Mm(7)
-        d.settings.element.append(elem("autoHyphenation",val=0))
+        d.settings.element.append(elem("autoHyphenation",val=1))
+        d.settings.element.append(elem("consecutiveHyphenLimit",val=2))
+        d.settings.element.append(elem("doNotHyphenateInCaps"))
         for name in ("Normal","Heading 1","Heading 2","Title","Caption","Header","Footer"):
             s = d.styles[name]
-            s.font.name, s.font.size = "Times New Roman",Pt(10.5)
+            s.font.name, s.font.size = "Times New Roman",Pt(11)
             s.font.color.rgb = RGBColor.from_string(INK)
             s.font.italic = False
             for prop in s.element.xpath(".//w:rFonts"):
@@ -154,10 +162,11 @@ class Paper:
             for border in s.element.xpath("w:pPr/w:pBdr"):
                 border.getparent().remove(border)
         hp=section.header.paragraphs[0]
+        hp.style.paragraph_format.tab_stops.clear_all()
         hp.paragraph_format.tab_stops.clear_all()
-        style_run(hp.add_run("JEPAfish Arena"),8,True,GRAY,"Arial")
-        hp._p.append(elem("ptab",alignment="right",relativeTo="margin",leader="none"))
-        style_run(hp.add_run("Predictive representations in chess"),8,False,GRAY,"Arial")
+        hp.paragraph_format.tab_stops.add_tab_stop(Mm(W),WD_TAB_ALIGNMENT.RIGHT)
+        style_run(hp.add_run("JEPAfish"),8,True,GRAY)
+        style_run(hp.add_run("\t"+self.subtitle),8,False,GRAY)
         fp=section.footer.paragraphs[0]
         fp.alignment=Align.CENTER
         for field in ("PAGE","NUMPAGES"):
@@ -168,26 +177,25 @@ class Paper:
     def section(self, count=1, newpage=False):
         if self.cols==count and not newpage:
             return
-        if newpage:
-            self.page += 1
         section=self.doc.add_section(WD_SECTION.NEW_PAGE if newpage else WD_SECTION.CONTINUOUS)
         tight(self.doc.paragraphs[-1])
         cols=section._sectPr.find(qn("w:cols"))
         cols.set(qn("w:num"),str(count))
-        cols.set(qn("w:space"),"350")
+        cols.set(qn("w:space"),str(Mm(GUTTER).twips))
         self.cols=count
 
     def grid(self,t,parent,width):
         i=self.tables[t]
         rows=t.xpath("./thead/tr|./tbody/tr")
         weights=[
-            [25,18,17,16,10,14], [29,18,18,17,18], [16,8,15,19,13,10,19],
+            [25,18,17,16,10,14], [29,18,18,17,18], [16,8,15,19,13,13,16],
             [30,16,27,27],[30,16,27,27],[16,12,12,12,12,10,26],
-            [28,30,21,21],[4,16,12,9,8,5,9,5.5,6,6,6,7,5],[4,15,7,6,13,10,10,12,14,9]
+            [28,30,21,21],[4,16,12,9,8,5,9,5.5,6,6,6,7,5],[5,17,7,6,12,9,9,12,14,9]
         ][i]
         half=width<100
-        size = 7.5 if half else {7:6.5,8:7}.get(i,8.5)
-        tab=frame(parent,len(rows),[width*w/sum(weights) for w in weights],18 if half else 56 if i==8 else 41)
+        size = 8 if half else {7:7,8:7.5}.get(i,9)
+        padding=24 if half else {7:23,8:60}.get(i,42)
+        tab=frame(parent,len(rows),[width*w/sum(weights) for w in weights],padding)
         tab.rows[0]._tr.get_or_add_trPr().append(elem("tblHeader"))
         for j,(tr,row) in enumerate(zip(rows,tab.rows)):
             active=i==7 and tr[1].text_content()=="JEPAfish"
@@ -196,6 +204,7 @@ class Paper:
                 bg="F2D7AE" if active else "DDD4C6" if not j else "F5F2EE" if j%2==0 else "FFFFFF"
                 cell._tc.get_or_add_tcPr().append(elem("shd",fill=bg))
                 p=cell.paragraphs[0]
+                p._p.get_or_add_pPr().append(elem("suppressAutoHyphens"))
                 p.paragraph_format.space_after=Pt(0)
                 p.paragraph_format.line_spacing=1.02
                 p.paragraph_format.keep_with_next=not j
@@ -205,47 +214,53 @@ class Paper:
         tight(parent.add_paragraph())
 
     def pair(self, e):
-        t=frame(self.doc,1,[88,6,88],0)
+        t=frame(self.doc,1,[COLUMN,GUTTER,COLUMN],0)
         for k,child in zip((0,2),e):
             c=t.cell(0,k)
             c.vertical_alignment=VA.TOP
             blank_cell(c)
-            self.render(child,c,88)
+            self.render(child,c,COLUMN)
             if c._tc[-1].tag!=qn("w:p"):
                 tight(c.add_paragraph())
         tight(self.doc.add_paragraph())
 
-    def board(self,e):
-        gallery=self.page==13
-        side=41 if gallery else 46 if self.page==5 else 60
-        table=frame(self.doc,1,[side+3,5,W-side-8],24)
+    def board(self,e,width):
+        gallery=width==COLUMN
+        closeup=e.getparent().get("id")=="finishes"
+        side=36 if closeup else 32 if gallery else 46 if "tactic" in e.get("class") else 60
+        gap=3 if gallery else 5
+        table=frame(self.doc,1,[side,gap,width-side-gap],0)
         left,right=table.cell(0,0),table.cell(0,2)
         blank_cell(left)
         blank_cell(right)
         img,words=e
-        pic(left,self.figures[img],side,words[0].text_content())
+        pic(left,self.figures[img],side-.2,words[0].text_content())
         for item in words:
             if item.tag=="a":
                 continue
             if item.tag.startswith("h"):
-                title(para(right,after=3),item.text_content(),12)
+                title(para(right,after=1 if gallery else 3),item.text_content(),10 if gallery else 12)
             else:
                 byline=item.get("class")=="byline"
-                text(para(right,after=3),item,8.5 if byline else 9.5 if gallery else 10.5,byline or item.get('class')=="big",GOLD if byline else INK)
-        self.links(words,right)
+                size=(8 if byline else 9) if gallery else (9 if byline else 11)
+                if closeup:
+                    size+=.5
+                p=para(right,after=1.5 if gallery else 3,spacing=1)
+                text(p,item,size,byline or item.get('class')=="big",GOLD if byline else INK)
+        self.links(words,right,8 if gallery else 9)
         p=self.doc.add_paragraph()
         tight(p)
         if gallery:
             p.paragraph_format.space_after=Pt(6)
 
-    def links(self,e,parent):
+    def links(self,e,parent,size=9):
         p=para(parent,after=2)
         if parent is self.doc:
             p.alignment=Align.CENTER
         for j,a in enumerate(e.findall("a")):
             if j:
-                style_run(p.add_run("     "),9)
-            link(p,a.text_content(),a.get("href"),9)
+                style_run(p.add_run("     "),size)
+            link(p,a.text_content(),a.get("href"),size)
 
     def render(self,e,parent=None,width=W):
         parent=parent if parent is not None else self.doc
@@ -253,40 +268,48 @@ class Paper:
         classes=(e.get("class") or "").split()
         if tag in ("h2","h3"):
             major=tag=="h2"
-            p=para(parent,"Heading 1" if major else "Heading 2",before=3,after=6 if major else 3)
-            if self.page==1 and major:
+            p=para(parent,"Heading 1" if major else "Heading 2",before=5,after=6 if major else 2)
+            if major and e.getparent().get("class") in ("abstract","mechanism"):
                 p.alignment=Align.CENTER
-            title(p,e.text_content(),15 if major else 11,not major)
+            title(p,e.text_content(),(15 if width==W else 12) if major else 11.5,not major)
         elif tag in ("p","figcaption"):
             cap=tag=="figcaption" or "caption" in classes
-            size=9 if cap else {1:11, 2:11, 3:11.5, 4:11, 5:10.5, 6:11, 7:10, 8:11, 10:10.5, 11:10}.get(self.page,10.5)
-            p=para(parent,"Caption" if cap else "Normal",after=4 if cap else 5, spacing=1.13 if self.page in (1,2,3,4,6,8,10) else 1.08)
-            if "equation" in classes:
-                p.alignment=Align.CENTER
+            size=9.5 if cap else 11
+            p=para(parent,"Caption" if cap else "Normal",after=5 if cap else 4)
+            p.alignment=Align.CENTER if "equation" in classes else Align.JUSTIFY
+            p.paragraph_format.widow_control=True
+            if "equation" in classes and width==W:
+                size=9.5
             text(p,e,size,("equation" in classes),GRAY if cap else INK)
         elif tag=="table":
             self.grid(e,parent,width)
         elif "boards" in classes:
-            self.board(e)
+            self.board(e,width)
         elif e in self.figures:
-            pic(parent,self.figures[e],width if width<100 else 165 if self.page==7 else W,
-                e.get('aria-label') or ("How the engine makes a decision" if self.page==1 else "Chess engine comparison"))
+            p=pic(parent,self.figures[e],165 if e.getparent().get("class")=="main-curve" else width,
+                  e.get('aria-label') or ("How the engine makes a decision" if "diagram" in classes else "Chess engine comparison"))
+            p.paragraph_format.keep_with_next=e.getparent().find("figcaption") is not None
         elif "methods" in classes:
             self.pair(e)
-        elif "prose" in classes:
+        elif "discussion" in classes:
+            # Pair the linked Arena screenshot and its explanation, then
+            # let the following text flow in regular newspaper columns.
+            self.render(e[0])
+            self.pair(e[1:3])
+            for item in e[3:]:
+                self.render(item)
+        elif ("prose" in classes or "abstract" in classes) and parent is self.doc:
             children=list(e)
-            if "related" in classes:
-                self.section(newpage=True)
             if children[0].tag=="h2":
                 self.render(children.pop(0))
             self.section(2)
             for item in children:
-                self.render(item)
+                self.render(item,width=COLUMN)
             self.section()
         elif tag=="footer" or "paper-links" in classes:
             self.links(e,parent)
         elif "snapshot" in classes:
-            p=pic(self.doc,WEB/"arena-study.png",103,e[0].get("alt"))
+            p=pic(parent,WEB/"arena-study.png",width,e[0].get("alt"))
             d=p._p.xpath(".//wp:docPr")[0]
             ref=OxmlElement("a:hlinkClick")
             ref.set(qn("r:id"),p.part.relate_to(urljoin(ARENA,e.get("href")),RT.HYPERLINK,is_external=True))
@@ -300,21 +323,24 @@ class Paper:
 
     def begin(self):
         head=self.body[0]
-        t=frame(self.doc,1,[34,W-34],0)
+        t=frame(self.doc,1,[39,W-39],0)
         c=t.cell(0,0)
         blank_cell(c)
-        pic(c,WEB/head[0].get("src"),32,"JEPAfish leopardfish logo")
+        pic(c,WEB/head[0].get("src"),38,"JEPAfish leopardfish logo")
         right=t.cell(0,1)
         blank_cell(right)
-        p=para(right,"Title",after=2)
+        p=para(right,"Title",after=0,spacing=1)
         p.alignment=Align.CENTER
-        text(p,head[1],21,True)
+        style_run(p.add_run(self.heading.text),25,True)
+        p=para(right,after=5,spacing=1)
+        p.alignment=Align.CENTER
+        style_run(p.add_run(self.subtitle),15,True)
         for i,r in enumerate(head[2:]):
             p=para(right,after=2)
             p.alignment=Align.CENTER
             text(p,r,[10.5,9.5,9][i],False,INK if i==0 else GRAY)
         tight(self.doc.add_paragraph())
-        t=frame(self.doc,1,[W/4]*4,26)
+        t=frame(self.doc,1,[W/4]*4,55)
         for c,m in zip(t.rows[0].cells,self.body[1]):
             p=c.paragraphs[0]
             p.alignment=Align.CENTER
@@ -328,10 +354,23 @@ class Paper:
     def save(self,dest):
         self.begin()
         for node in self.body[2:]:
-            if set((node.get("class") or "").split()) & {"first-section","start-page","full"}:
+            classes=set((node.get("class") or "").split())
+            if "best-gallery" in classes:
                 self.section(newpage=True)
-            self.render(node)
-        assert self.page==14
+                self.render(node[0])
+                self.render(node[1])
+                self.section(2)
+                for item in node[2:]:
+                    self.render(item,width=COLUMN)
+            elif "quick-finishes" in classes:
+                self.render(node,width=COLUMN)
+                self.section()
+            elif classes & {"first-section","start-page","full"}:
+                self.section(newpage=True)
+                self.render(node)
+            else:
+                self.render(node)
+        assert len(self.doc.inline_shapes)==len(self.figures)+2
         dest.parent.mkdir(parents=True,exist_ok=True)
         self.doc.save(dest)
         print("Saved",dest,len(self.tables),"data tables",len(self.figures),"figures")

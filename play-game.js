@@ -19,7 +19,40 @@ export function moveFromUci(board, uci) {
   return move;
 }
 
-// In a human game 'side' is the human's color. In an exhibition it is JEPAfish's.
+// Only unrated Watch exhibitions may vary the first three moves per side.
+// Never send a seed to a Challenge engine or carry it into the middlegame.
+export function watchSeed(watch, ply, random = Math.random) {
+  return watch && ply >= 0 && ply < 6 ? 1 + Math.floor(random() * 0x7fffffff) : 0;
+}
+
+// Only draw a color when a random challenge actually starts.
+export function challengeColor(choice, random = Math.random) {
+  if (choice === "w" || choice === "b") return choice;
+  return random() < 0.5 ? "w" : "b";
+}
+
+// The worker always owns the complete game. A separate cursor only reads
+// immutable move snapshots and the searches rooted at or before that board.
+export function reviewPosition(board, history, reports, pending, cursor) {
+  const ply = cursor == null ? history.length : Math.max(0, Math.min(cursor, history.length));
+  const reviewing = ply < history.length;
+  const move = history[ply - 1];
+  const fen = reviewing ? history[ply].before : board.fen();
+  const last = { w:null, b:null };
+  let played = null;
+  for (const report of reports) {
+    // A move numbered n was evaluated at position n − 1.
+    if (report.ply > ply + 1) break;
+    last[report.side] = report;
+    if (report.ply === ply) played = report;
+  }
+  const turn = fen.split(" ")[1];
+  const next = reviewing ? last[turn] : pending;
+  return { ply, reviewing, move, fen, turn, last, played,
+    next: next?.ply === ply + 1 ? next : null };
+}
+
+// 'side' denotes the human in Challenge or the first engine in Watch.
 export function playerNames(side, opponent, challenger="JEPAfish") {
   const first = opponent ? challenger : "You";
   const second = opponent || challenger;
@@ -27,18 +60,14 @@ export function playerNames(side, opponent, challenger="JEPAfish") {
 }
 
 // Keep the complete line so the browser and the worker agree on repetition.
-export function buildGame(moves, color, opponent, challenger="JEPAfish", opening=null) {
+export function buildGame(moves, color, opponent, challenger="JEPAfish") {
   const board = new Chess();
   const players = playerNames(color, opponent, challenger);
   board.setHeader(
     "Event",
     opponent ? "JEPAfish Arena - Unranked exhibition" : "Play " + challenger,
   );
-  if (opponent && opening) {
-    board.setHeader("Opening", opening.name);
-    board.setHeader("OpeningId", opening.id);
-    board.setHeader("BookPlyCount", String(opening.moves.length));
-  }
+  if (opponent) board.setHeader("OpeningVariation", "Engine selection, plies 1-6");
   board.setHeader("White", players.w);
   board.setHeader("Black", players.b);
   const history = moves.map((uci) => moveFromUci(board, uci));

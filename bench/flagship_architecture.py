@@ -270,7 +270,15 @@ def discussion():
 <h3>What can I infer about a piece?</h3>
 <p>The heatmap measures how the current score changes when I remove a piece’s inputs while fixing turn and phase. After <a href="./?test=632&amp;game=1&amp;ply=16">8…O-O</a>, White’s queen on f3 contributed +9.49 pawns under the blend. The queen has no classical placement bonus. Its learned contribution was +9.98. These effects can overlap.</p>
 <h3>Implications for chess</h3>
-<p>AlphaZero also combined learned evaluation with search, using policy-guided Monte Carlo tree search {cite(12)}. RePAIR used game context to reconstruct missing positions {cite(13)}. Here I use a single observation and measure how its predicted change affects an alpha-beta decision. The useful signal so far is an indication of search instability. Checking replies remains essential in my tests.</p></div></section>"""
+<p>AlphaZero also combined learned evaluation with search, using policy-guided Monte Carlo tree search {cite(12)}. RePAIR used game context to reconstruct missing positions {cite(13)}. Here I use a single observation and measure how its predicted change affects an alpha-beta decision. The useful signal so far is an indication of search instability. Checking replies remains essential in my tests.</p></div>
+<h2 id="roadmap">9 · Research roadmap</h2>
+<div class="prose"><h3>1. How much classical evaluation?</h3>
+<p>The 50% blend beat both endpoints in my tests. That leaves the optimum open. I would test neural weights of 25%, 50% and 75%, then refine the best interval. I would also test whether the balance should change in endgames, where the placement rules change.</p>
+<h3>2. How far ahead should JEPA predict?</h3>
+<p>I would train equal-size predictors for two, four, six and eight plies. I would calibrate each one on held-out positions to predict when a narrow search window will fail. I would keep search depth independent of the forecast horizon and include a fixed-window control.</p>
+<h3>3. Can unnamed features do more?</h3>
+<p>I would compare the current encoder with one trained without concept labels and one trained solely to predict future features. For the latter I would freeze the encoder before fitting a score to its features. This isolates what prediction learned on its own.</p>
+<p>I would repeat training with several seeds, then test on fresh paired openings. I would report Elo intervals, time per move, nodes, retries and model size. Fewer retries alone would not justify a larger model.</p></div></section>"""
 
 
 def arena_details(data, rows, omitted):

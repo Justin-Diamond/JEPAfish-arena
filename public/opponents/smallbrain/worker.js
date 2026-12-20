@@ -128,7 +128,17 @@ function parseInfo(summary) {
   };
 }
 
-function search({fen, moves, ms = 500, nodes = 0}) {
+// One repeatable draw per position in the first three moves of each side.
+// A missing, invalid or expired seed leaves normal play untouched.
+function openingDraw(seed, moves) {
+  if (!Number.isInteger(seed) || seed < 1 || seed > 0x7fffffff || !moves || moves.length >= 6) return -1;
+  let x = (seed + Math.imul(moves.length + 1, 0x9e3779b9)) | 0;
+  x = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+  x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+  return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+}
+
+function search({fen, moves, ms = 500, nodes = 0, openingSeed}) {
   if (!Number.isFinite(ms) || !Number.isInteger(nodes) || nodes < 0 || nodes > 1000000) {
     throw Error("Invalid search limit.");
   }
@@ -136,14 +146,17 @@ function search({fen, moves, ms = 500, nodes = 0}) {
   if (bytes.length > 16384) throw Error("Position is too long.");
   new Uint8Array(engine.memory.buffer).set(bytes, engine.inputBuffer());
   output = "";
-  engine.think(Math.max(20, Math.min(10000, Math.round(ms))), nodes);
+  const draw = openingDraw(openingSeed, moves);
+  engine.think(Math.max(20, Math.min(10000, Math.round(ms))), nodes, draw);
   const lines = output.trim().split(/\r?\n/);
   const move = lines.findLast(s => s.startsWith("bestmove "))?.split(" ")[1];
   const summary = lines.findLast(s => s.startsWith("info depth ") && s.includes(" pv " + move));
   if (!move || !summary || !board.moves({verbose:true}).some(m => m.lan === move)) {
     throw Error("Smallbrain returned no completed legal move.");
   }
-  return {type:"bestmove", move, info:{mode:"external", engine:"Smallbrain 7", ...parseInfo(summary)}};
+  const info = {mode:"external", engine:"Smallbrain 7", ...parseInfo(summary)};
+  if (draw >= 0) info.openingVariation = true;
+  return {type:"bestmove", move, info};
 }
 
 const ready = start();

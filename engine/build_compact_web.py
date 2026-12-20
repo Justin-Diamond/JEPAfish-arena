@@ -51,6 +51,13 @@ def searchless():
     # lexicographic tie-break. No reply search, predictor or model file I/O.
     chooser = part(SOURCE, "struct Static {", "static Board position(")
     chooser = chooser.replace("    if(oracle && !legal.empty()) requirePredictor();", "")
+    # Keep the evaluator's original score in the report. Only the choice
+    # among nearby moves varies in a seeded exhibition.
+    chooser = chooser.replace("int best=-100000,", "int rank=-100000, best=-100000,")
+    chooser = chooser.replace("if(cp==best) ++ties;", "const int noisy=cp+watchOffset(m.move()); if(noisy==rank) ++ties;")
+    chooser = chooser.replace("if(cp>best || (cp==best && text<selected))", "if(noisy>rank || (noisy==rank && text<selected))")
+    chooser = chooser.replace("if(cp>best) ties=1;", "if(noisy>rank) ties=1; rank=noisy;")
+    assert "rank=noisy" in chooser and "noisy==rank &&" in chooser
     return (SOURCE[:SOURCE.index("static string modelPath;")]
             + "static constexpr bool oracle=false;\n" + chooser + r'''
 extern "C" Network* setup() {
@@ -112,13 +119,15 @@ function search(data) {
   new Uint8Array(engine.memory.buffer).set(bytes, engine.inputBuffer());
   output = "";
   const start = performance.now();
-  const error = engine.think(ms, nodes, Number(data.type === "evaluate"));
+  const seed=exhibitionSeed(data);
+  const error = engine.think(ms, nodes, Number(data.type === "evaluate"), seed);
   const elapsed = performance.now() - start;
   if (error) throw Error(["", "Illegal position.", "Illegal move in history.",
     "Move history does not match the position.", "The game is already over."][error]);
   if (data.type === "evaluate") return { type: "evaluation", info: JSON.parse(output) };
 ''' + part(base, "  const lines = output.trim()", "  return { move, info:") + '''
   const info = parseInfo(summary);
+  if (seed) info.openingVariation=true;
   if (info.timeMs === null) info.timeMs = elapsed;
   return { type: "bestmove", move, info: {
     ...JSON.parse(telemetry.slice("info string jepa ".length)), ...info,
@@ -135,7 +144,8 @@ def main():
         tmp = Path(folder)
         # The native Classical builder stages vendor/chess.hpp and nnue.hpp.
         for name, source in (("classical", classical(tmp)), ("searchless", searchless())):
-            (tmp / "web.cpp").write_text(source + entrypoint(), encoding="utf8")
+            prefix = (HERE / "web.cpp").read_text(encoding="utf8").split('#include "search.hpp"')[0]
+            (tmp / "web.cpp").write_text(prefix + source + entrypoint(), encoding="utf8")
             subprocess.run([ZIG, "c++", "-target", "wasm32-wasi", "-mexec-model=reactor",
                             "-std=c++17", "-O3", "-DNDEBUG", "-fno-exceptions", "-DCHESS_NO_EXCEPTIONS",
                             "-DJEPA_WIDTH384", "-msimd128", "-s", "-Wl,--export=setup",

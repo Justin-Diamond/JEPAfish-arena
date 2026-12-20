@@ -1,3 +1,15 @@
+// Exhibition only. A stable offset per root move slightly favors different
+// close choices across games. Normal searches always pass zero.
+#define JEPA_WATCH
+static unsigned watchSeed;
+static int watchOffset(unsigned move) {
+    if (!watchSeed) return 0;
+    unsigned v = watchSeed ^ (move * 0x9e3779b9u);
+    v = (v ^ (v >> 16)) * 0x7feb352du;
+    v = (v ^ (v >> 15)) * 0x846ca68bu;
+    return int((v ^ (v >> 16)) % 21) - 10;
+}
+
 #include "search.hpp"
 using namespace jepa;
 static Engine engine;
@@ -94,7 +106,8 @@ static void pieceReport() {
 
 enum Request { PLAY, EVALUATE, OCCLUSION, CONTROL };
 
-extern "C" int think(int milliseconds, int nodes, int request) {
+extern "C" int think(int milliseconds, int nodes, int request, unsigned seed) {
+    watchSeed = request == 0 ? seed : 0;
     // When a move list is supplied, replay it from the ordinary start. This
     // keeps repetition history. A bare FEN also supports custom positions.
     istringstream input(positionText);

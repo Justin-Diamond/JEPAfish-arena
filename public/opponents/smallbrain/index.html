@@ -57,9 +57,14 @@ class="lucide lucide-swords" aria-hidden="true">
       <h2>Engine and license</h2>
       <p>Disservin created <a href="https://github.com/Disservin/Smallbrain/tree/7.0.0">Smallbrain 7.0.0</a>.
         JEPAfish Arena adapted it for WebAssembly in December 2026. The browser build
-        runs the original search in one worker, loads the release weights from this site
+        runs the search in one worker, loads the release weights from this site
         and uses a 16 MiB hash table. It omits tablebases and the desktop command loop.
         The port preserves the original 64-bit calculation for hash table indexing.</p>
+      <p>In Watch games, Smallbrain can vary its first three moves. At each depth
+        from two onward it searches again with the leading move or moves excluded
+        to find up to two alternatives. The Arena favors the highest score and
+        considers only moves within 20 centipawns of it. The evaluation and
+        continuation shown belong to the selected move.</p>
       <p>You may share and modify this engine and the browser port under the
         <a href="./LICENSE.txt">GNU General Public License, version 3</a>.
         They come without warranty.</p>

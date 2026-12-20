@@ -185,3 +185,118 @@ header .edition{margin:10px auto;color:#685e52;font-size:13px}
  .standings .scroll th,.standings .scroll td{padding:3.1px 1.1px}
  header a,.references a, .prose a{color:#70400c}
 }
+
+/* Two-column manuscript. Wide evidence (diagrams and tables) spans both columns. */
+main header h1 span {display:inline-block;font-size:.56em;letter-spacing:-.018em;line-height:1.1}
+main header h1 {line-height:1.02;letter-spacing:-.025em}
+main .prose,main .abstract{column-gap:2em;column-rule:0}
+main .abstract h2 {column-span:all}
+main .prose p,main .abstract p,main .mechanism p {text-align:justify;hyphens:auto;orphans:2;widows:2}
+main .abstract p+p,main .prose p+p {text-indent:1em}
+main .prose .equation + p,main .prose .equation,main .references p {text-indent:0}
+main .prose .equation {text-align:center}
+main .prose h3 {break-after:avoid}
+main section>h2 {letter-spacing:-.01em}
+@media screen {
+  main {max-width:1130px;padding:36px clamp(22px,4.2vw,66px);font:16px/1.35 Georgia,serif}
+  main>header {display:grid;grid-template-columns:17% 1fr;align-items:center;column-gap:12px;padding-bottom:13px;border-bottom:2px solid #29231e}
+  main>header img {grid-row:span 4;display:block;width:100%;max-width:174px;justify-self:center}
+  main>header h1 {font-size:clamp(34px,4.1vw,50px);margin:0 auto 9px}
+  main>header p {font-size:13px}
+  main>header .author,main>header .contact,main>header .edition{margin:3px auto}
+  main .abstract{max-width:none;margin:14px 0 19px;padding:12px 0 15px}
+  main .abstract p,main .prose p {margin:0 0 4px}
+  main .prose {margin:14px 0}
+  main .prose h3 {margin:12px 0 4px}
+  main .prose h3:first-child {margin-top:0}
+  main .key-results {margin:14px auto 0}
+  main .key-results b {font-size:21px}
+  main .paper-links {font-size:13px}
+  main .full {margin-top:22px;padding-top:17px}
+  main .full>h2:first-child {margin:0 0 10px}
+  main figure {margin:16px 0}
+  main .scroll {margin:10px 0}
+  main .caption,main figcaption {line-height:1.4}
+  main .mechanism .methods {gap:2em}
+}
+@media screen and (min-width:851px) {
+  main .abstract,main .prose {columns:2}
+  main #dashboard {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2em;align-items:start}
+  main #dashboard h2 {grid-column:span 2}
+  main #dashboard :is(figure,.prose){margin:0}
+  main #dashboard .prose:first-of-type {columns:1}
+  main #dashboard .snapshot {width:100%}
+}
+@media screen and (max-width:850px) {
+  main {font-size:16px;line-height:1.46;padding:24px 5%}
+  main>header {display:block}
+  main>header h1 {font-size:36px}
+  main>header img {width:134px;margin:0 auto 15px}
+  main .prose p,main .abstract p,main .mechanism p {text-align:left}
+}
+@media print {
+  @page {
+    @top-left {content:"JEPAfish";font:italic 8.5pt 'Times New Roman',serif;color:#403a32}
+    @top-right {content:"Justin Diamond";font:italic 8.5pt 'Times New Roman',serif;color:#403a32}
+    @bottom-center {content:counter(page);font:9pt 'Times New Roman',serif;color:#403a32}
+  }
+  @page:first { @top-left{content:none} @top-right{content:none} }
+  main {font:10.5pt/1.24 'Times New Roman',serif;color:#151515}
+  main>header {grid-template-columns:39mm 1fr;padding-bottom:2.6mm;border-bottom:1.2pt solid #151515}
+  main>header img {width:39mm;grid-row:span 4}
+  main>header h1 {font:700 27pt/1.02 'Times New Roman',serif;margin:0 auto 1.8mm}
+  main>header h1 span {font-size:14.5pt}
+  main>header .author b {font:700 12pt 'Times New Roman',serif}
+  main>header p.author,main>header p.contact,main>header p.edition {font:9.7pt/1.16 'Times New Roman',serif}
+  main .key-results {margin:2.8mm auto 0}
+  main .abstract {columns:2;margin:2.7mm 0;padding:2.2mm 0 2.7mm;font-size:10.4pt;line-height:1.21}
+  main .abstract h2 {font-size:12.5pt;margin:0 0 1.8mm}
+  main .abstract p,main .prose p {margin:0 0 1.1mm}
+  main .prose {column-gap:7mm;margin:2.6mm 0}
+  main .methods {gap:7mm}
+  main .mechanism p {font:10.2pt/1.21 'Times New Roman',serif}
+  main .mechanism h2 {font-size:13pt;margin:2mm auto}
+  main .mechanism h3 {font-size:11pt;color:#191919}
+  main .paper-links {margin:2mm 0 0;padding-top:2.5mm}
+  main .full>h2:first-child {border-bottom:.7pt solid #49423a;padding-bottom:1.6mm;margin:0 0 2.7mm;font-size:15pt}
+  main .full>p:not(.caption) {text-align:justify}
+  main :is(.architecture,.experiments) {font-size:11pt;line-height:1.29}
+  main .prose h3 {margin:2.5mm 0 1.1mm;font-size:11.5pt}
+  main .prose h3:first-child {margin-top:0}
+  main .references .prose p {font-size:10.2pt;text-indent:0;line-height:1.2;margin-bottom:2.1mm}
+  main .references .prose:first-of-type p {padding-left:4mm;text-indent:-4mm}
+  main .discussion .snapshot {width:107mm}
+  main .experiments .scroll table,main .experiments .scroll table th {font-size:7.9pt}
+  main .standings .prose {font-size:10pt;line-height:1.22}
+  main .full.best-gallery,main .full.quick-finishes {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5mm 6mm;align-items:start
+  }
+  main .best-gallery>h2,main .best-gallery>.caption,main .best-gallery>figure:last-child,
+  main .quick-finishes>h2,main .quick-finishes>p:first-of-type,main .quick-finishes>.caption {grid-column:1/-1}
+  main .quick-finishes {break-before:auto;margin-top:3mm;font-size:9.6pt;line-height:1.16}
+  main .quick-finishes>figure:nth-of-type(2){grid-column:2;grid-row:3}
+  main .quick-finishes>h3 {grid-row:4;font-size:10pt;margin:0}
+  main .quick-finishes>p {margin:0}
+  main .quick-finishes>p:nth-of-type(2),main .quick-finishes>p:nth-of-type(3) {grid-row:5}
+  main .quick-finishes>h2:first-child {font-size:13pt;margin-bottom:0}
+  main :is(.best-gallery,.quick-finishes) .boards {margin:0;display:block;border-top:.5pt solid #b3a797;padding:2mm 0 0;font:9.35pt/1.15 'Times New Roman',serif}
+  main :is(.best-gallery,.quick-finishes) .boards svg {float:left;width:34mm;height:34mm;margin:0 3mm 1mm 0}
+  main :is(.best-gallery,.quick-finishes) .boards h3 {margin:0 0 1mm;font-size:10.6pt}
+  main :is(.best-gallery,.quick-finishes) .boards p {margin:0 0 .8mm}
+  main :is(.best-gallery,.quick-finishes) .byline {font:italic 8.7pt/1.13 'Times New Roman',serif}
+  main .best-gallery>h2:first-child, main .best-gallery .caption {margin:0}
+}
+main #roadmap {border-bottom:1px solid #b4ab9d;padding-bottom:.4em}
+@media screen and (min-width:851px) {
+  main #dashboard #roadmap {margin:24px 0 13px}
+  main #dashboard .prose:last-of-type {grid-column:1/-1}
+}
+@media print {
+  main .discussion {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6mm 7mm;align-items:start}
+  main .discussion h2,main .discussion .prose:last-of-type {grid-column:1/-1}
+  main .discussion figure,main .discussion .prose {margin:0}
+  main .discussion .snapshot {width:100%}
+  main .discussion .prose:first-of-type {columns:1}
+  main .discussion #roadmap {margin:2.5mm 0 1mm;padding-bottom:1.6mm}
+  main .discussion .prose p {margin-bottom:1.7mm}
+}

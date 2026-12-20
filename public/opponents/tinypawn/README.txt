@@ -20,6 +20,15 @@ scale from the perspective of the player to move. The depth and node count
 of one are TinyPawn's UCI convention. Time settings do not change its work.
 A forced move bypasses inference, so there is no new score to show.
 
+Watch can supply a positive 31-bit openingSeed for the first six plies.
+The browser UCI adapter then samples up to four legal moves from that
+model's policy, preserving TinyPawn's repetition handling. Each retained
+move has at least 10% of the leading move's softmax weight. The sampled
+move is the PV, and the value head still scores the current position.
+The worker marks these policy passes with info.openingVariation. No book
+or extra network is used. Challenge and unseeded calls use the usual
+highest-rated move, as do all calls after the first six plies.
+
 The Arena standings use the native PC binaries. Floating-point differences
 across builds can change a score or move. Browser games are unranked.
 

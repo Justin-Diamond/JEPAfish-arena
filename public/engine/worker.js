@@ -135,11 +135,18 @@ function parseInfo(summary) {
   };
 }
 
+// Watch opts in at the start of a game. Never perturb evaluations or replays.
+function exhibitionSeed(data) {
+  return data.type === "go" && data.moves?.length < 6 &&
+    Number.isInteger(data.openingSeed) && data.openingSeed > 0 && data.openingSeed <= 0x7fffffff
+    ? data.openingSeed : 0;
+}
+
 // Operation numbers match Request in engine/web.cpp.
 const PLAY = 0, EVALUATE = 1, OCCLUSION = 2, CONTROL = 3;
-function run(operation, ms, nodes) {
+function run(operation, ms, nodes, seed=0) {
   output = "";
-  const error = engine.think(ms, nodes, operation);
+  const error = engine.think(ms, nodes, operation, seed);
   if (error) throw Error(["", "Illegal position.", "Illegal move in history.",
     "Move history does not match the position.", "The game is already over.",
     "Forecast diagnostics require JEPAfish."][error]);
@@ -175,7 +182,10 @@ function search(data) {
       withoutForecast: run(CONTROL, 0, budget),
     };
   }
-  return { type: "bestmove", ...run(PLAY, ms, nodes) };
+  const seed=exhibitionSeed(data);
+  const result=run(PLAY, ms, nodes, seed);
+  if (seed) result.info.openingVariation=true;
+  return {type:"bestmove", ...result};
 }
 
 const ready = start();

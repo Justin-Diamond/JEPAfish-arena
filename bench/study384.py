@@ -132,13 +132,13 @@ def report(data,final):
     complete = read("public/study-data/flagship-mae.json").get("complete") and read("public/study-data/flagship-ladder.json").get("complete")
     status=("Final results" if complete else "Final tournament · Training study in progress") if final else "Interim results · testing in progress"
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="Justin Diamond"><title>JEPAfish · Predictive representations for chess evaluation and search</title>
+<meta name="author" content="Justin Diamond"><title>JEPAfish · Predictive learning for chess evaluation and search</title>
 <link rel="icon" href="./jepafish.png"><link rel="stylesheet" href="./study384.css"><link rel="stylesheet" href="./contact.css">
 <link rel="stylesheet" href="./site-nav.css">
 {site_nav.navigation(final=final)}
-<main><header><img src="./jepafish-paper.png" alt=""><h1>Predictive learning for evaluation<br> and search in JEPAfish</h1>
+<main><header><img src="./jepafish-paper.png" alt=""><h1>JEPAfish<br><span>Predictive learning for chess evaluation and search</span></h1>
 {architecture.BYLINE}
-<p class="edition">JEPAfish Arena · {status} · {c["games"]:,} round-robin games</p></header>
+<p class="edition">JEPAfish v0.1.0 · {status} · {c["games"]:,} round-robin games</p></header>
 {compact_rank(data,fish)}
 <section class=abstract><h2>Abstract</h2>
 <p><b>With only ~198k parameters, JEPAfish is one of the smallest models over 2,400 Elo in the Arena.</b> I built a JEPA-boosted hybrid that uses a Joint-Embedding Predictive Architecture (JEPA) to train an efficiently updatable neural network (NNUE) for evaluation and guide alpha-beta search. I measure evaluations in centipawns (cp), with 100 cp per pawn. Trained on one million games, the 1.57 MB engine reached {fish["elo"]:,} local Elo and ranked {fish["rank"]} of {len(data["rows"])} in a {c["games"]:,}-game OpenBench round robin.</p>

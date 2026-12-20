@@ -33,11 +33,11 @@ async function start() {
   new Uint8Array(engine.memory.buffer).set(weights, addr);
   const input = engine.start();
   if (!input) throw Error("TinyPawn initialization failed.");
-  return text => {
+  return (text, openingSeed = 0) => {
     const bytes = encoder.encode(text + "\0");
     if (bytes.length > 16384) throw Error("Move history is too long.");
     new Uint8Array(engine.memory.buffer).set(bytes, input);
-    const ptr = engine.command();
+    const ptr = engine.command(openingSeed);
     const result = new Uint8Array(engine.memory.buffer, ptr, 512);
     const output = decoder.decode(result.subarray(0, result.indexOf(0)));
     if (output.includes("info string error:")) throw Error(output.trim());
@@ -73,9 +73,11 @@ function position(command, { fen = "", moves = [] }) {
 
 function choose(command, data) {
   position(command, data);
+  const seed = Number.isInteger(data.openingSeed) && data.openingSeed > 0 &&
+    data.openingSeed <= 0x7fffffff && data.moves?.length < 6 ? data.openingSeed : 0;
   // Native TinyPawn always runs one policy pass, irrespective of the clock.
   const before = performance.now();
-  const output = command("go");
+  const output = command("go", seed);
   const move = output.match(/^bestmove (\S+)$/m)?.[1];
   if (!movePattern.test(move)) throw Error("No legal TinyPawn move.");
   const info = { pv: [move], timeMs: Math.round(performance.now() - before) };
@@ -89,6 +91,7 @@ function choose(command, data) {
       depth: +score[1], score: +score[2], nodes: +score[3],
       winProbability: +policy[1] / 1000, legalMoves: +policy[2],
     });
+    if (seed) info.openingVariation = true;
   }
   return { type: "bestmove", id: data.id, move, info };
 }

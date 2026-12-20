@@ -124,6 +124,13 @@ function parseInfo(summary) {
   };
 }
 
+// Watch opts in at the start of a game. Never perturb evaluations or replays.
+function exhibitionSeed(data) {
+  return data.type === "go" && data.moves?.length < 6 &&
+    Number.isInteger(data.openingSeed) && data.openingSeed > 0 && data.openingSeed <= 0x7fffffff
+    ? data.openingSeed : 0;
+}
+
 
 function search(data) {
   const { fen, moves, ms, nodes } = validateRequest(data);
@@ -133,7 +140,8 @@ function search(data) {
   new Uint8Array(engine.memory.buffer).set(bytes, engine.inputBuffer());
   output = "";
   const start = performance.now();
-  const error = engine.think(ms, nodes, Number(data.type === "evaluate"));
+  const seed=exhibitionSeed(data);
+  const error = engine.think(ms, nodes, Number(data.type === "evaluate"), seed);
   const elapsed = performance.now() - start;
   if (error) throw Error(["", "Illegal position.", "Illegal move in history.",
     "Move history does not match the position.", "The game is already over."][error]);
@@ -145,6 +153,7 @@ function search(data) {
   if (!summary || !telemetry || !move || move === "0000") throw Error("No legal search result.");
 
   const info = parseInfo(summary);
+  if (seed) info.openingVariation=true;
   if (info.timeMs === null) info.timeMs = elapsed;
   return { type: "bestmove", move, info: {
     ...JSON.parse(telemetry.slice("info string jepa ".length)), ...info,

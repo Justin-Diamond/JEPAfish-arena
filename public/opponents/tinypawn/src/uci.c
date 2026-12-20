@@ -103,6 +103,49 @@ static void cmd_position(uci_t *u, char *s) {
     }
 }
 
+// Arena Watch can sample this model's policy during the opening. With
+// seed zero the one-entry list implements the original stable argmax.
+static int policy_move(const float *lg, const move_t *mv, int n, float pw, uint32_t seed) {
+    int top[4], count = 0, limit = seed ? 4 : 1;
+    for (int pass = 0; pass < 2 && !count; pass++) {
+        for (int i = 0; i < n; i++) {
+            int at = count;
+            while (at && lg[i] > lg[top[at - 1]]) at--;
+            if (at == limit) continue;
+            if (pass == 0 && pw > 0.6f) {
+                pos_t q = g_pos;
+                pos_make(&q, mv[i]);
+                if (seen((uint16_t)pos_hash(&q))) continue;
+            }
+            if (count < limit) count++;
+            for (int j = count - 1; j > at; j--) top[j] = top[j - 1];
+            top[at] = i;
+        }
+    }
+    if (count == 1) return top[0];
+
+    // Softmax weights relative to the best legal candidate.
+    float weights[4], total = 0;
+    for (int j = 0; j < count; j++) {
+        weights[j] = expf(lg[top[j]] - lg[top[0]]);
+        if (weights[j] < 0.10f) { count = j; break; }
+        total += weights[j];
+    }
+    // Mix in the board so one exhibition seed can be reused on later turns.
+    uint32_t x = seed ^ pos_hash(&g_pos);
+    x ^= x >> 16;
+    x *= 0x7feb352du;
+    x ^= x >> 15;
+    x *= 0x846ca68bu;
+    x ^= x >> 16;
+    float draw = (x >> 8) * (1.f / 16777216.f) * total;
+    for (int j = 0; j < count - 1; j++) {
+        if (draw < weights[j]) return top[j];
+        draw -= weights[j];
+    }
+    return top[count - 1];
+}
+
 static void cmd_go(uci_t *u) {
     static uint16_t idx[256];
     static move_t mv[256];
@@ -135,17 +178,7 @@ static void cmd_go(uci_t *u) {
         return;
     }
     const float pw = 1.f / (1.f + expf(-v));
-    int best = -1;
-    for (int pass = 0; pass < 2 && best < 0; pass++)
-        for (int i = 0; i < n; i++) {
-            if (best >= 0 && lg[i] <= lg[best]) continue;
-            if (pass == 0 && pw > 0.6f) {
-                pos_t q = g_pos;
-                pos_make(&q, mv[i]);
-                if (seen((uint16_t)pos_hash(&q))) continue;
-            }
-            best = i;
-        }
+    int best = policy_move(lg, mv, n, pw, u->opening_seed);
     pos_uci(mv[best], m);
     // Value head = logit of the win probability of the side to move; cp on the logistic Elo scale.
     int cp = (int)lroundf(400.f * v / logf(10.f));

@@ -91,7 +91,7 @@ export default function Home(){
             <a href="https://en.wikipedia.org/wiki/Self-supervised_learning#Joint-Embedding_and_Predictive_Architectures">
               Joint-Embedding Predictive Architecture
             </a>{" "}
-            (JEPA) to train an efficiently updatable neural network (NNUE) for evaluation and guide alpha-beta search during play.
+            (JEPA) to train an efficiently updatable neural network (NNUE) for evaluation and to guide alpha-beta search during play.
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>

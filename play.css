@@ -547,10 +547,6 @@
 .play-page .seat-rating {white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
 .play-page .opponent-note {color:#bfb5a8;font-size:12px;line-height:1.55;margin-top:2px}
 .opponent-note a {color:var(--mint);text-decoration:underline;padding:0;display:inline}
-.play-page .watch-book {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:1.48;margin:0 auto 8px;max-width:1120px}
-.watch-book strong,.play-page .watch-book small {color:var(--mint)}
-.play-page .watch-book small {font-size:12px}
-.play-page .notation .book-move {color:#c4ae8e}
 .play-page .exhibition-info {padding:20px;background:#211e1a;border:1px solid var(--line);border-radius:10px;margin-top:5px}
 .play-page .exhibition-info h2 {font:400 28px/1.2 Georgia,serif;color:var(--mint);margin:0}
 .play-page .exhibition-info p {line-height:1.55;font-size:14px;margin:10px 0 0}
@@ -572,3 +568,25 @@
 }
 .play-options .draw-color {display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#dfd3c3;white-space:nowrap}
 @media(max-width:380px){.play-options .draw-color {font-size:11px}.play-options .draw-color svg{display:none}}
+
+.draw-color i {width:12px;height:12px;border:1px solid #a69683;border-radius:50%}
+.watch-steps {display:flex;align-items:center;gap:4px}
+.play-page .watch-steps small {min-width:80px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.play-page .watch-steps button {padding:6px;min-height:31px;min-width:31px;justify-content:center}
+.play-page .watch-steps button:disabled {opacity:.35}
+.play-page .watch-notation {position:relative;gap:2px 5px;max-height:185px;padding-right:3px}
+.play-page .watch-notation button {
+  padding:6px 9px;text-align:left;justify-content:flex-start;font-weight:500;
+  min-height:32px;background:transparent;border-radius:5px;color:#f8efe0
+}
+.play-page .watch-notation button:hover {background:#3a3126}
+.play-page .watch-notation button[aria-current="step"] {background:var(--mint);color:#211a11;font-weight:650}
+.play-page .watch-notation button:focus-visible {outline:2px solid #fff;outline-offset:-2px}
+@media(max-width:420px) {
+  .play-page .play-actions {gap:4px}
+  .play-page .play-actions>button {padding-inline:2px;font-size:12px}
+  .play-page .watch-steps {gap:1px}
+  .play-page .watch-steps small {min-width:68px;font-size:11px}
+  .play-page .watch-steps button {padding:5px;min-width:28px}
+  .play-options .draw-color select {padding-inline:0;font-size:11px}
+}

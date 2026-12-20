@@ -96,21 +96,23 @@ test("all challenge choices resolve to local workers with the correct Watch side
   }
 });
 
-test("only exhibitions include a book line, preserving board and PGN history", async()=>{
-  const {nextOpening}=await import("./watch-openings.js");
-  const line=nextOpening();
-  const human=buildGame([], "w", null);
-  assert.equal(human.history.length,0);
-  assert.doesNotMatch(human.board.pgn(),/Opening/);
-  for(const side of ["w","b"]){
-    const {board,history}=buildGame(line.moves,side,"NNUE Benchmark","JEPAfish",line);
-    assert.equal(board.getHeaders().Opening,line.name);
-    assert.equal(board.getHeaders().OpeningId,line.id);
-    assert.equal(+board.getHeaders().BookPlyCount,history.length);
-    assert.deepEqual(history.map(m=>m.lan),line.moves);
-    assert.equal(board.getHeaders()[side==="w"?"White":"Black"],"JEPAfish");
-    assert.ok(board.pgn().includes(line.line));
+test("Watch starts at the normal board and varies only the first six plies",async()=>{
+  const {watchSeed}=await import("./play-game.js");
+  const never=()=>assert.fail("Outside an exhibition opening, move choice is unchanged");
+  for (let ply=0;ply<20;ply++) {
+    assert.equal(watchSeed(false,ply,never),0);
+    if (ply>=6) assert.equal(watchSeed(true,ply,never),0);
+    else {
+      assert.equal(watchSeed(true,ply,()=>0),1);
+      assert.equal(watchSeed(true,ply,()=>1-Number.EPSILON),0x7fffffff);
+    }
   }
+  const exhibition=buildGame([], "w", "NNUE Benchmark");
+  const human=buildGame([], "w", null);
+  assert.equal(exhibition.history.length,0);
+  assert.equal(exhibition.board.fen(),human.board.fen());
+  assert.match(exhibition.board.pgn(),/OpeningVariation/);
+  assert.doesNotMatch(human.board.pgn(),/OpeningVariation/);
 });
 
 test("both Watch seats round-trip through URLs, workers, PGN and player names",async()=>{
@@ -130,4 +132,42 @@ test("both Watch seats round-trip through URLs, workers, PGN and player names",a
   }
   assert.equal(browserMatch(new URLSearchParams("white=nnue&opponent=nnue"),true).opponent.id,"jepafish");
   assert.equal(browserMatch(new URLSearchParams("opponent=500k"),false).opponent.id,"jepafish");
+});
+
+test("Challenge draws only when Random is selected and honors both requested sides",async()=>{
+  const {challengeColor}=await import("./play-game.js");
+  const never=()=>assert.fail("A chosen color must not be randomized");
+  assert.equal(challengeColor("w",never),"w");
+  assert.equal(challengeColor("b",never),"b");
+  assert.equal(challengeColor("random",()=>0.49),"w");
+  assert.equal(challengeColor("random",()=>0.5),"b");
+});
+
+test("review uses reports from the selected position and preserves the live game",async()=>{
+  const {reviewPosition}=await import("./play-game.js");
+  const {board,history}=buildGame(["e2e4","e7e5","g1f3","b8c6","f1b5"],"w","NNUE Benchmark");
+  const pgn=board.pgn();
+  const reports=history.map((move,i)=>({ply:i+1,before:move.before,after:move.after,side:move.color})).slice(2);
+  const pending={ply:6,side:"b",before:board.fen()};
+  const frame=cursor=>reviewPosition(board,history,reports,pending,cursor);
+  const opening=frame(0);
+  assert.equal(opening.fen,history[0].before);
+  assert.equal(opening.move,undefined);
+  assert.equal(opening.next,null);
+  assert.deepEqual(opening.last,{w:null,b:null});
+  const selected=frame(3);
+  assert.equal(selected.fen,history[2].after);
+  assert.equal(selected.turn,"b");
+  assert.equal(selected.move.san,"Nf3");
+  assert.equal(selected.reviewing,true);
+  assert.equal(selected.played,reports[0]);
+  assert.equal(selected.next,reports[1]);
+  assert.deepEqual(selected.last,{w:reports[0],b:reports[1]});
+  assert.equal(frame(2).played,null);
+  assert.equal(frame(2).next,reports[0]);
+  assert.equal(frame(null).next,pending);
+  assert.equal(frame(null).played,reports.at(-1));
+  assert.equal(frame(null).fen,board.fen());
+  assert.equal(frame(null).reviewing,false);
+  assert.equal(board.pgn(),pgn);
 });

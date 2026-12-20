@@ -40,8 +40,9 @@ char *start(void) {
     return input;
 }
 
-char *command(void) {
+char *command(uint32_t opening_seed) {
     response[0] = 0;
+    player.opening_seed = opening_seed;
     uci_command(&player, input);
     return response;
 }

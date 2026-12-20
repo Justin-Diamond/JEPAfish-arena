@@ -20,6 +20,7 @@ typedef struct {
     void (*out)(const char *line);  // writes one line (without the newline)
     uint32_t (*ms)(void);           // milliseconds clock
     void (*think)(int on);          // optional: LED on during inference
+    uint32_t opening_seed;          // Arena Watch only. Zero keeps native argmax.
 } uci_t;
 
 int uci_blob_ok(pawn_read_fn rd);  // 1 if the blob header matches the compiled config
