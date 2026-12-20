@@ -39,7 +39,7 @@ header{display:flex;align-items:center;gap:12px;font-size:21px;text-transform:up
 header:before{content:"";display:inline-block;height:5px;width:42px;background:#ed9400}
 h1{font:700 118px/1.05 Georgia,serif;letter-spacing:-.05em;margin:6px 0 12px -4px}
 i{color:#ad5803;font-weight:400;letter-spacing:-.055em;margin-left:.044em}
-p{font-size:29px;letter-spacing:-.032em;font-weight:480;line-height:1.22;margin:0 0 18px;text-wrap:balance;color:#3b3023}
+p{font-size:27px;letter-spacing:-.032em;font-weight:480;line-height:1.22;margin:0 0 18px;text-wrap:balance;color:#3b3023}
 p strong{display:block;font-size:1.1em;font-weight:755;color:#191610;letter-spacing:-.04em;margin-bottom:5px}
 section{display:flex;align-items:stretch;border-block:2px solid #291f1445;padding:16px 0 17px;gap:29px}
 section div{display:flex;flex-direction:column;gap:6px;white-space:nowrap}
@@ -47,7 +47,6 @@ section div+div{border-left:2px solid #291f1445;padding-left:30px}
 b{font-size:48px;line-height:1.1;font-weight:730;letter-spacing:-.045em}
 small{font-size:21px;font-weight:560;letter-spacing:-.035em}
 footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
-.scope{display:block;max-width:450px;margin-top:7px;font-size:16px;font-weight:480;line-height:1.24;color:#604d37;letter-spacing:-.01em;text-wrap:pretty}
 a{display:flex;align-items:center;gap:16px;color:#191610;text-decoration:none;font-size:34px;font-weight:740;letter-spacing:-.045em}
 a svg{padding:9px;background:#ffaf06;width:46px;height:46px;border-radius:50%}
 .qr{fill:#191610;width:${3*width}px;display:block;margin-right:-12px;shape-rendering:crispEdges}
@@ -65,7 +64,6 @@ section div+div{padding-left:47px}
 b{font-size:72px}
 small{font-size:32px}
 footer{justify-content:center;gap:22px;margin-top:32px}
-.scope{max-width:620px;font-size:25px;margin-top:16px;text-align:left}
 a{font-size:57px;gap:24px}
 a svg{width:70px;height:70px;padding:13px}
 .qr{width:${5*width}px;margin:0}
@@ -76,14 +74,13 @@ a svg{width:70px;height:70px;padding:13px}
 <article>
 <header>${digits(player.parameters)} parameters · ${executableMB} MB DOWNLOAD</header>
 <h1>JEPA<i>fish</i></h1>
-<p><strong>Tiny engine. Tough opponent.</strong>The first chess engine to use a single JEPA predictor to train NNUE evaluation and guide alpha-beta search.*</p>
+<p><strong>Tiny engine. Tough opponent.</strong>JEPAfish uses JEPA to train its NNUE evaluator and guide alpha-beta search, while using labeled neurons and light architecture to improve interpretability.</p>
 <section>
 <div><b>${digits(player.elo)}</b><small>Arena Elo</small></div>
 <div><b>${game.w}W &nbsp;${game.d}D &nbsp;${game.l}L</b><small>vs. ${match.opponent} (${digits(match.setting)} setting)</small></div>
 </section>
 <footer>
-<div><a href="${site}">jepafish.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 20L20 4M5 4H20V19"/></svg></a>
-<span class="scope">* Among public engines reviewed that set search windows from predicted changes in NNUE features.</span></div>
+<a href="${site}">jepafish.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 20L20 4M5 4H20V19"/></svg></a>
 <svg class="qr" viewBox="0 0 ${width} ${width}"><path d="${modules}"/></svg>
 </footer></article></main>`;
 

@@ -4,13 +4,13 @@
 
 All three PNGs use the same 1,254 × 1,254 artwork. The Arena uses cream and the whitepaper uses the transparent original. The engine downloads contain no logo files.
 
-**Share JEPAfish** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepafish-share.png?v=5) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepafish-story.png?v=5) · [Captions](https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/public/logos/social-posts.md)
+**Share JEPAfish** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepafish-share.png?v=6) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepafish-story.png?v=6) · [Captions](https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/public/logos/social-posts.md)
 
 Link to [jepafish.com](https://jepafish.com/) when posting. Both graphics include a QR code to the Arena. The record covers [100 games against Stockfish 19 at its 2,400 setting](https://jepafish.com/?games=840).
 
 The Windows executable in the [v0.1.0 release](https://github.com/Justin-Diamond/JEPAfish/releases/tag/v0.1.0) is 1,460,736 bytes (1.46 MB). The ZIP download is 1.02 MB. The [2,414 Elo rating](https://jepafish.com/?leaderboard=all) is local to the Arena.
 
-“First” refers to one specific use of JEPA in public chess engines reviewed through December 20, 2026. JEPAfish [trains and exports a four-ply predictor alongside its NNUE](https://github.com/Justin-Diamond/JEPAfish/blob/0474b8efa285ff95c85d6b23432414de6a6bd611/training/dozen_million.py#L217-L248). At each turn, [the predicted change across 384 features sets the initial alpha-beta window](https://github.com/Justin-Diamond/JEPAfish/blob/0474b8efa285ff95c85d6b23432414de6a6bd611/engine/search.hpp#L647-L670). An earlier project, Saccadion, [uses forecasts to rank moves](https://github.com/vash-001/Saccadion/blob/521e7d6708574657a0fb607407f01ad1cc6a88d7/crates/saccadion-nn/src/stream_b.rs#L992-L1014) and [sets its window using a separate sharpness estimate](https://github.com/vash-001/Saccadion/blob/521e7d6708574657a0fb607407f01ad1cc6a88d7/crates/saccadion-search/src/search.rs#L1784-L1804). Earlier undocumented implementations may exist.
+JEPAfish [trains and exports a four-ply predictor alongside its NNUE](https://github.com/Justin-Diamond/JEPAfish/blob/0474b8efa285ff95c85d6b23432414de6a6bd611/training/dozen_million.py#L217-L248). At each turn, [the predicted change across 384 features sets the initial alpha-beta window](https://github.com/Justin-Diamond/JEPAfish/blob/0474b8efa285ff95c85d6b23432414de6a6bd611/engine/search.hpp#L647-L670). The Arena shows the explicit heuristics for each side so players can compare the current values with the four-ply forecast.
 
 The original JEPAfish artwork and Arena markers follow the [JEPAfish Personal and Research License](https://github.com/Justin-Diamond/JEPAfish/blob/main/LICENSE). Retain credit to **Justin Diamond, JEPAfish** when sharing. [Commercial use requires a separate license](mailto:justindiamondhq@gmail.com?subject=JEPAfish%20commercial%20license). Third-party marks retain their own terms.
 
