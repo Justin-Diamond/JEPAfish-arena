@@ -109,7 +109,7 @@
 @media (min-width: 941px) and (min-height: 715px) {
   .study-layout section {
     position: sticky;
-    top: 12px;
+    top: calc(var(--nav-offset, 0px) + 12px);
   }
 }
 @media (max-width: 940px) {

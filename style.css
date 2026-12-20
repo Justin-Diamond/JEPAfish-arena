@@ -976,7 +976,7 @@ a {
 .ob-filters span { margin-left: auto; }
 .public-bench table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
 .public-bench th, .public-bench td { border-top: 1px solid var(--line); padding: 8px 5px; }
-.public-bench thead { position: sticky; top: 0; background: #292520; }
+.public-bench thead { position: sticky; top: var(--nav-offset,0px); background: #292520; }
 .public-bench tbody tr:hover { background: #292520; }
 .public-bench td:nth-child(4), .public-bench td:nth-child(5) { white-space: nowrap; }
 .public-bench td:nth-child(5) { font-weight: 650; }

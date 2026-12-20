@@ -48,10 +48,24 @@ export function ReplayBar({g,max,back,replay,busy,pos}){
 export function MobileMoves({board,moves,pos,seek,playing,onToggle,live}) {
   const [away,setAway]=useState(false);
   useEffect(()=>{
-    const observer=new IntersectionObserver(([entry])=>setAway(!entry.isIntersecting),
-      {rootMargin:"-46px 0px 0px"});
-    observer.observe(board);
-    return ()=>observer.disconnect();
+    const jumps=board.closest(".review-grid").querySelector(".review-jumps");
+    let observer;
+    function observeBoard(){
+      const covered=jumps.offsetHeight + (parseFloat(getComputedStyle(jumps).top) || 0);
+      observer?.disconnect();
+      observer=new IntersectionObserver(([entry])=>setAway(!entry.isIntersecting),
+        {rootMargin:"-"+covered+"px 0px 0px"});
+      observer.observe(board);
+    }
+    const resize=new ResizeObserver(observeBoard);
+    resize.observe(jumps);
+    resize.observe(document.querySelector(".site-nav-band"));
+    window.addEventListener("resize",observeBoard);
+    return ()=>{
+      resize.disconnect();
+      observer?.disconnect();
+      window.removeEventListener("resize",observeBoard);
+    };
   },[board]);
   if(!away)return null;
   const move=moves[pos-1];

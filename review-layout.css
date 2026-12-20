@@ -96,7 +96,7 @@ main .dashboard-options.pe-options .panel-switches .show-panels {color:var(--min
   .review-settings[open]>summary svg:last-child {transform:rotate(180deg)}
   .review-settings .dashboard-caption {display:none}
   .arena.review-grid {height:auto;display:block;--jump-height:46px}
-  .review-jumps {position:sticky;top:0;z-index:9;height:var(--jump-height);margin-bottom:7px;
+  .review-jumps {position:sticky;top:var(--nav-offset,0px);z-index:9;height:var(--jump-height);margin-bottom:7px;
     padding:2px;gap:2px;border:1px solid #494034;border-radius:10px;background:#211e1a;box-shadow:0 3px 5px #0003}
   .review-jumps :is(button,label) {position:relative;flex:auto;display:flex;align-items:center;
     justify-content:center;gap:4px;height:100%;border-radius:7px;padding:0 4px;cursor:pointer;

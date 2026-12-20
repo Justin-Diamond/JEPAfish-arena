@@ -1023,6 +1023,7 @@ function App() {
   const {visible}=controls;
   function navigate(name) {
     cancelReplay();
+    window.scrollTo(0, 0);
     if (official && name === "Arena" && !selected) {
       replay(openingReplay.id, openingReplay.ply);
       return;
