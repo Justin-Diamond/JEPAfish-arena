@@ -70,11 +70,11 @@ export default function EngineDiagram(){
       <div className="ed-branches">
         <div>
           <h3>Evaluate the board <strong>{signed(game.blendCp)}</strong></h3>
-          <p>The JEPA-trained network scores this position at {signed(game.neuralCp)} pawns. Classical material and positional logic gives {signed(game.ruleCp)}. Each contributes to the current eval.</p>
+          <p>The JEPA-trained network scores this position at {signed(game.neuralCp)} pawns. Classical material and positional logic gives {signed(game.ruleCp)}. Each contributes 50/50 to the current evaluation.</p>
         </div>
         <div>
           <h3>Guide the search <strong>±{(game.windowCp/100).toFixed(2)}</strong></h3>
-          <p>JEPA forecasts all 384 features. Their predicted change sets a range around the previous search score. Here, alpha-beta tries ±0.40 pawns from depth four.</p>
+          <p>JEPA forecasts all 384 features. From depth four, alpha-beta uses that forecast to try a narrow range around its last score. This can save work. If the score falls outside, it searches again.</p>
         </div>
         <div className="ed-result">
           <h3>Play {game.move}<strong>{signed(game.searchCp)}</strong></h3>
