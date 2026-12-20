@@ -58,7 +58,7 @@
 
 .diagram {background:#fff;print-color-adjust:exact}
 .diagram .learn {--accent:#ae6917;--ink:#814400;--fill:#fff3dd}
-.diagram .influenced {--accent:#7954ae;--ink:#563486;--fill:#f1ebfb}
+.diagram .influenced {--accent:#304d62;--ink:#304d62;--fill:#e8eff4}
 .diagram .rules {--accent:#788b6a;--ink:#3e5936;--fill:#f2f5ef}
 .diagram>div {border-color:var(--accent);background:var(--fill);padding:6px 7px}
 .diagram>div b {color:var(--ink)}
