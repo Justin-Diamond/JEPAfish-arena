@@ -27,7 +27,7 @@
   "map": "The 12 larger cells at the bottom of each side’s grid track the explicit heuristics. The other 360 features are latent, learned without individual labels.",
   "color": "Gold shows increases and violet shows decreases. Brighter cells changed more.",
   "brightness": "Brighter cells have higher values.",
-  "forecast": "12 essential chess heuristics act as explicit training targets and help players and researchers interpret what JEPAfish learns. From this board alone, JEPAfish forecasts that White’s king safety will fall from {current} to {predicted} over the next four plies.",
+  "forecast": "12 essential chess heuristics (king safety, piece activity, etc.) act as explicit training targets and help players and researchers interpret what JEPAfish learns. From this board alone, JEPAfish forecasts that White’s king safety will fall from {current} to {predicted} over the next four plies.",
   "encoder": "The encoder adds a learned vector for each piece and square, giving 192 values for each side.",
   "evaluation": "The JEPA-trained NNUE scores this position at {neural} pawns. Classical material and positional logic gives {classical}. Each contributes 50/50 to the current evaluation.",
   "search": "JEPA forecasts all 384 features. From depth four, alpha-beta uses that forecast to try a narrow range around its last score. This can save work. If the score hits or crosses either limit, it retries at the same depth with the full score range.",
