@@ -8,7 +8,7 @@ This repository hosts [jepafish.com](https://jepafish.com), the research archive
 
 To refresh the template from this checkout, run `python bench/arena_template.py` after updating the study. The script stages the standalone project in `tmp/arena-template/`. Publish only the contents of that folder to the separate `template` branch. The download is about 380 MB including all recorded games.
 
-[Play JEPAfish](https://jepafish.com/?play=1) · [Watch](https://jepafish.com/?watch=1) · [OpenBench matches](https://jepafish.com/?openbench=1) · [Research paper](https://jepafish.com/JEPAfish-Study.pdf) · [Engine guide](engine/README.md)
+[Play JEPAfish](https://jepafish.com/?play=1) · [Challenge JEPAfish on Lichess](https://lichess.org/?user=JEPAfish&variant=standard&minutesPerSide=3&increment=2&gameMode=casual#friend) · [Watch](https://jepafish.com/?watch=1) · [OpenBench matches](https://jepafish.com/?openbench=1) · [Research paper](https://jepafish.com/JEPAfish-Study.pdf) · [Engine guide](engine/README.md)
 
 **[Download JEPAfish for Windows x64](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip)** · [SHA-256](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.sha256) · [All 35,100 games in PGN](https://jepafish.com/JEPAfish-OpenBench-PGN.zip)
 
