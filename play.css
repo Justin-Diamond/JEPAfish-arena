@@ -456,9 +456,30 @@
 .live-board .play-player.to-move {border-color:#816645}
 .live-board .play-actions {padding:3px 5px;gap:4px}
 .live-board .play-actions button {font-size:13px;padding:7px;white-space:nowrap}
-.live-board .play-actions .return-live {color:var(--mint);font-weight:600}
-.live-board .play-actions .resign-game {color:#ffb0a3;gap:5px}
-.live-board .play-actions .resign-game:hover {background:#452b27}
+.live-board .watch-steps:only-child {margin-inline:auto}
+.live-board .challenge-player {padding-block:2px;padding-right:4px}
+.challenge-info {display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 6px;min-width:0}
+.challenge-info b {margin-left:5px;font-size:12px;font-weight:550;text-align:left}
+.challenge-actions {display:flex;align-items:center;margin-left:auto;gap:2px;flex:none}
+.challenge-actions button {
+  justify-content:center;gap:5px;padding:0 8px;min-height:34px;min-width:34px;
+  font-size:12px;font-weight:500;color:#d9cebd;
+}
+.challenge-actions button:disabled:hover {background:transparent}
+.challenge-actions button:focus-visible {outline:2px solid var(--mint);outline-offset:-2px}
+.challenge-actions .return-live {color:var(--mint);font-weight:600}
+.challenge-actions .resign-game {color:#ffb0a3;margin-left:4px}
+.challenge-actions .resign-game:hover {background:#452b27}
+@container (max-width:445px) {
+  .challenge-actions button span {display:none}
+  .challenge-actions button {padding-inline:5px}
+  .challenge-info b {flex-basis:100%;margin:0;font-size:11px}
+}
+@container (max-width:340px) {
+  .challenge-actions {gap:0}
+  .challenge-actions .resign-game {margin-left:0}
+  .challenge-actions .return-live svg {display:none}
+}
 .play-page .resign-prompt {color:inherit;width:min(360px,92vw);padding:21px}
 .resign-prompt h2 {margin:0;font-size:19px;letter-spacing:-.02em}
 .resign-prompt p {margin:10px 0 20px;color:#d0c6b8;line-height:1.5;font-size:14px}
@@ -468,6 +489,7 @@
 .resign-prompt .confirm-resign:hover {background:#ffc5ba}
 @media (pointer:coarse) {
   .live-board .play-actions > button {min-height:40px}
+  .challenge-actions button {min-height:40px;min-width:40px}
 }
 @container (max-width:320px) {
   .live-board .play-actions > button:not(.resign-game) svg {display:none}

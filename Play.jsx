@@ -224,9 +224,10 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const [started, setStarted] = useState(!!replay);
   const [drawnSide, setDrawnSide] = useState(replay?.side ?? "w");
   const side = watch ? "w" : started ? drawnSide : colorChoice === "b" ? "b" : "w";
-  function startGame() {
+  const canOpen = !started && !watch && side === "w";
+  function startGame(choice) {
     if (!watch) {
-      const color = challengeColor(colorChoice);
+      const color = challengeColor(choice);
       setDrawnSide(color);
       flip(color === "b");
     }
@@ -243,6 +244,11 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const engineSide = watch ? side : side === "w" ? "b" : "w";
   const engines = { [engineSide]: watch ? challenger : opponent, [engineSide==="w"?"b":"w"]: watch ? opponent : null };
   const [moves, setMoves] = useState(replay?.moves ?? []);
+  function playMove(move) {
+    // A legal opening move claims White. Only Start game can draw a random side.
+    if (canOpen) startGame("w");
+    setMoves([...moves, move]);
+  }
   const [resigned, setResigned] = useState(!!replay?.resigned);
   const [confirmingResign, setConfirmingResign] = useState(false);
   const resignPrompt = useRef(null);
@@ -429,6 +435,11 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
               : board.inCheck()
                 ? "Your move · Check"
                 : "Your move");
+  const flipButton = (
+    <button type="button" aria-label="Flip board" title="Flip board" onClick={() => flip(!flipped)}>
+      <ArrowDownUp size={16} aria-hidden="true" /> <span>Flip</span>
+    </button>
+  );
   const player = (color) => {
     const bot=engines[color];
     const logo=<PlayerLogo key={names[color]} name={names[color]}/>;
@@ -438,6 +449,38 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     }[bot.id];
     const active = started && ((!end || view.reviewing) ? view.turn === color : color === side);
     const displayName=bot && bot.id!=="stockfish" ? opponentLabel(bot) : replay && !bot ? "Player" : names[color];
+    const turnStatus = active && <b className={thinking ? "thinking" : ""} role="status">{status}</b>;
+    if (!bot && started && !replay) {
+      const backLabel = end ? "Final position" : "Return to game";
+      return <div className={"play-player box challenge-player" + (active ? " to-move" : "")} data-side={color}>
+        <i className={color === "w" ? "white-side" : "black-side"} />
+        <div className="challenge-info">
+          <strong>{displayName}</strong> <small>{colorName(color)}</small>
+          {turnStatus}
+        </div>
+        <div className="challenge-actions" role="group" aria-label="Game controls">
+          {flipButton}
+          {!resigned && (view.reviewing ? (
+            <button type="button" className="return-live" title={backLabel} aria-label={backLabel}
+              onClick={() => seek(moves.length)}>
+              <ChevronsRight size={16} aria-hidden="true" /> {end ? "Final" : "Live"}
+            </button>
+          ) : (
+            <button type="button" aria-label="Undo turn" title="Undo turn"
+              disabled={!!thinking || !history.some(m => m.color === side)} onClick={undo}>
+              <Undo2 size={16} aria-hidden="true" /> <span>Undo</span>
+            </button>
+          ))}
+          {canResign && <button type="button" className="resign-game" aria-haspopup="dialog"
+            onClick={() => {
+              setConfirmingResign(true);
+              resignPrompt.current.showModal();
+            }}>
+            <Flag size={15} aria-hidden="true" /> Resign
+          </button>}
+        </div>
+      </div>;
+    }
     return <div className={"play-player box"+(active?" to-move":"")} data-side={color}>
       {(watch || started) && <i className={color === "w" ? "white-side" : "black-side"} />}
       {bot && allowChange ?
@@ -447,10 +490,8 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       {credits && !started && <a className="engine-credit" href={"./opponents/"+credits}
         aria-label={bot.name+" source and license"} title="Source and license" target="_blank" rel="noopener">
         <ExternalLink size={13}/></a>}
-      {!bot && <small>{started || colorChoice !== "random" ? colorName(color) : "Random color"}</small>}
-      {active && (
-        <b className={thinking ? "thinking" : ""} role="status">{status}</b>
-      )}
+      {!bot && <small>{canOpen ? "Make a move to play White" : colorName(color)}</small>}
+      {turnStatus}
     </div>;
   };
   return (
@@ -494,7 +535,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
             </button>
           )}
           {!started && (
-            <button onClick={startGame}>
+            <button onClick={() => startGame(colorChoice)}>
               <Play size={16} />
               Start game
             </button>
@@ -561,46 +602,24 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
                 </div>
               ) : (
                 <PlayBoard
-                  key={moves.length}
+                  key={side + moves.length}
                   board={board}
                   flipped={flipped}
-                  active={ready && !engineTurn && !end && !error}
+                  active={canOpen || (ready && !engineTurn && !end && !error)}
                   last={history.at(-1)}
-                  onMove={(move) => setMoves([...moves, move])}
+                  onMove={playMove}
                 />
               )}
             </EvaluationBar>
             {player(flipped ? "b" : "w")}
-            {started && <div className="play-actions box">
-              <button onClick={() => flip(!flipped)}>
-                <ArrowDownUp size={15} /> Flip board
-              </button>
-              {watch || replay || resigned ? (
-                <div className="watch-steps" role="group" aria-label="Review position">
-                  <button aria-label="Previous move" title="Previous move (←)" onClick={()=>seek(view.ply-1)} disabled={!view.ply}><ArrowLeft size={16}/></button>
-                  <small>Ply {view.ply} / {moves.length}</small>
-                  <button aria-label="Next move" title="Next move (→)" onClick={()=>seek(view.ply+1)} disabled={!view.reviewing}><ArrowRight size={16}/></button>
-                  <button aria-label="Latest position" title="Latest position" disabled={!view.reviewing} onClick={()=>seek(moves.length)}><ChevronsRight size={16}/></button>
-                </div>
-              ) : view.reviewing ? (
-                <button className="return-live" onClick={()=>seek(moves.length)}>
-                  <ChevronsRight size={16} /> {end ? "Final position" : "Return to game"}
-                </button>
-              ) : (
-                <button
-                  disabled={!!thinking || !history.some((m) => m.color === side)}
-                  onClick={undo}
-                >
-                  <Undo2 size={16} /> Undo turn
-                </button>
-              )}
-              {canResign && <button type="button" className="resign-game" aria-haspopup="dialog"
-                onClick={() => {
-                  setConfirmingResign(true);
-                  resignPrompt.current.showModal();
-                }}>
-                <Flag size={15} aria-hidden="true" /> Resign
-              </button>}
+            {started && (watch || replay || resigned) && <div className="play-actions box">
+              {(watch || replay) && flipButton}
+              <div className="watch-steps" role="group" aria-label="Review position">
+                <button aria-label="Previous move" title="Previous move (←)" onClick={()=>seek(view.ply-1)} disabled={!view.ply}><ArrowLeft size={16}/></button>
+                <small>Ply {view.ply} / {moves.length}</small>
+                <button aria-label="Next move" title="Next move (→)" onClick={()=>seek(view.ply+1)} disabled={!view.reviewing}><ArrowRight size={16}/></button>
+                <button aria-label="Latest position" title="Latest position" disabled={!view.reviewing} onClick={()=>seek(moves.length)}><ChevronsRight size={16}/></button>
+              </div>
             </div>}
           </section>,
           history: visible.some(Boolean) && <EvaluationHistory points={points} names={visible} i={view.ply}
