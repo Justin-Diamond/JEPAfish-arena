@@ -61,7 +61,7 @@ export function playerNames(side, opponent, challenger="JEPAfish") {
 }
 
 // Keep the complete line so the browser and the worker agree on repetition.
-export function buildGame(moves, color, opponent, challenger="JEPAfish") {
+export function buildGame(moves, color, opponent, challenger="JEPAfish", resigned=false) {
   const board = new Chess();
   const players = playerNames(color, opponent, challenger);
   board.setHeader(
@@ -72,15 +72,14 @@ export function buildGame(moves, color, opponent, challenger="JEPAfish") {
   board.setHeader("White", players.w);
   board.setHeader("Black", players.b);
   const history = moves.map((uci) => moveFromUci(board, uci));
-  const result = board.isCheckmate()
-    ? board.turn() === "w"
-      ? "0-1"
-      : "1-0"
-    : board.isDraw()
-      ? "1/2-1/2"
-      : "*";
+  // A human can resign on either turn. Keep the actual position and move list.
+  if (resigned && (opponent || board.isGameOver())) throw Error("Cannot resign this game.");
+  const loser = resigned ? color : board.isCheckmate() ? board.turn() : null;
+  const result = loser === "w" ? "0-1" : loser === "b" ? "1-0" : board.isDraw() ? "1/2-1/2" : "*";
+  const end = resigned ? (color === "w" ? "Black" : "White") + " wins by resignation" : outcome(board);
   board.setHeader("Result", result);
-  return { board, history, result };
+  if (resigned) board.setHeader("Termination", end);
+  return { board, history, result, end };
 }
 
 // A reported line starts from the engine's own root, before its chosen move.

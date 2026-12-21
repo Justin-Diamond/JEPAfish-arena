@@ -56,7 +56,7 @@ function player(key){
 export async function gameLink(game,base=location.href){
   const {watch,engines,moves,reports,ms,ply}=game;
   if(moves.length>maxPlies)throw new Error(tooLong);
-  check(moves.length>0);
+  check(moves.length>0 || (game.resigned && !watch));
   const byPly=new Map(reports.map(r=>[r.ply,r]));
   const rows=moves.map((move,i)=>{
     const engine=engines[i%2 ? "b" : "w"];
@@ -65,7 +65,15 @@ export async function gameLink(game,base=location.href){
     check(report?.info && report.move===move);
     return [move,engine.timed ? report.budgetMs??ms : null, report.info];
   });
-  const payload=new Blob([JSON.stringify([1,playerKey(engines.w),playerKey(engines.b),ms,ply,rows])]);
+  // Older links derive the result entirely from the moves. Only resignations
+  // need a separate marker, and the human's color follows from the players.
+  const data=[1,playerKey(engines.w),playerKey(engines.b),ms,ply,rows];
+  if(game.resigned){
+    check(!watch);
+    data[0]=2;
+    data.push("resigned");
+  }
+  const payload=new Blob([JSON.stringify(data)]);
   if(payload.size>maxBytes)throw new Error(tooLong);
   const stream=payload.stream().pipeThrough(new CompressionStream("deflate"));
   const fragment=prefix+encode(new Uint8Array(await new Response(stream).arrayBuffer()));
@@ -119,11 +127,13 @@ function checkInfo(info,engine,move,watch,ply){
 }
 
 function restore(payload,watch){
-  check(Array.isArray(payload) && payload.length===6 && payload[0]===1);
+  check(Array.isArray(payload));
+  const resigned=payload.length===7 && payload[0]===2 && payload[6]==="resigned" && !watch;
+  check(resigned || (payload.length===6 && payload[0]===1));
   const [,white,black,ms,ply,rows]=payload;
   const engines={w:player(white),b:player(black)};
   check(engines.w?.id!==engines.b?.id && Boolean(engines.w && engines.b)===watch);
-  check(budgets.includes(ms) && Array.isArray(rows) && rows.length>0 && rows.length<=maxPlies);
+  check(budgets.includes(ms) && Array.isArray(rows) && (rows.length>0 || resigned) && rows.length<=maxPlies);
   check(Number.isInteger(ply) && ply>=0 && ply<=rows.length);
   const moves=[], reports=[], board=new Chess();
   let lineMoves=0;
@@ -144,7 +154,9 @@ function restore(payload,watch){
     }
     reports.push({move,side,ply:moves.length,budgetMs,before,after,san,info,pv:previewMoves(before,info.pv)});
   }
-  return {watch,ms,ply,moves,reports,engines,side:watch || !engines.w ? "w" : "b"};
+  check(!resigned || !board.isGameOver());
+  return {watch,ms,ply,moves,reports,engines,side:watch || !engines.w ? "w" : "b",
+    ...(resigned ? {resigned:true} : {})};
 }
 
 export async function readGameLink(fragment,watch){

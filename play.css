@@ -457,6 +457,21 @@
 .live-board .play-actions {padding:3px 5px;gap:4px}
 .live-board .play-actions button {font-size:13px;padding:7px;white-space:nowrap}
 .live-board .play-actions .return-live {color:var(--mint);font-weight:600}
+.live-board .play-actions .resign-game {color:#ffb0a3;gap:5px}
+.live-board .play-actions .resign-game:hover {background:#452b27}
+.play-page .resign-prompt {color:inherit;width:min(360px,92vw);padding:21px}
+.resign-prompt h2 {margin:0;font-size:19px;letter-spacing:-.02em}
+.resign-prompt p {margin:10px 0 20px;color:#d0c6b8;line-height:1.5;font-size:14px}
+.resign-prompt > div {display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.resign-prompt button {min-height:40px;font-size:14px;border:1px solid #554b40;gap:6px}
+.resign-prompt .confirm-resign {background:#ffb0a3;color:#301513;border-color:transparent;font-weight:650}
+.resign-prompt .confirm-resign:hover {background:#ffc5ba}
+@media (pointer:coarse) {
+  .live-board .play-actions > button {min-height:40px}
+}
+@container (max-width:320px) {
+  .live-board .play-actions > button:not(.resign-game) svg {display:none}
+}
 @container (max-width:390px) {
   .live-board .play-player {gap:4px;font-size:13px;padding-inline:6px}
   .live-board .opponent-picker {padding:2px 3px;gap:4px}
