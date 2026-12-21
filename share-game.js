@@ -1,6 +1,6 @@
 import {Chess} from "chess.js";
 import {browserEngines, resolveOpponent, stockfishLevels} from "./browser-engines.js";
-import {moveFromUci, previewMoves} from "./play-game.js";
+import {allowsOpeningVariation, moveFromUci, previewMoves} from "./play-game.js";
 
 // Only the URL fragment carries game data. Save the moves and worker output
 // once, then reconstruct boards, SAN and overlays locally on replay.
@@ -112,7 +112,7 @@ function checkInfo(info,engine,move,watch,ply){
         check(value===null || (Number.isFinite(value) && value>=0 && value<=1e9)); break;
       case "current": check(concepts(value)); break;
       case "blendCp": check(Array.isArray(value) && value.length===3 && value.every(cp)); break;
-      case "openingVariation": check(watch && ply<=6 && value===true); break;
+      case "openingVariation": check(allowsOpeningVariation(watch,engine.id,ply) && value===true); break;
       case "forced": check(value===true); break;
       case "chosen":
         check(engine.id==="searchless" && value?.move===move && value.originPly===1 &&

@@ -33,7 +33,7 @@ import { paperStudies } from "./insight";
 import { initialsFor, logoFor } from "./badges";
 import {
   buildGame,
-  watchSeed,
+  openingSeed,
   challengeColor,
   reviewPosition,
   legalDestinations,
@@ -258,9 +258,10 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const [retry, setRetry] = useState(0);
   const workers = useRef({});
   const seq = useRef(0);
+  const varied = reports.some(report => report.info?.openingVariation);
   const { board, history, result, end } = useMemo(
-    () => buildGame(moves, side, rivalName, engine, resigned),
-    [moves, side, rivalName, engine, resigned],
+    () => buildGame(moves, side, rivalName, engine, resigned, varied),
+    [moves, side, rivalName, engine, resigned, varied],
   );
   const view = reviewPosition(board, history, reports, pending, cursor);
   const controls=useAnalysisControls(["w","b"].map(c=>c===engineSide ? engine : rivalName),true,engineSide);
@@ -389,13 +390,13 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       }
     }
     w.addEventListener("message", receive);
-    const openingSeed = watchSeed(watch,moves.length);
-    w.postMessage({ type: "go", id, fen: board.fen(), ms, moves, openingSeed });
+    w.postMessage({ type: "go", id, fen: board.fen(), ms, moves,
+      openingSeed: openingSeed(watch, engines[board.turn()].id, moves.length + 1) });
     return () => {
       clearTimeout(timer);
       w.removeEventListener("message", receive);
     };
-  }, [searching, board, moves, watch, ms]);
+  }, [searching, board, moves, watch, ms, opponent, challenger]);
   useEffect(() => {
     // Hold a completed reply while the player decides. Cancel releases it.
     if (!pending || paused || error || confirmingResign || end) return;
@@ -562,9 +563,6 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           </button>
         </div>
       </dialog>}
-      {(moves.length>0 || resigned) && (!watch || paused || end || error) && <GameExport key={result} game={{
-        watch,side,ms,engines,names,moves,reports,board,history,result,resigned,ply:view.ply,end,shared:!!replay,
-      }}/>}
       {error && (
         <article role="alert">
           {error}{" "}
@@ -619,6 +617,9 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
                 <button aria-label="Latest position" title="Latest position" disabled={!view.reviewing} onClick={()=>seek(moves.length)}><ChevronsRight size={16}/></button>
               </div>
             </div>}
+            {(moves.length>0 || resigned) && (!watch || paused || end || error) && <GameExport key={result} game={{
+              watch,side,ms,engines,names,moves,reports,board,history,result,resigned,ply:view.ply,end,shared:!!replay,
+            }}/>}
           </section>,
           history: visible.some(Boolean) && <EvaluationHistory points={points} names={visible} i={view.ply}
             seek={reports.length ? seek : undefined} live />,
