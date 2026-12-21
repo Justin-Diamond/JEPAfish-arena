@@ -115,7 +115,7 @@ export default function GameExport({game}) {
     }
   }
 
-  if (!game.moves.length) return null;
+  if (!game.moves.length && !game.resigned) return null;
   const LinkIcon = copied ? Check : Link2;
   return <div className="game-export" role="group" aria-label="Share and download game">
     <div className="export-actions">

@@ -19,6 +19,7 @@ import {
   ChevronsRight,
   Clock3,
   ExternalLink,
+  Flag,
   Pause,
   Play,
   RotateCcw,
@@ -39,7 +40,6 @@ import {
   reviewPosition,
   legalDestinations,
   moveFromUci,
-  outcome,
   playWorkers,
   playerNames,
   previewMoves,
@@ -243,6 +243,9 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const engineSide = watch ? side : side === "w" ? "b" : "w";
   const engines = { [engineSide]: watch ? challenger : opponent, [engineSide==="w"?"b":"w"]: watch ? opponent : null };
   const [moves, setMoves] = useState(replay?.moves ?? []);
+  const [resigned, setResigned] = useState(!!replay?.resigned);
+  const [confirmingResign, setConfirmingResign] = useState(false);
+  const resignPrompt = useRef(null);
   const [orientation, flip] = useState(replay?.side === "b");
   const flipped = started ? orientation : !watch && side === "b";
   const [reports, setReports] = useState(replay?.reports ?? []);
@@ -251,9 +254,9 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const [retry, setRetry] = useState(0);
   const workers = useRef({});
   const seq = useRef(0);
-  const { board, history, result } = useMemo(
-    () => buildGame(moves, side, rivalName, engine),
-    [moves, side, rivalName, engine],
+  const { board, history, result, end } = useMemo(
+    () => buildGame(moves, side, rivalName, engine, resigned),
+    [moves, side, rivalName, engine, resigned],
   );
   const view = reviewPosition(board, history, reports, pending, cursor);
   const controls=useAnalysisControls(["w","b"].map(c=>c===engineSide ? engine : rivalName),true,engineSide);
@@ -264,7 +267,15 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     moves: history, result: result === "*" ? "" : result,
     variations: new Set(reports.filter(r=>r.info?.openingVariation).map(r=>r.ply)),
   }), [history, result, reports]);
-  const end = outcome(board);
+  const canResign = started && !replay && !watch && !end;
+  function resign() {
+    if (!canResign) return;
+    setResigned(true);
+    setPending(null);
+    setCursor(null);
+    setError("");
+    resignPrompt.current.close();
+  }
   function seek(ply) {
     const target = Math.max(0, Math.min(moves.length, ply));
     if (target === view.ply) return;
@@ -283,7 +294,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     if (!started) return;
     function step(e) {
       if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey ||
-          e.target.closest?.("select,textarea,input,[contenteditable=true],[role=slider]")) return;
+          e.target.closest?.("dialog,select,textarea,input,[contenteditable=true],[role=slider]")) return;
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
       seek(view.ply + (e.key === "ArrowLeft" ? -1 : 1));
@@ -294,10 +305,10 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const engineTurn = !replay && !end && (watch || board.turn() !== side);
   const searching = ready && engineTurn && !error;
   const thinking = searching && !paused;
-  const allowChange = !replay && (!started || (!watch && !moves.length && !engineTurn));
+  const allowChange = !replay && !end && (!started || (!watch && !moves.length && !engineTurn));
   useEffect(() => {
     // Even a snapshot ending on an engine turn is a read-only replay.
-    if (!started || replay) return;
+    if (!started || replay || resigned) return;
     const sources = playWorkers(engineSide, watch, opponent, challenger);
     const waiting = new Set(Object.keys(sources));
     const pool = {};
@@ -341,7 +352,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       for (const w of Object.values(pool)) w.terminate();
       workers.current = {};
     };
-  }, [retry, started, watch, engineSide, side, opponent, challenger, replay]);
+  }, [retry, started, watch, engineSide, side, opponent, challenger, replay, resigned]);
   // Keep a single outstanding search. Pausing holds the finished reply until
   // resume and never launches a second search for the same position.
   useEffect(() => {
@@ -382,9 +393,11 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     };
   }, [searching, board, moves, watch, ms]);
   useEffect(() => {
-    if (!pending || paused || error) return;
+    // Hold a completed reply while the player decides. Cancel releases it.
+    if (!pending || paused || error || confirmingResign || end) return;
     const timer = setTimeout(
       () => {
+        if (resignPrompt.current?.open) return;
         setReports((previous) => [...previous, pending]);
         setMoves((previous) => [...previous, pending.move]);
         setPending(null);
@@ -392,7 +405,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
       Math.max(0, Math.max(pending.showAt, resumeAt.current) - performance.now()),
     );
     return () => clearTimeout(timer);
-  }, [pending, paused, error]);
+  }, [pending, paused, error, confirmingResign, end]);
   function undo() {
     const line = moves.slice(0, history.at(-1).color === side ? -1 : -2);
     setMoves(line);
@@ -458,7 +471,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           <Clock3 size={15} aria-hidden="true"/>
           <select
             aria-label={watch ? "Think time" : "Time per move"}
-            disabled={!!replay || (watch && started) || !!thinking || untimed}
+            disabled={!!replay || (watch && started) || !!thinking || untimed || resigned}
             value={untimed ? "single" : ms}
             onChange={e=>setMs(Number(e.target.value))}
           >
@@ -498,8 +511,20 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
           )}
         </div>
       </div>
-      {moves.length>0 && (!watch || paused || end || error) && <GameExport game={{
-        watch,side,ms,engines,names,moves,reports,board,history,result,ply:view.ply,end,shared:!!replay,
+      {!watch && !replay && <dialog ref={resignPrompt} className="resign-prompt"
+        aria-labelledby="resign-title" aria-describedby="resign-description"
+        onClose={() => setConfirmingResign(false)}>
+        <h2 id="resign-title">Resign this game?</h2>
+        <p id="resign-description">{engine} will win. You can still review the moves and download the game.</p>
+        <div>
+          <button type="button" onClick={() => resignPrompt.current.close()}>Keep playing</button>
+          <button type="button" className="confirm-resign" onClick={resign}>
+            <Flag size={15} aria-hidden="true" /> Resign
+          </button>
+        </div>
+      </dialog>}
+      {(moves.length>0 || resigned) && (!watch || paused || end || error) && <GameExport key={result} game={{
+        watch,side,ms,engines,names,moves,reports,board,history,result,resigned,ply:view.ply,end,shared:!!replay,
       }}/>}
       {error && (
         <article role="alert">
@@ -550,7 +575,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
               <button onClick={() => flip(!flipped)}>
                 <ArrowDownUp size={15} /> Flip board
               </button>
-              {watch || replay ? (
+              {watch || replay || resigned ? (
                 <div className="watch-steps" role="group" aria-label="Review position">
                   <button aria-label="Previous move" title="Previous move (←)" onClick={()=>seek(view.ply-1)} disabled={!view.ply}><ArrowLeft size={16}/></button>
                   <small>Ply {view.ply} / {moves.length}</small>
@@ -569,6 +594,13 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
                   <Undo2 size={16} /> Undo turn
                 </button>
               )}
+              {canResign && <button type="button" className="resign-game" aria-haspopup="dialog"
+                onClick={() => {
+                  setConfirmingResign(true);
+                  resignPrompt.current.showModal();
+                }}>
+                <Flag size={15} aria-hidden="true" /> Resign
+              </button>}
             </div>}
           </section>,
           history: visible.some(Boolean) && <EvaluationHistory points={points} names={visible} i={view.ply}
@@ -577,7 +609,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
               <PgnDownload board={board} watch={watch} compact/>
             )}>
             {moves.length ? <MoveList game={notation} pos={view.ply} seek={seek}/> :
-              <p className="moves-empty">Waiting for the first move</p>}
+              <p className="moves-empty">{resigned ? end + " · " + result : "Waiting for the first move"}</p>}
           </FoldPanel>,
           recorded: <RecordedSearch names={[names.w,names.b]} reports={barReports} visible={visible}/>,
         }}/>

@@ -232,3 +232,16 @@ test("Arena 606-1 preserves all Oracle horizons and predicts from the chosen chi
     forecastFeatures(child.fen, weights, "oracle", oracle));
   assert.equal(child.evaluations.b.forecast4, null);
 });
+
+test("resigning while the engine thinks ends both downloads at the last played position", async t => {
+  localWeights(t);
+  const game = session(null, "jepafish", ["e2e4"]);
+  const data = await exportGame({...game, ...buildGame(game.moves, "w", null, "JEPAfish", true)});
+  assert.equal(data.result, "0-1");
+  assert.equal(data.end, "Black wins by resignation");
+  assert.match(data.pgn, /\[Result "0-1"\]/);
+  assert.match(data.pgn, /\[Termination "Black wins by resignation"\]/);
+  assert.match(data.pgn, /1\. e4 0-1$/);
+  assert.equal(data.positions.length, 2);
+  assert.equal(data.positions.at(-1).recorded, null);
+});

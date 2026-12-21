@@ -80,6 +80,37 @@ test("Watch retains Stockfish strength, searchless move details, timing and open
 });
 
 const fragment=data=>"#replay="+deflateSync(JSON.stringify(data)).toString("base64url");
+test("resignation survives sharing and review for either color, including before the first reply",async()=>{
+  for(const side of ["w","b"]){
+    for(const line of [[],["e2e4"],["e2e4","e7e5"]]){
+      const engines=side==="w" ? {w:null,b:fish} : {w:fish,b:null};
+      const reports=line.flatMap((move,i)=>engines[i%2?"b":"w"]
+        ? [{ply:i+1,move,budgetMs:20,info:{...info,pv:[move]}}] : []);
+      const game={watch:false,ms:20,engines,moves:line,reports,ply:0,resigned:true};
+      const restored=await readGameLink(new URL(await gameLink(game,base)).hash,false);
+      assert.equal(restored.resigned,true);
+      assert.equal(restored.side,side);
+      assert.deepEqual(restored.moves,line);
+      assert.equal(restored.reports.length,reports.length);
+      const final=buildGame(restored.moves,restored.side,null,fish.name,restored.resigned);
+      assert.equal(final.result,side==="w" ? "0-1":"1-0");
+      assert.equal(final.end,(side==="w" ? "Black":"White")+" wins by resignation");
+      assert.equal(final.board.fen(),buildGame(line,side).board.fen());
+      assert.ok(final.board.pgn().trim().endsWith(final.result));
+    }
+  }
+});
+
+test("resignation cannot override a finished board or be added to Watch replays",async()=>{
+  const played=moves.map((m,i)=>i%2 ? [m,20,{...info,pv:[m]}] : [m]);
+  const engine=["jepafish",null];
+  await assert.rejects(readGameLink(fragment([2,null,engine,20,4,played,"resigned"]),false));
+  await assert.rejects(readGameLink(fragment([2,engine,["tiny",null],20,0,[],"resigned"]),true));
+  await assert.rejects(readGameLink(fragment([2,null,engine,20,0,[],"won"]),false));
+  assert.throws(()=>buildGame(moves,"b",null,"JEPAfish",true));
+  assert.throws(()=>buildGame([],"w","Tiny JEPAfish","JEPAfish",true));
+});
+
 test("only legal moves, known engines, valid settings and bounded telemetry can be restored",async()=>{
   const first=["e2e4",20,{...info,pv:["e2e4"]}];
   const source=[1,["jepafish",null],null,20,1,[first]];
