@@ -61,6 +61,22 @@ test("a challenge snapshot may end on an engine turn before it has replied",asyn
   await assert.rejects(readGameLink(link.hash,true));
 });
 
+test("Challenge replays preserve JEPAfish opening choices only during the opening",async()=>{
+  const moves=["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6","d2d3","f8c5"];
+  const reports=moves.flatMap((move,i)=>i%2 ? [{ply:i+1,move,budgetMs:500,
+    info:{...info,pv:[move],...(i<6 ? {openingVariation:true} : {})}}] : []);
+  const game={watch:false,ms:500,moves,engines:{w:null,b:fish},reports,ply:8};
+  const restore=async()=>readGameLink(new URL(await gameLink(game,base)).hash,false);
+  const restored=await restore();
+  assert.deepEqual(restored.reports.map(r=>r.info.openingVariation),[true,true,true,undefined]);
+  reports.at(-1).info.openingVariation=true;
+  await assert.rejects(restore());
+  delete reports.at(-1).info.openingVariation;
+  game.engines.b=resolveOpponent("tiny");
+  for(const r of reports) r.info.mode="tuned";
+  await assert.rejects(restore());
+});
+
 test("Watch retains Stockfish strength, searchless move details, timing and opening variation",async()=>{
   const engines={w:resolveOpponent("stockfish",false,1900),b:resolveOpponent("searchless")};
   const reports=[
@@ -117,7 +133,7 @@ test("only legal moves, known engines, valid settings and bounded telemetry can 
   const brokenInfo=[
     {pv:["d2d4"]},{pv:["e2e4","e2e3"]},{pv:Array(129).fill("e2e4")},
     {depth:{}},{timeMs:-1},{blendCp:[1]}, {mode:"greedy"},{engine:"<div>"},
-    {path:"https://example.org/"},{current:[[3],[2]]},{openingVariation:true},
+    {path:"https://example.org/"},{current:[[3],[2]]},{openingVariation:1},
   ];
   const invalid=[
     "", "#replay=!", "#replay="+"a".repeat(100_000),fragment(source).slice(0,-3),

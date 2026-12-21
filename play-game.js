@@ -20,10 +20,14 @@ export function moveFromUci(board, uci) {
   return move;
 }
 
-// Only unrated Watch exhibitions may vary the first three moves per side.
-// Never send a seed to a Challenge engine or carry it into the middlegame.
-export function watchSeed(watch, ply, random = Math.random) {
-  return watch && ply >= 0 && ply < 6 ? 1 + Math.floor(random() * 0x7fffffff) : 0;
+// The worker varies close root choices for three turns per side. Count plies
+// from 1, the same way the move list and replay reports number them.
+export function allowsOpeningVariation(watch, engineId, ply) {
+  return (watch || engineId === "jepafish") && ply >= 1 && ply <= 6;
+}
+
+export function openingSeed(watch, engineId, ply, random = Math.random) {
+  return allowsOpeningVariation(watch, engineId, ply) ? 1 + Math.floor(random() * 0x7fffffff) : 0;
 }
 
 // Only draw a color when a random challenge actually starts.
@@ -61,14 +65,14 @@ export function playerNames(side, opponent, challenger="JEPAfish") {
 }
 
 // Keep the complete line so the browser and the worker agree on repetition.
-export function buildGame(moves, color, opponent, challenger="JEPAfish", resigned=false) {
+export function buildGame(moves, color, opponent, challenger="JEPAfish", resigned=false, varied=false) {
   const board = new Chess();
   const players = playerNames(color, opponent, challenger);
   board.setHeader(
     "Event",
     opponent ? "JEPAfish Arena - Unranked exhibition" : "Play " + challenger,
   );
-  if (opponent) board.setHeader("OpeningVariation", "Engine selection, plies 1-6");
+  if (opponent || varied) board.setHeader("OpeningVariation", "Engine selection, plies 1-6");
   board.setHeader("White", players.w);
   board.setHeader("Black", players.b);
   const history = moves.map((uci) => moveFromUci(board, uci));

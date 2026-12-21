@@ -451,11 +451,26 @@
 .play-player .engine-credit:hover {color:var(--mint)}
 
 /* Live games use the same movable board and analysis columns as replays. */
+/* Keep the squares fixed when the engine picker gives way to a name and
+   when the forecast or game downloads make the board column scroll. */
+@media (min-width:1020px) {
+  .play-page .review-column:has([data-panel=board]) {scrollbar-gutter:stable}
+}
+.live-board .opponent-picker {padding-block:2px}
 .live-board .play-player {padding:5px 9px;min-height:46px}
 .live-board .play-player:first-child {padding-left:27px}
 .live-board .play-player.to-move {border-color:#816645}
 .live-board .play-actions {padding:3px 5px;gap:4px}
 .live-board .play-actions button {font-size:13px;padding:7px;white-space:nowrap}
+.live-board .game-export {margin:0;width:100%}
+.live-board .export-actions {justify-content:center;flex-wrap:wrap}
+@container (max-width:385px) {
+  .live-board .export-actions {gap:4px}
+  .live-board .export-actions button {padding-inline:5px;font-size:12px;gap:4px}
+}
+@container (max-width:330px) {
+  .live-board .export-actions button:not(:first-child) svg {display:none}
+}
 .live-board .watch-steps:only-child {margin-inline:auto}
 .live-board .challenge-player {padding-block:2px;padding-right:4px}
 .challenge-info {display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 6px;min-width:0}

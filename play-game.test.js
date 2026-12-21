@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import {
   buildGame,
+  openingSeed,
   outcome,
   playWorkers,
   playerNames,
@@ -127,15 +128,16 @@ test("all challenge choices resolve to local workers with the correct Watch side
   }
 });
 
-test("Watch starts at the normal board and varies only the first six plies",async()=>{
-  const {watchSeed}=await import("./play-game.js");
-  const never=()=>assert.fail("Outside an exhibition opening, move choice is unchanged");
-  for (let ply=0;ply<20;ply++) {
-    assert.equal(watchSeed(false,ply,never),0);
-    if (ply>=6) assert.equal(watchSeed(true,ply,never),0);
-    else {
-      assert.equal(watchSeed(true,ply,()=>0),1);
-      assert.equal(watchSeed(true,ply,()=>1-Number.EPSILON),0x7fffffff);
+test("Watch and JEPAfish challenges vary only the first three turns per side",()=>{
+  const never=()=>assert.fail("Move choice should stay unchanged");
+  for (const [watch,id] of [[true,"nnue"],[true,"jepafish"],[false,"jepafish"]]) {
+    for (let ply=0;ply<20;ply++) {
+      assert.equal(openingSeed(false,"nnue",ply,never),0);
+      if (ply===0 || ply>6) assert.equal(openingSeed(watch,id,ply,never),0);
+      else {
+        assert.equal(openingSeed(watch,id,ply,()=>0),1);
+        assert.equal(openingSeed(watch,id,ply,()=>1-Number.EPSILON),0x7fffffff);
+      }
     }
   }
   const exhibition=buildGame([], "w", "NNUE Benchmark");
@@ -144,6 +146,8 @@ test("Watch starts at the normal board and varies only the first six plies",asyn
   assert.equal(exhibition.board.fen(),human.board.fen());
   assert.match(exhibition.board.pgn(),/OpeningVariation/);
   assert.doesNotMatch(human.board.pgn(),/OpeningVariation/);
+  const varied=buildGame(["e2e4","c7c5"],"w",null,"JEPAfish",false,true);
+  assert.match(varied.board.pgn(),/OpeningVariation/);
 });
 
 test("both Watch seats round-trip through URLs, workers, PGN and player names",async()=>{
