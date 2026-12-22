@@ -210,7 +210,7 @@ function EventPicker({event, tab, best}) {
     </nav>}
     <span>{standard
       ? "60 s per side + 600 ms per move · CCI-aligned Elo"
-      : "20 ms per move is not a standard CCI clock. All ratings are provisional, with Stockfish 19 (2400) fixed at 2,400 Elo."}</span>
+      : "20 ms per move, not a standard CCI clock. All ratings provisional, anchored to Stockfish 19 (2400) fixed at 2,400 Elo."}</span>
   </div>;
 }
 function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.search)) }) {
