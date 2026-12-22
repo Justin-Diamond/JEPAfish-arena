@@ -56,12 +56,12 @@ function Tactic(){
 
 function Highlights(){
   const teasers = {
-    881: "Five checks drive the king from d4 to e1. The queen returns to its starting square for mate.",
+    881: "White gives up the queen on move 12. A knight seals the escape square on g8.",
     882: "The rooks take turns chasing the king across the back rank.",
     963: "A bishop draws the queen away from the file Black needs for the attack.",
     964: "A queen sacrifice traps the king behind its own pieces. The knight finishes on f2.",
     880: "A passed pawn on c2 turns the tables against Weiss, the highest-rated engine JEPAfish beat.",
-    877: "Two white pawns become queens. The attack begins and ends on g7.",
+    877: "A rook sweeps across the sixth rank. Black has to take it, setting up mate on b6.",
     875: "Leela takes the knight. Three moves later, White mates on the open d-file.",
     876: "The rook and bishop take turns giving check. Black has only one legal reply each time.",
   };

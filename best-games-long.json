@@ -1,5 +1,22 @@
 [
   {
+    "test": 875,
+    "game": 21,
+    "ply": 34,
+    "opponent": "Lc0 0.32.1",
+    "title": "A knightmare for the d-file",
+    "note": "The knight attacks Black’s queen on c5. Leela takes it with the d-pawn, opening the file for White’s queen and rook. JEPAfish takes the bishop on d7 with check, offers the queen on d8 and follows with the rook for mate.",
+    "color": "White",
+    "fen": "2r1k2r/1p1bnpp1/p3p2p/2qpP3/P4PP1/2NQ3P/1PP3B1/2KR3R w k - 2 18",
+    "move": "c3e4",
+    "line": "18. Ne4 dxe4 19. Qxd7+ Kf8 20. Qd8+ Rxd8 21. Rxd8#",
+    "record": [
+      67,
+      20,
+      13
+    ]
+  },
+  {
     "test": 880,
     "game": 44,
     "ply": 89,
@@ -18,15 +35,15 @@
   },
   {
     "test": 877,
-    "game": 47,
-    "ply": 92,
+    "game": 71,
+    "ply": 84,
     "opponent": "NNUE Benchmark",
-    "title": "Trade one queen and make two more",
-    "note": "Black has only one reply to 47.Qg7+. The f-pawn recaptures with check, and the h-pawn drives the king away from g8. The pawns promote on consecutive moves. The queen from h8 delivers mate on g7, the very square where White gave up its first queen.",
+    "title": "A rook the king must take",
+    "note": "The rook crosses from h6 to a6, forcing the king onto the sixth rank. The knight on d5 protects b6, where the queen gives mate.",
     "color": "White",
-    "fen": "5q1k/8/5PQP/1p1p3P/p2P2RK/P3r3/1P6/8 w - - 11 47",
-    "move": "g6g7",
-    "line": "47. Qg7+ Qxg7 48. fxg7+ Kg8 49. h7+ Kf7 50. g8=Q+ Ke7 51. h8=Q Kd6 52. Rg6+ Re6 53. Rxe6+ Kd7 54. Qhg7#",
+    "fen": "6r1/k7/7R/3N4/1Q6/p5PK/P1P2P2/8 w - - 0 43",
+    "move": "h6a6",
+    "line": "43. Ra6+ Kxa6 44. Qb6#",
     "record": [
       29,
       44,
@@ -51,33 +68,16 @@
     ]
   },
   {
-    "test": 875,
-    "game": 21,
-    "ply": 34,
-    "opponent": "Lc0 0.32.1",
-    "title": "A knight opens the d-file",
-    "note": "The knight attacks Black’s queen on c5. Leela takes it with the d-pawn, opening the file for White’s queen and rook. JEPAfish takes the bishop on d7 with check, offers the queen on d8 and follows with the rook for mate.",
-    "color": "White",
-    "fen": "2r1k2r/1p1bnpp1/p3p2p/2qpP3/P4PP1/2NQ3P/1PP3B1/2KR3R w k - 2 18",
-    "move": "c3e4",
-    "line": "18. Ne4 dxe4 19. Qxd7+ Kf8 20. Qd8+ Rxd8 21. Rxd8#",
-    "record": [
-      67,
-      20,
-      13
-    ]
-  },
-  {
     "test": 881,
-    "game": 94,
-    "ply": 97,
+    "game": 91,
+    "ply": 22,
     "opponent": "TinyPawn Goliath",
-    "title": "The queen comes full circle",
-    "note": "Black’s queen leaves b1 to check on b4 and b3. The rook drives the king to e1, where the queen mates from b1.",
-    "color": "Black",
-    "fen": "8/4k3/6p1/4N3/3K4/7p/6r1/1q6 b - - 3 49",
-    "move": "b1b4",
-    "line": "49... Qb4+ 50. Nc4 Rg4+ 51. Ke3 Qb3+ 52. Kf2 Rg2+ 53. Ke1 Qb1#",
+    "title": "A queen for a pawn on h7",
+    "note": "The queen draws the king onto h7 and clears h5 for the rook. The knight on e7 covers g8, closing the last escape square.",
+    "color": "White",
+    "fen": "r1bq1r1k/ppp1Nppp/3p4/1n2R2Q/8/8/PPPP1PPP/R1B3K1 w - - 0 12",
+    "move": "h5h7",
+    "line": "12. Qxh7+ Kxh7 13. Rh5#",
     "record": [
       86,
       12,
