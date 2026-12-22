@@ -68,20 +68,20 @@
     ]
   },
   {
-    "test": 875,
-    "game": 27,
-    "ply": 108,
-    "opponent": "Lc0 0.32.1",
-    "title": "The pawn can wait",
-    "note": "Promoting now allows 55…Rxb5+ and then …Bxe8. White offers the rook on c8 instead. Leela takes it, letting White’s king capture the bishop on c6. On move 59 the pawn promotes with mate.",
-    "color": "White",
-    "fen": "3R4/2k1P2p/2b3pP/rBK5/5P2/8/8/8 w - - 0 55",
-    "move": "d8c8",
-    "line": "55. Rc8+ Kxc8 56. Kxc6 Ra6+ 57. Bxa6+ Kb8 58. Kb6 Ka8 59. e8=Q#",
+    "test": 877,
+    "game": 78,
+    "ply": 59,
+    "opponent": "NNUE Benchmark",
+    "title": "Luring the bishop off guard",
+    "note": "The knight attacks the rook on a2. Taking it draws the bishop away from a3, where it guarded c1. Now 31…Rc1! pins White’s queen to the king. The black queen on c8 backs up the rook, so even 32.Qxc1 Qxc1+ costs White the queen for a rook.",
+    "color": "Black",
+    "fen": "2q3k1/p5p1/1p2p2p/3nNp1P/P2Pn3/B1r1P3/R4PP1/3Q2K1 b - - 1 30",
+    "move": "d5b4",
+    "line": "30... Nb4 31. Bxb4 Rc1 32. Qe1 Rxe1+ 33. Bxe1 Qc1",
     "record": [
-      67,
-      20,
-      13
+      29,
+      44,
+      27
     ]
   },
   {
