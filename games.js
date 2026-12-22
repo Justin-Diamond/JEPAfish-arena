@@ -34,7 +34,11 @@ export function matchEvent(id) {
   return +id >= 875 && +id <= 952 ? "long" : "speed";
 }
 
+// The archived 20 ms games stay available independently of their standings.
+export const showSpeedLeaderboard = false;
+
 export function arenaEvent(params, profileKey = playerKey) {
+  if (!showSpeedLeaderboard && params.has("leaderboard")) return "long";
   const match = params.get("games") || params.get("test");
   if (/^[1-9]\d*$/.test(match)) return matchEvent(match);
   if (params.get("event") === "speed") return "speed";
@@ -49,7 +53,8 @@ export function arenaEvent(params, profileKey = playerKey) {
 
 export function eventLink(page, value, event) {
   const params = new URLSearchParams({[page]:value});
-  if (event === "speed") params.set("event", "speed");
+  if (event === "speed" && (page !== "leaderboard" || showSpeedLeaderboard))
+    params.set("event", "speed");
   return "?" + params;
 }
 

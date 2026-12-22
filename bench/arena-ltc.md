@@ -2,7 +2,7 @@
 
 The [Main Arena](https://jepafish.com/?leaderboard=1) contains 7,800 games
 at 60 seconds per side plus a 600 ms increment after each accepted move.
-The [Speed Chess leaderboard](https://jepafish.com/?leaderboard=1&event=speed)
+The [Speed Chess archive](https://jepafish.com/?openbench=1&event=speed)
 retains the original 35,100 games at a flexible 20 ms target per move.
 
 ## Reproducing the public ratings

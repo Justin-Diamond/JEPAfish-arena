@@ -52,7 +52,7 @@ test("The two public tournaments remain separate even where the PGN tags differ 
   assert.equal(page("877","classic-benchmark-nnue-w").total, 27);
   assert.equal(page("877","d").total, 44);
   assert.deepEqual(page("877").rows[0].names,[modern,benchmark]);
-  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=tiny-jepafish"),profileKey), "speed");
+  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=tiny-jepafish"),profileKey), "long");
   assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=nnue-benchmark"),profileKey), "long");
 });
 

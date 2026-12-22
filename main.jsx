@@ -56,6 +56,7 @@ import {
   arenaEvent,
   matchEvent,
   eventLink,
+  showSpeedLeaderboard,
   remainingClock,
   ratedLabel,
   playerKey,
@@ -199,10 +200,11 @@ function EventPicker({event, tab, best}) {
   const href = next => eventLink(page, tab === "Games" ? (best ? "best" : "") : 1, next);
   const standard = event === "long";
   return <div className="arena-events">
+    {tab === "Leaderboard" && !showSpeedLeaderboard ? <strong>Main Arena</strong> :
     <nav aria-label="Tournament time control">
       <a href={href("long")} aria-current={standard ? "page" : undefined}>Main Arena</a>
       <a href={href("speed")} aria-current={!standard ? "page" : undefined}>Speed Chess</a>
-    </nav>
+    </nav>}
     <span>{standard
       ? "60 s per side + 600 ms per move · CCI-aligned Elo"
       : "Flexible 20 ms target · Approximate CCI speed scale"}</span>
@@ -236,7 +238,7 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
         <h2>OpenBench <small>Read-only archive</small></h2>
         <div className="result-links">
           <a href={pgn} download><Download size={15} /> {total ? "All " + total.toLocaleString("en-US") + " games" : "All games"} · PGN ZIP</a>
-          <a href={csv+"field.csv"} download><Download size={15} /> Standings CSV</a>
+          {(standard || showSpeedLeaderboard) && <a href={csv+"field.csv"} download><Download size={15} /> Standings CSV</a>}
           <a href={csv+"opponents.csv"} download><Download size={15} /> JEPAfish vs. field CSV</a>
         </div>
       </div>

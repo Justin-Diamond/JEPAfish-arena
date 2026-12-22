@@ -82,12 +82,21 @@ test("Match IDs restore their own tournament even when a stale event is present"
   assert.equal(eventOf("?test=877&game=1&event=speed"), "long");
   assert.equal(eventOf("?games=arasan-26-1"), "speed");
   assert.equal(eventOf("?games=stockfish-19-2400"), "long");
-  for (const page of ["games","leaderboard","openbench"]) {
+  for (const page of ["games","openbench"]) {
     for (const event of ["long","speed"])
       assert.equal(eventOf(eventLink(page, page === "games" ? "best" : 1, event)), event);
   }
   assert.equal(matchEvent(875), "long");
   assert.equal(matchEvent(952), "long");
+});
+
+test("All public leaderboard links land on the Main Arena, including links from speed replays", () => {
+  for (const key of ["1", "all", "super-jepafish", "lewm"]) {
+    assert.equal(eventLink("leaderboard", key, "speed"), "?leaderboard=" + key);
+    assert.equal(arenaEvent(new URLSearchParams("?leaderboard=" + key + "&event=speed")), "long");
+  }
+  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&test=634")), "long");
+  assert.equal(arenaEvent(new URLSearchParams("?games=best&event=speed")), "speed");
 });
 
 test("The Arena renders clock values from nanoseconds without rounding up a second early", () => {
