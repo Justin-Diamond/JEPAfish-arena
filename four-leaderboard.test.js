@@ -355,3 +355,20 @@ test("The external field and NNUE Benchmark always determine JEPAfish's rating",
     }
   }
 });
+
+import ratedSpeed from "./public/arena384/rated-speed-field.json" with { type: "json" };
+
+test("Speed uses the same player pools, with its own results and a fixed Stockfish reference", () => {
+  assert.equal(ratedSpeed.calibration.proxy,true);
+  assert.equal(ratedSpeed.counts.games,17100);
+  assert.equal(ratedSpeed.rows.find(r=>r.name===FLAGSHIP).elo,2558);
+  const all = d => standings(d,"",true).visible.map(r=>r.name).sort();
+  assert.deepEqual(all(ratedSpeed),all(rated));
+  for (const player of all(rated)) {
+    const rivals = d => standings(d,player,true).rows.map(r=>r.engine.name).sort();
+    assert.deepEqual(rivals(ratedSpeed),rivals(rated));
+    const {subject,rows} = standings(ratedSpeed,player,true);
+    for (const k of ["w","d","l"]) assert.equal(subject[k], rows.reduce((sum,r)=>sum+r.result[k],0));
+    assert.equal(subject.games,100*rows.length);
+  }
+});

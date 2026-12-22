@@ -19,12 +19,14 @@ def cp(n):
 def abstract(fish, count, games):
     c = COPY
     rank = c["rank"].format(rank=fish["rank"], players=count)
+    rank = rank.split(" Its rating")[0]
+    record = c["record"].replace("NNUE Benchmark", "NNUE Benchmark (2,701)")
     return f"""<section class="abstract"><h2>Abstract</h2>
 <p>{c["intro"]} {c["jepa"]} {c["purpose"]}</p>
 <p>The theory is that JEPA can train an NNUE to use latent and heuristic concepts to help predict how a position will develop, to assist traditional chess search in exploiting that development.</p>
 <p><b>JEPA trains the NNUE evaluator to understand both latent and heuristic concepts, and guides alpha-beta search.</b> At every depth, the evaluator uses 360 latent features overall and 12 explicit chess heuristics per side. These heuristics help players and researchers interpret the evaluation. Tests found no consistent evidence that they improved or weakened JEPAfish’s play.</p>
 <p>The Main Arena ran {games:,} games at its standard time control of 60 seconds per side plus a 600 ms increment per move. No game ended in a timeout. {rank} Using five matching releases on the Computer Chess Index (CCI) scale, the Arena estimates JEPAfish at {fish["estimate"]:,.0f} Elo (95% opening interval 2,636–2,779).</p>
-<p>{c["record"]} In 1,000 separate games at the same clock, live prediction cut full-window retries by 13.3% (95% interval 12.2–14.4%) with no clear change in speed or strength. Future tests will vary the training schedule, forecast horizon, explicit heuristics and time control.</p></section>"""
+<p>{record} In 1,000 separate games at the same clock, live prediction cut full-window retries by 13.3% (95% interval 12.2–14.4%) with no clear change in speed or strength. Future tests will vary the training schedule, forecast horizon, explicit heuristics and time control.</p></section>"""
 
 
 def board(position):
@@ -77,7 +79,7 @@ def walkthrough():
     predictor = c["predict"].format(projected=cp(g["projectedNeuralCp"]), drift=f'{g["driftMse"]:.6f}')
     return f"""<section class="full architecture" id="features"><h2>{c["help"]}</h2>
 <figure class="boards tactic">{board(g)}<div>
-<h3>After 12…Bxd7</h3><p class="byline">Speed Chess · JEPAfish vs NNUE Benchmark · Game 1</p>
+<h3>After 12…Bxd7</h3><p class="byline">Speed Chess · JEPAfish (2,558) vs NNUE Benchmark (2,478) · Game 1</p>
 <p>{forecast}</p><p>{c["encoder"]}</p>
 <a href="{replay(g)}">Replay this position</a> · <a href="./#ed-title">Inspect individual features</a></div></figure>
 {feature_maps()}
@@ -93,5 +95,5 @@ def install():
     puzzle = json.loads((ROOT / "home-puzzle.json").read_bytes())
     return f"""<figure class="boards tactic install">{board(puzzle)}<div>
 <h3>{COPY["run"]}</h3><p>{COPY["install"]}</p><p>{COPY["hardware"]}</p>
-<p class="byline">20 ms archive · JEPAfish vs TinyPawn Goliath · {COPY["puzzle"]}</p>
+<p class="byline">20 ms archive · JEPAfish (2,558) vs TinyPawn Goliath (2,524) · {COPY["puzzle"]}</p>
 <a href="{replay(puzzle)}">Replay the solution</a> · <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">Windows x64 · 1.02 MB ZIP</a> · <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip">Engine source and weights</a></div></figure>"""

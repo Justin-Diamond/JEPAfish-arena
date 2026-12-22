@@ -33,7 +33,7 @@ def snapshot():
     def results(event):
         with (ROOT/f"public/study-data/{event}-opponents.csv").open(encoding="utf8") as stream:
             return {r["opponent"]:r for r in csv.DictReader(stream)}
-    slow, fast = results("rated"), results("speed")
+    slow, fast = results("rated"), results("rated-speed")
     rows, h2h = {}, {}
     for r in aligned["rows"]:
         name = names.get(r["name"],r["name"])
@@ -76,7 +76,7 @@ def appendix(table, data, models):
         if name==FISH:
             continue
         match = data["opponents"][name]
-        link = f'<a href="./?games={match["match_id"]}">{label(name)}</a>'
+        link = f'<a href="./?games={match["match_id"]}">{label(name)} ({row["estimate"]:,.0f})</a>'
         def pair(metric, spec):
             return " / ".join(format(match[who][metric], spec) if match[who][metric] is not None else "—" for who in ("fish","opponent"))
         h2h.append([row["rank"], link, record(match), f'{match["score_pct"]:.1f}%',
@@ -86,9 +86,9 @@ def appendix(table, data, models):
     ranking = table(["#","Engine","Elo","95% interval","W / D / L","Score","ms/move","Depth","Parameters","MB"],field)
     scores = table(["#","Opponent","W / D / L","Score","95% interval","ms/move","Depth","20 ms"],h2h)
     return f"""<section class="full standings tournament"><h2>Appendix A · Main Arena standings</h2>
-<p><b>JEPAfish ranked 11th of 19 at an estimated 2,709 Elo.</b> The rated field includes 17 external entries, JEPAfish and NNUE Benchmark. Its 171 pairings used 50 openings with colors reversed. All 17,100 rated games finished without a time forfeit.</p>
+<p><b>JEPAfish ranked 11th of 19 at an estimated 2,709 Elo.</b> The rated field includes 17 external entries, JEPAfish and NNUE Benchmark (2,701). Its 171 pairings used 50 openings with colors reversed. All 17,100 rated games finished without a time forfeit.</p>
 {ranking}
-<p class="caption">Draws earn half a point. Time includes communication. Engines report depth differently. A dash indicates missing depth. MB uses decimal units. Lc0 used network 791556 on a CPU.</p>
+<p class="caption">Draws earn half a point. Time includes communication. Engines report depth differently. A dash indicates missing depth. MB uses decimal units. Lc0 (2,596) used network 791556 on a CPU.</p>
 <div class="prose"><h3>Time control and hardware</h3>
 <p>Each side started with 60 seconds and gained 600 ms per accepted move. The clock charged elapsed time with a common 250 ms tolerance beyond zero. Ten shared AMD hosts ran up to eight games each. Engines used one thread and 16 MiB of hash where supported. Games ended by 300 plies without score adjudication.</p>
 <h3>How the rating scale works</h3>
@@ -99,15 +99,15 @@ def appendix(table, data, models):
 <p>JEPAfish scored 719 of 1,800 points (39.94%) with 658 wins, 122 draws and 1,020 losses. Each opponent links to 100 games. The final column shows the earlier speed event.</p>
 {scores}
 <p class="caption">Ranks refer to opponents. Records and scores are from JEPAfish’s perspective. Time and depth list JEPAfish first. The 95% score intervals resample opening pairs.</p>
-<div class="prose"><h3>How close was NNUE Benchmark?</h3>
+<div class="prose"><h3>How close was NNUE Benchmark (2,701)?</h3>
 <p>JEPAfish scored <a href="./?games=877">51% (95% interval 43–58.5%)</a> head to head. Across the field JEPAfish led 2,709 to 2,701, a gap of +7.3 Elo before rounding (95% interval −21.5 to +35.2). The comparison found no clear evidence that JEPA training hurt or improved strength. It cannot establish equivalence or isolate training because evaluator width, explicit heuristics and search also differ. Both engines use classical evaluation.</p>
-<h3>Two settings for Stockfish 19</h3>
-<p>The 2,400 setting earned an estimated 2,328 Elo. JEPAfish scored <a href="./?games=876">85.5%</a> against it. Unrestricted Stockfish ranked first and <a href="./?games=878">won 99 games and drew one</a> against JEPAfish.</p>
+<h3>Two strength settings</h3>
+<p>Stockfish 19 (2,328) played at the 2,400 setting. JEPAfish scored <a href="./?games=876">85.5%</a> against it. Unrestricted Stockfish (3,629) ranked first and <a href="./?games=878">won 99 games and drew one</a> against JEPAfish.</p>
 <h3>How the field affects Elo</h3>
-<p>Of JEPAfish’s rated games, 1,700 were against external entries and 100 against its non-JEPA benchmark. The leaderboard refits each additional variant against the same 17 external entries and its matched control when available. Only external games count for unpaired entries such as Oracle.</p>
-<p>The choice of field followed testing. Including all 27 entries in the <a href="./study-data/long-field.csv">full archive fit</a> gives JEPAfish 2,672 Elo and a −10.6 gap to NNUE Benchmark [−34.4, +12.6]. Removing all internal opponents gives 2,725. The small lead in the main comparison depends on the pool.</p>
+<p>Of JEPAfish’s rated games, 1,700 were against external entries and 100 against its non-JEPA benchmark. The leaderboard refits each additional variant against the same 17 external entries and its matched control when available. Only external games count for unpaired entries such as Oracle (1,298).</p>
+<p>The choice of field followed testing. Including all 27 entries in the <a href="./study-data/long-field.csv">full archive fit</a> gives JEPAfish 2,672 Elo and a −10.6 gap to NNUE Benchmark (2,682) [−34.4, +12.6]. Removing all internal opponents gives 2,725. The small lead in the main comparison depends on the pool.</p>
 <h3>Comparing clocks</h3>
-<p>At a flexible 20 ms per move JEPAfish placed ninth and led NNUE Benchmark by 52.7 Elo. The earlier event used different hardware and a proxy rating scale. The change in relative performance cannot be attributed to time alone.</p></div>
+<p>At a flexible <a href="./?leaderboard=1&amp;event=speed">20 ms per move</a>, JEPAfish placed ninth of 19 at 2,558 Elo (95% opening interval 2,529–2,588), 80.5 ahead of NNUE Benchmark (2,478). All Speed Chess ratings are provisional because 20 ms is not a standard CCI time control. Each speed pool fixes Stockfish 19 at its 2,400 setting to 2,400 Elo. The interval assumes that reference is exact. Compare gaps within each event.</p></div>
 <footer><a href="./study-data/rated-opponents.csv">Head-to-head data</a><a href="./?openbench=1&amp;event=speed">Speed Chess archive</a><a href="./JEPAfish-OpenBench-PGN.zip">Speed Chess games</a></footer></section>"""
 
 

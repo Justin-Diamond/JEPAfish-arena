@@ -139,8 +139,8 @@ export default function EngineProfile({
         {!engine.pilot && data.calibration && (
           <p className="ep-corpus">
             <b>{event === "long" ? "Main Arena · 60 s + 600 ms" : "Speed Chess · 20 ms target"}</b>{" "}
-            {event === "long" ? "CCI-aligned estimate" : "Approximate CCI estimate"}
-            {" · "}95% opening interval {num(engine.eloLo)}–{num(engine.eloHi)}
+            {event === "long" ? "CCI-aligned estimate" : "Provisional Elo · Stockfish 19 (2400) fixed at 2,400"}
+            {event === "speed" && engine.name === "Stockfish 19 (2400)" ? " · Assigned reference" : <>{" · "}95% opening interval {num(engine.eloLo)}–{num(engine.eloHi)}</>}
             {engine.supplemental && <><br />Separate rating against 17 external entries{engine.counterpart ? " and " + displayProfile(engine.counterpart) : " only"}.</>}
           </p>
         )}

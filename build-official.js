@@ -262,10 +262,19 @@ assert.equal(primary.counts.pairings, pairCount);
 assert.equal(primary.counts.expectedPairings, pairCount);
 assert.equal(primary.counts.gamesPerPlayerAtCompletion, (playerCount - 1) * perMatch);
 const longFish = primary.rows.find(r => r.name === topFish.name);
-const {speed, rated, matchIds, flags, ...summary} = homepage;
+const {speed, rated, ratedSpeed, matchIds, flags, ...summary} = homepage;
+const comparison = JSON.parse(readFileSync(arena + "/rated-field.json","utf8"));
+const speedSubset = JSON.parse(readFileSync(arena + "/rated-speed-field.json","utf8"));
+assert.deepEqual([speedSubset.rows.length,speedSubset.matches.length,speedSubset.variants.length,speedSubset.variantMatches.length],[19,171,8,138]);
+assert.deepEqual([ratedSpeed.elo,ratedSpeed.rank,ratedSpeed.games],[2558,9,17100]);
+assert.equal(speedSubset.calibration.proxy,true);
+assert.equal(speedSubset.calibration.provisional,true);
+assert.deepEqual(speedSubset.calibration.anchors.map(r=>r.name),["Stockfish 19 (2400)"]);
+assert.equal(ratedSpeed.ratings["Stockfish 19 (2400)"],2400);
+assert.equal(ratedSpeed.ratings["Classic Benchmark NNUE"],2478);
+assert.deepEqual(ratedSpeed.ratings,Object.fromEntries(speedSubset.rows.map(r=>[r.name,r.elo])));
 assert.deepEqual(matchIds, primary.matches.map(m=>m.id).sort((a,b)=>a-b));
 assert.equal(flags,primary.flags);
-const comparison = JSON.parse(readFileSync(arena + "/rated-field.json","utf8"));
 const keep = new Set(primary.rows.filter(r=>r.group==="External" || ["LeWM-Chess","Super JEPAfish","Classic Benchmark NNUE"].includes(r.name)).map(r=>r.name));
 assert.equal(keep.size,19);
 assert.deepEqual(comparison.matches,primary.matches.filter(m=>keep.has(m.dev)&&keep.has(m.base)));
@@ -357,7 +366,8 @@ for (const [i, row] of primary.rows.entries()) {
 assert.equal(primary.flags, longFlags);
 assert.equal(primary.counts.flags, longFlags);
 const newHighlights=JSON.parse(readFileSync("best-games-long.json","utf8"));
-if (!expanded) assert.equal(newHighlights[0].test,880);
+assert.equal(newHighlights.length,8);
+assert.equal(newHighlights[0].test,880);
 for (const [test, game] of [[880,44],[877,47],[876,63],[875,21]])
   assert(newHighlights.some(g => g.test === test && g.game === game));
 for (const game of newHighlights) {
@@ -378,7 +388,7 @@ assert.equal(curve.complete, true);
 assert.deepEqual(curve.points.map(p => p.games), Array.from({length:20}, (_, i) => (i + 1) * 50000));
 const reportHtml = readFileSync("public/JEPAfish-Study.html", "utf8");
 // Pin the rated comparison and the independent retry study.
-for (const label of ["JEPAfish v0.1.0", "December 22, 2026", "13.3%", "17,100", "2,709", "35,100", "2,672", "2,944", "CCI", "250 ms", "2,400 setting", "MAE · centipawns",
+for (const label of ["JEPAfish v0.1.0", "December 22, 2026", "13.3%", "17,100", "2,709", "35,100", "2,672", "2,558", "CCI", "250 ms", "2,400 setting", "MAE · centipawns",
                      "950,000", "120.44", "120.51", "145.50", "?games=876", "?games=877"]) {
   assert(reportHtml.includes(label), "Missing historical study evidence " + label);
 }
@@ -396,6 +406,8 @@ for (const game of library) {
   const record = current.matches.find(m => m.id === game.test);
   assert.deepEqual(game.record, record.dev === "Super JEPAfish"
     ? [record.w, record.d, record.l] : [record.l, record.d, record.w]);
+}
+for (const game of newHighlights) {
   assert(reportHtml.includes(`?test=${game.test}&amp;game=${game.game}&amp;ply=${game.ply}`));
 }
 const flagship = curve.points.find(row => row.games === 1000000);

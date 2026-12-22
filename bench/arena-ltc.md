@@ -5,7 +5,7 @@ at 60 seconds per side plus a 600 ms increment after each accepted move.
 The [Speed Chess archive](https://jepafish.com/?openbench=1&event=speed)
 retains the original 35,100 games at a flexible 20 ms target per move.
 
-The rated table uses 17,100 games between JEPAfish, NNUE Benchmark and 17 external entries. The other controls have separate fits against the external field, with a matched counterpart where available. The full 27-entry archive remains available for sensitivity analysis. The separate 1,000-game retry study contributes no rated games.
+Each rated table uses 17,100 games between JEPAfish, NNUE Benchmark and 17 external entries. The other controls have separate fits against the external field, with a matched counterpart where available. The full 27-entry archive remains available for sensitivity analysis. The separate 1,000-game retry study contributes no rated games. The speed table pools match-level timing by move count and ACPL by sampled decision count. The speed reference is approximate.
 
 ## Reproducing the public ratings
 
@@ -18,8 +18,7 @@ scale independently of the old Elo offset. The script generates both
 leaderboards and CSVs without network access or the private game database.
 
 The [Computer Chess Index](https://computer-chess-index.github.io/cci/CCIRatings2.html)
-E1 snapshot of December 21, 2026 supplies the same five single-thread
-release references across both fields.
+E1 snapshot of December 21, 2026 supplies five single-thread references for the Main Arena. The 8 + 0.08 column documents the superseded full-field speed estimate.
 
 | Release | Main Arena reference (60 + 0.60) | Speed reference (8 + 0.08) |
 |---|---:|---:|
@@ -29,14 +28,16 @@ release references across both fields.
 | Berserk 14 | 3,567 | 3,352 |
 | Koivisto 9.0 | 3,406 | 3,209 |
 
-Each fit sets the mean of the five releases to their published mean.
+The Main Arena fit sets the mean of the five releases to their published mean.
 Every participant receives the same shift within that event. The procedure
 preserves ranks and Elo gaps. The Main Arena matches CCI's long clock.
-The fastest CCI clock serves as a rough proxy for Speed Chess. Eight seconds
-plus 80 ms per move gives an engine substantially more time than a flexible
-20 ms target. The raw offsets for the five speed references range from about
-391 to 673 Elo. Avoid inferring an engine's change in strength from the
-difference between its two absolute estimates.
+All Speed Chess ratings are provisional. The flexible 20 ms target per
+move is not a standard CCI clock. Every speed fit, including the separate
+variant comparisons, sets Stockfish 19 at its 2,400 setting to 2,400 Elo.
+The unrestricted entry is independent. Each of 5,000 opening resamples
+uses the same convention. The resulting intervals exclude anchor uncertainty.
+Compare rating gaps within a pool. See the
+[provisional speed results](../public/arena384/rated-speed-field.json).
 
 CCI did not directly measure JEPAfish. All five references finished above it.
 The 95% intervals cover variation across the 50 openings, with both colors
@@ -86,7 +87,7 @@ The 20 ms comparison reuses only games between these same 13 entrants.
 Each Bradley–Terry fit holds the mean at their published mean rating.
 This measures relative strength within the pool. A uniform improvement by
 all engines would be invisible. The 2,400 Stockfish setting supplies no
-rating anchor. The comparison changes both available time and how engines
+rating anchor in the Main Arena. The comparison changes both available time and how engines
 allocate it. Hardware and concurrency also changed. These CPU results
 cannot estimate JEPAfish's strength on the AtomS3R.
 

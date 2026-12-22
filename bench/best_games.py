@@ -125,9 +125,9 @@ def panel(v):
     picture = chess.svg.board(board,arrows=[(m.from_square,m.to_square)],size=270,
                               orientation=board.turn, colors={"square light":"#f3e1c0","square dark":"#b48860"})
     start = f'./?test={v["test"]}&amp;game={v["game"]}&amp;ply={v["ply"]}'
-    opp = "Stockfish 19 (2,400 setting)" if v["test"]==840 else escape(v["opponent"])
+    opp = "Stockfish 19 (2,400 setting)" if v["test"] in (840,876) else "Leela Chess Zero" if v["test"]==875 else escape(v["opponent"])
     summary = "–".join(str(x) for x in v["record"])
-    prefix = f'{opp} · JEPAfish as {v["color"]}'
+    prefix = f'{opp} ({v["elo"]:,}) · JEPAfish as {v["color"]}'
     return f"""<figure class="boards highlight">{picture}<div><h3>{escape(v['title'])}</h3>
     <p class="byline">{prefix} · {summary}</p>
     <p>{escape(v['note'])}</p><p class="big">{escape(v['line'])}</p>
@@ -135,25 +135,18 @@ def panel(v):
 
 
 def report_games():
-    data = json.loads(OUTPUT.read_text(encoding="utf-8"))
-    assert [r["test"] for r in data] == [r[0] for r in GAMES]
-    assert (data[0]["test"], data[0]["game"], data[0]["ply"]) == (634, 37, 28)
-    highlights = json.loads((ROOT / "home-copy.json").read_bytes())["highlights"]
-    notes = {
-        634: "The c4 bishop pins f7. The queen pins g7 and protects h6. If 15…bxc4, then 16.Qxg7#.",
-        635: "The push f5+ uncovers a rook check. The second queen guards the first as it delivers mate.",
-        632: "White’s queen takes on d4, leaving f1 open for the rook. The knight on c4 covers b2.",
-        637: "After checking on h2, the bishop steps to g3, opening the h-file for the queen and guarding f2.",
-        652: "The e-pawn opens the queen’s diagonal. Taking the rook allows promotion with mate. The king runs into a pawn check instead.",
-        639: "After 56…Kf2? 57.Rxd2+ Kg3 58.Rxg2+, White wins the rook. Instead, 56…Ke2! guards d1. The d-, b- and h-pawns all promote.",
-        840: "After 27.Kh2, Black’s bishop guards g2 and h1. Promoting clears the queen’s diagonal. Only a knight on f1 checks the king.",
-        684: "JEPAfish expected 9.O-O. Moving the knight instead leaves d1 undefended. The bishop on g4 prevents the king from taking the rook.",
-    }
-    for game in data:
-        key = game["test"]
-        game["note"] = (highlights.get(str(key), "") + " " + notes[key]).strip()
+    main = json.loads((ROOT/"best-games-long.json").read_bytes())
+    notes = {880:"Black’s passed pawn protects d1. Giving up the queen on a1 draws White’s queen away from c1 and clears the way for promotion.",
+             877:"The queen falls on g7. The f- and h-pawns both promote, and a new queen delivers mate on g7.",
+             876:"The rook alternates direct checks with discovered checks from the bishop. Black has only one reply to each of the first five checks.",
+             875:"The knight attacks the queen. Taking it opens the d-file for White’s queen and rook."}
+    ratings = {r["name"]:r["elo"] for r in json.loads((ROOT/"public/arena384/rated-field.json").read_bytes())["rows"]}
+    ratings["NNUE Benchmark"] = ratings["Classic Benchmark NNUE"]
+    for g in main:
+        g["elo"] = ratings[g["opponent"]]
+        g["note"] = notes.get(g["test"],g["note"])
     return """<section class="full best-gallery" id="best-games">
-    <h2>Best Games · Speed Chess</h2><p class="caption">The arrows show JEPAfish’s moves. The records give its wins, draws and losses in the earlier 20 ms event. Selected wins cannot isolate the predictor’s effect. <a href="./?games=best">Explore both events</a></p>""" + "".join(panel(r) for r in data) + "</section>"
+    <h2>Best Games</h2><p class="caption">Eight <a href="./?games=best">Main Arena</a> wins by JEPAfish (2,709). Parentheses give opponent Elo. Records show wins, draws and losses from JEPAfish’s perspective. <a href="./?games=best&amp;event=speed">Eight Speed Chess wins</a></p>""" + "".join(panel(r) for r in main) + "</section>"
 
 
 if __name__ == "__main__":

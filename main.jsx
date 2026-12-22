@@ -210,7 +210,7 @@ function EventPicker({event, tab, best}) {
     </nav>}
     <span>{standard
       ? "60 s per side + 600 ms per move · CCI-aligned Elo"
-      : "Flexible 20 ms target · Approximate CCI speed scale"}</span>
+      : "20 ms per move is not a standard CCI clock. All ratings are provisional, with Stockfish 19 (2400) fixed at 2,400 Elo."}</span>
   </div>;
 }
 function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.search)) }) {
@@ -218,7 +218,7 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
   const [opponent, setOpponent] = state("");
   const standard = event === "long";
   const pgn = standard ? "./JEPAfish-60s-PGN.zip" : "./JEPAfish-OpenBench-PGN.zip";
-  const csv = "./study-data/" + (standard ? "rated" : event) + "-";
+  const csv = "./study-data/" + (standard ? "rated" : "rated-speed") + "-";
   const label = name => arenaPlayerLabel(name, undefined, event);
   const matches = tests ?? [];
   const players = [...archivePlayers(matches).values()];

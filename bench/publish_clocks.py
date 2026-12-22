@@ -151,15 +151,19 @@ def evaluate(event, field, source, draws, *, data=DATA, output=OUTPUT):
     assert not allpairs
     samples = draws @ by_opening
     raw = np.vstack([centered(samples[i:i+200],100) for i in range(0,len(samples),200)])
-    anchor_col = [players.index(n) for n in REFS]
-    published = np.array([v[int(speed)] for v in REFS.values()])
-    aligned = raw + (published.mean()-raw[:,anchor_col].mean(axis=1))[:,None]
-    np.testing.assert_allclose(aligned[:,anchor_col].mean(axis=1),published.mean())
+    # Preserve the old 27-player archive. Each published speed pool uses
+    # the limited Stockfish entry as a provisional local reference.
+    provisional_speed = speed and len(players)!=27
+    references = {"Stockfish 19 (2400)":2400} if provisional_speed else {n:v[int(speed)] for n,v in REFS.items()}
+    anchor_col = [players.index(n) for n in references]
+    target = np.mean(list(references.values()),axis=0)
+    aligned = raw + (target-raw[:,anchor_col].mean(axis=1))[:,None]
+    np.testing.assert_allclose(aligned[:,anchor_col].mean(axis=1),np.broadcast_to(target,len(raw)))
     lookup = {row["name"]:row for row in field["rows"]}
     for n, row in lookup.items():
         assert [row[k] for k in "wdl"]==[actual[n][k] for k in "wdl"]
         i = players.index(n)
-        row["localElo"] = row["elo"] if speed else round(float(raw[0,i]+source["originalLongMean"]),2)
+        row["localElo"] = row["elo"] if speed and len(players)==27 else round(float(raw[0,i]+source["originalLongMean"]),2)
         point, low, high = summarize(aligned[:,i])
         row.update(elo=round(point),eloLo=round(low),eloHi=round(high),estimate=point,openingCI=[low,high])
     field["rows"].sort(key=lambda r:-r["estimate"])
@@ -170,7 +174,7 @@ def evaluate(event, field, source, draws, *, data=DATA, output=OUTPUT):
     diff, low, high = summarize(aligned[:,players.index(FISH)]-aligned[:,players.index(BENCH)])
     field["poolGaps"]["superVsRegularBenchmark"]=dict(dev=FISH,base=BENCH,delta=diff,lo=low,hi=high,resamples=REPS)
     field["directMatches"]["superVsRegularBenchmark"] = results[BENCH][0]
-    anchors = [dict(name=n,elo=v[int(speed)],localElo=lookup[n]["localElo"]) for n,v in REFS.items()]
+    anchors = [dict(name=n,elo=v,localElo=lookup[n]["localElo"]) for n,v in references.items()]
     note = ("A flexible 20 ms move target differs from the CCI short clock. This is a rough speed proxy."
             if speed else "The Arena matches the CCI long clock. Hardware, openings and opponents differ.")
     field.update(event=event,calibration=dict(source="CCI E1 STC" if speed else "CCI E1 LTC",url=SOURCE,
@@ -182,6 +186,13 @@ def evaluate(event, field, source, draws, *, data=DATA, output=OUTPUT):
         pool="Balanced Bradley–Terry fit with one virtual draw per player.",
         calibration="The five common releases have the same mean rating here as in the Computer Chess Index. "+note,
         bootstrap="Each of 5,000 resamples keeps both colors of each opening together across all pairings and recomputes the offset. The 95% intervals omit reference-list and hardware uncertainty.")
+    if provisional_speed:
+        note = ("All Speed Chess Elo ratings are provisional. A flexible 20 ms per move is not a standard CCI time control. "
+                "Each fit assigns 2,400 to Stockfish 19 at its 2,400 setting. This is a convention, not an independent rating.")
+        field["calibration"] = dict(source="Provisional local Elo", clock="20 ms target", anchors=anchors,
+                                    referenceClock="20 ms target", note=note, proxy=True, provisional=True,
+                                    offset=round(2400-anchors[0]["localElo"],2))
+        field["methods"].update(calibration=note, bootstrap="5,000 opening-pair resamples keep the Stockfish 19 (2400) reference fixed. Intervals exclude anchor uncertainty.")
     if speed:
         for k in ("levels","pending"):field["methods"].pop(k,None)
         field["calibrations"]=[]
@@ -194,7 +205,7 @@ def evaluate(event, field, source, draws, *, data=DATA, output=OUTPUT):
         name=row["name"]
         export.append(dict(rank=row["rank"],engine=label(name),rating_basis=field["calibration"]["source"],
                     estimate=row["estimate"],opening_lo95=row["openingCI"][0],opening_hi95=row["openingCI"][1],
-                    reference_elo=REFS[name][int(speed)] if name in REFS else None,
+                    reference_elo=references.get(name),
                     **{k:row.get(k) for k in metrics},parameters=row["parameters"],mb=row["mb"],acpl=row.get("acpl")))
     opponents = []
     for row in field["rows"]:
@@ -234,21 +245,59 @@ def label(n):
     return LABELS.get(n,n)
 
 
-def comparison(source, original, draws):
+def speed_pool(original, included):
+    """Pool only retained speed matches. Use sampled decisions to weight ACPL."""
+    matches = [m for m in original["matches"] if {m["dev"],m["base"]} <= included]
+    rows = []
+    for old in original["rows"]:
+        name = old["name"]
+        if name not in included:
+            continue
+        legs = [(m, "dev" if m["dev"] == name else "base") for m in matches if name in (m["dev"],m["base"])]
+        assert len(legs)==len(included)-1
+        parts = [m[side+"Stats"] for m,side in legs]
+        def average(key, weight="moves"):
+            pairs = [(p[key], p[weight] if weight else 1) for p in parts if p.get(key) is not None]
+            n = sum(w for _,w in pairs)
+            return round(sum(x*w for x,w in pairs)/n, 3) if n else None
+        def total(key):
+            return sum(p[key] for p in parts)
+        w,d,l = (sum(m[key if side=="dev" else {"w":"l","d":"d","l":"w"}[key]] for m,side in legs) for key in "wdl")
+        n,ns=total("moves"),total("wallNS")
+        mean_nodes=average("nodes")
+        rows.append(dict(old,games=w+d+l,w=w,d=d,l=l,scorePct=round(100*(w+d/2)/(w+d+l),2),
+                         ms=round(ns/n/1e6,3),wallNS=ns,wall=ns/1e9,moves=n,plies=average("plies",None),
+                         n=total("n"),judgedGames=total("judgedGames"),medianCp=None,acplCI=None,
+                         nps=round(mean_nodes*n*1e9/ns) if mean_nodes is not None else None,
+                         **{k:average(k) for k in ("depth","seldepth","nodes","horizon","forecasts")},
+                         **{k:average(k,"n") for k in ("acpl","bestPct","ge50Pct","ge100Pct","ge200Pct")}))
+    games=100*len(matches)
+    counts=dict(games=games,expectedGames=games,pairings=len(matches),expectedPairings=len(matches),
+                gamesPerPlayerAtCompletion=100*(len(rows)-1),judgedGames=games,judgedPairings=len(matches),
+                sampledDecisions=sum(r["n"] for r in rows),calibrationGames=0)
+    return dict(schema=1,rows=rows,matches=matches,counts=counts,final=True,poolComplete=True,
+                dashboardComplete=True,acplComplete=True,provisional=False,missing=[],training=[],
+                calibrations=[],pilotRatings=[],poolGaps={},directMatches={},methods=dict(schedule="Flexible 20 ms per move."))
+
+
+def comparison(source, original, draws, event="long"):
     """Refit only external entries and the two primary engines, using audited pairs."""
     keep = {r["name"] for r in original["rows"] if r["group"]=="External"} | {FISH,BENCH,"LeWM-Chess"}
-    matches = [m for m in source["long"] if {m["dev"],m["base"]} <= keep]
-    assert len(keep)==19 and len(matches)==171
-    subset = dict(source,long=matches)
+    prefix = "rated" if event=="long" else "rated-speed"
+    def fit(included, **options):
+        subset = dict(source,long=[m for m in source["long"] if {m["dev"],m["base"]} <= included])
+        field = primary(subset,original) if event=="long" else speed_pool(original,included)
+        return evaluate(event,field,subset,draws,**options)
+    assert len(keep)==19
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as temp:
         stage = Path(temp)
-        summary = evaluate("long",primary(subset,original),subset,draws,data=stage,output=stage)
+        summary = fit(keep,data=stage,output=stage)
         for f in stage.iterdir():
             target = OUTPUT if f.suffix==".json" else DATA
-            (target/f.name.replace("long-","rated-")).write_bytes(f.read_bytes())
+            (target/(prefix+"-field.json" if f.suffix==".json" else f.name.replace(event+"-",prefix+"-"))).write_bytes(f.read_bytes())
     external = keep - {FISH,BENCH}
-    rated = read(OUTPUT/"rated-field.json")
+    rated = read(OUTPUT/(prefix+"-field.json"))
     rated["variants"] = []
     rated["variantMatches"] = []
     summary["variantRatings"] = {}
@@ -259,8 +308,7 @@ def comparison(source, original, draws):
     ]:
         # Refit the entire induced round robin, including the 136 external pairings.
         included = external | group
-        subset = dict(source,long=[m for m in source["long"] if {m["dev"],m["base"]} <= included])
-        fitted = evaluate("long",primary(subset,original),subset,draws)
+        fitted = fit(included)
         for row in fitted["rows"]:
             if row["name"] in group:
                 row["counterpart"] = next(iter(group-{row["name"]}),None)
@@ -269,7 +317,7 @@ def comparison(source, original, draws):
                 summary["variantRatings"][row["name"]] = row["elo"]
         rated["variantMatches"].extend(m for m in fitted["matches"] if {m["dev"],m["base"]} & group)
     assert len(rated["variants"]) == 8 and len(rated["variantMatches"]) == 138
-    save(OUTPUT/"rated-field.json",rated)
+    save(OUTPUT/(prefix+"-field.json"),rated)
     return summary
 
 
@@ -294,6 +342,8 @@ def main():
     if len(source["long"]) == 351:
         first["rated"] = comparison(source,speed,draws)
     first["speed"]=evaluate("speed",speed,source,draws)
+    if "rated" in first:
+        first["ratedSpeed"]=comparison(source,read(OUTPUT/"original-field.json"),draws,"speed")
     save(ROOT/"arena-summary.json",first,True)
 
 

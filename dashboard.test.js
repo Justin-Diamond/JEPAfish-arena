@@ -64,13 +64,13 @@ test("The Arasan homepage puzzle uses the recorded move and both pawn pins", () 
 
 test("Arena seats identify the entrant's Elo independently of its display name or UCI target", () => {
   const summary = JSON.parse(readFileSync(new URL("./arena-summary.json", import.meta.url)));
-  for (const [event, entry] of [["long",summary.rated ?? summary],["speed",summary.speed]]) {
+  for (const [event, entry] of [["long",summary.rated ?? summary],["speed",summary.ratedSpeed]]) {
     for (const [raw, elo] of Object.entries(entry.ratings)) {
       assert.ok(arenaPlayerLabel(raw, undefined, event).endsWith(" (" + elo + ")"), raw);
     }
   }
   assert.equal(arenaPlayerLabel("Super JEPAfish"), "JEPAfish (" + (summary.rated ?? summary).elo + ")");
-  assert.equal(arenaPlayerLabel("Super JEPAfish",undefined,"speed"), "JEPAfish (2944)");
+  assert.equal(arenaPlayerLabel("Super JEPAfish",undefined,"speed"), "JEPAfish (2558)");
   assert.equal(arenaPlayerLabel("Stockfish 19 (2400)"), "Stockfish 19 · 2,400 setting (" + (summary.rated ?? summary).ratings["Stockfish 19 (2400)"] + ")");
   assert.equal(arenaPlayerLabel("HQ flex6 foresight"), "JEPAfish");
   assert.equal(engineName("Super JEPAfish"), "JEPAfish");
@@ -117,12 +117,12 @@ test("Time forfeits use the verified event count, including zero and missing dat
   assert.equal(forfeitLabel(null), "");
 });
 
-test("All public leaderboard links land on the Main Arena, including links from speed replays", () => {
+test("Speed leaderboard links preserve the event and archived match IDs retain their clock", () => {
   for (const key of ["1", "all", "super-jepafish", "lewm"]) {
-    assert.equal(eventLink("leaderboard", key, "speed"), "?leaderboard=" + key);
-    assert.equal(arenaEvent(new URLSearchParams("?leaderboard=" + key + "&event=speed")), "long");
+    assert.equal(eventLink("leaderboard", key, "speed"), "?leaderboard=" + key + "&event=speed");
+    assert.equal(arenaEvent(new URLSearchParams("?leaderboard=" + key + "&event=speed")), "speed");
   }
-  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&test=634")), "long");
+  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&test=634")), "speed");
   assert.equal(arenaEvent(new URLSearchParams("?games=best&event=speed")), "speed");
 });
 

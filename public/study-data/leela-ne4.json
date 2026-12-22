@@ -1,0 +1,528 @@
+{
+  "match": 875,
+  "game": 21,
+  "ply": 34,
+  "fen": "2r1k2r/1p1bnpp1/p3p2p/2qpP3/P4PP1/2NQ3P/1PP3B1/2KR3R w k - 2 18",
+  "archiveSha256": "a03d3e0a76108c6dde3e1a026e6993713babea71ab087765e115186168d6a824",
+  "recorded": {
+    "mode": "super",
+    "current": [
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        25.2
+      ],
+      [
+        66.5,
+        58.8
+      ],
+      [
+        60.8,
+        65.4
+      ]
+    ],
+    "blendCp": [
+      5,
+      54,
+      29
+    ],
+    "driftMse": 0.000959333567148,
+    "windowCp": 40,
+    "attempts": 11,
+    "retries": 2,
+    "failLow": 1,
+    "failHigh": 1,
+    "horizon": 4,
+    "tt": 11.5237,
+    "predictions": 1,
+    "ply": 34,
+    "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Nxc8 Qxf4+ 21. Kb1 Bxc8 22. Rhf1 Qxa4 23. Qf3 Qe8 24. Qa3 Kg8",
+    "timeMs": 1644,
+    "depth": 14,
+    "nodes": 2160874,
+    "nps": 1314400,
+    "seldepth": 27,
+    "hashfull": 678,
+    "eval": 1.04,
+    "wallNs": 1647330813,
+    "clockNs": 48301354191
+  },
+  "continuation": "18. Ne4 dxe4 19. Qxd7+ Kf8 20. Qd8+ Rxd8 21. Rxd8#",
+  "policies": {
+    "greedy": {
+      "move": "Nxd5",
+      "cp": 85,
+      "candidates": 41,
+      "predictions": 0,
+      "horizons": [],
+      "ne4": {
+        "rank": 28,
+        "cp": -46,
+        "ahead": 27,
+        "tiedMoves": [
+          "Ne4"
+        ]
+      },
+      "scoresCp": {
+        "Nxd5": 85,
+        "Bxd5": 73,
+        "Qxa6": 23,
+        "Kb1": 9,
+        "Qxd5": 7,
+        "f5": 3,
+        "Bf3": -8,
+        "Rd2": -10,
+        "Rde1": -15,
+        "Rhe1": -17,
+        "Rdf1": -21,
+        "Rhf1": -22,
+        "Ne2": -23,
+        "a5": -24,
+        "Qd4": -26,
+        "h4": -26,
+        "g5": -28,
+        "Qe3": -30,
+        "Qd2": -31,
+        "Rh2": -31,
+        "b3": -32,
+        "Bf1": -33,
+        "Qg3": -34,
+        "Qf3": -35,
+        "Qe2": -37,
+        "b4": -41,
+        "Kd2": -43,
+        "Ne4": -46,
+        "Rhg1": -53,
+        "Be4": -56,
+        "Nb5": -59,
+        "Qf1": -61,
+        "Rdg1": -61,
+        "Na2": -74,
+        "Nb1": -79,
+        "Qb5": -82,
+        "Qe4": -87,
+        "Qh7": -111,
+        "Qc4": -152,
+        "Qf5": -183,
+        "Qg6": -278
+      }
+    },
+    "multioracle": {
+      "move": "Nxd5",
+      "cp": 96,
+      "candidates": 41,
+      "predictions": 246,
+      "horizons": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "ne4": {
+        "rank": 26,
+        "cp": -32,
+        "ahead": 25,
+        "tiedMoves": [
+          "Ne4"
+        ]
+      },
+      "scoresCp": {
+        "Nxd5": 96,
+        "Bxd5": 90,
+        "Qxd5": 58,
+        "Qxa6": 27,
+        "f5": 15,
+        "Kb1": 12,
+        "Bf3": 0,
+        "Rd2": -1,
+        "Rde1": -6,
+        "Rhe1": -11,
+        "Rdf1": -16,
+        "Rhf1": -16,
+        "g5": -17,
+        "Ne2": -19,
+        "h4": -19,
+        "a5": -20,
+        "Rh2": -21,
+        "Qd4": -23,
+        "Qg3": -23,
+        "Qe3": -27,
+        "b4": -28,
+        "Bf1": -29,
+        "Qf3": -29,
+        "Qd2": -30,
+        "Qe2": -31,
+        "Ne4": -32,
+        "b3": -33,
+        "Kd2": -36,
+        "Rhg1": -41,
+        "Be4": -45,
+        "Rdg1": -45,
+        "Nb5": -48,
+        "Qf1": -55,
+        "Na2": -59,
+        "Nb1": -66,
+        "Qb5": -74,
+        "Qe4": -82,
+        "Qh7": -89,
+        "Qc4": -155,
+        "Qf5": -160,
+        "Qg6": -298
+      }
+    }
+  },
+  "freshCache": {
+    "live": {
+      "depth": 14,
+      "nodes": 2160874,
+      "cp": 104,
+      "move": "Ne4",
+      "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc7 21. Rd4 Qc5 22. Qd2 b5 23. b4 Qc3 24. Qxc3 Rxc3",
+      "windowCp": 40,
+      "retries": 2,
+      "trace": [
+        {
+          "depth": 1,
+          "nodes": 635,
+          "cp": 9,
+          "move": "Kb1",
+          "pv": "18. Kb1"
+        },
+        {
+          "depth": 2,
+          "nodes": 1276,
+          "cp": 63,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4"
+        },
+        {
+          "depth": 3,
+          "nodes": 2489,
+          "cp": 155,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 4,
+          "nodes": 4111,
+          "cp": 155,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 5,
+          "nodes": 5858,
+          "cp": 155,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 6,
+          "nodes": 8044,
+          "cp": 155,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 7,
+          "nodes": 186436,
+          "cp": 98,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Bxe4 Bxa4+ 22. b3"
+        },
+        {
+          "depth": 8,
+          "nodes": 193086,
+          "cp": 160,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Rd4 Nc6 22. Rxe4"
+        },
+        {
+          "depth": 9,
+          "nodes": 205780,
+          "cp": 160,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Rd4 Nc6 22. Rxe4"
+        },
+        {
+          "depth": 10,
+          "nodes": 298012,
+          "cp": 145,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc6 21. Rd4 Qc5 22. c4 Kg8"
+        },
+        {
+          "depth": 11,
+          "nodes": 457058,
+          "cp": 119,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc6 21. Rd4 Qc5 22. Qd2 Rg8 23. b4"
+        },
+        {
+          "depth": 12,
+          "nodes": 693768,
+          "cp": 131,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc6 21. Rd4 Qc5 22. Qd2 b5 23. a5 Kg8"
+        },
+        {
+          "depth": 13,
+          "nodes": 1188207,
+          "cp": 121,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc6 21. Rd4 Qc5 22. c3 Rxd6 23. exd6 Qxd6 24. Rhd1"
+        },
+        {
+          "depth": 14,
+          "nodes": 2139228,
+          "cp": 104,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc7 21. Rd4 Qc5 22. Qd2 b5 23. b4 Qc3 24. Qxc3 Rxc3"
+        }
+      ],
+      "ply": 34
+    },
+    "fixed": {
+      "depth": 14,
+      "nodes": 2160874,
+      "cp": 104,
+      "move": "Ne4",
+      "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc7 21. Rd4 Qc5 22. Qd2 b5 23. b4 Qc3 24. Qxc3 Rxc3",
+      "windowCp": 40,
+      "retries": 2,
+      "trace": [
+        {
+          "depth": 1,
+          "nodes": 635,
+          "cp": 9,
+          "move": "Kb1",
+          "pv": "18. Kb1"
+        },
+        {
+          "depth": 2,
+          "nodes": 1276,
+          "cp": 63,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4"
+        },
+        {
+          "depth": 3,
+          "nodes": 2489,
+          "cp": 155,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 4,
+          "nodes": 4111,
+          "cp": 155,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 5,
+          "nodes": 5858,
+          "cp": 155,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 6,
+          "nodes": 8044,
+          "cp": 155,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 7,
+          "nodes": 186436,
+          "cp": 98,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Bxe4 Bxa4+ 22. b3"
+        },
+        {
+          "depth": 8,
+          "nodes": 193086,
+          "cp": 160,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Rd4 Nc6 22. Rxe4"
+        },
+        {
+          "depth": 9,
+          "nodes": 205780,
+          "cp": 160,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Rd4 Nc6 22. Rxe4"
+        },
+        {
+          "depth": 10,
+          "nodes": 298012,
+          "cp": 145,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc6 21. Rd4 Qc5 22. c4 Kg8"
+        },
+        {
+          "depth": 11,
+          "nodes": 457058,
+          "cp": 119,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc6 21. Rd4 Qc5 22. Qd2 Rg8 23. b4"
+        },
+        {
+          "depth": 12,
+          "nodes": 693768,
+          "cp": 131,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc6 21. Rd4 Qc5 22. Qd2 b5 23. a5 Kg8"
+        },
+        {
+          "depth": 13,
+          "nodes": 1188207,
+          "cp": 121,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc6 21. Rd4 Qc5 22. c3 Rxd6 23. exd6 Qxd6 24. Rhd1"
+        },
+        {
+          "depth": 14,
+          "nodes": 2139228,
+          "cp": 104,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Qe3 Rc7 21. Rd4 Qc5 22. Qd2 b5 23. b4 Qc3 24. Qxc3 Rxc3"
+        }
+      ],
+      "ply": 34
+    },
+    "supervised": {
+      "depth": 14,
+      "nodes": 2160874,
+      "cp": 105,
+      "move": "Ne4",
+      "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Nxc8 Qxf4+ 21. Kb1 Bxc8 22. Qc3 Qxa4 23. Qc7 Qd7 24. Qb6 Rg8",
+      "windowCp": 40,
+      "retries": 0,
+      "trace": [
+        {
+          "depth": 1,
+          "nodes": 354,
+          "cp": 15,
+          "move": "Rd2",
+          "pv": "18. Rd2"
+        },
+        {
+          "depth": 2,
+          "nodes": 2091,
+          "cp": 41,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4"
+        },
+        {
+          "depth": 3,
+          "nodes": 3638,
+          "cp": 131,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 4,
+          "nodes": 5338,
+          "cp": 131,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 5,
+          "nodes": 7108,
+          "cp": 131,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 6,
+          "nodes": 9251,
+          "cp": 131,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4"
+        },
+        {
+          "depth": 7,
+          "nodes": 12491,
+          "cp": 108,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Bxe4 Bxa4+ 22. b3"
+        },
+        {
+          "depth": 8,
+          "nodes": 17845,
+          "cp": 131,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Rd4 e3"
+        },
+        {
+          "depth": 9,
+          "nodes": 31657,
+          "cp": 129,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qxc2+ 19. Qxc2 Rxc2+ 20. Kxc2 dxe4 21. Rd4 e3 22. Bxb7"
+        },
+        {
+          "depth": 10,
+          "nodes": 143868,
+          "cp": 119,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Nxc8 Qxf4+ 21. Kb1 Bxc8 22. Rdf1 Qxe5"
+        },
+        {
+          "depth": 11,
+          "nodes": 318453,
+          "cp": 103,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Nxc8 Qxf4+ 21. Qd2 Qxd2+ 22. Rxd2 Bxc8 23. h4"
+        },
+        {
+          "depth": 12,
+          "nodes": 615167,
+          "cp": 97,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Nxc8 Qxf4+ 21. Kb1 Bxc8 22. Qc3 Qxa4 23. Qc7 Ke8"
+        },
+        {
+          "depth": 13,
+          "nodes": 1271173,
+          "cp": 89,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Nxc8 Qxf4+ 21. Kb1 Bxc8 22. Qc3 Qxa4 23. Qc7 Qd7 24. Qc5"
+        },
+        {
+          "depth": 14,
+          "nodes": 2068384,
+          "cp": 105,
+          "move": "Ne4",
+          "pv": "18. Ne4 Qb4 19. Nd6+ Kf8 20. Nxc8 Qxf4+ 21. Kb1 Bxc8 22. Qc3 Qxa4 23. Qc7 Qd7 24. Qb6 Rg8"
+        }
+      ],
+      "ply": 34
+    }
+  },
+  "stockfish19": [
+    {
+      "cp": 408,
+      "depth": 26,
+      "pv": "18. Ne4 Qc7 19. Nd6+ Kf8 20. Nxc8 Qxc8 21. Qd4 Qc7 22. Rhe1 Qa5 23. b3 Nc6"
+    },
+    {
+      "cp": -81,
+      "depth": 26,
+      "pv": "18. Kb1 O-O 19. Qd4 Qa5 20. f5 Nc6 21. Qf4 d4 22. Na2 Qc5 23. c3 dxc3"
+    },
+    {
+      "cp": -125,
+      "depth": 26,
+      "pv": "18. f5 O-O 19. Qd4 Qxd4 20. Rxd4 Nc6 21. Rd2 Nxe5 22. Re1 Nc6 23. b3 Rc7"
+    }
+  ]
+}
