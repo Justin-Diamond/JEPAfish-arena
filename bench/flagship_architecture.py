@@ -199,7 +199,7 @@ def tactical_example():
         arrows=[SimpleNamespace(tail=attack.from_square, head=attack.to_square, color="#16604b")],
         fill={chess.D5:"#ea9e7b",chess.D1:"#80b49a",chess.D3:"#80b49a"},
         colors={"square light":"#f3e1c0","square dark":"#b48860"})
-    return f"""<figure class="boards tactic">{svg}<div><h3>18.Ne4! · A knight clears the way for mate</h3>
+    return f"""<figure class="boards tactic">{svg}<div><h3>18.Ne4! · A knightmare for the d-file</h3>
     <p class="byline">JEPAfish (2,709) vs. Leela Chess Zero (2,596) · Main Arena · Game 21 · 1–0</p>
     <p>White’s queen and rook line up on the d-file. Only the black pawn on d5 stands between the queen and the bishop on d7. The knight attacks Black’s queen on c5 and offers that pawn a tempting capture.</p>
     <p class="big">18.Ne4! dxe4 19.Qxd7+ Kf8 20.Qd8+ Rxd8 21.Rxd8#</p>

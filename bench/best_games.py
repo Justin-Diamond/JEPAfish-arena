@@ -137,7 +137,7 @@ def panel(v):
 def report_games():
     main = json.loads((ROOT/"best-games-long.json").read_bytes())
     notes = {880:"Black’s passed pawn protects d1. Giving up the queen on a1 draws White’s queen away from c1 and clears the way for promotion.",
-             877:"The queen falls on g7. The f- and h-pawns both promote, and a new queen delivers mate on g7.",
+             877:"The king must take the rook. The knight on d5 protects b6, where White’s queen delivers mate.",
              876:"The rook alternates direct checks with discovered checks from the bishop. Black has only one reply to each of the first five checks.",
              875:"The knight attacks the queen. Taking it opens the d-file for White’s queen and rook."}
     ratings = {r["name"]:r["elo"] for r in json.loads((ROOT/"public/arena384/rated-field.json").read_bytes())["rows"]}
