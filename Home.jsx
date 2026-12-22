@@ -56,7 +56,7 @@ function Tactic(){
 
 function Highlights(){
   const teasers = {
-    "875-27": "The pawn is one step from promotion. A rook sacrifice turns that last step into checkmate.",
+    "877-78": "Taking the knight looks free. Two moves later, White has to give up the queen for a rook.",
     882: "The rooks take turns chasing the king across the back rank.",
     963: "A bishop draws the queen away from the file Black needs for the attack.",
     964: "A queen sacrifice traps the king behind its own pieces. The knight finishes on f2.",

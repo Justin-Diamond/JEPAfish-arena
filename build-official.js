@@ -369,8 +369,8 @@ const newHighlights=JSON.parse(readFileSync("best-games-long.json","utf8"));
 assert.equal(newHighlights.length,8);
 assert.equal(newHighlights[0].test,875);
 assert.equal(newHighlights[0].game,21);
-assert.equal(newHighlights.find(g => g.test === 877).move,"b1h1");
-for (const [test, game] of [[880,44],[877,71],[875,27],[876,63],[875,21]])
+assert.equal(newHighlights.find(g => g.test === 877 && g.game === 71).move,"b1h1");
+for (const [test, game] of [[880,44],[877,71],[877,78],[876,63],[875,21]])
   assert(newHighlights.some(g => g.test === test && g.game === game));
 for (const game of newHighlights) {
   const m=primaryMatches.get(game.test);

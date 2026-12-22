@@ -144,7 +144,7 @@ def report_games():
     ratings["NNUE Benchmark"] = ratings["Classic Benchmark NNUE"]
     for g in main:
         g["elo"] = ratings[g["opponent"]]
-        g["note"] = ("Promoting allows …Rxb5+ and …Bxe8. The rook offer lets the king take the bishop after …Kxc8." if (g["test"],g["game"]) == (875,27) else notes.get(g["test"],g["note"]))
+        g["note"] = ("The knight attacks a2. Taking it draws the bishop off the a3–c1 diagonal, letting the rook pin White’s queen." if (g["test"],g["game"]) == (877,78) else notes.get(g["test"],g["note"]))
     gallery = """<section class="full best-gallery" id="best-games">
     <h2>Best Games · Main Arena</h2><p class="caption">Eight <a href="./?games=best">Main Arena</a> wins by JEPAfish (2,709). Parentheses give opponent Elo. Records show wins, draws and losses from JEPAfish’s perspective. <a href="./?games=best&amp;event=speed">Eight Speed Chess wins</a></p>""" + "".join(panel(r) for r in main) + "</section>"
     speed = json.loads(OUTPUT.read_bytes())
