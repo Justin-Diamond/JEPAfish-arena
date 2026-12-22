@@ -184,7 +184,7 @@ assert.deepEqual([benchmarkMatch.dev, benchmarkMatch.base, benchmarkMatch.w, ben
 const homepage = JSON.parse(readFileSync("arena-summary.json", "utf8"));
 assert.equal(topFish.engineBytes, 1460736, "Check the uncompressed v0.1.0 engine file size");
 assert.equal(topFish.mb, Number((topFish.engineBytes / 1e6).toFixed(5)));
-assert.deepEqual(homepage, {elo: topFish.elo, rank: topFish.rank, games: current.counts.games,
+assert.deepEqual(homepage.speed, {elo: topFish.elo, rank: topFish.rank, games: current.counts.games,
   players: current.rows.length, stockfish2400: true, engineBytes: topFish.engineBytes,
   ratings: Object.fromEntries(current.rows.map(r=>[r.name,r.elo]))});
 assert.equal(catalogue.tests.length, pairs(current.rows.length));
@@ -208,19 +208,56 @@ assert.equal(limitedTests.length, 26);
 assert(limitedTests.some(m => m.id === 840 && m.dev === "Super JEPAfish"));
 assert.deepEqual(new Set(limitedTests.map(m => m.id)), new Set(referenceGames.map(({test}) => test.id)));
 assert(current.rows.every(r => r.games === 2600 && r.acplComplete && r.name !== "Stockfish 16"));
+const primary = JSON.parse(readFileSync(arena + "/long-field.json", "utf8"));
+const longBatches = read("long", arena);
+const rawName = name => ({"Super JEPAfish": "JEPAfish", "Classic Benchmark NNUE": "NNUE Benchmark"})[name] || name;
+const longFish = primary.rows.find(r => r.name === topFish.name);
+const {speed, ...summary} = homepage;
+assert.deepEqual(summary, {elo: longFish.elo, rank: longFish.rank, games: 7800, players: 13,
+  stockfish2400: true, engineBytes: topFish.engineBytes,
+  ratings: Object.fromEntries(primary.rows.map(r=>[r.name,r.elo]))});
+assert.equal(primary.calibration.source, "CCI E1 LTC");
+assert.equal(current.calibration.source, "CCI E1 STC");
+assert.equal(primary.tc, "60+0.6");
+assert.equal(primary.flagToleranceMs, 250);
+assert.equal(primary.rows.length, 13);
+assert(primary.rows.every(r => r.games === 1200 && r.flags === 0 && r.acpl == null));
+assert.deepEqual([longFish.elo, longFish.rank, longFish.w, longFish.d, longFish.l], [2664,8,358,112,730]);
+assert.equal(longBatches.length, 78);
+assert.equal(primary.matches.length, 78);
+assert.equal(new Set(primary.matches.map(m=>[m.dev,m.base].sort().join("|"))).size,78);
+assert.deepEqual(new Set(longBatches.map(item => item.test.id)), new Set(primary.matches.map(m=>m.id)));
+for (const {test:t,games:rows} of longBatches) {
+  const m = primary.matches.find(m=>m.id===t.id);
+  assert(!currentIds.has(m.id) && t.tc==="60+0.6" && m.verified && m.games===100);
+  assert.deepEqual([t.wins,t.draws,t.losses], [m.w,m.d,m.l]);
+  verifyReplays([t],rows,[{...m,dev:rawName(m.dev),name:rawName(m.base)}],arena);
+}
+const newHighlights=JSON.parse(readFileSync("best-games-long.json","utf8"));
+assert.equal(newHighlights[0].test,880);
+for (const game of newHighlights) {
+  const m=primary.matches.find(m=>m.id===game.test);
+  assert.deepEqual(game.record,[m.w,m.d,m.l]);
+  const raw=read(game.test+"-"+Math.floor((game.game-1)/10),arena)[(game.game-1)%10];
+  assert(raw.gameNumber===game.game && raw.testId===game.test);
+  assert(raw.pgn.includes('['+game.color+' "JEPAfish"]'));
+  assert(raw.pgn.includes('[Result "'+(game.color==="White"?"1-0":"0-1")+'"]'));
+}
 assert.equal(ladders.reduce((n, item) => n + item.games.length, 0), 1200);
 assert(ladders.every(item => !currentIds.has(item.test.id)));
 const curve = JSON.parse(readFileSync("public/study-data/flagship-mae.json","utf8"));
 assert.equal(curve.complete, true);
 assert.deepEqual(curve.points.map(p => p.games), Array.from({length:20}, (_, i) => (i + 1) * 50000));
 const reportHtml = readFileSync("public/JEPAfish-Study.html", "utf8");
-for (const label of ["JEPAfish v0.1.0 · Final results · December 20, 2026", "35,100 OpenBench games", "2,400 setting", "MAE · centipawns",
-                     "950,000", "120.44", "120.51", "145.50", "?games=840"]) {
+for (const label of ["JEPAfish v0.1.0", "December 21, 2026", "7,800", "35,100", "2,664", "2,944", "CCI", "250 ms", "2,400 setting", "MAE · centipawns",
+                     "950,000", "120.44", "120.51", "145.50", "?games=876", "?games=877"]) {
   assert(reportHtml.includes(label), "Missing current report metric " + label);
 }
 assert(!reportHtml.includes("Stockfish 16"));
 for (const file of ["Championship.xlsx", "JEPAfish-Study.pdf", "JEPAfish-Study.docx",
-                    "JEPAfish-source.zip", "JEPAfish-Engine-Source.zip", "JEPAfish-OpenBench-PGN.zip"]) {
+                    "JEPAfish-source.zip", "JEPAfish-Engine-Source.zip", "JEPAfish-OpenBench-PGN.zip",
+                    "JEPAfish-60s-PGN.zip", "study-data/long-field.csv", "study-data/speed-field.csv",
+                    "study-data/long-opponents.csv", "study-data/speed-opponents.csv"]) {
   assert(existsSync("public/" + file), "Missing public artifact " + file);
 }
 const library = JSON.parse(readFileSync("best-games.json","utf8"));
@@ -240,7 +277,7 @@ for (const [path, hash] of [
 ]) {
   assert.equal(createHash("sha256").update(readFileSync("public/" + path)).digest("hex"),hash,path);
 }
-console.log("Verified 351 current pairings, 35,100 games, 1,200 independent ladder games, replays and release weights.");
+console.log("Verified 7,800 Main Arena games, 35,100 Speed Chess games, 1,200 independent ladder games, replays and release weights.");
 if (existsSync("calibration/index.json")) {
   const t = JSON.parse(readFileSync("calibration/index.json", "utf8"));
   assets.add("calibration/index.json");
@@ -384,10 +421,10 @@ for (const [file, prefix] of [
 // Maintain historical Pages URLs with the current public artifacts. The root
 // files on the source branch are inputs to verification of the first event.
 for (const [alias, active] of Object.entries({
-  "championship.json": "arena384/field.json",
+  "championship.json": "arena384/long-field.json",
   "Championship.html": "JEPAfish-Study.html",
   "JEPAfish.pdf": "JEPAfish-Study.pdf",
-  "Championship-Games.zip": "JEPAfish-OpenBench-PGN.zip",
+  "Championship-Games.zip": "JEPAfish-60s-PGN.zip",
   "JEPAfish-v1.zip": "JEPAfish-Windows-x64.zip",
 })) cpSync("dist/" + active, "dist/" + alias);
 const components = [

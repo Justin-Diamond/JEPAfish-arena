@@ -1,4 +1,51 @@
 /* Inherit the typography and score bars used in archived standings. */
+.arena-events {
+  display:flex;
+  align-items:center;
+  gap:8px 14px;
+  flex-wrap:wrap;
+  margin:14px 0 8px;
+  color:#c6b9a7;
+  font-size:12px;
+}
+.arena-events nav {
+  display:inline-flex;
+  background:#211e1a;
+  padding:3px;
+  gap:3px;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+.arena-events nav a {
+  justify-content:center;
+  padding:8px 15px;
+  font-size:13px;
+  font-weight:650;
+  border-radius:6px;
+}
+.arena-events nav a[aria-current="page"] {
+  color:#251b10;
+  background:var(--mint);
+}
+.arena-events nav a:focus-visible,.four-lb .rating-method summary:focus-visible {
+  outline:2px solid var(--mint);
+  outline-offset:2px;
+}
+.four-lb .rating-method {
+  margin-bottom:8px;
+  font-size:13px;
+  line-height:1.5;
+}
+.four-lb .rating-method summary {
+  color:var(--mint);
+  cursor:pointer;
+  width:fit-content;
+  font-weight:600;
+}
+.four-lb .rating-method p { margin:6px 0; max-width:96ch; }
+.four-lb .rating-method a { display:inline;padding:0;color:var(--mint);text-decoration:underline; }
+.four-lb .rating-method ul { display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:8px 0;list-style:none; }
+.four-lb .rating-method b { color:#f6e6cd; }
 .four-lb .lb-switch {
   margin-left: auto;
 }
@@ -234,6 +281,9 @@
   }
 }
 @media (max-width: 680px) {
+  .arena-events nav { width:100%; }
+  .arena-events nav a { min-height:38px;flex:1; }
+  .arena-events span { line-height:1.45; }
   .four-lb .lb-frame .lb-record {
     display: table-cell;
   }

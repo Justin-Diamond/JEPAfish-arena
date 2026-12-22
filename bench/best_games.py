@@ -153,7 +153,7 @@ def report_games():
         key = game["test"]
         game["note"] = (highlights.get(str(key), "") + " " + notes[key]).strip()
     return """<section class="full best-gallery" id="best-games">
-    <h2>Best Games</h2><p class="caption">The arrow shows JEPAfish’s next move. Each record gives its wins, draws and losses against that opponent. These selected wins cannot isolate the predictor’s effect. <a href="./?games=best">Open the library</a></p>""" + "".join(panel(r) for r in data) + "</section>"
+    <h2>Best Games · Speed Chess</h2><p class="caption">The arrows show JEPAfish’s moves. The records give its wins, draws and losses in the earlier 20 ms event. Selected wins cannot isolate the predictor’s effect. <a href="./?games=best">Explore both events</a></p>""" + "".join(panel(r) for r in data) + "</section>"
 
 
 if __name__ == "__main__":

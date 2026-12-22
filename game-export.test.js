@@ -137,10 +137,10 @@ test("discard stale reports and bad lines while preserving the game and classica
 // As in official.js, retain earlier readings until a side sends its next one.
 // Game 1 always starts the development engine as White. Resolve both names
 // from the verified pairing because PGN tags were reused across checkpoints.
-function arenaFixture(batch) {
+function arenaFixture(batch,field="field.json") {
   const read = path => readFileSync(new URL(path, import.meta.url));
   const [item] = JSON.parse(gunzipSync(read(batch)));
-  const { matches } = JSON.parse(read("./public/arena384/field.json"));
+  const { matches } = JSON.parse(read("./public/arena384/"+field));
   const match = matches.find(m => m.id === item.testId && m.verified);
   assert.equal(item.gameNumber, 1);
   const reports = [{}, {}];
@@ -150,6 +150,19 @@ function arenaFixture(batch) {
   });
   return { ...telemetry({ ...item, frames }), names: [match.dev, match.base] };
 }
+
+test("Main Arena downloads retain the 60+0.6 clock, correct checkpoints and original reports", async t => {
+  localWeights(t);
+  const game = arenaFixture("./public/arena384/877-0.bin","long-field.json");
+  const data = JSON.parse(JSON.stringify(await exportArenaGame(game, 24)));
+  assert.equal(data.searchLimit, "60+0.6");
+  assert.equal(data.players.w.checkpoint, "fish");
+  assert.equal(data.players.b.checkpoint, "regularBenchmark");
+  assert.equal(data.testId, 877);
+  assert.deepEqual(data.frames, game.frames);
+  const first = data.positions[16].recorded.info;
+  assert.equal(first.clockNs, 60e9 + 600e6 - first.wallNs);
+});
 
 test("Arena 632-1 preserves the entire replay and separates search, static scores and forecasts", async t => {
   localWeights(t);

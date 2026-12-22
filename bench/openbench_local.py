@@ -183,7 +183,8 @@ class LocalTest:
         return payload
 
     def submit(self, number, scores, pgns, stats):
-        self.post("clientSubmitResults", **histogram(scores), crashes=0, timelosses=0, illegals=0)
+        flags = stats.get("dev_flags", 0) + stats.get("base_flags", 0)
+        self.post("clientSubmitResults", **histogram(scores), crashes=0, timelosses=flags, illegals=0)
         self.test.refresh_from_db()
         if self.test.games != number:
             raise RuntimeError("Server count mismatch, check if test was stopped")

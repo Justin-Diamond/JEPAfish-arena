@@ -55,17 +55,17 @@ const metrics = [
   ],
 ];
 
-function ColumnHeaders({ order, setOrder, complete, name }) {
+function ColumnHeaders({ order, setOrder, complete, name, moveMetrics }) {
   const columns = [
     ["rank", "#", "lb-rank", "Official Elo rank", "Rank"],
     ["name", name ? "Opponent" : "Engine", "four-name"],
-    ["elo", "Local Elo", "lb-elo", complete ? "Estimated from Arena games" : "Provisional local Elo"],
+    ["elo", "Est. Elo", "lb-elo", complete ? "Arena estimate aligned to the Computer Chess Index" : "Provisional local Elo"],
     ["w", "W", "lb-record", "Wins", "Wins"],
     ["d", "D", "lb-record", "Draws", "Draws"],
     ["l", "L", "lb-record", "Losses", "Losses"],
     ["scorePct", "Score", "lb-score"],
     ["games", "Games", "lb-replay"],
-    ...metrics.map(([key, label, , title]) => [
+    ...moveMetrics.map(([key, label, , title]) => [
       key, label, "lb-mean", name ? title + " · Sort by " + name + " (first number)" : title,
     ]),
     ["mb", "MB", "", "Engine file size including weights, in decimal megabytes"],
@@ -166,6 +166,7 @@ function EngineRow({
   select,
   filterGames,
   openProfile,
+  moveMetrics = metrics,
 }) {
   const name = displayProfile(engine.name);
   const [title, setting] = rankedStockfish(engine.name) ? name.split(" · ") : [name];
@@ -234,8 +235,8 @@ function EngineRow({
           engine.frozen ? "Frozen from previous standings · 95% interval "+count(engine.eloLo)+"–"+count(engine.eloHi) :
           engine.pilot ? engine.estimate?.note || "Awaiting timed matches" :
           !Number.isFinite(engine.elo) ? "Awaiting rated matches" :
-          (complete ? "Local Elo" : "Provisional local Elo") +
-            " · 95% interval " + count(engine.eloLo) + "–" + count(engine.eloHi)
+          (complete ? "CCI-aligned estimate" : "Provisional local Elo") +
+            " · 95% opening interval " + count(engine.eloLo) + "–" + count(engine.eloHi)
         }
       >
         {engine.pilot && !engine.frozen && Number.isFinite(engine.elo) ? "≈" : ""}{fixed(engine.elo, 0)}{engine.estimate?.sparse && "†"}
@@ -270,7 +271,7 @@ function EngineRow({
           count(engine.games)
         )}
       </td>
-      {metrics.map((metric) => (
+      {moveMetrics.map((metric) => (
         <Stat key={metric[0]} {...{ metric, engine, subject, result }} />
       ))}
       <td
@@ -288,12 +289,15 @@ function EngineRow({
   );
 }
 
-function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments = false }) {
+function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExperiments = false }) {
+  const standard = event === "long";
+  const moveMetrics = standard ? metrics.filter(([key])=>key!=="acpl") : metrics;
   const [active, setActive] = useState(
     () => new URLSearchParams(location.search).get("profile") || "",
   );
   const [family, setFamily] = useState(false);
-  const [showVariants, saveVariants] = usePreference("jepafish.leaderboard.variants", false);
+  const [showVariants, saveVariants] = usePreference(
+    standard ? "jepafish.leaderboard.standard.variants" : "jepafish.leaderboard.variants", standard);
   const [chosenOrder, setOrder] = useState(null);
   const archived=(legacy?.rows ?? []).filter(r=>!data?.rows.some(other=>r.name===other.name))
     .map(r=>({...r,rank:null,pilot:true,frozen:true}));
@@ -310,6 +314,7 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
   );
   function openProfile(name) {
     const query = new URL(location.href);
+    if (event === "speed" && !showExperiments) query.searchParams.set("event", "speed");
     const id = name ? profileKey(name) : "";
     if (id) query.searchParams.set("profile", id);
     else query.searchParams.delete("profile");
@@ -378,8 +383,8 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
           Elo leaderboard
         </h2>
         <span className="four-progress" role="status">
-          {count(counts.games)} games · {count(counts.pairings)}/
-          {count(counts.expectedPairings)} matches
+          {count(counts.games)} games · {count(counts.pairings)}{!complete && "/" + count(counts.expectedPairings)} matches
+          {standard && complete && " · 0 time forfeits"}
         </span>
         <div className="lb-switch" role="group" aria-label="Results view">
           <button
@@ -464,7 +469,7 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
         <div className="pe-options four-models">
           <button type="button" role="switch" aria-checked={expanded} onClick={toggleVariants}>
             <i aria-hidden="true" />
-            <span>Show benchmarks and other modes of JEPAfish</span>
+            <span>{standard ? "Show NNUE Benchmark" : "Show benchmarks and other modes of JEPAfish"}</span>
           </button>
         </div>
       </div>
@@ -480,7 +485,7 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
           aria-describedby="four-caption four-note"
         >
           <thead>
-            <ColumnHeaders {...{ order, setOrder, complete, name }} />
+            <ColumnHeaders {...{ order, setOrder, complete, name, moveMetrics }} />
           </thead>
           <tbody>
             {subject && (
@@ -489,7 +494,7 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
                 key={subject.name}
                 engine={withPhase(subject)}
                 result={subject}
-                {...{ complete, openProfile }}
+                {...{ complete, openProfile, moveMetrics }}
               />
             )}
             {rankedRows
@@ -508,6 +513,7 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
                     filterGames,
                     select,
                     openProfile,
+                    moveMetrics,
                   }}
                 />
               ))}
@@ -537,6 +543,7 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
       {profile && (
         <EngineProfile
           engine={profile}
+          event={event}
           data={data}
           profiles={showExperiments ? profiles : null}
           legacy={showExperiments ? legacy : null}
@@ -546,25 +553,46 @@ function FourLeaderboard({ data, filterGames, profiles, legacy, showExperiments 
           filterGames={filterGames}
         />
       )}
-      <p id="four-note" className="lb-note">
+      <div id="four-note" className="lb-note">
+        {data.calibration && (
+          <details className="rating-method">
+            <summary>How the Arena estimates Elo</summary>
+            <p>Each entry starts with a rating from its games in this event. The Arena adds the
+              average difference between {data.calibration.anchors.length} matched releases and their{" "}
+              <a href={data.calibration.url} target="_blank" rel="noreferrer">
+                Computer Chess Index (CCI) {standard ? "LTC" : "STC"} ratings
+              </a>{" "}
+              ({Number(data.calibration.offset) >= 0 ? "+" : ""}{fixed(Number(data.calibration.offset))} Elo).
+              The shift preserves every rank and rating gap.</p>
+            <p>{standard
+              ? "CCI uses the same clock and one thread. Hardware and openings differ."
+              : "The speed event targets 20 ms per move. CCI’s shortest clock gives 8 seconds per side plus 80 ms per move, so this comparison is approximate."}{" "}
+              All reference engines ranked above JEPAfish. The 95% intervals in profiles measure opening
+              variation and exclude uncertainty in the reference scale. These are Arena estimates.</p>
+            <ul>{data.calibration.anchors.map(a =>
+              <li key={a.name}>{arenaName(a.name)} <b>{count(a.elo)}</b></li>
+            )}</ul>
+          </details>
+        )}
         {!expanded && "Ranks and overall records include all " + data.rows.length + " tournament engines. "}
         {counts.historicalPairings > 0 &&
           count(counts.historicalPairings) +
             " matches carry over from the original tournament. "}
         Each match has 100 games with colors reversed for each opening. Draws
-        earn half a point. Tiny JEPAfish’s separate 400-game calibration sets the local scale.
+        earn half a point.
         {data.rows.some(r => r.name === STOCKFISH_2400) &&
-          " Stockfish 19 plays both uncapped and at a requested strength of 2,400. Each entry’s local Elo comes from its own results."}
-        {" "}Ratings reflect this field and a 20 ms move target.
+          " Stockfish 19 plays both uncapped and at a requested strength of 2,400. Each entry earns its own rating."}
+        {standard ? " The clock charges full elapsed time, with a 250 ms tolerance before a time forfeit."
+          : " The 20 ms per move target allowed overruns."}
         {!complete && " The fit accounts for opponent strength. Schedules are still uneven, so ranks may change."} Time,
-        depth and nodes are averages per move. ACPL is average centipawn loss on
-        moves sampled by Stockfish 19.
-        {data.acplComplete === false &&
+        depth and nodes are averages per move.
+        {!standard && " ACPL is average centipawn loss on moves sampled by Stockfish 19."}
+        {!standard && data.acplComplete === false &&
           " An asterisk marks partial ACPL coverage."}{" "}
         MB includes the engine and weights. For JEPAfish this is the unzipped engine file. Neural params count network weights
         and biases used during play. Classical engines use evaluation terms. Training games count distinct source games when documented. Unknown means that the checkpoint’s game count could not be verified. A
         dash means unavailable.
-      </p>
+      </div>
     </section>
   );
 }

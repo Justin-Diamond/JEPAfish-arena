@@ -191,15 +191,15 @@ class Paper:
         weights=[
             [25,18,17,16,10,14], [29,18,18,17,18], [16,8,15,19,13,13,16],
             [30,16,27,27],[30,16,27,27],[16,12,12,12,12,10,26],
-            [28,30,21,21],[4,16,12,9,8,5,9,5.5,6,6,6,7,5],[5,17,7,6,12,9,9,12,14,9]
+            [28,30,21,21],[4,18,7,12,14,8,9,7,13,7],[4,18,14,9,12,16,15,9]
         ][i]
         half=width<100
-        size = 8 if half else {7:7,8:7.5}.get(i,9)
-        padding=24 if half else {7:23,8:60}.get(i,42)
+        size = 8 if half else {7:8,8:8.5}.get(i,9)
+        padding=24 if half else {7:48,8:65}.get(i,42)
         tab=frame(parent,len(rows),[width*w/sum(weights) for w in weights],padding)
         tab.rows[0]._tr.get_or_add_trPr().append(elem("tblHeader"))
         for j,(tr,row) in enumerate(zip(rows,tab.rows)):
-            active=i==7 and tr[1].text_content()=="JEPAfish"
+            active=(i==7 and tr[1].text_content()=="JEPAfish") or (i==8 and tr[1].text_content()=="NNUE Benchmark")
             assert len(tr)==len(weights)
             for k,(td,cell) in enumerate(zip(tr,row.cells)):
                 bg="F2D7AE" if active else "DDD4C6" if not j else "F5F2EE" if j%2==0 else "FFFFFF"

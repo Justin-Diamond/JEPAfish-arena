@@ -1,0 +1,70 @@
+[
+  {
+    "test": 880,
+    "game": 44,
+    "ply": 89,
+    "opponent": "Weiss 2",
+    "title": "Three queens disappear in two moves",
+    "note": "The pawn on c2 protects the queen after 45…Qd1. Two checks later, Black trades the queen for the rook on a1, drawing White’s queen away from c1. The pawn promotes there. All three queens disappear on moves 49 and 50, leaving Black with the only rook.",
+    "color": "Black",
+    "fen": "2r3k1/4pp2/6p1/3P3p/R3P3/3q1P1P/2p2KP1/2Q5 b - - 0 45",
+    "move": "d3d1",
+    "line": "45…Qd1 46. Ra1 Qd4+ 47. Kg3 Qe5+ 48. Kh4 Qxa1 49. Qxa1 c1=Q 50. Qxc1 Rxc1",
+    "record": [
+      1,
+      7,
+      92
+    ]
+  },
+  {
+    "test": 877,
+    "game": 47,
+    "ply": 92,
+    "opponent": "NNUE Benchmark",
+    "title": "Trade one queen and make two more",
+    "note": "Black has only one reply to 47.Qg7+. The f-pawn recaptures with check, and the h-pawn drives the king away from g8. The pawns promote on consecutive moves. The queen from h8 delivers mate on g7, the very square where White gave up its first queen.",
+    "color": "White",
+    "fen": "5q1k/8/5PQP/1p1p3P/p2P2RK/P3r3/1P6/8 w - - 11 47",
+    "move": "g6g7",
+    "line": "47. Qg7+ Qxg7 48. fxg7+ Kg8 49. h7+ Kf7 50. g8=Q+ Ke7 51. h8=Q Kd6 52. Rg6+ Re6 53. Rxe6+ Kd7 54. Qhg7#",
+    "record": [
+      29,
+      44,
+      27
+    ]
+  },
+  {
+    "test": 876,
+    "game": 63,
+    "ply": 72,
+    "opponent": "Stockfish 19 (2400)",
+    "title": "Six straight checks to mate",
+    "note": "The rook swings from f3 to g3, then climbs to g7. Each time it leaves g7, the bishop on c3 gives check along the diagonal to h8. Stockfish has just one legal reply to each of the first five checks. The bishop takes the last blocker for mate.",
+    "color": "White",
+    "fen": "r4rk1/2P1Rp2/7p/pP5P/2P5/2B2R2/P5P1/6K1 w - a6 0 37",
+    "move": "f3g3",
+    "line": "37. Rg3+ Kh7 38. Rg7+ Kh8 39. Rgxf7+ Kg8 40. Rg7+ Kh8 41. Rg6+ Rf6 42. Bxf6#",
+    "record": [
+      79,
+      13,
+      8
+    ]
+  },
+  {
+    "test": 875,
+    "game": 21,
+    "ply": 34,
+    "opponent": "Lc0 0.32.1",
+    "title": "A knight opens the d-file",
+    "note": "The knight attacks Black’s queen on c5. Leela takes it with the d-pawn, opening the file for White’s queen and rook. JEPAfish takes the bishop on d7 with check, offers the queen on d8 and follows with the rook for mate.",
+    "color": "White",
+    "fen": "2r1k2r/1p1bnpp1/p3p2p/2qpP3/P4PP1/2NQ3P/1PP3B1/2KR3R w k - 2 18",
+    "move": "c3e4",
+    "line": "18. Ne4 dxe4 19. Qxd7+ Kf8 20. Qd8+ Rxd8 21. Rxd8#",
+    "record": [
+      67,
+      20,
+      13
+    ]
+  }
+]

@@ -9,6 +9,7 @@ import re
 import sqlite3
 import tarfile
 from collections import Counter
+from decimal import Decimal
 
 import chess.pgn
 import requests
@@ -19,6 +20,92 @@ from run import RUNS, STRUCTURAL_MODELS
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def audit_clock(cfg, game, frames, start, sides, final, stats):
+    """Rebuild both Fischer clocks from wall time. Only played moves earn increments."""
+    h = game.headers
+    i = h["Round"]
+    check(h.get("TimeControl") == cfg["tc"] == cfg["base_tc"] == cfg["clock"],
+          f"Wrong time control in game {i}")
+    initial, inc = (Decimal(s) * 1_000_000_000 for s in cfg["clock"].split("+"))
+    check(initial == cfg["initial_ns"] > 0 and inc == cfg["inc_ns"] >= 0,
+          f"Inconsistent Fischer settings in game {i}")
+    clocks = [int(initial)] * 2
+    margin = cfg.get("time_margin_ns", 0)
+    check(type(margin) is int and (margin == 0 or 0 < margin < inc),
+          "Invalid time margin")
+    last = [{}, {}]
+    for ply, node in enumerate(game.mainline()):
+        where = f"game {i}, ply {ply}"
+        check("flag" not in frames[ply], f"Play continued after flag in {where}")
+        comment = " ".join(node.comments) if hasattr(node, "comments") else node.comment
+        if ply < start:
+            check("[%clk" not in comment and frames[ply]["engines"] == last,
+                  f"Book move used clock in {where}")
+            continue
+        color = ply % 2
+        side = sides[color]
+        entry = frames[ply]["engines"][color]
+        last[color] = entry
+        check(frames[ply]["engines"] == last, f"Carried report changed in {where}")
+        elapsed = entry.get("wallNs")
+        check(type(elapsed) is int and 0 < elapsed < clocks[color] + margin, f"Invalid move time in {where}")
+        clocks[color] += int(inc) - elapsed
+        check(entry.get("clockNs") == clocks[color], f"Incorrect remaining clock in {where}")
+        # PGN records the post-increment clock truncated to whole milliseconds.
+        clock = node.clock()
+        check(comment.count("[%clk") == 1 and clock is not None
+              and round(clock * 1000) == clocks[color] // 1_000_000, f"Wrong PGN clock in {where}")
+        stats[side + "_moves"] += 1
+        stats[side + "_wall_ns"] += elapsed
+        stats[side + "_uci_ms"] += entry.get("timeMs", 0)
+        stats[side + "_nodes"] += entry.get("nodes", 0)
+        if "nodes" not in entry:
+            stats[side + "_missing_nodes"] += 1
+        if "depth" in entry:
+            stats[side + "_depth_sum"] += entry["depth"]
+            stats[side + "_depth_count"] += 1
+
+    check(frames[-1]["engines"] == last, f"Unexpected terminal report in game {i}")
+    if h["Termination"] != "time forfeit":
+        check("flag" not in frames[-1], f"Unexpected flag in game {i}")
+        return
+    color = int(final.turn == chess.BLACK)
+    side = sides[color]
+    flag = frames[-1].get("flag")
+    check(isinstance(flag, dict) and flag.get("side") == side, f"Wrong flagged player in game {i}")
+    elapsed = flag.get("wallNs")
+    check(type(elapsed) is int and elapsed >= clocks[color] + margin
+          and flag.get("overNs") == elapsed - clocks[color], f"Invalid flag time in game {i}")
+    check(final.ply() < cfg["max_plies"] and not final.is_game_over()
+          and not final.is_repetition(3) and not final.is_fifty_moves(), f"Flag after game end in game {i}")
+    result = "1/2-1/2" if final.has_insufficient_material(not final.turn) else ("0-1", "1-0")[color]
+    check(h["Result"] == result, f"Incorrect result on time in game {i}")
+    stats[side + "_flags"] += 1
+
+
+def audit_clock_pairs(manifest, pairs, scores, db):
+    totals = Counter()
+    check(len(manifest["pairs"]) == len(pairs), "Wrong count of Fischer pairs")
+    for index, (record, stats) in enumerate(zip(manifest["pairs"], pairs)):
+        check(record["dev_points"] == [scores[index * 2 + n] / 2 for n in (1, 2)],
+              f"Wrong scores for pair {index + 1}")
+        for side in ("dev", "base"):
+            stats[side + "_time"] = max(1, round(stats[side + "_wall_ns"] / 1_000_000))
+            for key in ("wall_ns", "time", "uci_ms", "nodes", "moves", "depth_sum",
+                        "depth_count", "flags", "missing_nodes"):
+                field = side + "_" + key
+                check(record.get(field, 0 if key == "missing_nodes" else None) == stats[field],
+                      f"Wrong {field} for pair {index + 1}")
+        totals.update(stats)
+    actual = db.execute(
+        "SELECT SUM(timeloss), SUM(dev_time), SUM(base_time), SUM(dev_nodes), SUM(base_nodes) "
+        "FROM OpenBench_result WHERE test_id=?", (manifest["results"]["id"],)
+    ).fetchone()
+    check(actual == (totals["dev_flags"] + totals["base_flags"], totals["dev_time"],
+                     totals["base_time"], totals["dev_nodes"], totals["base_nodes"]),
+          "OpenBench time losses, wall time or node count mismatch")
 
 
 def expected_horizon(board, model):
@@ -43,6 +130,11 @@ def audit(test_id):
     results = manifest["results"]
     cfg = manifest["config"]
     check(not results["error"] and results["games"] == cfg["games"], "Incomplete match")
+    timed = bool(cfg.get("clock"))
+    check(timed == ("+" in cfg["tc"]), "Missing or inconsistent Fischer clock")
+    if timed:
+        check(results["id"] == test_id and results["tc"] == cfg["tc"], "Wrong Fischer match")
+        clock_pairs = [Counter() for _ in range(cfg["games"] // 2)]
     with requests.Session() as http:
         http.trust_env = False
         response = http.get(f"{URL}/api/pgns/{test_id}/", timeout=30)
@@ -64,6 +156,7 @@ def audit(test_id):
                 check(game and not game.errors, "Invalid PGN")
                 h = game.headers
                 i = int(h["Round"])
+                check(1 <= i <= cfg["games"], f"Invalid round {i}")
                 check(i not in scores, f"Duplicate round {i}")
                 replay = json.loads((RUNS / "replays" / f"{test_id}-{i}.json").read_text(encoding="utf8"))
                 check(pgn.strip() == replay["pgn"].strip(), f"PGN mismatch in round {i}")
@@ -195,18 +288,24 @@ def audit(test_id):
                         check(int((neural + handcrafted) / 2) == total,
                               f"Unexpected current score in game {i}, ply {ply}")
                     reports += 1
+                key = (i - 1) // 2
+                if timed and start is None and h["Termination"] == "time forfeit":
+                    start = len(moves)  # A player can flag on the first move out of book.
                 check(start is not None, f"Missing all reports for game {i}")
                 check(not cfg.get("no_adjudication") or h["Termination"] != "adjudicated",
                       f"Unexpected score adjudication in game {i}")
                 final = game.end().board()
-                if h["Termination"] == "ply limit":
+                if timed:
+                    audit_clock(cfg, game, frames, start, sides, final, clock_pairs[key])
+                if h["Termination"] == "time forfeit":
+                    check(timed, f"Time forfeit without Fischer clock in game {i}")
+                elif h["Termination"] == "ply limit":
                     check(len(moves) >= cfg["max_plies"] and h["Result"] == "1/2-1/2",
                           f"Invalid ply-limit draw in game {i}")
                 elif h["Termination"] != "adjudicated":
                     outcome = final.outcome(claim_draw=True)
                     check(outcome and outcome.result() == h["Result"],
                           f"Invalid terminal result in game {i}")
-                key = (i - 1) // 2
                 prefix = tuple(moves[:start])
                 check(prefix == starts.setdefault(key, prefix), "Mismatched pair opening")
                 terminations[h["Termination"]] += 1
@@ -226,6 +325,8 @@ def audit(test_id):
             "SELECT dev_time_control,base_time_control FROM OpenBench_test WHERE id=?", (test_id,)
         ).fetchone()
         check(actual_limits == (cfg["tc"], cfg.get("base_tc", cfg["tc"])), "OpenBench limits mismatch")
+        if timed:
+            audit_clock_pairs(manifest, clock_pairs, scores, db)
         for side in ("dev", "base"):
             if not cfg.get(side + "_engine"):
                 continue

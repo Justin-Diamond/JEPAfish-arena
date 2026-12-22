@@ -1,0 +1,246 @@
+"""Rebuild both public leaderboard snapshots, CSVs and rating intervals offline.
+
+python bench/publish_clocks.py uses only the public research checkout and NumPy.
+The optional --collect step requires the verified private match manifests.
+"""
+import argparse
+from collections import Counter
+import csv
+from itertools import combinations
+import json
+from pathlib import Path
+
+import numpy as np
+from rr_ratings import centered
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "public" / "arena384"
+DATA = ROOT / "public" / "study-data"
+RUN = ROOT / "runs" / "arena-ltc-250"
+INPUT = DATA / "clock-pairs.json"
+FISH, BENCH = "Super JEPAfish", "Classic Benchmark NNUE"
+INTERNAL = {"JEPAfish": FISH, "NNUE Benchmark": BENCH}
+SOURCE = "https://computer-chess-index.github.io/cci/CCIRatings2.html"
+# CCI E1, 21 December 2026. Same five single-thread release matches at both clocks.
+REFS = {
+    "Stockfish 19": [3640, 3536], "PlentyChess 8": [3602, 3401],
+    "Reckless 0.9.0": [3613, 3457], "Berserk 14": [3567, 3352],
+    "Koivisto 9": [3406, 3209],
+}
+REPS, SEED = 5000, 701
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def save(path, value, pretty=False):
+    path.write_text(json.dumps(value, indent=2 if pretty else None, ensure_ascii=False,
+                               allow_nan=False, separators=None if pretty else (",", ":")) + "\n",
+                    encoding="utf-8", newline="\n")
+
+
+def collect(speed):
+    """Only publish pair scores, clock totals and public identifiers."""
+    ltc = read(RUN/"standings.json")
+    assert ltc["final"] and ltc["audited_only"] and ltc["games"] == 7800
+    assert ltc["tc"] == "60+0.6" and ltc["flag_tolerance_ms"] == 250
+    assert not any(x["flags"] for x in ltc["rows"])
+    starts, scores, long = None, {}, []
+    for event, matches in (("speed", speed["matches"]), ("long", ltc["matches"])):
+        for m in matches:
+            key = str(m["id"])
+            assert key not in scores
+            root = RUN if event == "long" else ROOT/"runs"
+            t = read(root/f"match-{key}.json")
+            assert not t["results"]["error"] and t["results"]["games"] == 100
+            if starts is None:
+                starts = sorted(t["openings"])
+            assert len(set(starts)) == len(starts) == 50 and sorted(t["openings"]) == starts
+            turns = sorted(t["pairs"], key=lambda p:p["opening"])
+            assert [p["opening"] for p in turns] == starts
+            scores[key] = "".join(str(int(2*pts)) for pair in turns for pts in pair["dev_points"])
+            if event == "long":
+                assert (RUN/"verified"/(key+".txt")).exists()
+                assert t["config"]["tc"] == "60+0.6" and t["config"]["time_margin_ns"] == 250000000
+                assert t["results"]["dev"] == m["dev"] and t["results"]["base"] == m["base"]
+                delta = t["results"].get("openbench_elo_lower_point_upper", [None]*3)
+                long.append(dict(id=m["id"], dev=INTERNAL.get(m["dev"],m["dev"]),
+                                 base=INTERNAL.get(m["base"],m["base"]), w=m["wins"], d=m["draws"],
+                                 l=m["losses"], scorePct=m["score_pct"], dev_stats=m["dev_stats"],
+                                 base_stats=m["base_stats"], bounds=delta))
+            else:
+                assert m["verified"]
+    save(INPUT, dict(openings=starts, legend="100 digits per test, two per opening in listed order, from the first engine's perspective. 2 win, 1 draw, 0 loss.",
+                     scores=scores, long=long, originalLongMean=ltc["scale_mean"]))
+
+
+def stats(parts, name, plies):
+    def total(k):
+        return sum(s[k] for s in parts) if all(k in s for s in parts) else None
+    n, ns, nodes, depths = map(total, ("moves","wall_ns","nodes","depth_count"))
+    return dict(moves=n, ms=round(ns/n/1e6,3), wallNS=ns, wall=round(ns/1e9,6),
+                nodes=round(nodes/n,2) if nodes is not None else None,
+                nps=round(nodes/ns*1e9) if nodes is not None else None,
+                plies=round(plies,2), depth=round(total("depth_sum")/depths,2) if depths else None,
+                flags=total("flags"), seldepth=None, horizon=4 if name==FISH else None,
+                forecasts=1 if name==FISH else None, acpl=None, acplComplete=False,
+                n=0, judgedGames=0, bestPct=None, medianCp=None, acplCI=None,
+                ge50Pct=None, ge100Pct=None, ge200Pct=None)
+
+
+def primary(source, original):
+    roster = {r["name"]:r for r in original["rows"]}
+    matches, rows, totals, outcomes = [], [], {}, {}
+    for m in source["long"]:
+        a, b = m["dev"], m["base"]
+        low, delta, high = m["bounds"]
+        match = {k: m[k] for k in ("id","dev","base","w","d","l","scorePct")}
+        match.update(origin="long", games=100, verified=True, tc="60+0.6", jobs=8, book="final50.txt",
+                     acplComplete=False, delta=delta,lo=low,hi=high)
+        plies = (m["dev_stats"]["moves"] + m["base_stats"]["moves"])/100
+        # Retain average full game length, including the book moves.
+        plies += source["bookPlies"]
+        for side, name, w, l in (("dev",a,m["w"],m["l"]),("base",b,m["l"],m["w"])):
+            s = m[side+"_stats"]
+            match[side+"Stats"] = stats([s], name, plies)
+            totals.setdefault(name,[]).append(s)
+            outcomes.setdefault(name,Counter()).update(w=w,d=m["d"],l=l,plies=plies)
+        matches.append(match)
+    for name, record in outcomes.items():
+        metadata = {k:v for k,v in roster[name].items() if k in (
+            "name","parameters","weightMB","mb","peakMiB","group","source","notes","engineBytes","arenaPackageMB")}
+        w,d,l = [record[k] for k in "wdl"]
+        assert w+d+l == 1200
+        rows.append(dict(**metadata, origin="long", games=1200,w=w,d=d,l=l,
+                         scorePct=round(100*(w+d/2)/1200,2),
+                         **stats(totals[name],name,record["plies"]/12)))
+    assert len(matches)==78 and len(rows)==13
+    return dict(schema=1, rows=rows, matches=matches, final=True, poolComplete=True, dashboardComplete=True,
+                acplComplete=False, provisional=False, missing=[], training=[], calibrations=[], pilotRatings=[],
+                counts=dict(games=7800,pairings=78,expectedGames=7800,expectedPairings=78,calibrationGames=0,
+                            gamesPerPlayerAtCompletion=1200,judgedGames=0,sampledDecisions=0,flags=0),
+                poolGaps={}, directMatches={}, flagToleranceMs=250, flags=0, tc="60+0.6",
+                methods=dict(schedule="60 seconds per side plus 600 ms after each accepted move. The full elapsed time counts. A 250 ms overrun triggers a flag. No time forfeits occurred. Ten shared AMD hosts ran up to eight games each, with one thread and 16 MiB hash per player where supported. Leela ran on CPU."))
+
+
+def evaluate(event, field, source, draws):
+    speed = event == "speed"
+    players = [r["name"] for r in field["rows"]]
+    allpairs = {frozenset(k) for k in combinations(players,2)}
+    by_opening = np.zeros((50, len(players)))
+    actual, results = {}, {}
+    for m in field["matches"]:
+        a,b = m["dev"],m["base"]
+        allpairs.remove(frozenset((a,b)))
+        s = source["scores"][str(m["id"])]
+        assert len(s)==100 and [s.count(v) for v in "210"] == [m[k] for k in "wdl"]
+        for name, rev in ((a,False),(b,True)):
+            actual.setdefault(name,Counter()).update(w=m["l" if rev else "w"],d=m["d"],l=m["w" if rev else "l"])
+        pts = np.fromiter(map(int,s),float).reshape(50,2).sum(axis=1)/2
+        by_opening[:,players.index(a)] += pts
+        by_opening[:,players.index(b)] += 2-pts
+        if FISH in (a,b):
+            results[b if FISH==a else a] = (m, pts if FISH==a else 2-pts)
+    assert not allpairs
+    samples = draws @ by_opening
+    raw = np.vstack([centered(samples[i:i+200],100) for i in range(0,len(samples),200)])
+    anchor_col = [players.index(n) for n in REFS]
+    published = np.array([v[int(speed)] for v in REFS.values()])
+    aligned = raw + (published.mean()-raw[:,anchor_col].mean(axis=1))[:,None]
+    np.testing.assert_allclose(aligned[:,anchor_col].mean(axis=1),published.mean())
+    lookup = {row["name"]:row for row in field["rows"]}
+    for n, row in lookup.items():
+        assert [row[k] for k in "wdl"]==[actual[n][k] for k in "wdl"]
+        i = players.index(n)
+        row["localElo"] = row["elo"] if speed else round(float(raw[0,i]+source["originalLongMean"]),2)
+        point, low, high = summarize(aligned[:,i])
+        row.update(elo=round(point),eloLo=round(low),eloHi=round(high),estimate=point,openingCI=[low,high])
+    field["rows"].sort(key=lambda r:-r["estimate"])
+    for i,row in enumerate(field["rows"],1):
+        row["rank"]=i
+    diff, low, high = summarize(aligned[:,players.index(FISH)]-aligned[:,players.index(BENCH)])
+    field["poolGaps"]["superVsRegularBenchmark"]=dict(dev=FISH,base=BENCH,delta=diff,lo=low,hi=high,resamples=REPS)
+    field["directMatches"]["superVsRegularBenchmark"] = results[BENCH][0]
+    anchors = [dict(name=n,elo=v[int(speed)],localElo=lookup[n]["localElo"]) for n,v in REFS.items()]
+    note = ("A flexible 20 ms move target differs from the CCI short clock. This is a rough speed proxy."
+            if speed else "The Arena matches the CCI long clock. Hardware, openings and opponents differ.")
+    field.update(event=event,calibration=dict(source="CCI E1 STC" if speed else "CCI E1 LTC",url=SOURCE,
+                 date="2026-12-21",anchors=anchors,clock="20 ms target" if speed else "60 + 0.6",
+                 referenceClock="8 + 0.08" if speed else "60 + 0.6",
+                 offset=round(float(np.mean([a["elo"]-a["localElo"] for a in anchors])),2),
+                 note=note,proxy=speed))
+    field["methods"].update(repetitions=REPS,seed=SEED,confidence=.95,
+        pool="Balanced Bradley–Terry fit with one virtual draw per player.",
+        calibration="The five common releases have the same mean rating here as in the Computer Chess Index. "+note,
+        bootstrap="Each of 5,000 resamples keeps both colors of each opening together across all pairings and recomputes the offset. The 95% intervals omit reference-list and hardware uncertainty.")
+    if speed:
+        for k in ("levels","pending"):field["methods"].pop(k,None)
+        field["calibrations"]=[]
+        field["independentCalibration"]={}
+        field["counts"]["calibrationGames"]=0
+        field["counts"]["newCalibrations"]=0
+    metrics = ("games","w","d","l","scorePct","ms","depth","nodes","nps","flags")
+    export = []
+    for row in field["rows"]:
+        name=row["name"]
+        export.append(dict(rank=row["rank"],engine=label(name),rating_basis=field["calibration"]["source"],
+                    estimate=row["estimate"],opening_lo95=row["openingCI"][0],opening_hi95=row["openingCI"][1],
+                    reference_elo=REFS[name][int(speed)] if name in REFS else None,
+                    **{k:row.get(k) for k in metrics},parameters=row["parameters"],mb=row["mb"],acpl=row.get("acpl")))
+    opponents = []
+    for row in field["rows"]:
+        name=row["name"]
+        if name==FISH:continue
+        m, pts=results[name]
+        score,lo,hi=summarize(draws@pts)
+        dev=m["dev"]==FISH
+        opponents.append(dict(opponent=label(name),estimated_elo=row["estimate"],wins=m["w" if dev else "l"],
+                  draws=m["d"],losses=m["l" if dev else "w"],score_pct=score,lo95=lo,hi95=hi,
+                  game_list="https://jepafish.com/?games="+str(m["id"])))
+    for suffix, items in (("field",export),("opponents",opponents)):
+        with (DATA/f"{event}-{suffix}.csv").open("w", newline="",encoding="utf8") as fp:
+            writer=csv.DictWriter(fp,fieldnames=items[0].keys())
+            writer.writeheader()
+            writer.writerows(items)
+    save(OUTPUT/("field.json" if speed else "long-field.json"),field)
+    hero=lookup[FISH]
+    print(event,hero["estimate"],hero["openingCI"],"gap",diff,low,high)
+    return dict(elo=hero["elo"],rank=hero["rank"],games=field["counts"]["games"],players=len(players),
+                stockfish2400=True,engineBytes=hero["engineBytes"],ratings={r["name"]:r["elo"] for r in field["rows"]})
+
+
+def summarize(v):
+    q=np.quantile(v[1:],[.025,.975],method="inverted_cdf")
+    return [round(float(x),2) for x in (v[0],*q)]
+
+
+LABELS = read(ROOT/"arena-names.json")
+def label(n):
+    return LABELS.get(n,n)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--collect",action="store_true")
+    args=parser.parse_args()
+    speed=read(OUTPUT/"original-field.json")
+    if args.collect: collect(speed)
+    source=read(INPUT)
+    assert len(source["scores"])==429
+    # Every opening occurs twice per pairing. Count the moves already on the board.
+    book = [line for line in (ROOT/"bench/final50.txt").read_text(encoding="utf8").splitlines()
+            if line.strip() and not line.startswith("#")]
+    assert sorted(s.split("|")[0].strip() for s in book)==source["openings"]
+    source["bookPlies"]=np.mean([len(s.split("|")[-1].split()) for s in book])
+    sampled=np.random.default_rng(SEED).integers(50,size=(REPS,50))
+    draws=np.zeros((REPS+1,50))
+    draws[0]=1
+    np.add.at(draws,(np.arange(1,REPS+1)[:,None],sampled),1)
+    first=evaluate("long",primary(source,speed),source,draws)
+    first["speed"]=evaluate("speed",speed,source,draws)
+    save(ROOT/"arena-summary.json",first,True)
+
+
+if __name__=="__main__":
+    main()

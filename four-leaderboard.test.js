@@ -83,7 +83,7 @@ test("Stockfish profiles distinguish the requested setting from the fitted ratin
     assert.deepEqual(trainingGames(key), trainingGames(uncapped));
   }
   assert.match(describeEngine(STOCKFISH_2400).play, /UCI_LimitStrength.*UCI_Elo.*2,400/);
-  assert.match(fieldRoles[STOCKFISH_2400], /local Elo.*Arena games/);
+  assert.match(fieldRoles[STOCKFISH_2400], /Arena rating.*selected time control/);
   for (const level of [1900, 2200, 2500, 2800]) {
     const key = `Stockfish 19 (${level})`;
     assert.equal(arenaName(key), key);

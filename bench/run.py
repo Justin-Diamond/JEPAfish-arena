@@ -8,6 +8,7 @@ import multiprocessing
 import os
 import random
 import re
+import threading
 import time
 from collections import deque
 from concurrent.futures import ProcessPoolExecutor
@@ -66,6 +67,7 @@ def options(argv=None):
     tc.add_argument("--depth", type=int, help="Fixed search depth in plies")
     parser.add_argument("--base-depth", type=int, help="Override the base JEPA player's depth with --depth")
     tc.add_argument("--movetime", type=int, help="Fixed milliseconds per move")
+    tc.add_argument("--clock", help="Fischer clock in seconds per player, e.g. 60+0.6")
     parser.add_argument("--book", type=Path, default=ROOT / "bench/openings.txt")
     parser.add_argument("--games", type=int, default=20)
     parser.add_argument("--seed", type=int, default=42)
@@ -103,7 +105,13 @@ def options(argv=None):
         parser.error("Use a depth of 1-64 plies")
     if args.base_depth is not None and (not args.depth or args.dev_engine or args.base_engine or not 1 <= args.base_depth <= 64):
         parser.error("Use --base-depth 1-64 with --depth and two JEPA players")
-    if args.nodes is None and args.depth is None and args.movetime is None:
+    if args.clock is not None:
+        if not re.fullmatch(r"\d+(?:\.\d{1,3})?\+\d+(?:\.\d{1,3})?", args.clock):
+            parser.error("Expected seconds+increment with millisecond precision")
+        args.initial_ns, args.inc_ns = [round(float(x) * 1000) * 1_000_000 for x in args.clock.split("+")]
+        if not args.initial_ns:
+            parser.error("Expected a positive starting clock")
+    elif args.nodes is None and args.depth is None and args.movetime is None:
         args.nodes = 8000
     if any(n is not None and n <= 0 for n in (args.nodes, args.movetime)):
         parser.error("Expected a positive search budget")
@@ -112,7 +120,9 @@ def options(argv=None):
         for label in [args.dev_label, args.base_label]
     ):
         parser.error("Use distinct, plain-text model labels")
-    args.tc = f"D={args.depth}" if args.depth else f"MT={args.movetime}" if args.movetime else f"N={args.nodes}"
+    args.tc = args.clock or (f"D={args.depth}" if args.depth else f"MT={args.movetime}" if args.movetime else f"N={args.nodes}")
+    if not args.clock:
+        del args.clock  # Keep historical manifest schemas unchanged.
     args.base_tc = f"D={args.base_depth}" if args.base_depth else args.tc
     return args
 
@@ -123,6 +133,17 @@ def search_limit(args, side="dev"):
     if args.movetime:
         return chess.engine.Limit(time=args.movetime / 1000)
     return chess.engine.Limit(nodes=args.nodes)
+
+
+def clock_limit(clocks, inc_ns):
+    return chess.engine.Limit(white_clock=clocks[0] / 1e9, black_clock=clocks[1] / 1e9,
+                              white_inc=inc_ns / 1e9, black_inc=inc_ns / 1e9)
+
+
+def flag_result(board):
+    if board.has_insufficient_material(not board.turn):
+        return "1/2-1/2"
+    return "0-1" if board.turn else "1-0"
 
 
 def schedule(args):
@@ -250,7 +271,23 @@ def play(args, engines, test_id, number, opening, stats, heartbeat=None):
     scores = []
     last_publish = 0
     last_heartbeat = time.monotonic()
-    limits = {s: search_limit(args, s) for s in ("dev", "base")}
+    timed = bool(getattr(args, "clock", None))
+    if timed:
+        headers["TimeControl"] = args.tc
+        clocks = [args.initial_ns] * 2
+    else:
+        limits = {s: search_limit(args, s) for s in ("dev", "base")}
+
+    def publish(done):
+        pgn = "\n".join(f'[{k} "{v}"]' for k, v in headers.items())
+        pgn += "\n\n" + " ".join(moves) + " " + headers["Result"]
+        data = {"pgn": pgn, "testId": test_id, "gameNumber": number, "frames": frames}
+        if done:
+            snapshot(RUNS / "replays" / f"{test_id}-{number}.json", data)
+        if not args.no_feed:
+            snapshot(ROOT / "feed.json", data)
+        return pgn
+
     while headers["Result"] == "*":
         if heartbeat and time.monotonic() - last_heartbeat >= 20:
             if heartbeat("clientHeartbeat").get("stop"):
@@ -258,12 +295,41 @@ def play(args, engines, test_id, number, opening, stats, heartbeat=None):
             last_heartbeat = time.monotonic()
         color = int(board.turn == chess.BLACK)
         side = "dev" if color == dev_color else "base"
-        started_ns = time.perf_counter_ns()
-        response = engines[side].play(board, limits[side], game=(test_id, number), info=chess.engine.INFO_ALL)
-        stats[side + "_wall_ns"] += time.perf_counter_ns() - started_ns
+        limit = clock_limit(clocks, args.inc_ns) if timed else limits[side]
+        if timed:
+            # SimpleEngine disables its transport timeout for a game clock.
+            # A wedged process should interrupt the batch for recovery, never hang the pool.
+            watchdog = threading.Timer(clocks[color] / 1e9 + 15, engines[side].close)
+            watchdog.daemon = True
+            watchdog.start()
+        try:
+            started_ns = time.perf_counter_ns()
+            response = engines[side].play(board, limit, game=(test_id, number), info=chess.engine.INFO_ALL)
+            elapsed_ns = time.perf_counter_ns() - started_ns
+        finally:
+            if timed:
+                watchdog.cancel()
+        if timed:
+            clocks[color] -= elapsed_ns
+            if clocks[color] <= -getattr(args, "time_margin_ns", 0):
+                # A tournament grace margin only moves the flag threshold.
+                # Actual time, including any overrun, is still debited in full.
+                headers.update(Result=flag_result(board), Termination="time forfeit")
+                stats[side + "_flags"] += 1
+                frames[-1]["flag"] = {"side": side, "wallNs": elapsed_ns, "overNs": -clocks[color]}
+                pgn = publish(True)
+                break
+            clocks[color] += args.inc_ns
+        stats[side + "_wall_ns"] += elapsed_ns
         external_path = getattr(args, side + "_engine", None)
         entry = report(board, response.move, response.info, external_path is not None,
                        classical=bool(external_path and Path(external_path).name == "classical384.exe"))
+        if timed:
+            entry.update(wallNs=elapsed_ns, clockNs=clocks[color])
+            stats[side + "_moves"] += 1
+            if "depth" in entry:
+                stats[side + "_depth_sum"] += entry["depth"]
+                stats[side + "_depth_count"] += 1
         if args.depth:
             entry["limit"] = args.tc if side == "dev" else args.base_tc
         # Attach the observation to the position actually searched; carry only the
@@ -291,6 +357,9 @@ def play(args, engines, test_id, number, opening, stats, heartbeat=None):
             comment += f", n={entry['nodes']}"
         if "seldepth" in entry:
             comment += f", sd={entry['seldepth']}"
+        if timed:
+            mins, seconds = divmod(clocks[color] // 1_000_000, 60000)
+            comment += f" [%clk {mins//60}:{mins%60:02}:{seconds//1000:02}.{seconds%1000:03}]"
         moves.append(prefix + board.san(response.move) + " {" + comment + "}")
         board.push(response.move)
         frames.append({"engines": frames[-1]["engines"].copy()})
@@ -299,14 +368,8 @@ def play(args, engines, test_id, number, opening, stats, heartbeat=None):
         )
         done = headers["Result"] != "*"
         if done or (not args.no_feed and time.monotonic() - last_publish >= .20):
-            pgn = "\n".join(f'[{k} "{v}"]' for k, v in headers.items())
-            pgn += "\n\n" + " ".join(moves) + " " + headers["Result"]
-            data = {"pgn": pgn, "testId": test_id, "gameNumber": number, "frames": frames}
-            if done:
-                snapshot(RUNS / "replays" / f"{test_id}-{number}.json", data)
-            if not args.no_feed:
-                snapshot(ROOT / "feed.json", data)
-                last_publish = time.monotonic()
+            pgn = publish(done)
+            last_publish = time.monotonic()
     value = {"1-0": 2, "0-1": 0, "1/2-1/2": 1}[headers["Result"]]
     print(f"#{test_id} game {number}: {title} {names[0]} vs {names[1]} "
           f"{headers['Result']} ({headers['Termination']}, {board.ply()} plies)", flush=True)
@@ -365,7 +428,8 @@ def start_external(args, cleanup, hashes, side="base"):
                         adjacent = Path(str(path) + "." + suffix)
                         if adjacent.is_file():
                             hashes[side + "_" + key + "_" + suffix] = digest(adjacent)
-    probe = search_limit(args) if args.movetime else chess.engine.Limit(depth=2) if args.depth else chess.engine.Limit(nodes=1000)
+    probe = (chess.engine.Limit(time=.1) if getattr(args, "clock", None) else
+             search_limit(args) if args.movetime else chess.engine.Limit(depth=2) if args.depth else chess.engine.Limit(nodes=1000))
     board = chess.Board()
     sample = uci.play(board, probe, info=chess.engine.INFO_ALL)
     report(board, sample.move, sample.info, external=True)
@@ -426,6 +490,9 @@ def start_players(args, cleanup):
 def pair(args, engines, test_id, index, opening, heartbeat=None):
     stats = {"dev_wall_ns": 0, "dev_uci_ms": 0, "dev_nodes": 0,
                  "base_wall_ns": 0, "base_uci_ms": 0, "base_nodes": 0}
+    if getattr(args, "clock", None):
+        stats.update({s + "_" + key: 0 for s in ("dev", "base")
+                      for key in ("moves", "depth_sum", "depth_count", "flags")})
     games = [play(args, engines, test_id, n, opening, stats, heartbeat)
              for n in [index * 2 + 1, index * 2 + 2]]
     scores, pgns = zip(*games)

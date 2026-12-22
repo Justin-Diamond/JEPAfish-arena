@@ -1,0 +1,54 @@
+{
+  "label": "CCI",
+  "published": "2026-12-21",
+  "url": "https://computer-chess-index.github.io/cci/CCIRatings2.html",
+  "protocol": "E1, one thread, LTC 60+0.60",
+  "engines": {
+    "Stockfish 19": {
+      "entry": "Stockfish 19.0",
+      "rating": 3640,
+      "listed_margin": 18,
+      "games": 700,
+      "offset": 405.26,
+      "jepafish_if_only_reference": 2672.45,
+      "jepafish_if_omitted": 2662.21
+    },
+    "PlentyChess 8": {
+      "entry": "PlentyChess 8.0.0",
+      "rating": 3602,
+      "listed_margin": 32,
+      "games": 222,
+      "offset": 398.14,
+      "jepafish_if_only_reference": 2665.33,
+      "jepafish_if_omitted": 2663.99
+    },
+    "Reckless 0.9.0": {
+      "entry": "Reckless 0.9.0",
+      "rating": 3613,
+      "listed_margin": 25,
+      "games": 414,
+      "offset": 411.12,
+      "jepafish_if_only_reference": 2678.31,
+      "jepafish_if_omitted": 2660.75
+    },
+    "Berserk 14": {
+      "entry": "Berserk 14",
+      "rating": 3567,
+      "listed_margin": 26,
+      "games": 340,
+      "offset": 394.5,
+      "jepafish_if_only_reference": 2661.69,
+      "jepafish_if_omitted": 2664.9
+    },
+    "Koivisto 9": {
+      "entry": "Koivisto 9.0",
+      "rating": 3406,
+      "listed_margin": 23,
+      "games": 484,
+      "offset": 376.32,
+      "jepafish_if_only_reference": 2643.51,
+      "jepafish_if_omitted": 2669.44
+    }
+  },
+  "mean_offset": 397.07
+}

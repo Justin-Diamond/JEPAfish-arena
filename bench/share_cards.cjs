@@ -6,13 +6,13 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const QRCode = require("qrcode-terminal/vendor/QRCode");
 const levels = require("qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel");
-const field = require("../public/arena384/field.json");
-const match = require("../public/study-data/stockfish-2400.json");
+const field = require("../public/arena384/long-field.json");
+const match = {test:876, opponent:"Stockfish 19", setting:2400};
 const game = field.matches.find(m => m.id === match.test);
 const player = field.rows.find(row => row.name === game.dev);
 assert.equal(game.base, match.opponent + " (" + match.setting + ")");
-assert.deepEqual([game.w, game.d, game.l], [match.wins, match.draws, match.losses]);
-assert.equal(match.conditions.UCI_LimitStrength, true);
+assert.deepEqual([game.w, game.d, game.l], [79, 13, 8]);
+assert.equal(field.calibration.source, "CCI E1 LTC");
 const digits = n => n.toLocaleString("en-US");
 const site = "https://jepafish.com/";
 // Size of JEPAfish.exe in the Windows x64 v0.1.0 release, excluding the
@@ -76,7 +76,7 @@ a svg{width:70px;height:70px;padding:13px}
 <h1>JEPA<i>fish</i></h1>
 <p><strong>Tiny engine. Tough opponent.</strong>A single JEPA predictor trains an NNUE evaluator and guides alpha-beta search, with labeled neurons to improve interpretability.</p>
 <section>
-<div><b>${digits(player.elo)}</b><small>Arena Elo</small></div>
+<div><b>${digits(player.elo)}</b><small>Est. Arena Elo</small></div>
 <div><b>${game.w}W &nbsp;${game.d}D &nbsp;${game.l}L</b><small>vs. ${match.opponent} (${digits(match.setting)} setting)</small></div>
 </section>
 <footer>

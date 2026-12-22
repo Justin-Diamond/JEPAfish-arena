@@ -3,15 +3,15 @@ import arena from "./arena-summary.json" with { type: "json" };
 
 export const fieldRoles = {
   "Classical Benchmark": "How well does the rule score play on its own? The research study also compares this engine with a supervised 50/50 blend under the same fixed search window.",
-  "Stockfish 19": "This entry measures full-strength Stockfish 19 at 20 ms per move. The Arena ranks its 2,400 setting separately.",
-  [STOCKFISH_2400]: "This entry tests how Stockfish’s requested strength of 2,400 translates to play at 20 ms per move. Its local Elo is estimated from its own Arena games and may differ from 2,400.",
+  "Stockfish 19": "This entry measures full-strength Stockfish 19. The Arena ranks its 2,400 setting separately.",
+  [STOCKFISH_2400]: "This entry tests how Stockfish’s requested strength of 2,400 translates to tournament play. Its Arena rating comes from the games it played under the selected time control.",
   "Stockfish 16": "An earlier generation of the same engine. Comparing the two unrestricted releases helps show how a short clock can favor different tradeoffs between speed and evaluation.",
   "Smallbrain 7": "A compact NNUE benchmark. At 394,753 parameters, it shows how strong a small incremental evaluator can be when paired with well-tuned search.",
   "Weiss 2": "A classical baseline for what a search engine can achieve with explicit evaluation rules and zero neural weights.",
   "TinyPawn David": "A compact transformer policy. Its direct move predictions provide a useful comparison for the Searchless and Oracle engines.",
   "TinyPawn Goliath": "The larger companion to David. This pair shows how much strength can come from increasing model size while retaining a single move prediction.",
   "ChessDux": "A chess language model that treats moves as a sequence. It tests a different way to choose a move without a search tree.",
-  "Lc0 0.32.1": "A comparison with neural policy and value predictions guiding Monte Carlo tree search. Its CPU-only results describe this configuration at a short time limit.",
+  "Lc0 0.32.1": "A comparison with neural policy and value predictions guiding Monte Carlo tree search. These results reflect a CPU-only configuration.",
   "ChessJEPA Difference": "A direct comparison with another JEPA-trained representation. This checkpoint ranks moves by their effect on the representation without searching replies.",
   "LeWM-Chess": "A visual world model trained to anticipate the effect of actions. The tested policy chooses a move directly. Its separate planning variant is outside this comparison.",
   "Koivisto 9": "A bridge between compact evaluators and the strongest engines. Its simple output head reads a richer representation conditioned on king locations.",

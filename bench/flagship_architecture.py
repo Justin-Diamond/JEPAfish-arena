@@ -27,6 +27,7 @@ SOURCES = [
     ("fanXvirat", "LeWM-Chess, move selection", "Hugging Face Spaces, revision 9c73b24", "https://huggingface.co/spaces/fanXvirat/LeWM-chess/blob/9c73b242795650ba2e90ea97228abcd340657362/app.py#L26-L33"),
     ("Lichess", "Open database", "Annotated standard chess games", "https://database.lichess.org/"),
     ("A. Grant and contributors", "OpenBench", "Chess engine testing framework", "https://github.com/AndyGrant/OpenBench"),
+    ("Computer Chess Index", "Ratings by time control", "E1, 21 December 2026", "https://computer-chess-index.github.io/cci/CCIRatings2.html"),
 ]
 
 
@@ -38,7 +39,7 @@ def references():
     rows = "".join(f'<p><b>[{i}]</b> {author.rstrip(".")}. <a href="{link}">{escape(title)}</a>. {venue}.</p>'
                    for i,(author,title,venue,link) in enumerate(SOURCES,1))
     return f"""<section class="full references" id="references"><h2>References and reproducibility</h2>
-<p>The architecture and experimental methods draw on the following work. All Elo estimates, decision counts and timing measurements in this paper come from the JEPAfish experiments. External engines retain their own training procedures and licenses.</p>
+<p>The Arena measured the games and timings. Its estimates use published CCI ratings [18] as reference points. <a href="https://github.com/computer-chess-index/cci/blob/main/METHODOLOGY.md">CCI methodology</a> explains the hardware and scale.</p>
 <div class="prose">{rows}</div>
 <h3>Eight additional explicit heuristics per side</h3>
 <div class="prose"><p>Knight centrality is the sum of the knights’ distances to the nearest edge divided by six. Queen mobility counts attacked squares outside friendly occupancy and divides by 27. Each pawn beyond the first on its file counts as doubled. Exposed pieces are attacked, undefended non-kings. For both counts n, the target is 0.25 + 0.12n.</p>
@@ -48,7 +49,7 @@ def references():
 <p><b>Evidence.</b> The <a href="./?openbench=1">public results</a> link to games with their recorded telemetry. The <a href="./study-data/flagship-curve.json">checkpoint manifest</a> includes hashes. The <a href="./study-data/flagship-mae.json">error measurements</a> and <a href="./study-data/flagship-ladder.json">calibration matches</a> are separate from the ranked tournament. Earlier <a href="./study-data/trials.json">pilot matches</a> compare alternative designs.</p></div>
 <p class="caption"><b>Reuse and credit.</b> © 2026 Justin Diamond. Original paper, figures and analysis · <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. Credit Justin Diamond, link to the study and license, and indicate changes. The engine and weights have separate terms. <a href="{REPO}/blob/main/LICENSE">{COPY["credit"]}</a>. Third-party terms still apply.</p>
 <p class="caption" role="doc-footnote">OpenAI GPT-6.3 Astra assisted with the development of JEPAfish.</p>
-<footer><a href="./?play=1">Play JEPAfish</a><a href="{REPO}">JEPAfish source code</a><a href="{REPO}-arena">JEPAfish Arena code</a><a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">Windows x64 engine</a><a href="./Championship.xlsx">Results workbook</a><a href="./JEPAfish-OpenBench-PGN.zip">Portable Game Notation (PGN) archive</a></footer></section>"""
+<footer><a href="./?play=1">Play JEPAfish</a><a href="{REPO}">JEPAfish source code</a><a href="{REPO}-arena">JEPAfish Arena code</a><a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">Windows x64 engine</a><a href="./study-data/long-field.csv">Results</a><a href="./JEPAfish-60s-PGN.zip">Portable Game Notation (PGN) archive</a></footer></section>"""
 
 
 COLORS = {"net": ("#e8eff4", "#304d62"), "jepa": ("#fff0d3", "#874600"),
@@ -117,7 +118,7 @@ def search_figure():
     d.box(1, 140, 176, "ink", "Play 13.dxc5", "Depth 6", "+86 cp")
     for path in ("M177 52H208","M410 52H442","M663 52H695","M818 96V137","M698 184H666","M445 184H413","M211 184H180"):
         d.arrow(path)
-    return d.figure('<b>Figure 4a. One prediction, three window attempts.</b> In <a href="./?test=632&amp;game=1&amp;ply=24">game 1 against NNUE Benchmark</a>, one attempt reached or exceeded the upper bound. After one retry, JEPAfish finished six plies and 14,215 nodes in 11 ms. The search score came from examining legal continuations.')
+    return d.figure('<b>Figure 4a. One prediction, three window attempts.</b> In <a href="./?test=632&amp;game=1&amp;ply=24">game 1 against NNUE Benchmark at 20 ms</a>, one attempt reached or exceeded the upper bound. After one retry, JEPAfish finished six plies and 14,215 nodes in 11 ms. The search score came from examining legal continuations.')
 
 
 def training():
@@ -174,7 +175,7 @@ def search_path(fish):
 <p>JEPAfish prioritizes a cached move, promotions and captures, then quiet moves that previously caused cutoffs. The 16 MiB transposition table stores moves, depths and score bounds. A quiet cutoff adds depth squared to that move’s history score.</p>
 <p>At depth three or more, eligible quiet moves from the fifth onward receive a one-ply reduction. From the eleventh move at depth six or more the reduction reaches two. Checking moves and evasions are exempt. At eligible narrow-window nodes the engine tests a hypothetical pass from depth three. At depths one to three it can also stop if the static score clears the upper bound by 115 cp per remaining ply.</p>
 <p>At the frontier, quiescence search follows captures and promotions, or all legal escapes in check. The evaluator scores actual boards. Search determines the best line, depth reached and final move.</p>
-<h3>What sets the actual depth?</h3><p>For a 20 ms request JEPAfish reserves 2 ms. The engine stops deepening after an iteration reaches 9 ms and checks its 18 ms deadline every 128 nodes. Wall time includes overhead. The main engine averaged {fish["depth"]:.2f} plies and {fish["nodes"]:,.0f} nodes per move. Four plies describe the forecast horizon only.</p></div>
+<h3>What sets the actual depth?</h3><p>With time T remaining, JEPAfish budgets T/30 plus half the increment, capped at T/3. At 60 + 0.6 the first budget is 2.3 seconds. For budgets of at least 500 ms, a stable move can stop deepening at 45% of the budget. A new best move or a half-pawn swing raises this threshold to 80%. The engine checks its limit every 128 nodes. It averaged {fish["depth"]:.2f} plies and {fish["nodes_per_move"]:,.0f} nodes per move.</p></div>
 <p class="caption"><b>What the predictor controls.</b> Stockfish 19 uses previous search statistics to adapt its window {cite(11)}. Here the width comes from predicted feature change. This can affect which branches survive alpha-beta and which iteration finishes. JEPA never deletes a move, extends the search by four plies or adds its forecast to the score.</p></section>"""
 
 
@@ -196,7 +197,7 @@ def tactical_example(ratings):
         colors={"square light":"#f3e1c0","square dark":"#b48860"})
     white, black = ratings["Super JEPAfish"]["elo"], ratings["Arasan 26.1"]["elo"]
     return f"""<figure class="boards tactic">{svg}<div><h3>15.Qg6!! · Two bishops make the queen untouchable</h3>
-    <p class="byline">JEPAfish ({white:,}) vs. Arasan 26.1 ({black:,}) · Local Elo · Game 37 · 1–0</p>
+    <p class="byline">JEPAfish ({white:,}) vs. Arasan 26.1 ({black:,}) · Speed Chess · Game 37 · 1–0</p>
     <p>After 14…b5 attacks the bishop on c4, JEPAfish leaves it there. That bishop pins the f7-pawn to the king, so it cannot take the queen on g6. The bishop on h6 guards g7. Now 41 of 45 legal replies allow 16.Qxg7#.</p>
     <p class="big">15…Bh2+ 16.Nxh2 Nh5 17.Bxf7+ Kf8 … 34.Be4#</p>
     <a href="./?test=634&amp;game=37&amp;ply=28&amp;feature=182">Inspect the attack</a> · <a href="./?test=634&amp;game=37&amp;ply=29">Play through the win</a> · <a href="./study-data/arasan-replay.json">Replay data</a></div></figure>"""
@@ -222,12 +223,12 @@ def choices(table, data, interaction, omitted):
         r = ratings[key]
         cells.append([label, targets, search, f"{r['parameters']:,}",f"{r['mb']:.2f}",f"{r['elo']:,}"])
     return f"""<section class="full experiments" id="design"><h2>4 · Why JEPAfish combines prediction and search</h2>
-<p>JEPAfish built an attack against an opponent rated 514 points higher. The replay separates three questions. How did the queen get to c2? What did the network predict? Which players found the winning move?</p>
+<p>In Speed Chess (20 ms), JEPAfish built an attack against an opponent rated 515 points higher. Which decisions depended on prediction, and which required search?</p>
 {tactical_example(ratings)}
 <div class="prose"><h3>How the attack took shape</h3>
 <p>At <a href="./?test=634&amp;game=37&amp;ply=24">move 13</a>, both searches reached depth four with an empty cache, a fixed ±40 cp window and 17,920 nodes. Alpha-beta chose <b>Qc2</b> with the JEPA-trained evaluator and <b>Re1</b> with Tiny NNUE Benchmark’s evaluator. Changing the training objective changed the choice in this replay. Qc2 put the queen on the diagonal to g6, though JEPAfish expected to play Qb3 next.</p>
 <p>Before move 15, White’s queen mobility read <b>41.1</b> out of 100. JEPA predicted <b>41.5</b> four plies ahead. The <b>55.4</b> reading came from evaluating the position at the end of the seven-ply search line.</p>
-<p>Three successive searches tell the story in pawns for White. Arasan gave <b>+0.57</b> before playing …b5. JEPAfish saw <b>+4.79</b> before Qg6. Facing the queen on g6, Arasan jumped to <b>+16.85</b>.</p>
+<p>Arasan saw <b>+0.57</b> pawns for White before …b5. JEPAfish saw <b>+4.79</b> before Qg6. Arasan’s score rose to <b>+16.85</b> after Qg6.</p>
 <h3>What found Qg6?</h3>
 <p>With the same JEPA-trained evaluator, <a href="./?games=566">Searchless</a> ranked Qg6 joint 14th of 49. <a href="./?games=606">Oracle</a> ranked it 15th despite forecasting two to twelve plies ahead. Each lost all 100 games against Tiny JEPAfish with search.</p>
 <p>Alpha-beta found Qg6 at depth one with quiescence search, which checks forcing replies. JEPA chose the standard ±40 cp window. Fixing it at that width reproduced all seven iterations. The supervised control also found Qg6. Search converted the attack. The live predictor was dispensable here. Stockfish 19 uses alpha-beta {cite(11)} and AlphaZero uses Monte Carlo tree search {cite(12)}.</p>
@@ -235,15 +236,15 @@ def choices(table, data, interaction, omitted):
 <p>JEPAfish scored <a href="./?games=758">94.5% against classical evaluation alone</a>. That comparison also changed window selection. A second match isolated the classical term by removing it from one player’s static score. Both players kept the same learned weights and live search. The blend <a href="./?games=816">won 43, drew 31 and lost 26</a> at 8,000 nodes, scoring 58.5% (+60 match Elo, 95% interval −4 to +127).</p>
 <p>The blend responds immediately to exchanges through the classical rules. The network distinguishes positions with similar material. The neural score alone fit the annotations better, and the match interval includes a tie. The best mixing weight remains open.</p></div>
 <h3>The strongest smaller alternative</h3>
-{table(["JEPA-trained player","Explicit heuristics","Search","Parameters","Size (MB)","Local Elo"],cells)}
-<p class="caption">All four players learned from the same million games and use the same classical rules. Models with the same explicit heuristics share an evaluator, as do the two latent models. Full bounds omit both the live predictor and aspiration windows.</p>
-<div class="prose"><p><b>Tiny Latent JEPAfish</b> used 25.1% fewer parameters than JEPAfish and finished {gap:.0f} local Elo behind it. It learned a scalar value with JEPA training and no explicit heuristic targets. In their <a href="./?games=628">direct match</a> JEPAfish scored 54% (40 wins, 28 draws, 32 losses). Tiny Latent is a strong first choice under a strict size limit.</p>
-<p>The field Elo gap between models with explicit heuristics and their latent counterparts was {signed(effects["labelsFull"]["estimate"])} with full bounds and {signed(effects["labelsLive"]["estimate"])} with live guidance. The direct scores were <a href="./?games=575">50.5%</a> and <a href="./?games=672">49%</a>. Omitting two outlier opponents reduced the apparent interaction from {signed(effects["interaction"]["estimate"])} to <a href="./study-data/concept-interaction.json">{interval(omitted["poolElo"]["interaction"])}</a>. The heuristics guide training and help players and researchers interpret the evaluation. Their strength benefit remains uncertain.</p></div></section>"""
+{table(["JEPA-trained player","Explicit heuristics","Search","Parameters","Size (MB)","20 ms Elo"],cells)}
+<p class="caption">All four models use the same million games and classical rules. Each pair with the same labels shares an evaluator. Full bounds omit the predictor and aspiration windows. Speed Chess uses an approximate scale (Appendix B).</p>
+<div class="prose"><p><b>Tiny Latent JEPAfish</b> finished {gap:.0f} Elo behind JEPAfish with 25.1% fewer parameters and no explicit heuristic targets. It still used JEPA training. JEPAfish scored <a href="./?games=628">54% head to head</a> (40 wins, 28 draws, 32 losses). Tiny Latent is a strong choice for a tight size budget.</p>
+<p>Explicit heuristics changed field Elo by {signed(effects["labelsFull"]["estimate"])} with full bounds and {signed(effects["labelsLive"]["estimate"])} with live guidance. Direct scores were <a href="./?games=575">50.5%</a> and <a href="./?games=672">49%</a>. Omitting two outlier opponents reduced the apparent interaction from {signed(effects["interaction"]["estimate"])} to <a href="./study-data/concept-interaction.json">{interval(omitted["poolElo"]["interaction"])}</a>. The heuristics improve interpretability. Their strength benefit remains uncertain.</p></div></section>"""
 
 
 def effects(attribution, trials, gaps):
     return f"""<section class="full experiments" id="effects"><h2>5 · What does JEPA contribute?</h2>
-<p><b>The full engine scored 56.5% against NNUE Benchmark.</b> With <a href="./?games=632">38 wins, 37 draws and 25 losses</a>, the direct estimate was +45 Elo [−11, +104]. Its 95% interval includes zero. Across the field the difference was {interval(gaps["superVsRegularBenchmark"])}. NNUE Benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four explicit heuristics per side and full search bounds. That comparison changes several things at once.</p>
+<p><b>JEPAfish scored 51% against NNUE Benchmark at 60 + 0.6</b> and <a href="./?games=632">56.5% at 20 ms</a>. The benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four explicit heuristics per side and full search bounds. To separate these differences, the following tests use the earlier 20 ms event, fixed node budgets and controlled replays.</p>
 {attribution}
 <div class="prose"><p><b>Training.</b> Tiny JEPAfish and Tiny NNUE Benchmark each used 148,033 parameters and shared the same data order, initialization, explicit heuristics, classical rules and search. Only Tiny JEPAfish’s NNUE trained with the masked forecast objective and variance penalty. These terms changed many scores. Validation errors were 1.2051 and 1.2023 pawns, respectively. Tiny JEPAfish scored 49% directly, with a field difference of {interval(gaps["jepaVsNnue"])}.</p>
 <p><b>Play.</b> JEPAfish used its live forecast to set the window. The control used identical weights and a fixed ±40 cp window. A <a href="./?games=743">fixed window alone</a> scored 58% against full bounds with supervised weights, so that distinction matters.</p></div>
@@ -345,7 +346,7 @@ def representation_checks():
 
 def size(table, bars, footprint, rows):
     return f"""<section class="full experiments" id="size"><h2>7 · Where the 197,633 parameters go</h2>
-<p>At {rows["Super JEPAfish"]["elo"]:,} local Elo, JEPAfish ranked first among the 12 engines under 2 MB and first among the 11 with fewer than 300,000 learned parameters. The groups overlap. Smallbrain 7 scored higher at {rows["Smallbrain 7"]["elo"]:,} with 394,753 parameters, almost twice as many.</p>
+<p>JEPAfish was the highest-rated neural engine under 2 MB in the Main Arena. Weiss 2, a classical engine, scored higher with a smaller file. Smallbrain 7 reached an estimated {rows["Smallbrain 7"]["estimate"]:,.0f} Elo with 394,753 parameters, almost twice as many as JEPAfish.</p>
 {table(["Component","Dimensions including biases","Learned parameters","Storage (bytes)"],[
     ["Shared piece-square table","768 × 192 + 192","147,648","590,592"],
     ["Scalar value","384 + 1","385","1,540"],
@@ -354,9 +355,9 @@ def size(table, bars, footprint, rows):
     ["JEPA return projection","64 × 384 + 384","24,960","99,840"],
     ["Total","32-bit floats","197,633","802,852"]])}
 <p class="caption">The evaluator occupies 604,452 bytes. Fixed selector rows expose estimates of the four main heuristics per side. The other eight explicit heuristics are read directly. The 198,400-byte predictor adds 33.5% to the evaluator’s learned parameter count. The training teacher, optimizer and gradients stay off the playing device.</p>
-<div class="methods"><div>{bars}<p class="caption"><b>Figure 6.</b> Learned parameters of selected neural players, on a common scale starting at zero. The complete ranking also lists larger models.</p></div>
-<div><h3>File size and playing strength</h3><p>TinyPawn David stores 880,538 parameters in a smaller package (1.19 MB) and reached {rows["TinyPawn David"]["elo"]:,}. A file’s size depends on the number format, program and runtime it ships with. The alpha-beta code adds no learned parameters.</p>
-<p>Smaller neural downloads exist outside this field, including <a href="https://github.com/jw1912/akimbo/releases/tag/v0.6.0">Akimbo 0.6.0</a>. Its <a href="https://computerchess.org.uk/4040/rating_list_all.html">Computer Chess Rating Lists (CCRL) rating</a> belongs to a different pool and time control. The size ranking applies only to this Arena.</p></div></div>
+<div class="methods"><div>{bars}<p class="caption"><b>Figure 6.</b> Learned parameters of selected neural players from both events, on a common scale starting at zero.</p></div>
+<div><h3>File size and playing strength</h3><p>TinyPawn David stores 880,538 parameters in a smaller package (1.19 MB) and reached an estimated {rows["TinyPawn David"]["estimate"]:,.0f} Elo. A file’s size depends on the number format, program and runtime it ships with. The alpha-beta code adds no learned parameters.</p>
+<p>Other neural engines also ship in small packages, including <a href="https://github.com/jw1912/akimbo/releases/tag/v0.6.0">Akimbo 0.6.0</a>. This size comparison covers only entrants in these tournaments.</p></div></div>
 <div class="prose">{footprint}
 <h3>{COPY["efficiency"]}</h3>
 <p>A stronger test would compare the smallest networks that reach the same score under matched processor loads. Each size would include several training seeds and a fixed-window control. A convincing gain would require lower total time, memory or energy at the same strength. Here the strongest evidence is a reduction in one kind of repeated work.</p></div>{install()}</section>"""
@@ -366,7 +367,7 @@ def discussion():
     return f"""<section class="full discussion" id="dashboard"><h2>8 · Reading a decision in the Arena</h2>
 <figure><a class="snapshot" href="./?test=632&amp;game=1&amp;ply=24&amp;overview=1&amp;feature=192"><img src="./arena-study.png" alt="Three-column Arena after 12…Bxd7. History, moves and recorded search appear on the left, the board and search lines in the middle, and position scores and 384 neurons on the right."></a>
 <a class="snapshot" href="./?test=632&amp;game=1&amp;ply=24&amp;overview=1&amp;feature=192"><img src="./arena-neuron.png" alt="Neuron 192, White’s king safety. Current 81.3, four-ply forecast 76.5, six-ply search line 85.6."></a>
-<figcaption><b>Figure 7. OpenBench match 632, game 1.</b> After 12…Bxd7, JEPAfish scores the board −0.61 pawns and NNUE Benchmark −0.42. The bar shows JEPAfish’s recorded search score, +0.86. The small boards show searched lines. The close-up shows White’s king safety (neuron 192) now, as forecast four plies ahead and at the end of JEPAfish’s six-ply line. {COPY["explore"]}</figcaption></figure>
+<figcaption><b>Figure 7. OpenBench match 632, game 1 (20 ms).</b> After 12…Bxd7, JEPAfish scores the board −0.61 pawns and NNUE Benchmark −0.42. The bar shows JEPAfish’s recorded search score, +0.86. The small boards show searched lines. The close-up shows White’s king safety (neuron 192) now, as forecast four plies ahead and at the end of JEPAfish’s six-ply line. {COPY["explore"]}</figcaption></figure>
 <div class="prose"><h3>{COPY["inside"]}</h3>
 <p>{COPY["features"]}</p>
 <p>After 12…Bxd7 the value head reads −0.87 pawns from current features and −0.67 from the predicted features four plies ahead. It makes the latter estimate without playing any moves. A future classical score requires a concrete board, so the Arena shows only the predicted neural value. Search never uses that value as a score.</p>
@@ -383,20 +384,5 @@ def discussion():
 <h3>3. Can latent features do more?</h3>
 <p>Compare an encoder trained without explicit heuristics with one trained only to predict future features. Freeze the second encoder before fitting its value head to test what prediction alone taught it.</p>
 <h3>4. Other inquiries</h3>
-<p>Vary the mix of training games, learning-rate schedule and sets of explicit heuristics one at a time. Give both players more thinking time per move. Does the small edge in timed games persist as search deepens?</p>
+<p>Vary the mix of training games, learning-rate schedule and sets of explicit heuristics one at a time. Compare the live and fixed windows again at 60 + 0.6. Do the shorter-clock savings in retries persist?</p>
 <p>Repeat each test with several seeds and fresh opening pairs. Compare Elo, retries and time per move to see which improvements justify the predictor’s 49,600 parameters.</p></div></section>"""
-
-
-def arena_details(data, rows, omitted):
-    settings = rows.get("Stockfish 19 (2400)")
-    measured = "" if not settings else f'The <a href="https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#how-do-skill-level-and-uci-elo-work">2,400 target</a> earned {settings["elo"]:,} local Elo [{settings["eloLo"]:,}, {settings["eloHi"]:,}] in {settings["games"]:,} games. '
-    sf = rows["Stockfish 19"]["elo"]
-    return f"""<p class="caption">The table counts learned parameters. Classical engines have explicit coefficients. Unknown denotes an unverified training count. The units differ across sources. <a href="https://github.com/Xtardy/tinypawn/blob/v1/README.md#L149-L152">TinyPawn</a> reports 418 million positions, <a href="https://github.com/Disservin/Smallbrain/blob/7.0.0/README.md#L10">Smallbrain 7</a> over a billion and <a href="https://github.com/official-stockfish/Stockfish/releases/tag/sf_19">Stockfish 19</a> hundreds of billions. JEPAfish trained on 54.76 million eligible starts for ten epochs.</p>
-<div class="prose"><h3>Tournament protocol</h3>
-<p>OpenBench {cite(17)} ran 50 openings in both colors with a 16 MiB hash where engines supported it. The Arena requested 20 ms per move and accepted late moves without a time penalty. JEPAfish averaged {rows["Super JEPAfish"]["ms"]:.1f} ms including overhead. Games stopped at 300 plies without score adjudication. The standings count 120 earlier and {data["counts"]["newPairings"]} new pairings once each.</p>
-<p>The Arena fit Bradley–Terry ratings with a small draw prior and 5,000 opening-pair resamples. A separate 400-game calibration against limited Stockfish 19 anchored Tiny JEPAfish at 2,347 [2,302, 2,391]. Both ranked Stockfish 19 entries earned their Elo in play. The <a href="https://official-stockfish.github.io/docs/stockfish-wiki/Stockfish-FAQ.html#the-elo-rating-of-stockfish">rating scale</a> depends on the clock, opponents and anchor.</p>
-<p>Against <a href="./?games=840">Stockfish 19 set to 2,400</a>, JEPAfish won 59, drew 17 and lost 24, scoring 67.5% [59.0%, 75.5%]. {measured}Unrestricted Stockfish ranked first at {sf:,} local Elo and won all 100 against JEPAfish.</p>
-<p>Stockfish 19 judged up to two decisions per player per game at 12,000 nodes. Wall time includes communication. Parallel load varied. As a post hoc check, omitting RubiChess and Weiss reduced the field lead over NNUE Benchmark to {interval(omitted["flagshipVsNNUE"])}. Both remain in the official standings.</p>
-<h3>Why this field?</h3>
-<p>Weiss tests classical scoring, Smallbrain and TinyPawn test compact neural designs, and the strongest engines test tactical resilience. The matched internal controls isolate training and search choices more closely.</p>
-<p>JEPAfish scored <a href="./?games=665">100%</a> against ChessJEPA Difference, which scores legal successors by estimated mate distances {cite(14)}. It scored <a href="./?games=684">99.5%</a> against the LeWM-Chess image policy {cite(15)}. Both use supervision. Neither tested policy searches the opponent’s reply. The Arena excluded LeWM’s separate planner. These matches compare specific policies and cannot establish that JEPA world models generally fail.</p></div>"""

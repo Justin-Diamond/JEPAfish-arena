@@ -1,6 +1,6 @@
 // Pages has no OpenBench database. Keep each audited collection separate.
 import report from "./championship.json";
-import { archivePage, playerKey } from "./games.js";
+import { archivePage, playerKey, matchEvent } from "./games.js";
 import {
   archivedName,
   archiveEntry,
@@ -16,6 +16,7 @@ export const official =
 const direct = report.matches.find((m) => m.name === "Benchmark NNUE");
 export const participantKeys = [
   ...new Set([
+    playerKey("Stockfish 19 (2400)"),
     ...report.rows.map((row) => playerKey(row.name)),
     ...report.rows.map((row) => playerKey(archivedName(row.name))),
     ...[
@@ -35,7 +36,10 @@ export const participantKeys = [
     "lewm",
   ]),
 ];
-export const openingReplay = { id: "632-1", ply: 24 };
+export const openingReplay = (event) => ({
+  id: event === "speed" ? "632-1" : "877-1",
+  ply: 24,
+});
 // The original LeWM batches retain their URLs but now belong to the field.
 const extra = import.meta.glob("./supplement/index.json", {
   eager: true,
@@ -85,7 +89,7 @@ const examples = new Map();
 async function read(name, root = "official") {
   const response = await fetch(
     import.meta.env.BASE_URL + root + "/" + name + ".bin",
-    root === "arena384" && ["index", "pilots", "calibrations", "reference"].includes(name)
+    root === "arena384" && ["long", "index", "pilots", "calibrations", "reference"].includes(name)
       ? { cache: "no-store" }
       : undefined,
   );
@@ -101,6 +105,26 @@ function data() {
 }
 const pendingMessage =
   "This match has finished. Its replays are still being verified and published. Please refresh shortly.";
+// The standard tournament has its own immutable, complete catalogue. A
+// missing file must not silently pair long-clock replays with speed ratings.
+let longCatalogue;
+function standardEvent() {
+  return longCatalogue ??= Promise.all([
+    read("long", "arena384"),
+    fetch(import.meta.env.BASE_URL + "arena384/long-field.json", {cache:"no-store"})
+      .then(response => response.json()),
+  ]).then(([pool, field]) => {
+    const archive = arenaCatalogue([], [], pool, [], field.matches.filter(m => m.verified));
+    if (!field.dashboardComplete || archive.tests.length !== field.counts.pairings ||
+        archive.tests.some(t => t.pending || matchEvent(t.id) !== "long"))
+      throw Error("The standard tournament archive is incomplete.");
+    return archive;
+  }).catch(error => {
+    longCatalogue = null;
+    throw error;
+  });
+}
+
 let latest,
   inFlight,
   loadedAt = 0;
@@ -142,7 +166,8 @@ async function catalogue(force = false) {
   return inFlight;
 }
 
-async function findCatalogue(testId) {
+async function findCatalogue(testId, event) {
+  if ((testId > 0 ? matchEvent(testId) : event) === "long") return standardEvent();
   const previous = latest;
   let archive = await catalogue();
   const entry = archive.entries.get(testId);
@@ -152,12 +177,12 @@ async function findCatalogue(testId) {
   return archive;
 }
 
-export async function allTests() {
+export async function allTests(event) {
   if (!official) return (await fetch("/api/tests")).json();
-  return (await catalogue()).tests;
+  return (await findCatalogue(null, event)).tests;
 }
 
-export async function listGames(test, offset, outcome) {
+export async function listGames(test, offset, outcome, event) {
   if (!official)
     return (
       await fetch("/api/replays?test=" + test + "&offset=" + offset)
@@ -177,7 +202,7 @@ export async function listGames(test, offset, outcome) {
       outcome,
     );
   }
-  const { entries, tests } = await findCatalogue(+test);
+  const { entries, tests } = await findCatalogue(+test, event);
   const direct = entries.get(+test);
   if (direct?.test.pending)
     return { total: 0, rows: [], pending: pendingMessage };

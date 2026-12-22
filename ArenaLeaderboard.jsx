@@ -45,8 +45,9 @@ export default function ArenaLeaderboard(props) {
       timer;
     async function load() {
       try {
+        const file = props.event === "long" ? "long-field.json" : "field.json";
         const response = await fetch(
-          import.meta.env.BASE_URL + "arena384/field.json",
+          import.meta.env.BASE_URL + "arena384/" + file,
           { cache: "no-store" },
         );
         if (!response.ok) throw Error("Unavailable standings");
@@ -65,7 +66,7 @@ export default function ArenaLeaderboard(props) {
       active = false;
       clearTimeout(timer);
     };
-  }, []);
+  }, [props.event]);
   return (
     <>
       {problem && (
@@ -103,6 +104,7 @@ export default function ArenaLeaderboard(props) {
         </div>
       )}
       <FourLeaderboard
+        event={props.event}
         data={status}
         showExperiments={!props.official}
         profiles={profiles}

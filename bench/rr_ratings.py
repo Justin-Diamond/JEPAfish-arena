@@ -1,7 +1,6 @@
 """Fractional-score Bradley–Terry ratings with opening-pair uncertainty."""
 
 import numpy as np
-from strength import fit
 
 FACTOR = 400 / np.log(10)
 
@@ -33,6 +32,7 @@ def centered(points, games_per_pair):
 
 def estimate(trials, names, levels, direct, repetitions=5000, *, paired_gap=None):
     """Share the opening resample across every game on the main book and its calibrations."""
+    from strength import fit
     expected = len(names)*(len(names)-1)//2
     pool = {pair: t for pair, t in trials.items() if pair[1] not in levels}
     if len(pool) != expected or len({frozenset(p) for p in pool}) != expected:

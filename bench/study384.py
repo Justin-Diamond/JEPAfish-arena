@@ -8,9 +8,10 @@ import flagship_architecture as architecture
 import site_nav
 import home_paper
 from statistics import median
-from study384_tables import table_field,table_opponents,write_csv,display,FISH
+from study384_tables import display,FISH
+import study_clock
 from study384_evidence import compact_rank
-from flagship_figure import training_study, chart_file
+from flagship_figure import training_study
 from best_games import report_games
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -32,10 +33,6 @@ def put(path,raw):
 def table(headers,body):
     return ("<div class=scroll><table><thead><tr>"+"".join(f"<th>{x}</th>" for x in headers)+"</tr></thead><tbody>"+
             "".join("<tr>"+"".join(f"<td>{x}</td>" for x in row)+"</tr>" for row in body)+"</tbody></table></div>")
-def replay(k,label):
-    return f'<a href="./?games={int(k)}">{escape(label)}</a>'
-def signed(n):
-    return f"{n:+.1f}" if n is not None else "—"
 def barred(pairs):
     maximum=max(v for _,v in pairs)
     return '<div class="bars">'+"".join(f'<div><span>{label}</span><i class="{"ours" if "JEPAfish" in label else ""}" style="width:{100*v/maximum:.2f}%"></i><strong>{v:,}</strong></div>' for label,v in pairs)+'</div>'
@@ -57,7 +54,7 @@ def footprint(data):
     assert cache["sameMoves"] == cache["sameWindows"] == cache["sameDepths"] == cache["positions"] == 8
     normal, late, compact = [r["memory"] for r in cache["probes"]]
     return f"""<h3>How small can JEPAfish run?</h3>
-    <p>The <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">1.02 MB ZIP</a> contains the {row["mb"]:.2f} MB engine file ({row["engineBytes"]:,} bytes), including both trained networks. The Arena loaded the same weights separately on one Haswell-class CPU thread without a GPU. The released engine reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
+    <p>The <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">1.02 MB ZIP</a> contains the {row["mb"]:.2f} MB engine file ({row["engineBytes"]:,} bytes), including both trained networks. The Arena loaded the same weights separately on one CPU thread. The released engine reproduced all 82 test searches. The {web["withHostBytes"]:,}-byte portable build <a href="./study-data/portable-memory.json">peaked at {web["peakMiB"]:.2f} MiB with Node.js</a> and matched the native moves, depths and forecast windows.</p>
     <p><b>The search cache accounts for most of the native footprint.</b> With the standard 16 MiB cache, the median peak was {normal["medianPeakMiB"]:.2f} MiB. Changing to 1 MiB after startup still peaked at {late["medianPeakMiB"]:.2f} MiB. Allocating 1 MiB from startup cut that to <b>{compact["medianPeakMiB"]:.2f} MiB</b> (range {compact["rangeMiB"][0]:.2f}–{compact["rangeMiB"][1]:.2f}). Across <a href="./study-data/flagship-cache.json">five launches per setting</a>, all eight 8,000-node searches kept the same move, depth and window. Playing strength at 1 MiB remains untested.</p>
     <p>These process peaks exclude the operating system and Arena. The <a href="https://wiki.friendlyelec.com/wiki/index.php/NanoPi_NEO2">40 × 40 mm NanoPi NEO2</a> could host the portable engine under <a href="https://armbian.com/boards/nanopineo2">Linux</a> with ARM64 vector instructions. The <a href="https://docs.m5stack.com/en/core/Stamp-P4">29.8 × 22 mm Stamp-P4</a> has a <a href="https://documentation.espressif.com/esp32-p4_datasheet_en.pdf">10 × 10 mm chip with 32 MB of memory</a> and needs a RISC-V port. Neither board has been tested. The hardware minimum is unknown.</p>"""
 
@@ -155,10 +152,18 @@ def report(data,final):
     assert interaction["full"]["engines"] == len(rows)
     omitted = next(item for item in interaction["sensitivity"] if set(item["omitted"]) == {"RubiChess 20240817","Weiss 2"})
     fish=next(r for r in data["rows"] if r["name"]==FISH)
-    c=data["counts"]
-    gap=data["poolGaps"].get("superVsRegularBenchmark")
-    pool=(f'{"Final" if final else "Provisional"} · {c["pairings"]} of {c["expectedPairings"]} pairings. JEPAfish ranked {fish["rank"]} of {len(data["rows"])} at {fish["elo"]:,} local Elo ({fish["w"]:,} wins, {fish["d"]:,} draws, {fish["l"]:,} losses). Its estimated difference from NNUE Benchmark was {signed(gap["delta"])} Elo (95% confidence interval (CI) {signed(gap["lo"])} to {signed(gap["hi"])}).' if gap else
-          f'The round robin has completed {c["pairings"]} of {c["expectedPairings"]} pairings.')
+    clock = read("public/study-data/clock-study.json")
+    standard = clock["standings"]["JEPAfish"]
+    main = read("public/arena384/long-field.json")
+    assert main["event"]=="long" and main["tc"]==clock["tc"] and main["flags"]==0
+    assert main["counts"]["games"]==clock["games"]==7800 and len(main["rows"])==13
+    assert data["event"]=="speed" and data["calibration"]["proxy"] and not main["calibration"]["proxy"]
+    assert standard["rank"] == 8 and round(standard["estimate"]) == 2664 and fish["elo"]==2944
+    for row in main["rows"]:
+        name = {"Super JEPAfish":"JEPAfish","Classic Benchmark NNUE":"NNUE Benchmark"}.get(row["name"],row["name"])
+        result = clock["standings"][name]
+        assert row["elo"] == round(result["estimate"]) and row["rank"] == result["rank"]
+        assert [row["w"],row["d"],row["l"]] == [result[k] for k in ("wins","draws","losses")]
     complete = read("public/study-data/flagship-mae.json").get("complete") and read("public/study-data/flagship-ladder.json").get("complete")
     status=("Final results" if complete else "Final tournament · Training study in progress") if final else "Interim results · testing in progress"
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -166,44 +171,35 @@ def report(data,final):
 <meta property="og:type" content="article">
 <meta property="og:title" content="JEPAfish · Predictive learning for chess evaluation and search">
 <meta property="og:description" content="How a 197,633-parameter chess engine uses JEPA to train its evaluator and guide alpha-beta search.">
-<meta property="og:image" content="https://jepafish.com/logos/jepafish-share.png?v=7">
+<meta property="og:image" content="https://jepafish.com/logos/jepafish-share.png?v=8">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="JEPAfish, 2,414 Arena Elo. 59 wins, 17 draws and 24 losses against Stockfish 19 at its 2,400 setting.">
+<meta property="og:image:alt" content="JEPAfish, Estimated 2,664 Arena Elo. 79 wins, 13 draws and 8 losses against Stockfish 19 at its 2,400 setting.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@justindiamondhq">
-<meta name="twitter:image" content="https://jepafish.com/logos/jepafish-share.png?v=7">
+<meta name="twitter:image" content="https://jepafish.com/logos/jepafish-share.png?v=8">
 <link rel="icon" href="./jepafish.png"><link rel="stylesheet" href="./study384.css"><link rel="stylesheet" href="./contact.css">
 <link rel="stylesheet" href="./site-nav.css">
 {site_nav.navigation(final=final)}
 <main><header><img src="./jepafish-paper.png" alt=""><h1>JEPA<em>fish</em><br><span>Predictive learning for chess evaluation and search</span></h1>
 {architecture.BYLINE}
-<p class="edition">JEPAfish v0.1.0 · {status} · December 20, 2026</p></header>
-{compact_rank(data,fish)}
-{home_paper.abstract(fish, len(rows), c["games"])}
+<p class="edition">JEPAfish v0.1.0 · {status} · December 21, 2026</p></header>
+{compact_rank(clock,fish)}
+{home_paper.abstract(standard, len(clock["standings"]), clock["games"])}
 {mechanism()}
 {diagram()}
 <div class="paper-links"><a href="./?play=1">Play JEPAfish</a><a href="#features">Feature maps</a><a href="./?games=best">Best Games</a><a href="{architecture.REPO}">JEPAfish source code</a><a href="{architecture.REPO}-arena">JEPAfish Arena code</a></div>
 {architecture.training()}
 {architecture.evaluation()}
-{architecture.search_path(fish)}
+{architecture.search_path(standard)}
 {home_paper.walkthrough()}
 {architecture.choices(table,data,interaction,omitted)}
 {architecture.effects(attribution(),search(data),data["poolGaps"])}
 {architecture.replay_effects()}
 {architecture.representation_checks()}
 {training_study(table,fish["elo"],rows["Stockfish 19 (2400)"]["elo"])}
-{architecture.size(table,barred(size_chart),footprint(data),rows)}
+{architecture.size(table,barred(size_chart),footprint(data),clock["standings"])}
 {architecture.discussion()}
 {architecture.references()}
-<section class="full standings"><h2>Appendix A · Arena standings</h2>
-<p>{pool} NPS measures nodes per second.</p><div class=scroll>{table_field(data)}</div>
-{architecture.arena_details(data,rows,omitted)}</section>
-<section class=full><h2>Appendix B · JEPAfish against each opponent</h2>
-<p class=caption>Paired metrics list JEPAfish first. ΔElo is the direct match estimate. Choose any opponent to inspect the games. The {fish["games"]:,} games in this table are part of the round robin.</p>
-<div class=scroll>{table_opponents(data).replace("href='?games=","href='./?games=")}</div>
-<h3>Reading the match scores</h3>
-<p>A win earns one point and a draw earns half a point. JEPAfish scored 3.5% against Arasan 26.1 with one win, five draws and 94 losses. Its only win, <a href="./?test=634&amp;game=37&amp;ply=28">game 37</a>, opens the collection on the next page. The two pinned pawns explain why 15.Qg6!! works.</p>
-<p>Against Berserk 14, JEPAfish scored 5% with three wins and four draws. In <a href="./?test=635&amp;game=87&amp;ply=82">game 87</a>, the static evaluation put White 1.24 pawns behind before 42.Nh4+. Searching ten plies gave White a 4.83-pawn advantage. At depth 24, Stockfish 19 scored 42.Nh4+ at +8.41 and its next choice at 0.00.</p>
-<p>Stockfish 19 at its 2,400 setting earned {rows["Stockfish 19 (2400)"]["elo"]:,} local Elo. JEPAfish scored 67.5% against that setting. Unrestricted Stockfish 19 won all 100 games.</p></section>
+{study_clock.appendix(table,clock,rows)}
 {report_games()}
 </main>{contact}</html>"""
 def build(final=False):
@@ -239,15 +235,8 @@ def build(final=False):
         assert {808,812,816,819,827}<={m["id"] for m in pilots["matches"]}
         assert read("runs/super384/oracle-quality.json") and read("runs/single/large_quality.json")
         assert {"Oracle Benchmark NNUE","Benchmark NNUE Large"}<={r["base"] for r in pilots["matches"]}
-    out=WEB/"study-data"
-    write_csv(data,out)
-    put(out/"conv-pilot.md",(ROOT/"bench/conv-pilot.md").read_text(encoding="utf8"))
-    export=dict(matches=[{**m,"dev":display(m["dev"]),"base":display(m["base"])} for m in pilots["matches"]],
-                states={display(k):v for k,v in pilots.get("states",{}).items()})
-    put(out/"trials.json",json.dumps(export,ensure_ascii=False,indent=2))
-    put(out/"flagship-mae.svg", chart_file(read("public/study-data/flagship-mae.json")))
     put(OUTPUT,report(data,final))
-    print(OUTPUT,data["counts"]["games"],len(pilots["matches"]),"final",final,flush=True)
+    print(OUTPUT, "Main Arena 7800", "Speed Chess",data["counts"]["games"],"final",final,flush=True)
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--final",action="store_true")

@@ -106,9 +106,9 @@ def training_study(table, arena_elo, limited_elo):
 <div class="methods curve-grid">{grid}</div>
 <div class=prose><p>Each run starts from the same initialization and takes ten passes through a nested sample of complete games. Each sample adds 50,000 games from one seeded shuffle. The million-game point uses the released weights. The selected epoch minimizes sigmoid mean squared error on the same 106,199 positions from 2,000 validation games. Games stay intact across the training and validation split. The same validation set serves for model selection and error measurement.</p>
 <p>The learned score fits annotations more closely. The blend won their direct match. Lower score error need not improve move ranking in search. Larger samples also mean more optimizer steps. This study holds parameter count fixed, without holding compute fixed.</p></div>
-<h3>Independent Stockfish 19 calibration</h3>
+<h3>Separate 20 ms test with Stockfish 19</h3>
 {ratings(table,ladder,collected)}
-<p class=caption>JEPAfish wins/draws/losses against four strength-limited Stockfish settings. Each set uses the same 50 openings in both colors, four concurrent games, 20 ms per move and a 16 MiB hash. All three use the live predictor. A logistic fit and 5,000 paired resamples estimate local ladder Elo and 95% intervals.{trend} This study reports the more conservative estimate of {arena_elo:,} Arena Elo. With a 20 ms move request, the separate 2,400 setting earned {limited_elo:,} here. The ladder fits nominal levels. Neither experiment measures longer-clock strength. <a href="./study-data/flagship-ladder.json">OpenBench results</a></p>
+<p class=caption>JEPAfish wins/draws/losses against four strength-limited Stockfish settings. Each set uses the same 50 openings in both colors, four concurrent games, a 20 ms move target and a 16 MiB hash. All three use the live predictor. A logistic fit and 5,000 paired resamples estimate local ladder Elo and 95% intervals.{trend} This ladder uses the nominal Stockfish settings as reference points. It measures training gains under a short move budget and supplies no ratings to either Arena leaderboard. <a href="./study-data/flagship-ladder.json">OpenBench results</a></p>
 </section>"""
 
 def chart_file(measured):

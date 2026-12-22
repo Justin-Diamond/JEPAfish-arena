@@ -24,9 +24,39 @@ export function ratedLabel(name) {
 }
 // Look up the exact entrant before applying display aliases. Older checkpoints
 // can share today's display name without sharing the same Arena rating.
-export function arenaPlayerLabel(name, label = ratedLabel(name)) {
-  const elo = arena.ratings[name];
+export function arenaPlayerLabel(name, label = ratedLabel(name), event = "long") {
+  const elo = (event === "speed" ? arena.speed : arena)?.ratings[name];
   return Number.isFinite(elo) ? label + " (" + elo + ")" : label;
+}
+
+// A match ID is permanent. Deep links in earlier papers don't carry an event.
+export function matchEvent(id) {
+  return +id >= 875 && +id <= 952 ? "long" : "speed";
+}
+
+export function arenaEvent(params, profileKey = playerKey) {
+  const match = params.get("games") || params.get("test");
+  if (/^[1-9]\d*$/.test(match)) return matchEvent(match);
+  if (params.get("event") === "speed") return "speed";
+  // Older links can refer to a player who competed only in the speed event.
+  const profile = params.get("profile");
+  const key = profile || match || params.get("leaderboard");
+  const identify = profile ? profileKey : playerKey;
+  const belongs = ratings => Object.keys(ratings ?? {}).some(n => identify(n) === key);
+  if (key === "lewm" || (belongs(arena.speed?.ratings) && !belongs(arena.ratings))) return "speed";
+  return "long";
+}
+
+export function eventLink(page, value, event) {
+  const params = new URLSearchParams({[page]:value});
+  if (event === "speed") params.set("event", "speed");
+  return "?" + params;
+}
+
+export function remainingClock(ns) {
+  if (!Number.isFinite(ns) || ns < 0) return null;
+  const ms = Math.round(ns / 1e6);
+  return Math.floor(ms / 60000) + ":" + ((ms % 60000) / 1000).toFixed(3).padStart(6, "0");
 }
 export function playerKey(name) {
   if (name === "JEPAfish") return "fish";

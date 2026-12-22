@@ -1,0 +1,521 @@
+{
+  "games": 7800,
+  "tc": "60+0.6",
+  "resamples": 5000,
+  "seed": 701,
+  "method": "Equal-weight mean of published minus Arena ratings for the matched releases on the CCI list. For each of 5,000 opening resamples, refit the Arena and recompute the offset. Intervals hold the published references fixed and omit cross-pool uncertainty.",
+  "reference": {
+    "label": "CCI",
+    "published": "2026-12-21",
+    "url": "https://computer-chess-index.github.io/cci/CCIRatings2.html",
+    "protocol": "E1, one thread, LTC 60+0.60",
+    "engines": {
+      "Stockfish 19": {
+        "entry": "Stockfish 19.0",
+        "rating": 3640,
+        "listed_margin": 18,
+        "games": 700,
+        "offset": 405.26,
+        "jepafish_if_only_reference": 2672.45,
+        "jepafish_if_omitted": 2662.21
+      },
+      "PlentyChess 8": {
+        "entry": "PlentyChess 8.0.0",
+        "rating": 3602,
+        "listed_margin": 32,
+        "games": 222,
+        "offset": 398.14,
+        "jepafish_if_only_reference": 2665.33,
+        "jepafish_if_omitted": 2663.99
+      },
+      "Reckless 0.9.0": {
+        "entry": "Reckless 0.9.0",
+        "rating": 3613,
+        "listed_margin": 25,
+        "games": 414,
+        "offset": 411.12,
+        "jepafish_if_only_reference": 2678.31,
+        "jepafish_if_omitted": 2660.75
+      },
+      "Berserk 14": {
+        "entry": "Berserk 14",
+        "rating": 3567,
+        "listed_margin": 26,
+        "games": 340,
+        "offset": 394.5,
+        "jepafish_if_only_reference": 2661.69,
+        "jepafish_if_omitted": 2664.9
+      },
+      "Koivisto 9": {
+        "entry": "Koivisto 9.0",
+        "rating": 3406,
+        "listed_margin": 23,
+        "games": 484,
+        "offset": 376.32,
+        "jepafish_if_only_reference": 2643.51,
+        "jepafish_if_omitted": 2669.44
+      }
+    },
+    "mean_offset": 397.07
+  },
+  "clock": {
+    "flags": 0,
+    "margin_ms": 250,
+    "grace_games": 78,
+    "grace_engine": "Lc0 0.32.1",
+    "largest_accepted_overrun_ms": 213.42,
+    "strict_replay_outcomes_changed": 64
+  },
+  "benchmark_gap": {
+    "elo": 6.23,
+    "ci95": [
+      -25.05,
+      35.46
+    ],
+    "elo_20ms": 39.13,
+    "change": -32.9,
+    "change_ci95": [
+      -71.42,
+      3.17
+    ]
+  },
+  "standings": {
+    "Stockfish 19": {
+      "rank": 1,
+      "wins": 871,
+      "draws": 326,
+      "losses": 3,
+      "score_pct": 86.17,
+      "ms_per_move": 1506.14,
+      "depth": 31.7,
+      "nodes_per_move": 733565.15,
+      "estimate": 3631.81,
+      "ci95": [
+        3619.39,
+        3644.63
+      ]
+    },
+    "PlentyChess 8": {
+      "rank": 2,
+      "wins": 831,
+      "draws": 360,
+      "losses": 9,
+      "score_pct": 84.25,
+      "ms_per_move": 1556.39,
+      "depth": 34.81,
+      "nodes_per_move": 869232.81,
+      "estimate": 3600.93,
+      "ci95": [
+        3591.96,
+        3609.63
+      ]
+    },
+    "Reckless 0.9.0": {
+      "rank": 3,
+      "wins": 829,
+      "draws": 361,
+      "losses": 10,
+      "score_pct": 84.12,
+      "ms_per_move": 1517.34,
+      "depth": 27.36,
+      "nodes_per_move": 867142.23,
+      "estimate": 3598.95,
+      "ci95": [
+        3588.8,
+        3609.88
+      ]
+    },
+    "Berserk 14": {
+      "rank": 4,
+      "wins": 811,
+      "draws": 352,
+      "losses": 37,
+      "score_pct": 82.25,
+      "ms_per_move": 1366.94,
+      "depth": 33.73,
+      "nodes_per_move": 1323719.62,
+      "estimate": 3569.57,
+      "ci95": [
+        3558.87,
+        3580.19
+      ]
+    },
+    "Koivisto 9": {
+      "rank": 5,
+      "wins": 744,
+      "draws": 265,
+      "losses": 191,
+      "score_pct": 73.04,
+      "ms_per_move": 1418.92,
+      "depth": 25.92,
+      "nodes_per_move": 1705023.26,
+      "estimate": 3426.74,
+      "ci95": [
+        3407.25,
+        3444.18
+      ]
+    },
+    "Smallbrain 7": {
+      "rank": 6,
+      "wins": 638,
+      "draws": 152,
+      "losses": 410,
+      "score_pct": 59.5,
+      "ms_per_move": 1282.9,
+      "depth": 25.78,
+      "nodes_per_move": 1648520.07,
+      "estimate": 3185.35,
+      "ci95": [
+        3148.57,
+        3218.92
+      ]
+    },
+    "Weiss 2": {
+      "rank": 7,
+      "wins": 560,
+      "draws": 110,
+      "losses": 530,
+      "score_pct": 51.25,
+      "ms_per_move": 1434.07,
+      "depth": 26.13,
+      "nodes_per_move": 2237598.61,
+      "estimate": 3011.09,
+      "ci95": [
+        2962.52,
+        3052.8
+      ]
+    },
+    "JEPAfish": {
+      "rank": 8,
+      "wins": 358,
+      "draws": 112,
+      "losses": 730,
+      "score_pct": 34.5,
+      "ms_per_move": 1129.99,
+      "depth": 13.58,
+      "nodes_per_move": 2045815.56,
+      "estimate": 2664.26,
+      "ci95": [
+        2589.52,
+        2742.16
+      ]
+    },
+    "NNUE Benchmark": {
+      "rank": 9,
+      "wins": 344,
+      "draws": 132,
+      "losses": 724,
+      "score_pct": 34.17,
+      "ms_per_move": 1132.6,
+      "depth": 13.5,
+      "nodes_per_move": 1930454.25,
+      "estimate": 2658.03,
+      "ci95": [
+        2577.02,
+        2737.61
+      ]
+    },
+    "Lc0 0.32.1": {
+      "rank": 10,
+      "wins": 285,
+      "draws": 103,
+      "losses": 812,
+      "score_pct": 28.04,
+      "ms_per_move": 1664.32,
+      "depth": 3.07,
+      "nodes_per_move": 28.79,
+      "estimate": 2545.96,
+      "ci95": [
+        2472.02,
+        2613.33
+      ]
+    },
+    "Stockfish 19 (2400)": {
+      "rank": 11,
+      "wins": 125,
+      "draws": 78,
+      "losses": 997,
+      "score_pct": 13.67,
+      "ms_per_move": 1931.1,
+      "depth": 26.21,
+      "nodes_per_move": 818767.93,
+      "estimate": 2277.66,
+      "ci95": [
+        2200.23,
+        2347.12
+      ]
+    },
+    "TinyPawn Goliath": {
+      "rank": 12,
+      "wins": 110,
+      "draws": 101,
+      "losses": 989,
+      "score_pct": 13.38,
+      "ms_per_move": 50.73,
+      "depth": 1.0,
+      "nodes_per_move": null,
+      "estimate": 2271.8,
+      "ci95": [
+        2194.1,
+        2341.88
+      ]
+    },
+    "TinyPawn David": {
+      "rank": 13,
+      "wins": 36,
+      "draws": 64,
+      "losses": 1100,
+      "score_pct": 5.67,
+      "ms_per_move": 12.14,
+      "depth": 1.0,
+      "nodes_per_move": null,
+      "estimate": 2097.75,
+      "ci95": [
+        2017.58,
+        2168.47
+      ]
+    }
+  },
+  "opponents": {
+    "NNUE Benchmark": {
+      "match_id": 877,
+      "wins": 29,
+      "draws": 44,
+      "losses": 27,
+      "score_pct": 51.0,
+      "score_lo95": 43.0,
+      "score_hi95": 58.5,
+      "score_20ms_pct": 56.5,
+      "fish": {
+        "ms": 1068.106,
+        "depth": 14.546,
+        "nps": 1861522
+      },
+      "opponent": {
+        "ms": 1068.772,
+        "depth": 14.386,
+        "nps": 1734972
+      }
+    },
+    "Stockfish 19 (2400)": {
+      "match_id": 876,
+      "wins": 79,
+      "draws": 13,
+      "losses": 8,
+      "score_pct": 85.5,
+      "score_lo95": 79.0,
+      "score_hi95": 91.5,
+      "score_20ms_pct": 67.5,
+      "fish": {
+        "ms": 1111.549,
+        "depth": 13.761,
+        "nps": 1669294
+      },
+      "opponent": {
+        "ms": 1701.28,
+        "depth": 27.25,
+        "nps": 415322
+      }
+    },
+    "Smallbrain 7": {
+      "match_id": 879,
+      "wins": 0,
+      "draws": 3,
+      "losses": 97,
+      "score_pct": 1.5,
+      "score_lo95": 0.0,
+      "score_hi95": 3.5,
+      "score_20ms_pct": 11.0,
+      "fish": {
+        "ms": 1085.697,
+        "depth": 13.537,
+        "nps": 1872169
+      },
+      "opponent": {
+        "ms": 1111.316,
+        "depth": 25.591,
+        "nps": 1388219
+      }
+    },
+    "Weiss 2": {
+      "match_id": 880,
+      "wins": 1,
+      "draws": 7,
+      "losses": 92,
+      "score_pct": 4.5,
+      "score_lo95": 2.0,
+      "score_hi95": 7.5,
+      "score_20ms_pct": 81.5,
+      "fish": {
+        "ms": 1106.326,
+        "depth": 13.696,
+        "nps": 1854961
+      },
+      "opponent": {
+        "ms": 1391.544,
+        "depth": 26.78,
+        "nps": 1606566
+      }
+    },
+    "TinyPawn Goliath": {
+      "match_id": 881,
+      "wins": 86,
+      "draws": 12,
+      "losses": 2,
+      "score_pct": 92.0,
+      "score_lo95": 88.0,
+      "score_hi95": 95.5,
+      "score_20ms_pct": 54.5,
+      "fish": {
+        "ms": 1165.333,
+        "depth": 13.297,
+        "nps": 1841543
+      },
+      "opponent": {
+        "ms": 46.072,
+        "depth": 1.0,
+        "nps": null
+      }
+    },
+    "Stockfish 19": {
+      "match_id": 878,
+      "wins": 0,
+      "draws": 1,
+      "losses": 99,
+      "score_pct": 0.5,
+      "score_lo95": 0.0,
+      "score_hi95": 1.5,
+      "score_20ms_pct": 0.0,
+      "fish": {
+        "ms": 1150.025,
+        "depth": 13.522,
+        "nps": 1865626
+      },
+      "opponent": {
+        "ms": 1463.523,
+        "depth": 32.28,
+        "nps": 519312
+      }
+    },
+    "Lc0 0.32.1": {
+      "match_id": 875,
+      "wins": 67,
+      "draws": 20,
+      "losses": 13,
+      "score_pct": 77.0,
+      "score_lo95": 69.5,
+      "score_hi95": 84.5,
+      "score_20ms_pct": 47.5,
+      "fish": {
+        "ms": 1128.604,
+        "depth": 14.014,
+        "nps": 1615776
+      },
+      "opponent": {
+        "ms": 1571.176,
+        "depth": 3.034,
+        "nps": 11
+      }
+    },
+    "Koivisto 9": {
+      "match_id": 883,
+      "wins": 0,
+      "draws": 1,
+      "losses": 99,
+      "score_pct": 0.5,
+      "score_lo95": 0.0,
+      "score_hi95": 1.5,
+      "score_20ms_pct": 8.0,
+      "fish": {
+        "ms": 1135.005,
+        "depth": 13.293,
+        "nps": 1819170
+      },
+      "opponent": {
+        "ms": 1399.544,
+        "depth": 26.808,
+        "nps": 1214643
+      }
+    },
+    "TinyPawn David": {
+      "match_id": 882,
+      "wins": 96,
+      "draws": 3,
+      "losses": 1,
+      "score_pct": 97.5,
+      "score_lo95": 94.5,
+      "score_hi95": 99.5,
+      "score_20ms_pct": 75.5,
+      "fish": {
+        "ms": 1190.008,
+        "depth": 13.111,
+        "nps": 1804329
+      },
+      "opponent": {
+        "ms": 10.796,
+        "depth": 1.0,
+        "nps": null
+      }
+    },
+    "Reckless 0.9.0": {
+      "match_id": 884,
+      "wins": 0,
+      "draws": 4,
+      "losses": 96,
+      "score_pct": 2.0,
+      "score_lo95": 0.5,
+      "score_hi95": 4.0,
+      "score_20ms_pct": 9.5,
+      "fish": {
+        "ms": 1169.205,
+        "depth": 13.296,
+        "nps": 1821595
+      },
+      "opponent": {
+        "ms": 1520.495,
+        "depth": 28.403,
+        "nps": 565423
+      }
+    },
+    "Berserk 14": {
+      "match_id": 885,
+      "wins": 0,
+      "draws": 2,
+      "losses": 98,
+      "score_pct": 1.0,
+      "score_lo95": 0.0,
+      "score_hi95": 2.5,
+      "score_20ms_pct": 5.0,
+      "fish": {
+        "ms": 1146.691,
+        "depth": 13.239,
+        "nps": 1831837
+      },
+      "opponent": {
+        "ms": 1295.613,
+        "depth": 34.79,
+        "nps": 964111
+      }
+    },
+    "PlentyChess 8": {
+      "match_id": 886,
+      "wins": 0,
+      "draws": 2,
+      "losses": 98,
+      "score_pct": 1.0,
+      "score_lo95": 0.0,
+      "score_hi95": 2.5,
+      "score_20ms_pct": 1.5,
+      "fish": {
+        "ms": 1161.891,
+        "depth": 13.22,
+        "nps": 1819055
+      },
+      "opponent": {
+        "ms": 1562.624,
+        "depth": 37.454,
+        "nps": 555101
+      }
+    }
+  }
+}

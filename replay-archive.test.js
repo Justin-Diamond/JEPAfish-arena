@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { archivePage, archivePlayers } from "./games.js";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { archivePage, archivePlayers, arenaEvent, matchEvent } from "./games.js";
+import { profileKey } from "./engine-profiles.js";
 import { arenaCatalogue, gameListing, gameNames } from "./replay-archive.js";
 
 const match = (id, dev, base) => ({ id, dev, base, games: 2 });
@@ -29,6 +32,29 @@ const matches = [
   match(629, modern, currentBenchmark),
   match(632, modern, benchmark),
 ];
+
+test("The two public tournaments remain separate even where the PGN tags differ from the entrant IDs", () => {
+  const read = name => readFileSync(new URL("./public/arena384/"+name,import.meta.url));
+  const long = JSON.parse(read("long-field.json"));
+  const speed = JSON.parse(read("field.json"));
+  const batches = JSON.parse(gunzipSync(read("long.bin")));
+  const { entries, tests } = arenaCatalogue([], [], batches, [], long.matches);
+  assert.equal(tests.length, 78);
+  assert.equal(archivePlayers(tests).size, 13);
+  assert(speed.matches.every(m => !entries.has(m.id) && matchEvent(m.id) === "speed"));
+  assert(tests.every(t => !t.pending && t.tc === "60+0.6" && matchEvent(t.id) === "long"));
+  const games = gameListing(entries, batches.flatMap(b => b.games));
+  assert.equal(games.length, 7800);
+  const page = (key, outcome) => archivePage({tests, games},key,0,outcome);
+  assert.equal(page("super-jepafish").total, 1200);
+  assert.equal(page("classic-benchmark-nnue").total, 1200);
+  assert.equal(page("877","super-jepafish-w").total, 29);
+  assert.equal(page("877","classic-benchmark-nnue-w").total, 27);
+  assert.equal(page("877","d").total, 44);
+  assert.deepEqual(page("877").rows[0].names,[modern,benchmark]);
+  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=tiny-jepafish"),profileKey), "speed");
+  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=nnue-benchmark"),profileKey), "long");
+});
 
 test("the verified field admits pilots once and keeps unranked controls accessible only by ID", () => {
   const { entries, tests } = arenaCatalogue(

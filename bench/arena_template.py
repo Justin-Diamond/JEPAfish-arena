@@ -27,7 +27,7 @@ active384.js badges.js browser-engines.js dozen.js engine-profiles.js four-leade
 game-export.js games.js insight.js match-view.js match-weights.js official.js play-game.js
 preview.js replay-archive.js review-layout.js rule-score.js search-forecast.js search-score.js
 share-game.js site-nav.js training-games.js
-arena-names.json arena-summary.json best-games.json championship.json home-copy.json
+arena-names.json arena-summary.json best-games.json best-games-long.json championship.json home-copy.json
 home-example.json home-puzzle.json window-examples.json calibration/index.json supplement/index.json
 arena-progress.css concept-comparison.css engine-diagram.css engine-profile.css
 evaluation-bar.css evaluation-history.css four-leaderboard.css game-explorer.css
@@ -38,14 +38,14 @@ rule-heatmap.css search-forecast.css style.css welcome.css window-study.css
 
 ASSETS = """
 arena-study.png arena-neuron.png Championship.xlsx contact.css jepafish-320.webp jepafish-icon.png
-jepafish-paper.png jepafish.png jepafish-white.png JEPAfish-Engine-Source.zip JEPAfish-OpenBench-PGN.zip
+jepafish-paper.png jepafish.png jepafish-white.png JEPAfish-Engine-Source.zip JEPAfish-OpenBench-PGN.zip JEPAfish-60s-PGN.zip
 JEPAfish-Study.docx JEPAfish-Study.html JEPAfish-Study.pdf
 JEPAfish-Windows-x64.sha256 JEPAfish-Windows-x64.zip site-nav-inter-LICENSE.txt
 site-nav-inter.woff2 site-nav-lucide-LICENSE.txt site-nav.css study384.css
 """.split()
 
 ARCHIVES = {
-    "public/arena384": "field.json index.bin pilots.bin calibrations.bin reference.bin",
+    "public/arena384": "field.json long-field.json long.bin index.bin pilots.bin calibrations.bin reference.bin",
     "official": "index.bin games.bin benchmark.bin examples.bin historic.bin",
     "calibration": "forecast.bin games.bin",
     "supplement": "games.bin",

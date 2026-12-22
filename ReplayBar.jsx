@@ -31,7 +31,7 @@ export function ReplayBar({g,max,back,replay,busy,pos}){
       <button aria-label="Next game" title="Next game" disabled={busy||!max||num>=max} onClick={()=>next(1)}><ChevronRight size={17}/></button>
     </div>
     <div className="replay-details">
-      <small>Match #{g.testId}</small>
+      <small>Match #{g.testId}{g.limit === "60+0.6" ? " · 60 + 0.6" : g.limit === "MT=20" ? " · 20 ms" : ""}</small>
       <span title={g.opening}>{g.opening || "Unknown opening"}</span>
       {g.result!=="*" && <b title={g.termination}>{g.result}</b>}
     </div>

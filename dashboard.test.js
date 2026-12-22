@@ -20,6 +20,10 @@ import {
   demos,
   engineName,
   arenaPlayerLabel,
+  arenaEvent,
+  eventLink,
+  matchEvent,
+  remainingClock,
   adaptiveEngine,
   leaderboardRows,
   leaderboardCsv,
@@ -57,14 +61,40 @@ test("The Arasan homepage puzzle uses the recorded move and both pawn pins", () 
 });
 
 test("Arena seats identify the entrant's Elo independently of its display name or UCI target", () => {
-  const {ratings} = JSON.parse(readFileSync(new URL("./arena-summary.json", import.meta.url)));
-  for (const [raw, elo] of Object.entries(ratings)) {
-    assert.ok(arenaPlayerLabel(raw).endsWith(" (" + elo + ")"), raw);
+  const summary = JSON.parse(readFileSync(new URL("./arena-summary.json", import.meta.url)));
+  for (const [event, entry] of [["long",summary],["speed",summary.speed]]) {
+    for (const [raw, elo] of Object.entries(entry.ratings)) {
+      assert.ok(arenaPlayerLabel(raw, undefined, event).endsWith(" (" + elo + ")"), raw);
+    }
   }
-  assert.equal(arenaPlayerLabel("Super JEPAfish"), "JEPAfish (2414)");
-  assert.equal(arenaPlayerLabel("Stockfish 19 (2400)"), "Stockfish 19 · 2,400 setting (2298)");
+  assert.equal(arenaPlayerLabel("Super JEPAfish"), "JEPAfish (2664)");
+  assert.equal(arenaPlayerLabel("Super JEPAfish",undefined,"speed"), "JEPAfish (2944)");
+  assert.equal(arenaPlayerLabel("Stockfish 19 (2400)"), "Stockfish 19 · 2,400 setting (2278)");
   assert.equal(arenaPlayerLabel("HQ flex6 foresight"), "JEPAfish");
   assert.equal(engineName("Super JEPAfish"), "JEPAfish");
+});
+
+test("Match IDs restore their own tournament even when a stale event is present", () => {
+  const eventOf = query => arenaEvent(new URLSearchParams(query));
+  assert.equal(eventOf("?leaderboard=1"), "long");
+  assert.equal(eventOf("?test=632&game=1&ply=24"), "speed");
+  assert.equal(eventOf("?games=634&event=long"), "speed");
+  assert.equal(eventOf("?test=877&game=1&event=speed"), "long");
+  assert.equal(eventOf("?games=arasan-26-1"), "speed");
+  assert.equal(eventOf("?games=stockfish-19-2400"), "long");
+  for (const page of ["games","leaderboard","openbench"]) {
+    for (const event of ["long","speed"])
+      assert.equal(eventOf(eventLink(page, page === "games" ? "best" : 1, event)), event);
+  }
+  assert.equal(matchEvent(875), "long");
+  assert.equal(matchEvent(952), "long");
+});
+
+test("The Arena renders clock values from nanoseconds without rounding up a second early", () => {
+  assert.equal(remainingClock(60e9), "1:00.000");
+  assert.equal(remainingClock(59_249_122_374), "0:59.249");
+  assert.equal(remainingClock(0), "0:00.000");
+  assert.equal(remainingClock(undefined), null);
 });
 
 test("supplemental filters use the original PGN labels independently of official entrants", () => {
