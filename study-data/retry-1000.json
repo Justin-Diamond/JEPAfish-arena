@@ -1,0 +1,2096 @@
+{
+  "games": 1000,
+  "wins": 211,
+  "draws": 555,
+  "losses": 234,
+  "scorePct": 48.85,
+  "devStats": {
+    "moves": 71495,
+    "wallNS": 77510069526406,
+    "ms": 1084.13273,
+    "depth": 14.6987,
+    "nodes": 2286743.1739,
+    "predictions": 1.0,
+    "attempts": 11.9638,
+    "retries": 1.3605,
+    "failLow": 0.6969,
+    "failHigh": 0.6636,
+    "timeMs": 1081.5331
+  },
+  "baseStats": {
+    "moves": 71519,
+    "wallNS": 77497621048255,
+    "ms": 1083.59486,
+    "depth": 14.6799,
+    "nodes": 2286832.8443,
+    "predictions": 0.0,
+    "attempts": 11.9448,
+    "retries": 1.5691,
+    "failLow": 0.7599,
+    "failHigh": 0.8092,
+    "timeMs": 1080.9979
+  },
+  "byColor": {
+    "white": {
+      "games": 500,
+      "wins": 106,
+      "draws": 292,
+      "losses": 102,
+      "scorePct": 50.4,
+      "devStats": {
+        "moves": 36220,
+        "wallNS": 39094375876813,
+        "ms": 1079.3588,
+        "depth": 14.7228,
+        "nodes": 2272764.4175,
+        "predictions": 1.0,
+        "attempts": 11.9862,
+        "retries": 1.3378,
+        "failLow": 0.6766,
+        "failHigh": 0.6612,
+        "timeMs": 1076.7653
+      },
+      "baseStats": {
+        "moves": 36228,
+        "wallNS": 39084609304363,
+        "ms": 1078.85087,
+        "depth": 14.7085,
+        "nodes": 2272775.5269,
+        "predictions": 0.0,
+        "attempts": 11.9726,
+        "retries": 1.5383,
+        "failLow": 0.7559,
+        "failHigh": 0.7824,
+        "timeMs": 1076.2563
+      },
+      "scorePct95": [
+        47.6,
+        53.3
+      ]
+    },
+    "black": {
+      "games": 500,
+      "wins": 105,
+      "draws": 263,
+      "losses": 132,
+      "scorePct": 47.3,
+      "devStats": {
+        "moves": 35275,
+        "wallNS": 38415693649593,
+        "ms": 1089.03455,
+        "depth": 14.6741,
+        "nodes": 2301096.4144,
+        "predictions": 1.0,
+        "attempts": 11.9408,
+        "retries": 1.3838,
+        "failLow": 0.7176,
+        "failHigh": 0.6662,
+        "timeMs": 1086.4285
+      },
+      "baseStats": {
+        "moves": 35291,
+        "wallNS": 38413011743892,
+        "ms": 1088.46481,
+        "depth": 14.6505,
+        "nodes": 2301263.393,
+        "predictions": 0.0,
+        "attempts": 11.9163,
+        "retries": 1.6007,
+        "failLow": 0.764,
+        "failHigh": 0.8367,
+        "timeMs": 1085.8654
+      },
+      "scorePct95": [
+        44.3,
+        50.3
+      ]
+    }
+  },
+  "scorePct95": [
+    46.9,
+    50.9
+  ],
+  "totals": {
+    "dev": {
+      "moves": 71495,
+      "wallNS": 77510069526406,
+      "depth": 1050887,
+      "nodes": 163490703219,
+      "predictions": 71495,
+      "attempts": 855351,
+      "retries": 97269,
+      "failLow": 49822,
+      "failHigh": 47447,
+      "timeMs": 77324206,
+      "movesWithRetries": 30432,
+      "movesWithAttempts": 70816,
+      "movesWithSeveralRetries": 20615,
+      "window20": 8587,
+      "window40": 37699,
+      "window60": 24530,
+      "changedWindow": 33117,
+      "flags": 0
+    },
+    "base": {
+      "moves": 71519,
+      "wallNS": 77497621048255,
+      "depth": 1049889,
+      "nodes": 163551998191,
+      "predictions": 0,
+      "attempts": 854279,
+      "retries": 112222,
+      "failLow": 54348,
+      "failHigh": 57874,
+      "timeMs": 77311891,
+      "movesWithRetries": 32027,
+      "movesWithAttempts": 70812,
+      "movesWithSeveralRetries": 22927,
+      "window20": 0,
+      "window40": 70812,
+      "window60": 0,
+      "changedWindow": 0,
+      "flags": 0
+    }
+  },
+  "pooled": {
+    "dev": {
+      "depth": {
+        "estimate": 14.698748,
+        "interval95": [
+          14.594452,
+          14.808794
+        ],
+        "validResamples": 5000
+      },
+      "nodes": {
+        "estimate": 2286743.173914,
+        "interval95": [
+          2269038.402364,
+          2305019.049324
+        ],
+        "validResamples": 5000
+      },
+      "predictions": {
+        "estimate": 1.0,
+        "interval95": [
+          1.0,
+          1.0
+        ],
+        "validResamples": 5000
+      },
+      "attempts": {
+        "estimate": 11.963788,
+        "interval95": [
+          11.861764,
+          12.07179
+        ],
+        "validResamples": 5000
+      },
+      "retries": {
+        "estimate": 1.360501,
+        "interval95": [
+          1.295757,
+          1.425261
+        ],
+        "validResamples": 5000
+      },
+      "failLow": {
+        "estimate": 0.69686,
+        "interval95": [
+          0.652408,
+          0.743267
+        ],
+        "validResamples": 5000
+      },
+      "failHigh": {
+        "estimate": 0.663641,
+        "interval95": [
+          0.617391,
+          0.710482
+        ],
+        "validResamples": 5000
+      },
+      "timeMs": {
+        "estimate": 1081.533058,
+        "interval95": [
+          1073.536155,
+          1089.881558
+        ],
+        "validResamples": 5000
+      },
+      "ms": {
+        "estimate": 1084.13273,
+        "interval95": [
+          1076.138724,
+          1092.473817
+        ],
+        "validResamples": 5000
+      },
+      "nps": {
+        "estimate": 2109283.40302,
+        "interval95": [
+          2100152.243187,
+          2118488.46676
+        ],
+        "validResamples": 5000
+      },
+      "retryPctOfAttempts": {
+        "estimate": 11.371823,
+        "interval95": [
+          10.818189,
+          11.923782
+        ],
+        "validResamples": 5000
+      },
+      "movesWithRetriesPct": {
+        "estimate": 42.565214,
+        "interval95": [
+          41.265803,
+          43.809376
+        ],
+        "validResamples": 5000
+      },
+      "movesWithSeveralRetriesPct": {
+        "estimate": 28.834184,
+        "interval95": [
+          27.656678,
+          29.972402
+        ],
+        "validResamples": 5000
+      },
+      "movesWithAttemptsPct": {
+        "estimate": 99.050283,
+        "interval95": [
+          98.971728,
+          99.129348
+        ],
+        "validResamples": 5000
+      },
+      "changedWindowPct": {
+        "estimate": 46.320722,
+        "interval95": [
+          45.340036,
+          47.299091
+        ],
+        "validResamples": 5000
+      }
+    },
+    "base": {
+      "depth": {
+        "estimate": 14.679861,
+        "interval95": [
+          14.57589,
+          14.791905
+        ],
+        "validResamples": 5000
+      },
+      "nodes": {
+        "estimate": 2286832.844293,
+        "interval95": [
+          2268862.955712,
+          2305562.641862
+        ],
+        "validResamples": 5000
+      },
+      "predictions": {
+        "estimate": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 5000
+      },
+      "attempts": {
+        "estimate": 11.944784,
+        "interval95": [
+          11.841845,
+          12.05474
+        ],
+        "validResamples": 5000
+      },
+      "retries": {
+        "estimate": 1.569121,
+        "interval95": [
+          1.495912,
+          1.642064
+        ],
+        "validResamples": 5000
+      },
+      "failLow": {
+        "estimate": 0.75991,
+        "interval95": [
+          0.709062,
+          0.811052
+        ],
+        "validResamples": 5000
+      },
+      "failHigh": {
+        "estimate": 0.809212,
+        "interval95": [
+          0.757766,
+          0.861959
+        ],
+        "validResamples": 5000
+      },
+      "timeMs": {
+        "estimate": 1080.997931,
+        "interval95": [
+          1073.048293,
+          1089.338336
+        ],
+        "validResamples": 5000
+      },
+      "ms": {
+        "estimate": 1083.594864,
+        "interval95": [
+          1075.660239,
+          1091.94928
+        ],
+        "validResamples": 5000
+      },
+      "nps": {
+        "estimate": 2110413.145317,
+        "interval95": [
+          2100957.05755,
+          2119698.327852
+        ],
+        "validResamples": 5000
+      },
+      "retryPctOfAttempts": {
+        "estimate": 13.136458,
+        "interval95": [
+          12.51416,
+          13.75943
+        ],
+        "validResamples": 5000
+      },
+      "movesWithRetriesPct": {
+        "estimate": 44.781107,
+        "interval95": [
+          43.402148,
+          46.124195
+        ],
+        "validResamples": 5000
+      },
+      "movesWithSeveralRetriesPct": {
+        "estimate": 32.057216,
+        "interval95": [
+          30.779904,
+          33.301407
+        ],
+        "validResamples": 5000
+      },
+      "movesWithAttemptsPct": {
+        "estimate": 99.011452,
+        "interval95": [
+          98.932378,
+          99.087036
+        ],
+        "validResamples": 5000
+      },
+      "changedWindowPct": {
+        "estimate": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 5000
+      }
+    }
+  },
+  "pairedDifferences": {
+    "depth": {
+      "delta": 0.018887,
+      "interval95": [
+        -0.001202,
+        0.039443
+      ]
+    },
+    "nodes": {
+      "delta": -89.670379,
+      "interval95": [
+        -4029.903444,
+        3842.45639
+      ]
+    },
+    "predictions": {
+      "delta": 1.0,
+      "interval95": [
+        1.0,
+        1.0
+      ]
+    },
+    "attempts": {
+      "delta": 0.019004,
+      "interval95": [
+        -0.000752,
+        0.039072
+      ]
+    },
+    "retries": {
+      "delta": -0.208621,
+      "interval95": [
+        -0.228755,
+        -0.188014
+      ]
+    },
+    "failLow": {
+      "delta": -0.06305,
+      "interval95": [
+        -0.132155,
+        0.007308
+      ]
+    },
+    "failHigh": {
+      "delta": -0.145571,
+      "interval95": [
+        -0.216477,
+        -0.074497
+      ]
+    },
+    "timeMs": {
+      "delta": 0.535128,
+      "interval95": [
+        -0.960806,
+        2.017238
+      ]
+    },
+    "ms": {
+      "delta": 0.537866,
+      "interval95": [
+        -0.955481,
+        2.016232
+      ]
+    },
+    "nps": {
+      "delta": -1129.742296,
+      "interval95": [
+        -3230.751031,
+        937.131264
+      ]
+    },
+    "retryPctOfAttempts": {
+      "delta": -1.764635,
+      "interval95": [
+        -1.933724,
+        -1.593195
+      ]
+    },
+    "movesWithRetriesPct": {
+      "delta": -2.215893,
+      "interval95": [
+        -2.714161,
+        -1.71656
+      ]
+    },
+    "movesWithSeveralRetriesPct": {
+      "delta": -3.223031,
+      "interval95": [
+        -3.659393,
+        -2.807461
+      ]
+    },
+    "movesWithAttemptsPct": {
+      "delta": 0.038832,
+      "interval95": [
+        -0.012732,
+        0.088713
+      ]
+    },
+    "changedWindowPct": {
+      "delta": 46.320722,
+      "interval95": [
+        45.340036,
+        47.299091
+      ]
+    }
+  },
+  "retryRateRatio": {
+    "estimate": 0.867046,
+    "interval95": [
+      0.856086,
+      0.878135
+    ],
+    "validResamples": 5000
+  },
+  "retryReductionPct": {
+    "estimate": 13.295386,
+    "interval95": [
+      12.186532,
+      14.391387
+    ],
+    "validResamples": 5000
+  },
+  "local100": {
+    "games": 100,
+    "wins": 19,
+    "draws": 57,
+    "losses": 24,
+    "scorePct": 47.5,
+    "devStats": {
+      "moves": 6414,
+      "wallNS": 7151098375400,
+      "ms": 1114.92023,
+      "depth": 14.6743,
+      "nodes": 2473412.8673,
+      "predictions": 1.0,
+      "attempts": 11.94,
+      "retries": 1.3312,
+      "failLow": 0.6874,
+      "failHigh": 0.6437,
+      "timeMs": 1112.5118
+    },
+    "baseStats": {
+      "moves": 6422,
+      "wallNS": 7162081147900,
+      "ms": 1115.24154,
+      "depth": 14.6468,
+      "nodes": 2475834.0948,
+      "predictions": 0.0,
+      "attempts": 11.9225,
+      "retries": 1.4924,
+      "failLow": 0.6974,
+      "failHigh": 0.7949,
+      "timeMs": 1112.8415
+    },
+    "byColor": {
+      "white": {
+        "games": 50,
+        "wins": 9,
+        "draws": 29,
+        "losses": 12,
+        "scorePct": 47.0,
+        "devStats": {
+          "moves": 3125,
+          "wallNS": 3511768684100,
+          "ms": 1123.76598,
+          "depth": 14.5286,
+          "nodes": 2482406.5226,
+          "predictions": 1.0,
+          "attempts": 11.8054,
+          "retries": 1.3731,
+          "failLow": 0.7018,
+          "failHigh": 0.6714,
+          "timeMs": 1121.3747
+        },
+        "baseStats": {
+          "moves": 3132,
+          "wallNS": 3498288872300,
+          "ms": 1116.95047,
+          "depth": 14.5619,
+          "nodes": 2467751.8231,
+          "predictions": 0.0,
+          "attempts": 11.8321,
+          "retries": 1.5504,
+          "failLow": 0.7216,
+          "failHigh": 0.8289,
+          "timeMs": 1114.5702
+        },
+        "scorePct95": [
+          38.0,
+          56.0
+        ]
+      },
+      "black": {
+        "games": 50,
+        "wins": 10,
+        "draws": 28,
+        "losses": 12,
+        "scorePct": 48.0,
+        "devStats": {
+          "moves": 3289,
+          "wallNS": 3639329691300,
+          "ms": 1106.51556,
+          "depth": 14.8127,
+          "nodes": 2464867.6643,
+          "predictions": 1.0,
+          "attempts": 12.0678,
+          "retries": 1.2913,
+          "failLow": 0.6738,
+          "failHigh": 0.6175,
+          "timeMs": 1104.0909
+        },
+        "baseStats": {
+          "moves": 3290,
+          "wallNS": 3663792275600,
+          "ms": 1113.61467,
+          "depth": 14.7277,
+          "nodes": 2483528.221,
+          "predictions": 0.0,
+          "attempts": 12.0085,
+          "retries": 1.4371,
+          "failLow": 0.6745,
+          "failHigh": 0.7626,
+          "timeMs": 1111.1957
+        },
+        "scorePct95": [
+          39.0,
+          57.0
+        ]
+      }
+    },
+    "scorePct95": [
+      41.5,
+      53.5
+    ],
+    "totals": {
+      "dev": {
+        "moves": 6414,
+        "wallNS": 7151098375400,
+        "depth": 94121,
+        "nodes": 15864470131,
+        "predictions": 6414,
+        "attempts": 76583,
+        "retries": 8538,
+        "failLow": 4409,
+        "failHigh": 4129,
+        "timeMs": 7135651,
+        "movesWithRetries": 2604,
+        "movesWithAttempts": 6348,
+        "movesWithSeveralRetries": 1802,
+        "window20": 775,
+        "window40": 3606,
+        "window60": 1967,
+        "changedWindow": 2742,
+        "flags": 0
+      },
+      "base": {
+        "moves": 6422,
+        "wallNS": 7162081147900,
+        "depth": 94062,
+        "nodes": 15899806557,
+        "predictions": 0,
+        "attempts": 76566,
+        "retries": 9584,
+        "failLow": 4479,
+        "failHigh": 5105,
+        "timeMs": 7146668,
+        "movesWithRetries": 2652,
+        "movesWithAttempts": 6349,
+        "movesWithSeveralRetries": 1938,
+        "window20": 0,
+        "window40": 6349,
+        "window60": 0,
+        "changedWindow": 0,
+        "flags": 0
+      }
+    },
+    "pooled": {
+      "dev": {
+        "depth": {
+          "estimate": 14.674306,
+          "interval95": [
+            14.387174,
+            14.993816
+          ],
+          "validResamples": 5000
+        },
+        "nodes": {
+          "estimate": 2473412.867321,
+          "interval95": [
+            2424577.345635,
+            2525278.546215
+          ],
+          "validResamples": 5000
+        },
+        "predictions": {
+          "estimate": 1.0,
+          "interval95": [
+            1.0,
+            1.0
+          ],
+          "validResamples": 5000
+        },
+        "attempts": {
+          "estimate": 11.939975,
+          "interval95": [
+            11.658611,
+            12.251301
+          ],
+          "validResamples": 5000
+        },
+        "retries": {
+          "estimate": 1.331151,
+          "interval95": [
+            1.129647,
+            1.546376
+          ],
+          "validResamples": 5000
+        },
+        "failLow": {
+          "estimate": 0.687403,
+          "interval95": [
+            0.559093,
+            0.824011
+          ],
+          "validResamples": 5000
+        },
+        "failHigh": {
+          "estimate": 0.643748,
+          "interval95": [
+            0.479579,
+            0.839339
+          ],
+          "validResamples": 5000
+        },
+        "timeMs": {
+          "estimate": 1112.511849,
+          "interval95": [
+            1091.549527,
+            1135.533176
+          ],
+          "validResamples": 5000
+        },
+        "ms": {
+          "estimate": 1114.920233,
+          "interval95": [
+            1093.962079,
+            1137.926393
+          ],
+          "validResamples": 5000
+        },
+        "nps": {
+          "estimate": 2218466.212907,
+          "interval95": [
+            2195880.189632,
+            2239853.852586
+          ],
+          "validResamples": 5000
+        },
+        "retryPctOfAttempts": {
+          "estimate": 11.148688,
+          "interval95": [
+            9.383075,
+            13.046772
+          ],
+          "validResamples": 5000
+        },
+        "movesWithRetriesPct": {
+          "estimate": 40.59869,
+          "interval95": [
+            36.545321,
+            44.477587
+          ],
+          "validResamples": 5000
+        },
+        "movesWithSeveralRetriesPct": {
+          "estimate": 28.094793,
+          "interval95": [
+            24.368307,
+            31.683331
+          ],
+          "validResamples": 5000
+        },
+        "movesWithAttemptsPct": {
+          "estimate": 98.971001,
+          "interval95": [
+            98.717331,
+            99.215691
+          ],
+          "validResamples": 5000
+        },
+        "changedWindowPct": {
+          "estimate": 42.750234,
+          "interval95": [
+            39.689206,
+            45.708913
+          ],
+          "validResamples": 5000
+        }
+      },
+      "base": {
+        "depth": {
+          "estimate": 14.646839,
+          "interval95": [
+            14.352633,
+            14.968616
+          ],
+          "validResamples": 5000
+        },
+        "nodes": {
+          "estimate": 2475834.09483,
+          "interval95": [
+            2426437.098047,
+            2527440.843561
+          ],
+          "validResamples": 5000
+        },
+        "predictions": {
+          "estimate": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "validResamples": 5000
+        },
+        "attempts": {
+          "estimate": 11.922454,
+          "interval95": [
+            11.636434,
+            12.233952
+          ],
+          "validResamples": 5000
+        },
+        "retries": {
+          "estimate": 1.49237,
+          "interval95": [
+            1.267016,
+            1.715468
+          ],
+          "validResamples": 5000
+        },
+        "failLow": {
+          "estimate": 0.697446,
+          "interval95": [
+            0.525094,
+            0.889012
+          ],
+          "validResamples": 5000
+        },
+        "failHigh": {
+          "estimate": 0.794924,
+          "interval95": [
+            0.634989,
+            0.960648
+          ],
+          "validResamples": 5000
+        },
+        "timeMs": {
+          "estimate": 1112.841482,
+          "interval95": [
+            1092.283632,
+            1135.600224
+          ],
+          "validResamples": 5000
+        },
+        "ms": {
+          "estimate": 1115.241537,
+          "interval95": [
+            1094.677732,
+            1137.997415
+          ],
+          "validResamples": 5000
+        },
+        "nps": {
+          "estimate": 2219998.10232,
+          "interval95": [
+            2196975.827344,
+            2241729.868921
+          ],
+          "validResamples": 5000
+        },
+        "retryPctOfAttempts": {
+          "estimate": 12.517305,
+          "interval95": [
+            10.50675,
+            14.493154
+          ],
+          "validResamples": 5000
+        },
+        "movesWithRetriesPct": {
+          "estimate": 41.295547,
+          "interval95": [
+            36.971267,
+            45.53735
+          ],
+          "validResamples": 5000
+        },
+        "movesWithSeveralRetriesPct": {
+          "estimate": 30.177515,
+          "interval95": [
+            26.021236,
+            34.264629
+          ],
+          "validResamples": 5000
+        },
+        "movesWithAttemptsPct": {
+          "estimate": 98.863282,
+          "interval95": [
+            98.615453,
+            99.109798
+          ],
+          "validResamples": 5000
+        },
+        "changedWindowPct": {
+          "estimate": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "validResamples": 5000
+        }
+      }
+    },
+    "pairedDifferences": {
+      "depth": {
+        "delta": 0.027467,
+        "interval95": [
+          -0.0259,
+          0.081134
+        ]
+      },
+      "nodes": {
+        "delta": -2421.227509,
+        "interval95": [
+          -14680.829873,
+          9446.636224
+        ]
+      },
+      "predictions": {
+        "delta": 1.0,
+        "interval95": [
+          1.0,
+          1.0
+        ]
+      },
+      "attempts": {
+        "delta": 0.017521,
+        "interval95": [
+          -0.030794,
+          0.066465
+        ]
+      },
+      "retries": {
+        "delta": -0.161219,
+        "interval95": [
+          -0.229813,
+          -0.090288
+        ]
+      },
+      "failLow": {
+        "delta": -0.010044,
+        "interval95": [
+          -0.246867,
+          0.215409
+        ]
+      },
+      "failHigh": {
+        "delta": -0.151176,
+        "interval95": [
+          -0.407487,
+          0.117545
+        ]
+      },
+      "timeMs": {
+        "delta": -0.329633,
+        "interval95": [
+          -5.122866,
+          4.613807
+        ]
+      },
+      "ms": {
+        "delta": -0.321303,
+        "interval95": [
+          -5.113452,
+          4.60622
+        ]
+      },
+      "nps": {
+        "delta": -1531.889413,
+        "interval95": [
+          -5525.277777,
+          2478.981708
+        ]
+      },
+      "retryPctOfAttempts": {
+        "delta": -1.368617,
+        "interval95": [
+          -1.943692,
+          -0.770487
+        ]
+      },
+      "movesWithRetriesPct": {
+        "delta": -0.696856,
+        "interval95": [
+          -1.989302,
+          0.600588
+        ]
+      },
+      "movesWithSeveralRetriesPct": {
+        "delta": -2.082722,
+        "interval95": [
+          -3.384153,
+          -0.716422
+        ]
+      },
+      "movesWithAttemptsPct": {
+        "delta": 0.107718,
+        "interval95": [
+          -0.053067,
+          0.273021
+        ]
+      },
+      "changedWindowPct": {
+        "delta": 42.750234,
+        "interval95": [
+          39.689206,
+          45.708913
+        ]
+      }
+    },
+    "retryRateRatio": {
+      "estimate": 0.891971,
+      "interval95": [
+        0.852035,
+        0.93792
+      ],
+      "validResamples": 5000
+    },
+    "retryReductionPct": {
+      "estimate": 10.802909,
+      "interval95": [
+        6.20799,
+        14.796496
+      ],
+      "validResamples": 5000
+    }
+  },
+  "localAll": {
+    "games": 732,
+    "wins": 152,
+    "draws": 403,
+    "losses": 177,
+    "scorePct": 48.29234972677595,
+    "devStats": {
+      "moves": 52483,
+      "wallNS": 56802184984200,
+      "ms": 1082.29684,
+      "depth": 14.7968,
+      "nodes": 2388817.1091,
+      "predictions": 1.0,
+      "attempts": 12.0646,
+      "retries": 1.3971,
+      "failLow": 0.7189,
+      "failHigh": 0.6783,
+      "timeMs": 1079.9129
+    },
+    "baseStats": {
+      "moves": 52501,
+      "wallNS": 56784378872500,
+      "ms": 1081.58661,
+      "depth": 14.7635,
+      "nodes": 2387864.7727,
+      "predictions": 0.0,
+      "attempts": 12.0316,
+      "retries": 1.6184,
+      "failLow": 0.7785,
+      "failHigh": 0.8399,
+      "timeMs": 1079.203
+    },
+    "byColor": {
+      "white": {
+        "games": 366,
+        "wins": 69,
+        "draws": 220,
+        "losses": 77,
+        "scorePct": 48.90710382513661,
+        "devStats": {
+          "moves": 26228,
+          "wallNS": 28376139821300,
+          "ms": 1081.90254,
+          "depth": 14.8414,
+          "nodes": 2384701.6458,
+          "predictions": 1.0,
+          "attempts": 12.1085,
+          "retries": 1.3763,
+          "failLow": 0.7153,
+          "failHigh": 0.661,
+          "timeMs": 1079.5301
+        },
+        "baseStats": {
+          "moves": 26232,
+          "wallNS": 28350783765700,
+          "ms": 1080.77096,
+          "depth": 14.8086,
+          "nodes": 2383109.0086,
+          "predictions": 0.0,
+          "attempts": 12.0755,
+          "retries": 1.5889,
+          "failLow": 0.7549,
+          "failHigh": 0.834,
+          "timeMs": 1078.3916
+        },
+        "scorePct95": [
+          45.628415,
+          52.185792
+        ]
+      },
+      "black": {
+        "games": 366,
+        "wins": 83,
+        "draws": 183,
+        "losses": 100,
+        "scorePct": 47.677595628415304,
+        "devStats": {
+          "moves": 26255,
+          "wallNS": 28426045162900,
+          "ms": 1082.69073,
+          "depth": 14.7523,
+          "nodes": 2392928.3402,
+          "predictions": 1.0,
+          "attempts": 12.0206,
+          "retries": 1.4179,
+          "failLow": 0.7224,
+          "failHigh": 0.6955,
+          "timeMs": 1080.2953
+        },
+        "baseStats": {
+          "moves": 26269,
+          "wallNS": 28433595106800,
+          "ms": 1082.40112,
+          "depth": 14.7184,
+          "nodes": 2392613.8384,
+          "predictions": 0.0,
+          "attempts": 11.9877,
+          "retries": 1.6478,
+          "failLow": 0.802,
+          "failHigh": 0.8457,
+          "timeMs": 1080.0132
+        },
+        "scorePct95": [
+          44.125683,
+          51.36612
+        ]
+      }
+    },
+    "scorePct95": [
+      45.969945,
+      50.751366
+    ],
+    "totals": {
+      "dev": {
+        "moves": 52483,
+        "wallNS": 56802184984200,
+        "depth": 776582,
+        "nodes": 125372288338,
+        "predictions": 52483,
+        "attempts": 633185,
+        "retries": 73325,
+        "failLow": 37728,
+        "failHigh": 35597,
+        "timeMs": 56677067,
+        "movesWithRetries": 22798,
+        "movesWithAttempts": 51981,
+        "movesWithSeveralRetries": 15515,
+        "window20": 6249,
+        "window40": 27568,
+        "window60": 18164,
+        "changedWindow": 24413,
+        "flags": 0
+      },
+      "base": {
+        "moves": 52501,
+        "wallNS": 56784378872500,
+        "depth": 775096,
+        "nodes": 125365288434,
+        "predictions": 0,
+        "attempts": 631669,
+        "retries": 84965,
+        "failLow": 40871,
+        "failHigh": 44094,
+        "timeMs": 56659235,
+        "movesWithRetries": 23918,
+        "movesWithAttempts": 51973,
+        "movesWithSeveralRetries": 17254,
+        "window20": 0,
+        "window40": 51973,
+        "window60": 0,
+        "changedWindow": 0,
+        "flags": 0
+      }
+    },
+    "pooled": {
+      "dev": {
+        "depth": {
+          "estimate": 14.796829,
+          "interval95": [
+            14.676058,
+            14.918624
+          ],
+          "validResamples": 5000
+        },
+        "nodes": {
+          "estimate": 2388817.109121,
+          "interval95": [
+            2367884.628666,
+            2409862.87473
+          ],
+          "validResamples": 5000
+        },
+        "predictions": {
+          "estimate": 1.0,
+          "interval95": [
+            1.0,
+            1.0
+          ],
+          "validResamples": 5000
+        },
+        "attempts": {
+          "estimate": 12.064573,
+          "interval95": [
+            11.945143,
+            12.184701
+          ],
+          "validResamples": 5000
+        },
+        "retries": {
+          "estimate": 1.397119,
+          "interval95": [
+            1.323688,
+            1.473132
+          ],
+          "validResamples": 5000
+        },
+        "failLow": {
+          "estimate": 0.718861,
+          "interval95": [
+            0.664855,
+            0.775592
+          ],
+          "validResamples": 5000
+        },
+        "failHigh": {
+          "estimate": 0.678258,
+          "interval95": [
+            0.623782,
+            0.734045
+          ],
+          "validResamples": 5000
+        },
+        "timeMs": {
+          "estimate": 1079.912867,
+          "interval95": [
+            1070.945647,
+            1089.552384
+          ],
+          "validResamples": 5000
+        },
+        "ms": {
+          "estimate": 1082.296839,
+          "interval95": [
+            1073.335025,
+            1091.931164
+          ],
+          "validResamples": 5000
+        },
+        "nps": {
+          "estimate": 2207173.691872,
+          "interval95": [
+            2197536.409254,
+            2216949.725222
+          ],
+          "validResamples": 5000
+        },
+        "retryPctOfAttempts": {
+          "estimate": 11.580344,
+          "interval95": [
+            10.958773,
+            12.221514
+          ],
+          "validResamples": 5000
+        },
+        "movesWithRetriesPct": {
+          "estimate": 43.438828,
+          "interval95": [
+            41.956138,
+            44.925248
+          ],
+          "validResamples": 5000
+        },
+        "movesWithSeveralRetriesPct": {
+          "estimate": 29.561953,
+          "interval95": [
+            28.180968,
+            30.899417
+          ],
+          "validResamples": 5000
+        },
+        "movesWithAttemptsPct": {
+          "estimate": 99.0435,
+          "interval95": [
+            98.949568,
+            99.133971
+          ],
+          "validResamples": 5000
+        },
+        "changedWindowPct": {
+          "estimate": 46.516015,
+          "interval95": [
+            45.380456,
+            47.662297
+          ],
+          "validResamples": 5000
+        }
+      },
+      "base": {
+        "depth": {
+          "estimate": 14.763452,
+          "interval95": [
+            14.643562,
+            14.883083
+          ],
+          "validResamples": 5000
+        },
+        "nodes": {
+          "estimate": 2387864.772747,
+          "interval95": [
+            2366633.84087,
+            2409183.638578
+          ],
+          "validResamples": 5000
+        },
+        "predictions": {
+          "estimate": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "validResamples": 5000
+        },
+        "attempts": {
+          "estimate": 12.031561,
+          "interval95": [
+            11.912807,
+            12.151663
+          ],
+          "validResamples": 5000
+        },
+        "retries": {
+          "estimate": 1.61835,
+          "interval95": [
+            1.532781,
+            1.704996
+          ],
+          "validResamples": 5000
+        },
+        "failLow": {
+          "estimate": 0.77848,
+          "interval95": [
+            0.71802,
+            0.839259
+          ],
+          "validResamples": 5000
+        },
+        "failHigh": {
+          "estimate": 0.83987,
+          "interval95": [
+            0.777541,
+            0.90346
+          ],
+          "validResamples": 5000
+        },
+        "timeMs": {
+          "estimate": 1079.202968,
+          "interval95": [
+            1070.171802,
+            1088.980064
+          ],
+          "validResamples": 5000
+        },
+        "ms": {
+          "estimate": 1081.586615,
+          "interval95": [
+            1072.547918,
+            1091.350549
+          ],
+          "validResamples": 5000
+        },
+        "nps": {
+          "estimate": 2207742.532775,
+          "interval95": [
+            2197933.343097,
+            2217654.534199
+          ],
+          "validResamples": 5000
+        },
+        "retryPctOfAttempts": {
+          "estimate": 13.450874,
+          "interval95": [
+            12.730184,
+            14.172179
+          ],
+          "validResamples": 5000
+        },
+        "movesWithRetriesPct": {
+          "estimate": 45.557227,
+          "interval95": [
+            43.941975,
+            47.117205
+          ],
+          "validResamples": 5000
+        },
+        "movesWithSeveralRetriesPct": {
+          "estimate": 32.864136,
+          "interval95": [
+            31.37382,
+            34.348773
+          ],
+          "validResamples": 5000
+        },
+        "movesWithAttemptsPct": {
+          "estimate": 98.994305,
+          "interval95": [
+            98.900207,
+            99.08424
+          ],
+          "validResamples": 5000
+        },
+        "changedWindowPct": {
+          "estimate": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "validResamples": 5000
+        }
+      }
+    },
+    "pairedDifferences": {
+      "depth": {
+        "delta": 0.033377,
+        "interval95": [
+          0.010449,
+          0.057985
+        ]
+      },
+      "nodes": {
+        "delta": 952.336374,
+        "interval95": [
+          -3471.902047,
+          5266.415279
+        ]
+      },
+      "predictions": {
+        "delta": 1.0,
+        "interval95": [
+          1.0,
+          1.0
+        ]
+      },
+      "attempts": {
+        "delta": 0.033012,
+        "interval95": [
+          0.011235,
+          0.056408
+        ]
+      },
+      "retries": {
+        "delta": -0.221231,
+        "interval95": [
+          -0.246466,
+          -0.195908
+        ]
+      },
+      "failLow": {
+        "delta": -0.059619,
+        "interval95": [
+          -0.145362,
+          0.024685
+        ]
+      },
+      "failHigh": {
+        "delta": -0.161612,
+        "interval95": [
+          -0.247109,
+          -0.075265
+        ]
+      },
+      "timeMs": {
+        "delta": 0.709899,
+        "interval95": [
+          -1.041377,
+          2.33663
+        ]
+      },
+      "ms": {
+        "delta": 0.710224,
+        "interval95": [
+          -1.037142,
+          2.337079
+        ]
+      },
+      "nps": {
+        "delta": -568.840902,
+        "interval95": [
+          -2885.960484,
+          1694.470996
+        ]
+      },
+      "retryPctOfAttempts": {
+        "delta": -1.87053,
+        "interval95": [
+          -2.081969,
+          -1.662053
+        ]
+      },
+      "movesWithRetriesPct": {
+        "delta": -2.1184,
+        "interval95": [
+          -2.70703,
+          -1.523539
+        ]
+      },
+      "movesWithSeveralRetriesPct": {
+        "delta": -3.302183,
+        "interval95": [
+          -3.822844,
+          -2.80933
+        ]
+      },
+      "movesWithAttemptsPct": {
+        "delta": 0.049195,
+        "interval95": [
+          -0.011454,
+          0.108775
+        ]
+      },
+      "changedWindowPct": {
+        "delta": 46.516015,
+        "interval95": [
+          45.380456,
+          47.662297
+        ]
+      }
+    },
+    "retryRateRatio": {
+      "estimate": 0.863298,
+      "interval95": [
+        0.850684,
+        0.876409
+      ],
+      "validResamples": 5000
+    },
+    "retryReductionPct": {
+      "estimate": 13.67016,
+      "interval95": [
+        12.359132,
+        14.931607
+      ],
+      "validResamples": 5000
+    }
+  },
+  "digitalOcean": {
+    "games": 268,
+    "wins": 59,
+    "draws": 152,
+    "losses": 57,
+    "scorePct": 50.37313432835821,
+    "devStats": {
+      "moves": 19012,
+      "wallNS": 20707884542206,
+      "ms": 1089.20074,
+      "depth": 14.428,
+      "nodes": 2004966.0678,
+      "predictions": 1.0,
+      "attempts": 11.6856,
+      "retries": 1.2594,
+      "failLow": 0.6361,
+      "failHigh": 0.6233,
+      "timeMs": 1086.0056
+    },
+    "baseStats": {
+      "moves": 19018,
+      "wallNS": 20713242175755,
+      "ms": 1089.13883,
+      "depth": 14.4491,
+      "nodes": 2007924.585,
+      "predictions": 0.0,
+      "attempts": 11.7052,
+      "retries": 1.4332,
+      "failLow": 0.7086,
+      "failHigh": 0.7246,
+      "timeMs": 1085.9531
+    },
+    "byColor": {
+      "white": {
+        "games": 134,
+        "wins": 37,
+        "draws": 72,
+        "losses": 25,
+        "scorePct": 54.47761194029851,
+        "devStats": {
+          "moves": 9992,
+          "wallNS": 10718236055513,
+          "ms": 1072.68175,
+          "depth": 14.4113,
+          "nodes": 1978940.3957,
+          "predictions": 1.0,
+          "attempts": 11.665,
+          "retries": 1.2366,
+          "failLow": 0.5751,
+          "failHigh": 0.6615,
+          "timeMs": 1069.508
+        },
+        "baseStats": {
+          "moves": 9996,
+          "wallNS": 10733825538663,
+          "ms": 1073.81208,
+          "depth": 14.4458,
+          "nodes": 1983232.9208,
+          "predictions": 0.0,
+          "attempts": 11.7025,
+          "retries": 1.4057,
+          "failLow": 0.7586,
+          "failHigh": 0.6471,
+          "timeMs": 1070.6528
+        },
+        "scorePct95": [
+          48.880597,
+          60.074627
+        ]
+      },
+      "black": {
+        "games": 134,
+        "wins": 22,
+        "draws": 80,
+        "losses": 32,
+        "scorePct": 46.26865671641791,
+        "devStats": {
+          "moves": 9020,
+          "wallNS": 9989648486693,
+          "ms": 1107.49983,
+          "depth": 14.4465,
+          "nodes": 2033796.2802,
+          "predictions": 1.0,
+          "attempts": 11.7083,
+          "retries": 1.2847,
+          "failLow": 0.7038,
+          "failHigh": 0.5809,
+          "timeMs": 1104.281
+        },
+        "baseStats": {
+          "moves": 9022,
+          "wallNS": 9979416637092,
+          "ms": 1106.12022,
+          "depth": 14.4528,
+          "nodes": 2035281.9199,
+          "predictions": 0.0,
+          "attempts": 11.7083,
+          "retries": 1.4638,
+          "failLow": 0.6533,
+          "failHigh": 0.8105,
+          "timeMs": 1102.9052
+        },
+        "scorePct95": [
+          41.044776,
+          51.492537
+        ]
+      }
+    },
+    "scorePct95": [
+      46.455224,
+      54.291045
+    ],
+    "totals": {
+      "dev": {
+        "moves": 19012,
+        "wallNS": 20707884542206,
+        "depth": 274305,
+        "nodes": 38118414881,
+        "predictions": 19012,
+        "attempts": 222166,
+        "retries": 23944,
+        "failLow": 12094,
+        "failHigh": 11850,
+        "timeMs": 20647139,
+        "movesWithRetries": 7634,
+        "movesWithAttempts": 18835,
+        "movesWithSeveralRetries": 5100,
+        "window20": 2338,
+        "window40": 10131,
+        "window60": 6366,
+        "changedWindow": 8704,
+        "flags": 0
+      },
+      "base": {
+        "moves": 19018,
+        "wallNS": 20713242175755,
+        "depth": 274793,
+        "nodes": 38186709757,
+        "predictions": 0,
+        "attempts": 222610,
+        "retries": 27257,
+        "failLow": 13477,
+        "failHigh": 13780,
+        "timeMs": 20652656,
+        "movesWithRetries": 8109,
+        "movesWithAttempts": 18839,
+        "movesWithSeveralRetries": 5673,
+        "window20": 0,
+        "window40": 18839,
+        "window60": 0,
+        "changedWindow": 0,
+        "flags": 0
+      }
+    },
+    "pooled": {
+      "dev": {
+        "depth": {
+          "estimate": 14.427993,
+          "interval95": [
+            14.227784,
+            14.647654
+          ],
+          "validResamples": 5000
+        },
+        "nodes": {
+          "estimate": 2004966.067799,
+          "interval95": [
+            1973968.214899,
+            2038531.111401
+          ],
+          "validResamples": 5000
+        },
+        "predictions": {
+          "estimate": 1.0,
+          "interval95": [
+            1.0,
+            1.0
+          ],
+          "validResamples": 5000
+        },
+        "attempts": {
+          "estimate": 11.685567,
+          "interval95": [
+            11.490153,
+            11.899651
+          ],
+          "validResamples": 5000
+        },
+        "retries": {
+          "estimate": 1.259415,
+          "interval95": [
+            1.140149,
+            1.381811
+          ],
+          "validResamples": 5000
+        },
+        "failLow": {
+          "estimate": 0.636125,
+          "interval95": [
+            0.557286,
+            0.71853
+          ],
+          "validResamples": 5000
+        },
+        "failHigh": {
+          "estimate": 0.623291,
+          "interval95": [
+            0.540163,
+            0.712314
+          ],
+          "validResamples": 5000
+        },
+        "timeMs": {
+          "estimate": 1086.005628,
+          "interval95": [
+            1070.743796,
+            1102.17316
+          ],
+          "validResamples": 5000
+        },
+        "ms": {
+          "estimate": 1089.200744,
+          "interval95": [
+            1073.936466,
+            1105.379276
+          ],
+          "validResamples": 5000
+        },
+        "nps": {
+          "estimate": 1840768.177131,
+          "interval95": [
+            1821292.771116,
+            1860352.461197
+          ],
+          "validResamples": 5000
+        },
+        "retryPctOfAttempts": {
+          "estimate": 10.777527,
+          "interval95": [
+            9.719012,
+            11.926263
+          ],
+          "validResamples": 5000
+        },
+        "movesWithRetriesPct": {
+          "estimate": 40.153587,
+          "interval95": [
+            37.61556,
+            42.715068
+          ],
+          "validResamples": 5000
+        },
+        "movesWithSeveralRetriesPct": {
+          "estimate": 26.825163,
+          "interval95": [
+            24.547982,
+            29.153083
+          ],
+          "validResamples": 5000
+        },
+        "movesWithAttemptsPct": {
+          "estimate": 99.069009,
+          "interval95": [
+            98.909151,
+            99.217987
+          ],
+          "validResamples": 5000
+        },
+        "changedWindowPct": {
+          "estimate": 45.781612,
+          "interval95": [
+            44.056557,
+            47.495887
+          ],
+          "validResamples": 5000
+        }
+      },
+      "base": {
+        "depth": {
+          "estimate": 14.449101,
+          "interval95": [
+            14.239496,
+            14.671565
+          ],
+          "validResamples": 5000
+        },
+        "nodes": {
+          "estimate": 2007924.584972,
+          "interval95": [
+            1976570.358083,
+            2041635.608469
+          ],
+          "validResamples": 5000
+        },
+        "predictions": {
+          "estimate": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "validResamples": 5000
+        },
+        "attempts": {
+          "estimate": 11.705227,
+          "interval95": [
+            11.502098,
+            11.924282
+          ],
+          "validResamples": 5000
+        },
+        "retries": {
+          "estimate": 1.433221,
+          "interval95": [
+            1.303177,
+            1.571686
+          ],
+          "validResamples": 5000
+        },
+        "failLow": {
+          "estimate": 0.708644,
+          "interval95": [
+            0.619111,
+            0.802346
+          ],
+          "validResamples": 5000
+        },
+        "failHigh": {
+          "estimate": 0.724577,
+          "interval95": [
+            0.634356,
+            0.818812
+          ],
+          "validResamples": 5000
+        },
+        "timeMs": {
+          "estimate": 1085.953097,
+          "interval95": [
+            1070.562713,
+            1102.380131
+          ],
+          "validResamples": 5000
+        },
+        "ms": {
+          "estimate": 1089.138825,
+          "interval95": [
+            1073.752818,
+            1105.557588
+          ],
+          "validResamples": 5000
+        },
+        "nps": {
+          "estimate": 1843589.208922,
+          "interval95": [
+            1824326.505556,
+            1863706.79762
+          ],
+          "validResamples": 5000
+        },
+        "retryPctOfAttempts": {
+          "estimate": 12.244284,
+          "interval95": [
+            11.080891,
+            13.516569
+          ],
+          "validResamples": 5000
+        },
+        "movesWithRetriesPct": {
+          "estimate": 42.638553,
+          "interval95": [
+            40.00922,
+            45.300833
+          ],
+          "validResamples": 5000
+        },
+        "movesWithSeveralRetriesPct": {
+          "estimate": 29.829635,
+          "interval95": [
+            27.400186,
+            32.379954
+          ],
+          "validResamples": 5000
+        },
+        "movesWithAttemptsPct": {
+          "estimate": 99.058786,
+          "interval95": [
+            98.901507,
+            99.209239
+          ],
+          "validResamples": 5000
+        },
+        "changedWindowPct": {
+          "estimate": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "validResamples": 5000
+        }
+      }
+    },
+    "pairedDifferences": {
+      "depth": {
+        "delta": -0.021108,
+        "interval95": [
+          -0.05967,
+          0.014035
+        ]
+      },
+      "nodes": {
+        "delta": -2958.517173,
+        "interval95": [
+          -11239.294195,
+          4719.196435
+        ]
+      },
+      "predictions": {
+        "delta": 1.0,
+        "interval95": [
+          1.0,
+          1.0
+        ]
+      },
+      "attempts": {
+        "delta": -0.01966,
+        "interval95": [
+          -0.059319,
+          0.015886
+        ]
+      },
+      "retries": {
+        "delta": -0.173806,
+        "interval95": [
+          -0.208388,
+          -0.140432
+        ]
+      },
+      "failLow": {
+        "delta": -0.07252,
+        "interval95": [
+          -0.194757,
+          0.048392
+        ]
+      },
+      "failHigh": {
+        "delta": -0.101286,
+        "interval95": [
+          -0.221213,
+          0.019221
+        ]
+      },
+      "timeMs": {
+        "delta": 0.052531,
+        "interval95": [
+          -3.149864,
+          3.253435
+        ]
+      },
+      "ms": {
+        "delta": 0.061919,
+        "interval95": [
+          -3.141115,
+          3.268972
+        ]
+      },
+      "nps": {
+        "delta": -2821.03179,
+        "interval95": [
+          -8040.670339,
+          1338.082759
+        ]
+      },
+      "retryPctOfAttempts": {
+        "delta": -1.466757,
+        "interval95": [
+          -1.76537,
+          -1.178167
+        ]
+      },
+      "movesWithRetriesPct": {
+        "delta": -2.484966,
+        "interval95": [
+          -3.37928,
+          -1.606996
+        ]
+      },
+      "movesWithSeveralRetriesPct": {
+        "delta": -3.004472,
+        "interval95": [
+          -3.774804,
+          -2.253025
+        ]
+      },
+      "movesWithAttemptsPct": {
+        "delta": 0.010223,
+        "interval95": [
+          -0.089058,
+          0.10674
+        ]
+      },
+      "changedWindowPct": {
+        "delta": 45.781612,
+        "interval95": [
+          44.056557,
+          47.495887
+        ]
+      }
+    },
+    "retryRateRatio": {
+      "estimate": 0.87873,
+      "interval95": [
+        0.857945,
+        0.899398
+      ],
+      "validResamples": 5000
+    },
+    "retryReductionPct": {
+      "estimate": 12.126953,
+      "interval95": [
+        10.060154,
+        14.205455
+      ],
+      "validResamples": 5000
+    }
+  }
+}
