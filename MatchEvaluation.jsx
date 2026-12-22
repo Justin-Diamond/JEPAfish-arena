@@ -150,7 +150,7 @@ function CandidateScores({players, visible, roots, net, latest}) {
 
 // Replay only the lines the players actually supplied. A move by one side
 // can leave a usable continuation of the other player's previous search.
-export function MatchPanels({fen, players, roots, flip, controls, reports, review, steps, gameOver=false}) {
+export function MatchPanels({variation,fen, players, roots, flip, controls, reports, review, steps, gameOver=false}) {
   const [cursors, setCursors] = useState({});
   const [preferred, prefer] = useState(null);
   const {visible,fish,benchmark,hasFish,hasBenchmark,net}=controls;
@@ -189,8 +189,10 @@ export function MatchPanels({fen, players, roots, flip, controls, reports, revie
   const [,turn,,,,move]=fen.split(" ");
   const ply=(Number(move)-1)*2+Number(turn==="b");
   const position=(participants.length>0 || entries.length>0) &&
-    <FoldPanel title="Position evaluation" className="position-eval match-evaluation"
+    <FoldPanel title={variation ? "Variation evaluation" : "Position evaluation"} className="position-eval match-evaluation"
       extra={<small>Pawns · White’s view</small>}>
+      {variation && <div className="variation-score" role="status">JEPAfish · {variation.end || (variation.error ? "Analysis unavailable" :
+        variation.report ? "Depth "+variation.report.depth : "Analyzing…")} <b>{formatSearch(variation.report)}</b></div>}
       <EngineScores {...{participants,entries,reports,ply,projecting,forecast,unavailable}}/>
     </FoldPanel>;
   const concepts=named.length>0 && <FoldPanel title="Concepts" className="concept-panel match-evaluation"
@@ -243,7 +245,7 @@ export function MatchPanels({fen, players, roots, flip, controls, reports, revie
   }}/>;
 }
 
-export default function MatchEvaluation({g,i,flip,controls,reports,review,steps}) {
+export default function MatchEvaluation({variation,g,i,flip,controls,reports,review,steps}) {
   const trusted=!!g.testId && !g.sample;
   const players=g.names.map(n=>matchPlayer(n,trusted));
   const roots=useMemo(()=>{
@@ -256,8 +258,8 @@ export default function MatchEvaluation({g,i,flip,controls,reports,review,steps}
     }
     return rows.sort((a,b)=>a.side-b.side);
   },[g,i]);
-  return <MatchPanels {...{players,roots,flip,controls,reports,review,steps}} fen={g.positions[i]}
-    gameOver={i===g.moves.length && g.result!=="*"} />;
+  return <MatchPanels {...{players,flip,controls,reports,review,steps}} variation={variation} roots={variation?[]:roots} fen={variation?.board.fen() || g.positions[i]}
+    gameOver={!variation && i===g.moves.length && g.result!=="*"} />;
 }
 
 export function LiveEvaluation({fen, flip, controls, reports, current,played,gameOver,engines,review,steps}) {

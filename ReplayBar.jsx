@@ -88,7 +88,35 @@ export function MobileMoves({board,moves,pos,seek,playing,onToggle,live}) {
   </div>
 }
 
-export function MoveList({game,pos,seek}) {
+function Variations({branch,root}){
+  const children=new Map();
+  for(const node of branch?.nodes??[]){
+    if(node.root!==root)continue;
+    if(!children.has(node.parent))children.set(node.parent,[]);
+    children.get(node.parent).push(node);
+  }
+  function line(first){
+    const items=[];
+    let node=first;
+    while(node){
+      const {move}=node;
+      const label=move.before.split(" ")[5]+(move.color==="b"?"… ":". ")+move.san;
+      const target=node;
+      items.push(<button key={items.length} aria-current={branch.current===node?"step":undefined}
+        onClick={()=>branch.jump(target)}>{label}</button>);
+      const next=children.get(node);
+      if(next?.length>1){
+        items.push(<div key="fork">{next.map(line)}</div>);
+        break;
+      }
+      node=next?.[0];
+    }
+    return <div className="notation-line" key={first.move.lan}>{items}</div>;
+  }
+  return children.get(null)?.map(line)??null;
+}
+
+export function MoveList({game,pos,seek,branch}) {
   const view=useRef(null);
   useEffect(()=>{
     const el=view.current;
@@ -103,22 +131,26 @@ export function MoveList({game,pos,seek}) {
     const observer=new ResizeObserver(reveal);
     observer.observe(el);
     return ()=>observer.disconnect();
-  },[game,pos]);
+  },[game,pos,branch?.current]);
   return <div ref={view} className="replay-notation" aria-label="Move list">
     {game.moves.map((move,k)=>{
       const num=move.before.split(" ")[5];
       const prefix=num+(move.color==="b"?"... ":". ");
       const last=game.moves[k+1];
       if(k && move.color==="b")return null;
-      const link=(m,i,pfx)=><button className={pos===i?"on":""} aria-current={pos===i?"step":undefined}
+      const link=(m,i,pfx)=><button className={!branch?.current && pos===i?"on":""} aria-current={!branch?.current && pos===i?"step":undefined}
         title={game.variations?.has(i) ? "Opening variation" : undefined}
         aria-label={"Go to "+pfx+m.san} onClick={()=>seek(i)}>{m.san}</button>;
-      return <div className="notation-pair" key={k}>
+      return <React.Fragment key={k}><div className="notation-pair">
         <small>{num}.</small>
         {move.color==="w" ? link(move,k+1,prefix) : <span>…</span>}
         {move.color==="b" ? link(move,k+1,prefix) : last && link(last,k+2,num+"... ")}
-      </div>;
+      </div>
+        <Variations branch={branch} root={k}/>
+        {move.color==="w" && last && <Variations branch={branch} root={k+1}/>}
+      </React.Fragment>;
     })}
+    <Variations branch={branch} root={game.moves.length}/>
     {game.result && <strong>{game.result}</strong>}
   </div>
 }

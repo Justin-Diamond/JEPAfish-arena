@@ -19,7 +19,9 @@ import {
 } from "./official";
 import { Diagram, Lookahead } from "./Lookahead";
 import WindowStudy, { windowStudy } from "./WindowStudy";
-import PlayPage, { PositionStudy, ArenaHeader } from "./Play";
+import useVariations from "./useVariations";
+import {formatSearch} from "./search-score";
+import PlayPage, { PlayBoard, PositionStudy, ArenaHeader } from "./Play";
 import { paperStudies } from "./insight";
 import MatchEvaluation from "./MatchEvaluation";
 import Leaderboard from "./ArenaLeaderboard";
@@ -71,9 +73,10 @@ import {
 const fmt = (n) => (n == null ? "—" : (n > 0 ? "+" : "") + n.toFixed(2));
 const number = (i) => String(i + 1).padStart(2, "0");
 const duration = (ms) => (ms >= 1000 ? ms / 1000 + " s" : ms + " ms");
-function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, playbackRate, setPlaybackRate }) {
-  const move = g.moves[i - 1],
-    turn = +(g.positions[i].split(" ")[1] === "b");
+function Board({ branch, g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, playbackRate, setPlaybackRate }) {
+  const {current,board,report,end}=branch;
+  const move = current?.move ?? g.moves[i - 1],
+    turn = +(board ? board.turn()==="b" : g.positions[i].split(" ")[1] === "b");
   function player(j) {
     const report = f.engines?.[j];
     const limit = playerLimit(g, f, j, tc);
@@ -92,7 +95,7 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
         : timed
           ? duration(Number(limit.slice(3)))
           : null;
-    const active = j === turn && (g.result === "*" || i < g.moves.length);
+    const active = j === turn && (current ? !end : g.result === "*" || i < g.moves.length);
     return (
       <div className={"player box" + (active ? " to-move" : "")}>
         <EngineBadge name={g.names[j]} />
@@ -108,7 +111,7 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
           </small>
         </div>
         <b className={clock ? "" : "budget"} title={limit === "60+0.6" ? "Time remaining · 60 seconds + 600 ms after each move" : undefined}>
-          {policy ? (
+          {current ? "Analysis" : policy ? (
             <>
               <small>Last policy call</small>
               {report?.timeMs != null ? duration(report.timeMs) : "—"}
@@ -131,28 +134,30 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
   return (
     <section className="review-board">
       {player(+!flip)}
-      <EvaluationBar names={visible} reports={f.engines} flip={flip}>
-        <Diagram fen={g.positions[i]} move={move} flip={flip} coordinates />
+      <EvaluationBar names={current?["JEPAfish"]:visible} reports={current?[report]:f.engines} flip={flip}>
+        {board ? <PlayBoard key={board.fen()+flip} board={board} last={move} active={!end} flipped={flip} onMove={branch.play}/> :
+          <Diagram fen={g.positions[i]} move={move} flip={flip} coordinates />}
       </EvaluationBar>
       {player(+flip)}
       <div className="controls box">
         {[
           [SkipBack, "Start", () => seek(0)],
-          [ChevronLeft, "Previous move", () => seek(i - 1)],
+          [ChevronLeft, "Previous move", current ? branch.back : () => seek(i - 1)],
           [
             playing ? Pause : Play,
             playing ? "Pause" : "Play",
             () => {
+              branch.reset();
               if (i === g.moves.length) seek(0);
               setPlay(!playing);
             },
           ],
-          [ChevronRight, "Next move", () => seek(i + 1)],
+          [ChevronRight, "Next move", current ? branch.forward : () => seek(i + 1)],
           [SkipForward, "End", () => seek(g.moves.length)],
           [ArrowDownUp, "Flip board", () => setFlip(!flip)],
         ].map(([Icon, label, fn]) => (
           <button key={label} title={label} aria-label={label} onClick={fn}
-            disabled={((label==="Start" || label==="Previous move") && i===0) ||
+            disabled={current ? (label==="Next move" && !branch.next) : ((label==="Start" || label==="Previous move") && i===0) ||
               ((label==="End" || label==="Next move") && i===g.moves.length)}>
             <Icon size={18} />
           </button>
@@ -184,12 +189,18 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
           </select>
         </label>
       </div>
+      {current ? <div className="line-review">
+        <div><strong>Variation · {move.san}</strong><button onClick={branch.reset}>Return to game</button></div>
+        <div role="status">{end || (branch.error ? "Analysis unavailable" : report ?
+          "JEPAfish "+formatSearch(report)+" · Depth "+report.depth+" · White’s view" : "JEPAfish is analyzing…")}</div>
+        {report?.pv && <small>{report.pv}</small>}
+      </div> : board && !end && <small className="line-tip">Play a move to explore a variation in Moves.</small>}
     </section>
   );
 }
-function History({ g, i, seek, visible }) {
+function History({ g, i, seek, visible,variation }) {
   const points = g.positions.map((_, k) => frame(g, k).engines || []);
-  return <EvaluationHistory points={points} names={visible} i={i} seek={seek} />;
+  return <EvaluationHistory points={points} variation={variation} names={visible} i={i} seek={seek} />;
 }
 const elo = (value) =>
   Number.isFinite(value)
@@ -911,7 +922,9 @@ function App() {
     url.searchParams.set("ply",pos);
     history.replaceState(null,"",url);
   },[tab,reviewing,g,pos]);
+  const branch=useVariations(g,pos,tab==="Arena" && !playing && !loadingGame && !follow,seek);
   function seek(k) {
+    branch.reset();
     A(false);
     if (!selected) setSelected(g);
     P(Math.max(0, Math.min(k, n)));
@@ -1025,6 +1038,7 @@ function App() {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
         e.preventDefault();
         e.stopPropagation();
+        if(branch.current) return e.key==="ArrowLeft" ? branch.back() : branch.forward();
         seek(pos + (e.key === "ArrowLeft" ? -1 : 1));
       } else if ((e.key === "Home" || e.key === "End") &&
           !e.target.closest?.('select, input, [role="slider"], [role="grid"], .rule-heatmap, .lookahead')) {
@@ -1184,7 +1198,11 @@ function App() {
         </article>
       ) : tab === "Arena" ? (
         <MatchEvaluation key={[g.testId,g.gameNumber].join("-")} {...{g,i:pos,flip,controls}}
-          reports={f.engines} steps={{
+          variation={branch.current ? branch : null}
+          reports={branch.current ? [] : f.engines} steps={branch.current ? {
+            moves:[...g.moves.slice(0,pos),...branch.path,...(branch.next?[branch.next.move]:[])],
+            pos:pos+branch.path.length, seek:k=>k<=pos ? seek(k) : k<=pos+branch.path.length ? branch.back() : branch.forward(),
+          } : {
             moves:g.moves, pos, seek, playing,
             onToggle:reviewing && !loadingGame ? ()=>{
               if(!playing && pos===g.moves.length) seek(0);
@@ -1195,6 +1213,7 @@ function App() {
               {...{
                 g,
                 i: pos,
+                branch,
                 flip,
                 setFlip: F,
                 seek,
@@ -1207,15 +1226,15 @@ function App() {
                 visible,
               }}
             />,
-            history: visible.some(Boolean) && <History {...{g,i:pos,seek,visible}}/>,
-            moves: <FoldPanel title="Moves" className="replay-moves" extra={!reviewing &&
+            history: visible.some(Boolean) && <History variation={!!branch.current} {...{g,i:pos,seek,visible}}/>,
+            moves: <FoldPanel title={branch.current ? "Moves · Variation" : "Moves"} className="replay-moves" extra={!reviewing &&
               <ArenaDownloads key={g.pgn} game={g} pos={pos}
                 filename={"game-"+(g.testId ? g.testId+"-"+g.gameNumber : number(games.indexOf(g)))}/>
             }>
-            <MoveList game={g} pos={pos} seek={seek}/>
+            <MoveList game={g} pos={pos} seek={seek} branch={branch}/>
           </FoldPanel>,
-            recorded: <RecordedSearch names={g.names} reports={f.engines} sample={g.sample} visible={visible}/>,
-            projection: query.get("view")==="projection" && <details className="historic-projection">
+            recorded: !branch.current && <RecordedSearch names={g.names} reports={f.engines} sample={g.sample} visible={visible}/>,
+            projection: !branch.current && query.get("view")==="projection" && <details className="historic-projection">
               <summary>Historical projection from the original engine</summary>
               <Lookahead game={g} reports={f.engines} flip={flip} />
             </details>,

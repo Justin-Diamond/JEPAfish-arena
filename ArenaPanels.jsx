@@ -39,7 +39,7 @@ export function FoldPanel({ title, className, extra, children }) {
   );
 }
 
-export function EvaluationHistory({ points: reports, names, i, seek, live = false }) {
+export function EvaluationHistory({ points: reports, names, i, seek, variation, live = false }) {
   const [preview, setPreview] = useState(null);
   const help = React.useId();
   const last = reports.length - 1;
@@ -141,7 +141,7 @@ export function EvaluationHistory({ points: reports, names, i, seek, live = fals
   ) : null;
 
   return (
-    <FoldPanel title="Evaluation history" className="history" extra={badge}>
+    <FoldPanel title={variation ? "History · Recorded game" : "Evaluation history"} className="history" extra={badge}>
       {!visible.length && live ? (
         <div className="eh-empty">Waiting for the first evaluation</div>
       ) : !visible.length ? (

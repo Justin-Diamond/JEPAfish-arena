@@ -132,3 +132,16 @@ main .dashboard-options .analysis-help { display:block; color:#c8bdaf; font-size
 .mobile-moves strong {font-size:14px;letter-spacing:-.02em}
 .mobile-moves small {font-size:11px;color:#c7bdae;white-space:nowrap}
 .review-grid[data-moving] .mobile-moves {visibility:hidden}
+
+.notation-line {grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:2px;border-left:2px solid var(--mint);background:#eabe6e10;padding:4px 6px;min-width:0}
+.notation-line>div {flex-basis:100%;min-width:0;margin-left:5px}
+.notation-line button {font-size:12px;padding:6px;color:#ead4ab;background:transparent}
+.notation-line button:hover {background:#ffffff14}
+.notation-line button[aria-current] {background:var(--mint);color:#201a12}
+.line-tip {text-align:center;color:#bfb5a6;padding:4px}
+.line-review {background:#29241d;border:1px solid #715737;border-radius:9px;padding:8px 12px;line-height:1.6;font-size:13px}
+.line-review>div:first-child {display:flex;align-items:center;justify-content:space-between;color:var(--mint)}
+.line-review button {padding:6px 10px;font-size:12px}
+.line-review small {color:#dac7a6}
+.review-board .square-grid button.movable {touch-action:none}
+.variation-score {display:flex;justify-content:space-between;gap:8px;padding:6px 0;color:var(--mint);font-size:13px}
