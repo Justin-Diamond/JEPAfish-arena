@@ -36,14 +36,14 @@
   {
     "test": 877,
     "game": 71,
-    "ply": 84,
+    "ply": 58,
     "opponent": "NNUE Benchmark",
-    "title": "A rook the king must take",
-    "note": "The rook crosses from h6 to a6, forcing the king onto the sixth rank. The knight on d5 protects b6, where the queen gives mate.",
+    "title": "The queen takes the long way in",
+    "note": "White doubles the rooks on the h-file and leaves the knight on f3 hanging. After …gxf3+, the queen recaptures on f3. An en passant capture and a second pawn capture clear the f-file, revealing check from the queen.",
     "color": "White",
-    "fen": "6r1/k7/7R/3N4/1Q6/p5PK/P1P2P2/8 w - - 0 43",
-    "move": "h6a6",
-    "line": "43. Ra6+ Kxa6 44. Qb6#",
+    "fen": "2r3k1/q2b1pn1/4p2R/3pP3/r2N2p1/p3QNP1/P1P2PK1/1R6 w - - 0 30",
+    "move": "b1h1",
+    "line": "30. Rbh1 gxf3+ 31. Qxf3 f5 32. exf6 Kf7 33. fxg7+",
     "record": [
       29,
       44,
@@ -68,20 +68,20 @@
     ]
   },
   {
-    "test": 881,
-    "game": 91,
-    "ply": 22,
-    "opponent": "TinyPawn Goliath",
-    "title": "A queen for a pawn on h7",
-    "note": "The queen draws the king onto h7 and clears h5 for the rook. The knight on e7 covers g8, closing the last escape square.",
+    "test": 875,
+    "game": 27,
+    "ply": 108,
+    "opponent": "Lc0 0.32.1",
+    "title": "The pawn can wait",
+    "note": "Promoting now allows 55…Rxb5+ and then …Bxe8. White offers the rook on c8 instead. Leela takes it, letting White’s king capture the bishop on c6. On move 59 the pawn promotes with mate.",
     "color": "White",
-    "fen": "r1bq1r1k/ppp1Nppp/3p4/1n2R2Q/8/8/PPPP1PPP/R1B3K1 w - - 0 12",
-    "move": "h5h7",
-    "line": "12. Qxh7+ Kxh7 13. Rh5#",
+    "fen": "3R4/2k1P2p/2b3pP/rBK5/5P2/8/8/8 w - - 0 55",
+    "move": "d8c8",
+    "line": "55. Rc8+ Kxc8 56. Kxc6 Ra6+ 57. Bxa6+ Kb8 58. Kb6 Ka8 59. e8=Q#",
     "record": [
-      86,
-      12,
-      2
+      67,
+      20,
+      13
     ]
   },
   {

@@ -137,14 +137,14 @@ def panel(v):
 def report_games():
     main = json.loads((ROOT/"best-games-long.json").read_bytes())
     notes = {880:"Black’s passed pawn protects d1. Giving up the queen on a1 draws White’s queen away from c1 and clears the way for promotion.",
-             877:"The king must take the rook. The knight on d5 protects b6, where White’s queen delivers mate.",
+             877:"White offers the knight to bring the queen to f3. The e-pawn then clears the f-file with two captures, revealing check.",
              876:"The rook alternates direct checks with discovered checks from the bishop. Black has only one reply to each of the first five checks.",
              875:"The knight attacks the queen. Taking it opens the d-file for White’s queen and rook."}
     ratings = {r["name"]:r["elo"] for r in json.loads((ROOT/"public/arena384/rated-field.json").read_bytes())["rows"]}
     ratings["NNUE Benchmark"] = ratings["Classic Benchmark NNUE"]
     for g in main:
         g["elo"] = ratings[g["opponent"]]
-        g["note"] = notes.get(g["test"],g["note"])
+        g["note"] = ("Promoting allows …Rxb5+ and …Bxe8. The rook offer lets the king take the bishop after …Kxc8." if (g["test"],g["game"]) == (875,27) else notes.get(g["test"],g["note"]))
     gallery = """<section class="full best-gallery" id="best-games">
     <h2>Best Games · Main Arena</h2><p class="caption">Eight <a href="./?games=best">Main Arena</a> wins by JEPAfish (2,709). Parentheses give opponent Elo. Records show wins, draws and losses from JEPAfish’s perspective. <a href="./?games=best&amp;event=speed">Eight Speed Chess wins</a></p>""" + "".join(panel(r) for r in main) + "</section>"
     speed = json.loads(OUTPUT.read_bytes())
