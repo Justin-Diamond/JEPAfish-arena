@@ -105,7 +105,11 @@ a svg{width:70px;height:70px;padding:13px}
         const label = document.querySelector("header");
         return label.scrollWidth <= label.clientWidth && label.offsetHeight < parseFloat(getComputedStyle(label).fontSize) * 1.6;
       }), "Keep the parameter count and executable size on one line");
-      await page.screenshot({path:path.join(root,"logos","jepafish-"+name+".png")});
+      const card = path.join(root,"logos","jepafish-"+name+".png");
+      await page.screenshot({path:card});
+      if (name === "share") {
+        fs.copyFileSync(card, path.join(root, "logos", "jepafish-arena-" + player.elo + ".png"));
+      }
     }
   } finally {
     await browser.close();
