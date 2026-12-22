@@ -3,6 +3,7 @@ import { Chess } from "chess.js";
 import { ArrowRight, ArrowUpRight, ChevronRight, Download, FileText, Lightbulb, RotateCcw, Swords } from "lucide-react";
 import { ArenaHeader, PlayBoard } from "./Play";
 import { logoFor, initialsFor } from "./badges";
+import { showSpeedLeaderboard } from "./games";
 import field from "./arena-summary.json";
 import games from "./best-games.json";
 import mainGames from "./best-games-long.json";
@@ -136,7 +137,7 @@ export default function Home(){
           <p>{copy.rank.replace("{rank}", field.rank).replace("{players}", field.players)} {copy.record}</p>
           <p>No player lost on time under the Arena’s 250 ms grace rule. The Elo estimate uses five matching releases from the <a href="https://computer-chess-index.github.io/cci/CCIRatings2.html">Computer Chess Index</a> at the same clock.</p>
           <a className="home-row" href="./?leaderboard=all">Main Arena · 60 + 0.6 <ChevronRight size={17}/></a>
-          <a className="home-row" href="./?leaderboard=all&event=speed">Speed Chess · 20 ms target <ChevronRight size={17}/></a>
+          {showSpeedLeaderboard && <a className="home-row" href="./?leaderboard=all&event=speed">Speed Chess · 20 ms target <ChevronRight size={17}/></a>}
           <a className="home-row" href="./?games=877">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
           {field.stockfish2400 && <a className="home-row" href="./?games=876">JEPAfish vs Stockfish 19 · 2,400 setting <ChevronRight size={17}/></a>}
           <a className="home-row" href="./?leaderboard=super-jepafish">JEPAfish vs the field <ChevronRight size={17}/></a>
