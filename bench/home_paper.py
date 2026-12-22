@@ -20,9 +20,9 @@ def abstract(fish, count, games):
     c = COPY
     rank = c["rank"].format(rank=fish["rank"], players=count)
     return f"""<section class="abstract"><h2>Abstract</h2>
-<p>{c["intro"]} {c["jepa"]} {c["purpose"]} One predictor forecasts 384 features four plies ahead without predicting moves.</p>
+<p>{c["intro"]} {c["jepa"]} {c["purpose"]}</p>
 <p>The theory is that JEPA can train an NNUE to use latent and heuristic concepts to help predict how a position will develop, to assist traditional chess search in exploiting that development.</p>
-<p><b>JEPA trains the NNUE evaluator to understand both latent and heuristic concepts, and guides alpha-beta search,</b> which tests legal replies. At every depth, the evaluator draws on 360 latent features and 12 explicit chess heuristics per side.</p>
+<p><b>JEPA trains the NNUE evaluator to understand both latent and heuristic concepts, and guides alpha-beta search.</b> At every depth, the evaluator uses 360 latent features overall and 12 explicit chess heuristics per side. These heuristics help players and researchers interpret the evaluation. Tests found no consistent evidence that they improved or weakened JEPAfish’s play.</p>
 <p>The Main Arena ran {games:,} games at its standard time control of 60 seconds per side plus a 600 ms increment per move. No game ended in a timeout. {rank} Using five matching releases on the Computer Chess Index (CCI) scale, the Arena estimates JEPAfish at {fish["estimate"]:,.0f} Elo (95% opening interval 2,636–2,779).</p>
 <p>{c["record"]} In 1,000 separate games at the same clock, live prediction cut full-window retries by 13.3% (95% interval 12.2–14.4%) with no clear change in speed or strength. Future tests will vary the training schedule, forecast horizon, explicit heuristics and time control.</p></section>"""
 
