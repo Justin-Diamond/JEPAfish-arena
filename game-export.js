@@ -241,7 +241,7 @@ export async function exportArenaGame(game, viewedPly = game.moves.length) {
     guide: {
       ...guide,
       recorded: "frames preserves the replay snapshots, including carried reports. positions[].recorded.info is the report for that decision only. eval is in pawns and mate in moves, both from White’s perspective. pv is SAN. Book moves may have no report.",
-      timing: "searchLimit and limits are the original game and player limits. MT is a target in milliseconds. timeMs is reported engine time. Depth is in plies, nps in nodes per second.",
+      timing: "searchLimit and limits are the original game and player limits. MT is a target in milliseconds. 60+0.6 gives each side 60 seconds plus 600 ms per move. wallNs is charged time and clockNs is remaining time after the increment, in nanoseconds where available. timeMs is reported engine time. Depth is in plies, nps in nodes per second.",
       forecast4: "Recomputed four-ply activations from matching weights. Oracle uses the child after its chosen move. Other forecasts on the opponent’s turn or before the first decision are analysis. Only info contains recorded search decisions.",
     },
     warnings, positions,

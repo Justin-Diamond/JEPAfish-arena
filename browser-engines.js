@@ -20,7 +20,7 @@ const players = [
 
 export const browserEngines = players.map(([id,raw,path,group]) => ({
   id, raw, name:id==="searchless" || id==="classical" ? raw : engineName(raw), path, group,
-  elo:arena.ratings[raw],
+  elo:arena.ratings[raw] ?? arena.speed?.ratings[raw],
   timed:!["searchless","david","goliath"].includes(id),
 }));
 export const stockfishLevels = [1320,1500,1700,1900,2100,2200,2300,2400,2500,2600,2800,3000,3190,0];
@@ -58,5 +58,7 @@ export function setMatchParams(params, {challenger, opponent}) {
 
 export function opponentLabel(engine) {
   if(engine.id==="stockfish")return "Stockfish 19 Lite · Adjustable";
+  if(!arena.ratings[engine.raw] && arena.speed?.ratings[engine.raw])
+    return arenaPlayerLabel(engine.raw, engine.name, "speed") + " · 20 ms";
   return arenaPlayerLabel(engine.raw, engine.name);
 }

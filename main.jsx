@@ -23,6 +23,7 @@ import PlayPage, { PositionStudy, ArenaHeader } from "./Play";
 import { paperStudies } from "./insight";
 import MatchEvaluation from "./MatchEvaluation";
 import Leaderboard from "./ArenaLeaderboard";
+import {profileKey} from "./engine-profiles";
 import {
   Upload,
   SkipBack,
@@ -40,6 +41,7 @@ import "@fontsource-variable/inter";
 import "./style.css";
 import "./game-explorer.css";
 import bestGames from "./best-games.json";
+import mainGames from "./best-games-long.json";
 import Home from "./Home";
 import "./replay.css";
 import { ReplayBar, MoveList, WatchLiveGame } from "./ReplayBar";
@@ -51,6 +53,10 @@ import {
   demos,
   engineName,
   arenaPlayerLabel,
+  arenaEvent,
+  matchEvent,
+  eventLink,
+  remainingClock,
   ratedLabel,
   playerKey,
   archivePlayers,
@@ -68,6 +74,11 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
   function player(j) {
     const report = f.engines?.[j];
     const limit = playerLimit(g, f, j, tc);
+    // The report at position i already includes the search for move i+1.
+    // The clock visible on this board comes from the previous snapshot.
+    const clock = limit === "60+0.6" && g.testId
+      ? remainingClock(g.frames[i - 1]?.engines?.[j]?.clockNs ?? 60e9)
+      : report?.clock;
     const policy = g.names[j] === "LeWM-Chess";
     const timed = /^MT=\d+$/.test(limit);
     const budget = /^D=\d+$/.test(limit)
@@ -82,7 +93,7 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
       <div className={"player box" + (active ? " to-move" : "")}>
         <EngineBadge name={g.names[j]} />
         <div>
-          <strong>{g.testId ? arenaPlayerLabel(g.names[j]) : engineName(g.names[j])}</strong>
+          <strong>{g.testId ? arenaPlayerLabel(g.names[j], undefined, matchEvent(g.testId)) : engineName(g.names[j])}</strong>
           <small>
             {j ? "Black" : "White"}
             {g.sample ? (
@@ -92,20 +103,20 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
             )}
           </small>
         </div>
-        <b className={report?.clock ? "" : "budget"}>
+        <b className={clock ? "" : "budget"} title={limit === "60+0.6" ? "Time remaining · 60 seconds + 600 ms after each move" : undefined}>
           {policy ? (
             <>
               <small>Last policy call</small>
               {report?.timeMs != null ? duration(report.timeMs) : "—"}
             </>
-          ) : timed && !report?.clock ? (
+          ) : timed && !clock ? (
             <>
-              <small>{["greedy","oracle","multioracle"].includes(report?.mode) ? "Move time / limit" : "Last search / limit"}</small>
+              <small>{["greedy","oracle","multioracle"].includes(report?.mode) ? "Move time / target" : "Last search / target"}</small>
               {report?.timeMs != null ? duration(report.timeMs) : "—"} /{" "}
               {budget}
             </>
           ) : (
-            report?.clock ||
+            clock ||
             budget ||
             (report?.nodes != null ? short(report.nodes) + " nodes" : "—")
           )}
@@ -182,9 +193,27 @@ const elo = (value) =>
     : value < 0
       ? "−∞"
       : "+∞";
-function OfficialBench({ tests }) {
+function EventPicker({event, tab, best}) {
+  const page = tab.toLowerCase();
+  const href = next => eventLink(page, tab === "Games" ? (best ? "best" : "") : 1, next);
+  const standard = event === "long";
+  return <div className="arena-events">
+    <nav aria-label="Tournament time control">
+      <a href={href("long")} aria-current={standard ? "page" : undefined}>Main Arena</a>
+      <a href={href("speed")} aria-current={!standard ? "page" : undefined}>Speed Chess</a>
+    </nav>
+    <span>{standard
+      ? "60 s per side + 600 ms per move · CCI-aligned Elo"
+      : "Flexible 20 ms target · Approximate CCI speed scale"}</span>
+  </div>;
+}
+function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.search)) }) {
   const [engine, setEngine] = state("");
   const [opponent, setOpponent] = state("");
+  const standard = event === "long";
+  const pgn = standard ? "./JEPAfish-60s-PGN.zip" : "./JEPAfish-OpenBench-PGN.zip";
+  const csv = "./study-data/" + event + "-";
+  const label = name => arenaPlayerLabel(name, undefined, event);
   const matches = tests ?? [];
   const players = [...archivePlayers(matches).values()];
   const total = matches.reduce((sum, t) => sum + t.games, 0);
@@ -205,28 +234,28 @@ function OfficialBench({ tests }) {
       <div className="ob-heading">
         <h2>OpenBench <small>Read-only archive</small></h2>
         <div className="result-links">
-          <a href="./JEPAfish-OpenBench-PGN.zip" download><Download size={15} /> {total ? "All " + total.toLocaleString("en-US") + " games" : "All games"} · PGN ZIP</a>
-          <a href="./study-data/field.csv" download><Download size={15} /> Standings CSV</a>
-          <a href="./study-data/opponents.csv" download><Download size={15} /> JEPAfish vs. field CSV</a>
+          <a href={pgn} download><Download size={15} /> {total ? "All " + total.toLocaleString("en-US") + " games" : "All games"} · PGN ZIP</a>
+          <a href={csv+"field.csv"} download><Download size={15} /> Standings CSV</a>
+          <a href={csv+"opponents.csv"} download><Download size={15} /> JEPAfish vs. field CSV</a>
         </div>
       </div>
       {!matches.length ? (
         <p role="status">{tests === null ? "Loading official matches…" : "Official match results are temporarily unavailable. Retrying…"}</p>
       ) : <>
         <p>Official round robin · {players.length} engines · {matches.length} matches · {total.toLocaleString("en-US")} games
-          {matches.every(t => t.tc === "MT=20" && (!t.btc || t.btc === t.tc)) && " · 20 ms per move"}
+          {standard && " · 0 time forfeits with a 250 ms tolerance"}
         </p>
         <div className="ob-filters">
           <label>Engine
             <select value={engine} onChange={e => { setEngine(e.target.value); setOpponent(""); }}>
               <option value="">All engines</option>
-              {players.map(p => <option key={p} value={p}>{arenaPlayerLabel(p)}</option>)}
+              {players.map(p => <option key={p} value={p}>{label(p)}</option>)}
             </select>
           </label>
           <label>Opponent
             <select value={opponent} disabled={!engine} onChange={e => setOpponent(e.target.value)}>
               <option value="">All opponents</option>
-              {players.filter(p => p !== engine).map(p => <option key={p} value={p}>{arenaPlayerLabel(p)}</option>)}
+              {players.filter(p => p !== engine).map(p => <option key={p} value={p}>{label(p)}</option>)}
             </select>
           </label>
           <span role="status">{rows.length} {rows.length === 1 ? "match" : "matches"} · Results for the first engine</span>
@@ -242,7 +271,7 @@ function OfficialBench({ tests }) {
               <tr key={t.id}>
                 <th scope="row">#{t.id}</th>
                 {[t.dev, t.base].map(name => (
-                  <td key={name}><div className="ob-engine"><EngineBadge name={name} compact />{arenaPlayerLabel(name)}</div></td>
+                  <td key={name}><div className="ob-engine"><EngineBadge name={name} compact />{label(name)}</div></td>
                 ))}
                 <td>{t.wins}–{t.draws}–{t.losses}</td>
                 <td>{(100 * (t.wins + t.draws / 2) / t.games).toFixed(1)}%</td>
@@ -262,16 +291,16 @@ function OfficialBench({ tests }) {
     </article>
   );
 }
-function BestGames({ replay }) {
+function BestGames({ replay, event }) {
   return (
     <div className="best-library">
-      {bestGames.map(({ test, game, ply, fen, color, title, note, line, opponent }) => {
+      {(event === "long" ? mainGames : bestGames).map(({ test, game, ply, fen, color, title, note, line, opponent }) => {
         const href = `?test=${test}&game=${game}&ply=${ply}`;
         return (
-          <section className="best-win" key={test}>
+          <section className="best-win" key={test+"-"+game}>
             <div className="best-opponent">
               <EngineBadge name={opponent} compact />
-              <strong>{arenaPlayerLabel(opponent)}</strong>
+              <strong>{arenaPlayerLabel(opponent === "NNUE Benchmark" ? "Classic Benchmark NNUE" : opponent, undefined, matchEvent(test))}</strong>
               <small>{color === "White" ? "1–0" : "0–1"}</small>
             </div>
             <a href={href} onClick={event=>{
@@ -282,7 +311,7 @@ function BestGames({ replay }) {
             }}>
               <div aria-hidden="true"><Diagram fen={fen} flip={color==="Black"} /></div>
               <div>
-                <small>JEPAfish as {color} · Game {game}</small>
+                <small>JEPAfish as {color} · Game {game} · {matchEvent(test) === "long" ? "60 + 0.6" : "20 ms"}</small>
                 <h3>{title}</h3>
                 <p>{note}</p>
                 <b><Play size={14} fill="currentColor"/> Watch from move {Math.floor(ply/2)+1}</b>
@@ -295,9 +324,10 @@ function BestGames({ replay }) {
     </div>
   );
 }
-function GameExplorer({ games, live, open, replay, tests, filter, setFilter, field }) {
+function GameExplorer({ games, live, open, replay, tests, filter, setFilter, field, event }) {
   const pageSize = 30;
-  const returnKey = "jepafish.explorer." + (official ? "official" : "lab");
+  const returnKey = "jepafish.explorer." + (official ? event : "lab");
+  const label = name => arenaPlayerLabel(name, undefined, event);
   const [saved] = state(() => {
     try {
       const previous = JSON.parse(sessionStorage.getItem(returnKey));
@@ -354,7 +384,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
     setOutcome("");
     setAnchor(start);
     setFilter(key);
-    if (official) history.replaceState(null, "", "?games=" + key);
+    if (official) history.replaceState(null, "", eventLink("games", key, event));
   }
   function pageTo(next) {
     if (!Number.isSafeInteger(next) || next < 0 || next >= archive.total) return;
@@ -444,7 +474,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
     setProblem(false);
     if (best) return;
     const read = () =>
-      listGames(filter, offset, outcome)
+      listGames(filter, offset, outcome, event)
         .then((v) => {
           if (stopped) return;
           if (offset && offset >= v.total && !v.pending) {
@@ -463,7 +493,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
       stopped = true;
       clearInterval(timer);
     };
-  }, [filter, offset, outcome, retry, best]);
+  }, [filter, offset, outcome, retry, best, event]);
   useEffect(() => {
     if (!archive || !restore.current) return;
     restore.current = false;
@@ -492,7 +522,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
     const id = localLabel || v.id;
     const current =
       saved && saved.selected === id && saved.filter === filter && saved.outcome === outcome;
-    const names = v.names.map(name => official && !localLabel ? arenaPlayerLabel(name) : engineName(name));
+    const names = v.names.map(name => official && !localLabel ? label(name) : engineName(name));
     const winner = v.result === "1-0" ? 0 : v.result === "0-1" ? 1 : -1;
     const result =
       winner === 0
@@ -619,7 +649,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
             </div>
           )}
         </div>
-        {best ? <BestGames replay={replay}/> : <>
+        {best ? <BestGames replay={replay} event={event}/> : <>
         <div className="gx-filters">
           {official ? (
             <>
@@ -654,7 +684,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
                       <option value="">All engines</option>
                       {[...players].map(([key, name]) => (
                         <option key={key} value={key}>
-                          {arenaPlayerLabel(name)}
+                          {label(name)}
                         </option>
                       ))}
                     </select>
@@ -673,7 +703,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
                       <option value="">All opponents</option>
                       {opponents.map((o) => (
                         <option key={o.id} value={o.id}>
-                          {arenaPlayerLabel(o.name)} · #{o.id}
+                          {label(o.name)} · #{o.id}
                           {o.pending ? " · Publishing" : ""}
                         </option>
                       ))}
@@ -805,6 +835,8 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
 }
 function App() {
   const query = new URLSearchParams(location.search);
+  const event = official ? arenaEvent(query, profileKey) : "speed";
+  const opener = openingReplay(event);
   const requested = query.get("games")==="lewm"?"lewm-chess":query.get("games") || query.get("test");
   const initialTest = /^[1-9]\d{0,8}$/.test(requested) ? requested : "";
   const fieldFilter =
@@ -824,7 +856,7 @@ function App() {
     [flip, F] = state(false),
     [playing, A] = state(false),
     [playbackRate, setPlaybackRate] = state(1),
-    [tests, B] = state(null),
+    [catalogue, B] = state(null),
     [filter, setFilter] = state(
       official && requested === "best" ? "best" : initialTest || (isSupplement(requested) ? "lewm" : fieldFilter),
     ),
@@ -839,6 +871,7 @@ function App() {
       ),
     );
   const live = null;
+  const tests = catalogue?.event === event ? catalogue.tests : null;
   const file = useRef();
   const games = imports;
   const follow = !selected && !!live;
@@ -886,7 +919,7 @@ function App() {
   function filterGames(id) {
     cancelReplay();
     setFilter(String(id));
-    if (official) history.replaceState(null, "", "?games=" + id);
+    if (official) history.replaceState(null, "", eventLink("games", id, event));
     T("Games");
     A(false);
   }
@@ -896,7 +929,7 @@ function App() {
       history.replaceState(
         null,
         "",
-        "?leaderboard=" + (key === "fish" ? "1" : key),
+        eventLink("leaderboard", key === "fish" ? "1" : key, event),
       );
   }
   async function replay(id, ply) {
@@ -955,17 +988,18 @@ function App() {
       !query.has("leaderboard") &&
       !query.has("openbench")
     )
-      replay(openingReplay.id, openingReplay.ply);
+      replay(opener.id, opener.ply);
   }, []);
   useEffect(() => {
+    let stopped = false;
     const poll = () =>
-      allTests()
-        .then(B)
-        .catch(() => B(null));
+      allTests(event)
+        .then(tests => { if (!stopped) B({event, tests}); })
+        .catch(() => { if (!stopped) B({event, tests:[]}); });
     poll();
     const a = setInterval(poll, official ? 30000 : 5000);
-    return () => clearInterval(a);
-  }, []);
+    return () => { stopped = true; clearInterval(a); };
+  }, [event]);
   useEffect(() => {
     if (!playing) return;
     if (pos >= n) {
@@ -1025,14 +1059,14 @@ function App() {
     cancelReplay();
     window.scrollTo(0, 0);
     if (official && name === "Arena" && !selected) {
-      replay(openingReplay.id, openingReplay.ply);
+      replay(opener.id, opener.ply);
       return;
     }
     T(name);
     A(false);
     if (name === "Leaderboard") showStandings(field);
     if (official && name === "OpenBench")
-      history.replaceState(null, "", "?openbench=1");
+      history.replaceState(null, "", eventLink("openbench", 1, event));
     if (official && name === "Arena" && selected?.testId)
       history.replaceState(null, "", `?test=${selected.testId}&game=${selected.gameNumber}&ply=${pos}`);
     if (name === "Games") filterGames(tab === "Arena" ? filter : "");
@@ -1047,6 +1081,8 @@ function App() {
           {tab==="Arena" && !selected && <button type="button" onClick={()=>filterGames(initialTest)}>View games</button>}
         </article>
       )}
+      {official && tab !== "Arena" &&
+        <EventPicker tab={tab} event={event} best={filter === "best"}/>}
       {tab==="Arena" && reviewing ?
         <ReplayBar g={g} max={maxGames} back={()=>filterGames(filter)} replay={replay} busy={loadingGame}
           pos={pos} /> :
@@ -1180,11 +1216,14 @@ function App() {
           }}/>
       ) : tab === "Games" ? (
         <GameExplorer
-          {...{ games, live, open, replay, tests, filter, field }}
+          key={event}
+          {...{ games, live, open, replay, tests, filter, field, event }}
           setFilter={key=>{cancelReplay();setFilter(key);}}
         />
       ) : tab === "Leaderboard" ? (
         <Leaderboard
+          event={event}
+          key={event}
           filterGames={filterGames}
           field={field}
           setField={showStandings}

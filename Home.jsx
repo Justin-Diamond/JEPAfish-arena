@@ -5,6 +5,7 @@ import { ArenaHeader, PlayBoard } from "./Play";
 import { logoFor, initialsFor } from "./badges";
 import field from "./arena-summary.json";
 import games from "./best-games.json";
+import mainGames from "./best-games-long.json";
 import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
@@ -51,19 +52,25 @@ function Tactic(){
 }
 
 function Highlights(){
+  const teasers = {
+    880: "A passed pawn on c2 turns the tables against Weiss, the highest-rated engine JEPAfish beat.",
+    877: "Two white pawns become queens. The attack begins and ends on g7.",
+    876: "The rook and bishop take turns giving check. Black has only one legal reply each time.",
+  };
   return <section className="home-library" aria-labelledby="library">
     <div className="home-heading"><h2 id="library">Best games</h2>
-      <a href="./?games=best">See all {games.length} <ArrowRight size={17}/></a></div>
-    <div className="home-picks">{games.slice(0,3).map(g=>{
+      <a href="./?games=best">All {mainGames.length} Main Arena highlights <ArrowRight size={17}/></a></div>
+    <div className="home-picks">{mainGames.slice(0,3).map(g=>{
       const mark = logoFor(g.opponent);
       return <a href={url(g)} key={g.test}>
         <div className="pick-title"><span>{mark?<img src={mark} alt=""/>:initialsFor(g.opponent)}</span>
           <b>vs {g.opponent}</b><ArrowUpRight size={19}/></div>
         <h3>{g.title}</h3>
-        <p>{g === puzzle ? "Both bishops are under attack. One move saves them both." : copy.highlights[g.test]}</p>
+        <p>{teasers[g.test]}</p>
         <small>{g.color} to move <span>{g.color==='White'?'1–0':'0–1'}</span></small>
       </a>
     })}</div>
+    <a className="home-text-link" href="./?games=best&event=speed">Explore {games.length} Speed Chess highlights <ArrowRight size={17}/></a>
   </section>;
 }
 
@@ -95,7 +102,7 @@ export default function Home(){
             <a className="home-mobile-explore" href="#ed-title">Explore the 384 neurons <ArrowRight size={16}/></a>
           </div>
           <dl className="home-facts">
-            <div><dt>Local Elo</dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
+            <div><dt><a href="#arena-results">Est. Arena Elo</a></dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
             <div><dt>Parameters</dt><dd>197,633</dd></div>
             <div><dt>Engine file size</dt><dd>{(field.engineBytes / 1e6).toFixed(2)} MB</dd></div>
           </dl>
@@ -123,13 +130,15 @@ export default function Home(){
       </section>
       <Highlights/>
       <div className="home-research">
-        <section>
-          <div className="home-eyebrow">OpenBench results</div>
+        <section id="arena-results">
+          <div className="home-eyebrow">OpenBench · 60 seconds + 600 ms per move</div>
           <h2>{field.games.toLocaleString("en-US")} games. {field.players} engines.</h2>
           <p>{copy.rank.replace("{rank}", field.rank).replace("{players}", field.players)} {copy.record}</p>
-          <a className="home-row" href="./?leaderboard=all">Full leaderboard <ChevronRight size={17}/></a>
-          <a className="home-row" href="./?games=632">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
-          {field.stockfish2400 && <a className="home-row" href="./?games=840">JEPAfish vs Stockfish 19 · 2,400 setting <ChevronRight size={17}/></a>}
+          <p>No player lost on time under the Arena’s 250 ms grace rule. The Elo estimate uses five matching releases from the <a href="https://computer-chess-index.github.io/cci/CCIRatings2.html">Computer Chess Index</a> at the same clock.</p>
+          <a className="home-row" href="./?leaderboard=all">Main Arena · 60 + 0.6 <ChevronRight size={17}/></a>
+          <a className="home-row" href="./?leaderboard=all&event=speed">Speed Chess · 20 ms target <ChevronRight size={17}/></a>
+          <a className="home-row" href="./?games=877">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
+          {field.stockfish2400 && <a className="home-row" href="./?games=876">JEPAfish vs Stockfish 19 · 2,400 setting <ChevronRight size={17}/></a>}
           <a className="home-row" href="./?leaderboard=super-jepafish">JEPAfish vs the field <ChevronRight size={17}/></a>
           <a className="home-row" href="./?games=">Game database <ChevronRight size={17}/></a>
           <a className="home-row" href="./?openbench=1">OpenBench archive and downloads <ChevronRight size={17}/></a>

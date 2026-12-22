@@ -34,8 +34,9 @@ function Matches({ matches, filterGames }) {
           <span>
             {r.opponent}
             <small>
-              {r.tc.replace("MT=", "").replace("N=", "") +
-                (r.tc.startsWith("MT=") ? " ms" : " nodes")}
+              {r.tc === "60+0.6" ? "60 s + 600 ms" :
+                r.tc.replace("MT=", "").replace("N=", "") +
+                (r.tc.startsWith("MT=") ? " ms target" : " nodes")}
             </small>
           </span>
           <span>
@@ -49,6 +50,7 @@ function Matches({ matches, filterGames }) {
 }
 export default function EngineProfile({
   engine,
+  event,
   data,
   profiles,
   legacy,
@@ -126,7 +128,7 @@ export default function EngineProfile({
             <dd>{num(engine.games)}</dd>
           </div>
           <div>
-            <dt>{engine.frozen ? "Frozen Elo" : engine.pilot ? "Tentative Elo" : data.provisional ? "Provisional Elo" : "Local Elo"}</dt>
+            <dt>{engine.frozen ? "Frozen Elo" : engine.pilot ? "Tentative Elo" : data.provisional ? "Provisional Elo" : "Est. Elo"}</dt>
             <dd>
               {engine.pilot && !engine.frozen
                 ? Number.isFinite(engine.elo) ? "≈" + num(engine.elo) : engine.games ? "Unrated" : state
@@ -134,8 +136,15 @@ export default function EngineProfile({
             </dd>
           </div>
         </dl>
+        {!engine.pilot && data.calibration && (
+          <p className="ep-corpus">
+            <b>{event === "long" ? "Main Arena · 60 s + 600 ms" : "Speed Chess · 20 ms target"}</b>{" "}
+            {event === "long" ? "CCI-aligned estimate" : "Approximate CCI estimate"}
+            {" · "}95% opening interval {num(engine.eloLo)}–{num(engine.eloHi)}
+          </p>
+        )}
         {engine.frozen && <p className="ep-corpus">Preserved from the earlier field · 95% interval {num(engine.eloLo)}–{num(engine.eloHi)}. These games are excluded from the main field’s totals and ratings.</p>}
-        {engine.estimate && (
+        {engine.pilot && engine.estimate?.tc && (
           <div className="ep-corpus">
             <b>{engine.estimate.method}</b>{" · "}{engine.estimate.games} games at {engine.estimate.tc.replace("MT=","")} ms
             {Number.isFinite(engine.estimate.lo) && Number.isFinite(engine.estimate.hi) &&
@@ -202,7 +211,7 @@ export default function EngineProfile({
               View head-to-head results <ArrowUpRight size={15} />
             </button>
           )}
-          {spec.peer && (
+          {spec.peer && data.rows.some(r => r.name === spec.peer) && (
             <button type="button" onClick={() => navigate(spec.peer)}>
               <ArrowLeftRight size={14} /> {displayProfile(spec.peer)}
             </button>

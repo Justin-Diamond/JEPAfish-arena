@@ -330,3 +330,12 @@ main #dashboard .snapshot+.snapshot {margin-top:2mm}
   main .discussion #roadmap {margin:2.5mm 0 1mm;padding-bottom:1.6mm}
   main .discussion .prose p {margin-bottom:1.7mm}
 }
+main .tournament .scroll :is(td,th){text-align:right;white-space:nowrap}
+main .tournament .scroll :is(td,th):nth-child(2){text-align:left}
+main .tournament:not(.matches) tbody tr:nth-child(8),main .tournament.matches tbody tr:nth-child(8){background:#fae5c0;font-weight:600}
+@media print{
+  main .tournament .scroll table,main .tournament .scroll table th{font-size:8.1pt}
+  main .tournament .scroll table :is(td,th){padding:1.05mm .55mm}
+  main .tournament.matches .scroll table,main .tournament.matches .scroll table th{font-size:8.5pt}
+  main .tournament.matches .scroll table :is(td,th){padding:1.35mm .6mm}
+}
