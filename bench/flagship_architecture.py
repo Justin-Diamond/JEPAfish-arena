@@ -239,7 +239,7 @@ def choices(table, main):
 <h3>A smaller alternative</h3>
 {table(["JEPA-trained player","Explicit heuristics","Search","Parameters","Size (MB)","Main Arena Elo"],cells)}
 <p class="caption">Main Arena · 60 seconds plus 0.6 seconds per move. Ratings use the same 17 external entries and each model’s matched benchmark where available. The internal matches below are separate from these ratings.</p>
-<div class="prose"><p><b>Tiny Latent JEPAfish (2,676)</b> finished {gap:.0f} Elo behind JEPAfish (2,709) with 25.1% fewer parameters. It retained predictive training but omitted explicit heuristic targets and the live predictor. In their <a href="./?games=955">100 direct games</a>, Tiny Latent won 29, drew 49 and lost 22, scoring 53.5%. It remains a strong choice for a tight size budget.</p>
+<div class="prose"><p><b>Tiny Latent JEPAfish (2,676)</b> finished {gap:.0f} Elo behind JEPAfish (2,709) with 25.1% fewer parameters. It retained predictive training but omitted explicit heuristic targets and the live predictor. In their <a href="./?games=955">100 direct games</a>, Tiny Latent won 29, drew 49 and lost 22, scoring 53.5%. For a compact model with explicit heuristics, Tiny JEPAfish (2,687) used the same 148,033 parameters and scored <a href="./?games=953">51%</a> against JEPAfish (2,709).</p>
 <p>With full search bounds, Tiny JEPAfish (2,687) scored <a href="./?games=1136">50.5%</a> against Tiny Latent JEPAfish (2,676). With live guidance, JEPAfish (2,709) scored <a href="./?games=959">49%</a> against Latent JEPAfish (2,712). The explicit heuristics make the evaluation easier to interpret. Neither comparison establishes a gain or loss in strength.</p></div></section>"""
 
 
@@ -377,13 +377,14 @@ def discussion():
 <p>The heatmap shows how the score changes when the evaluator omits a piece’s inputs and holds turn and game phase fixed. After <a href="./?test=632&amp;game=1&amp;ply=16">8…O-O</a>, White’s queen on f3 contributed +9.49 pawns under the blend. The queen has no classical placement bonus. Its learned contribution was +9.98. These effects can overlap.</p>
 <h3>Implications for chess</h3>
 <p>AlphaZero (unrated here) combined learned evaluation with Monte Carlo tree search {cite(12)}. RePAIR reconstructed missing positions from game context {cite(13)}. The forecast flagged unstable positions, yet Oracle (1,298) missed forcing replies. These results suggest that JEPA can help train the evaluator and guide search. The study did not test a pure end-to-end JEPA player.</p></div>
-<h2 id="roadmap">9 · Research roadmap</h2>
-<div class="prose"><h3>1. How much classical evaluation?</h3>
-<p>The 50% blend beat both endpoints. Test neural weights of 25%, 50% and 75%, then refine the best range. Check endgames separately because the placement rules change.</p>
+<h2 id="roadmap">9 · Conclusions and research roadmap</h2>
+<div class="prose"><p><b>Interpretability came at little apparent cost in playing strength.</b> Latent JEPAfish (2,712) trained without heuristic labels. JEPAfish (2,709) labels 12 features per side, letting players and researchers track concepts such as king safety. Both use 197,633 parameters. The 2.99 Elo gap before rounding is too small to establish a strength penalty.</p>
+<p><b>Tiny JEPAfish (2,687) used 25.1% fewer parameters.</b> It kept the same JEPA-trained evaluator but dropped the live predictor and searched with full bounds. That saved 49,600 parameters (197,633 to 148,033) for a gap of 21.55 Main Arena Elo, or about 22 points. The comparison changes both the predictor and the search window.</p>
+<h3>1. How much classical evaluation?</h3>
+<p>Test neural weights of 25%, 50% and 75%. Check endgames separately because the placement rules change.</p>
 <h3>2. How far ahead should JEPA predict?</h3>
-<p>Train equal-size predictors for two, four, six and eight plies. Calibrate each on held-out positions to anticipate narrow-window failures. Vary search depth independently and include a fixed-window control.</p>
+<p>Test two, four, six and eight plies at equal model size. Vary search depth independently and keep a fixed-window control.</p>
 <h3>3. Can latent features do more?</h3>
-<p>Compare an encoder trained without explicit heuristics with one trained only to predict future features. Freeze the second encoder before fitting its value head to test what prediction alone taught it.</p>
+<p>Train an encoder on prediction alone. Freeze it before fitting the value head to measure what it learned.</p>
 <h3>4. Other inquiries</h3>
-<p>Vary the mix of training games, learning-rate schedule and sets of explicit heuristics one at a time. Compare the live and fixed windows again at 60 + 0.6. Do the shorter-clock savings in retries persist?</p>
-<p>Repeat each test with several seeds and fresh opening pairs. Compare Elo, retries and time per move to see which improvements justify the predictor’s 49,600 parameters.</p></div></section>"""
+<p>Vary training data, learning rates, explicit heuristics and thinking time. Repeat with fresh openings and multiple seeds to compare Elo, retries and time per move.</p></div></section>"""
