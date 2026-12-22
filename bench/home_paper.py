@@ -79,7 +79,7 @@ def walkthrough():
     predictor = c["predict"].format(projected=cp(g["projectedNeuralCp"]), drift=f'{g["driftMse"]:.6f}')
     return f"""<section class="full architecture" id="features"><h2>{c["help"]}</h2>
 <figure class="boards tactic">{board(g)}<div>
-<h3>After 12…Bxd7</h3><p class="byline">Speed Chess · JEPAfish (2,558) vs NNUE Benchmark (2,478) · Game 1</p>
+<h3>After 12…Bxd7</h3><p class="byline">Speed Chess · JEPAfish (2,558*) vs NNUE Benchmark (2,478*) · Game 1</p>
 <p>{forecast}</p><p>{c["encoder"]}</p>
 <a href="{replay(g)}">Replay this position</a> · <a href="./#ed-title">Inspect individual features</a></div></figure>
 {feature_maps()}
@@ -95,5 +95,5 @@ def install():
     puzzle = json.loads((ROOT / "home-puzzle.json").read_bytes())
     return f"""<figure class="boards tactic install">{board(puzzle)}<div>
 <h3>{COPY["run"]}</h3><p>{COPY["install"]}</p><p>{COPY["hardware"]}</p>
-<p class="byline">20 ms archive · JEPAfish (2,558) vs TinyPawn Goliath (2,524) · {COPY["puzzle"]}</p>
+<p class="byline">20 ms archive · JEPAfish (2,558*) vs TinyPawn Goliath (2,524*) · {COPY["puzzle"]}</p>
 <a href="{replay(puzzle)}">Replay the solution</a> · <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip">Windows x64 · 1.02 MB ZIP</a> · <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip">Engine source and weights</a></div></figure>"""

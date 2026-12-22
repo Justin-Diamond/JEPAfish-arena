@@ -134,7 +134,7 @@ class Paper:
             if (node.get("class") in ("diagram","bars") or
                 node.tag == "svg" and node.getparent().tag != "g" and not node.xpath("ancestor::svg")):
                 self.figures[node] = FIG / f"figure-{len(self.figures)}.png"
-        assert len(self.figures)==20
+        assert len(self.figures)==28
         self.tables = {t:i for i,t in enumerate(self.body.xpath(".//table"))}
         assert len(self.tables)==9
         d.core_properties.author = "Justin Diamond"

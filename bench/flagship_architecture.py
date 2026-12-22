@@ -122,7 +122,7 @@ def search_figure():
     d.box(1, 140, 176, "ink", "Play 13.dxc5", "Depth 6", "+86 cp")
     for path in ("M177 52H208","M410 52H442","M663 52H695","M818 96V137","M698 184H666","M445 184H413","M211 184H180"):
         d.arrow(path)
-    return d.figure('<b>Figure 4a. One prediction, three window attempts.</b> In <a href="./?test=632&amp;game=1&amp;ply=24">game 1 against NNUE Benchmark (2,478) at 20 ms</a>, one attempt reached or exceeded the upper bound. After one retry, JEPAfish finished six plies and 14,215 nodes in 11 ms. The search score came from examining legal continuations.')
+    return d.figure('<b>Figure 4a. One prediction, three window attempts.</b> In <a href="./?test=632&amp;game=1&amp;ply=24">game 1 against NNUE Benchmark (2,478*) at 20 ms</a>, one attempt reached or exceeded the upper bound. After one retry, JEPAfish finished six plies and 14,215 nodes in 11 ms. The search score came from examining legal continuations.')
 
 
 def training():
@@ -225,31 +225,31 @@ def choices(table, data, interaction, omitted):
     cells = []
     for key,label,targets,search in names:
         r = ratings[key]
-        cells.append([label, targets, search, f"{r['parameters']:,}",f"{r['mb']:.2f}",f"{r['elo']:,}"])
+        cells.append([label, targets, search, f"{r['parameters']:,}",f"{r['mb']:.2f}",f"{r['elo']:,}*"])
     return f"""<section class="full experiments" id="design"><h2>4 · Why JEPAfish combines prediction and search</h2>
-<p>Against Leela Chess Zero (2,596), JEPAfish (2,709) offered a knight to open the d-file. The two policies that skipped reply search both preferred 18.Nxd5.</p>
+<p>Against Leela Chess Zero (2,596), JEPAfish (2,709) offered a knight to open the d-file. Searchless JEPAfish (1,393) preferred 18.Nxd5.</p>
 {tactical_example()}
 <div class="prose"><h3>What happens if Black declines?</h3>
 <p>JEPAfish searched 14 plies and scored the position <b>+1.04</b> for White. Its main line began 18…Qb4 19.Nd6+ Kf8 20.Nxc8. The knight forks king and rook. In the game, Black took the knight instead. After 19.Qxd7+ Kf8, White gave up the queen on d8 to draw Black’s rook onto the mating square.</p>
 <p>Stockfish 19 (3,629) checked three lines at 12 million nodes and ranked <b>18.Ne4 first at +4.08</b>. The runner-up, 18.Kb1, scored −0.81. Its preferred defense, 18…Qc7, also allows the fork but avoids the immediate mate.</p>
 <h3>What found the move?</h3>
-<p>With the same JEPA-trained evaluator, Searchless (1,393) ranked Ne4 <b>28th of 41</b>. Oracle (1,298) ranked it <b>26th</b> after forecasting two to twelve plies ahead. In a fresh search with the recorded budget of 2,160,874 nodes, JEPAfish chose Kb1 at depth one and switched to Ne4 at depth two.</p>
+<p>With the same JEPA-trained evaluator, the searchless player ranked Ne4 <b>28th of 41</b>. It scored the board after the knight move without checking Black’s reply. In a fresh search with the recorded budget of 2,160,874 nodes, JEPAfish chose Kb1 at depth one and switched to Ne4 at depth two.</p>
 <p>JEPA selected the default ±40 cp window. A fixed window and a separately supervised evaluator also found Ne4 at depth two. This example shows the value of checking replies. It cannot establish that JEPA was necessary for the move. Both alpha-beta {cite(11)} and Monte Carlo tree search {cite(12)} test replies.</p>
 <h3>Why average the two scores?</h3>
 <p>JEPAfish scored <a href="./?games=758">94.5% against classical evaluation alone</a>. That comparison also changed window selection. A second match isolated the classical term by removing it from one player’s static score. Both players kept the same learned weights and live search. The blend <a href="./?games=816">won 43, drew 31 and lost 26</a> at 8,000 nodes, scoring 58.5% (+60 match Elo, 95% interval −4 to +127).</p>
 <p>The blend responds immediately to exchanges through the classical rules. The network distinguishes positions with similar material. The neural score alone fit the annotations better, and the match interval includes a tie. The best mixing weight remains open.</p></div>
 <h3>A smaller alternative</h3>
 {table(["JEPA-trained player","Explicit heuristics","Search","Parameters","Size (MB)","20 ms Elo"],cells)}
-<p class="caption">All 20 ms ratings are provisional. Each pool includes 17 external entries and the matched benchmark when available. Stockfish 19 (2,400 setting) anchors the scale at 2,400 because 20 ms is not a standard CCI clock.</p>
-<div class="prose"><p><b>Tiny Latent JEPAfish (2,499)</b> finished {gap:.0f} Elo behind JEPAfish (2,558) with 25.1% fewer parameters and no explicit heuristic targets. It still used JEPA training. JEPAfish scored <a href="./?games=628">54% head to head</a> (40 wins, 28 draws, 32 losses). Tiny Latent is a strong choice for a tight size budget.</p>
+<p class="caption">* All 20 ms ratings are provisional. Each pool includes 17 external entries and the matched benchmark when available. Stockfish 19 (2,400 setting) anchors the scale at 2,400 because 20 ms is not a standard CCI clock.</p>
+<div class="prose"><p><b>Tiny Latent JEPAfish (2,499*)</b> finished {gap:.0f} Elo behind JEPAfish (2,558*) with 25.1% fewer parameters and no explicit heuristic targets. It still used JEPA training. JEPAfish scored <a href="./?games=628">54% head to head</a> (40 wins, 28 draws, 32 losses). Tiny Latent is a strong choice for a tight size budget.</p>
 <p>In the original 27-engine speed analysis, the field Elo difference with explicit heuristics was {signed(effects["labelsFull"]["estimate"])} with full bounds and {signed(effects["labelsLive"]["estimate"])} with live guidance. Direct scores were <a href="./?games=575">50.5%</a> and <a href="./?games=672">49%</a>. Omitting two outlier opponents reduced the apparent interaction from {signed(effects["interaction"]["estimate"])} to <a href="./study-data/concept-interaction.json">{interval(omitted["poolElo"]["interaction"])}</a>. The heuristics improve interpretability. Their strength benefit remains uncertain.</p></div></section>"""
 
 
 def effects(attribution, trials, gaps):
     return f"""<section class="full experiments" id="effects"><h2>5 · What does JEPA contribute?</h2>
-<p><b>JEPAfish scored 51% against NNUE Benchmark (2,701) at 60 + 0.6</b> and <a href="./?games=632">56.5% at 20 ms (2,558 vs. 2,478)</a>. The benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four explicit heuristics per side and full search bounds. The training comparison uses the earlier 20 ms event. The live test holds the evaluator fixed.</p>
+<p><b>JEPAfish scored 51% against NNUE Benchmark (2,701) at 60 + 0.6</b> and <a href="./?games=632">56.5% at 20 ms (2,558* vs. 2,478*)</a>. The benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four explicit heuristics per side and full search bounds. The training comparison uses the earlier 20 ms event. The live test holds the evaluator fixed.</p>
 {attribution}
-<div class="prose"><p><b>Training.</b> Tiny JEPAfish (2,451) and Tiny NNUE Benchmark (2,489) each used 148,033 parameters and shared the same data order, initialization, explicit heuristics, classical rules and search. Only the former trained with the masked forecast objective and variance penalty. These terms changed many scores. Validation errors were 1.2051 and 1.2023 pawns, respectively. The former scored 49% directly, with a field difference of {interval(gaps["jepaVsNnue"])}.</p>
+<div class="prose"><p><b>Training.</b> Tiny JEPAfish (2,451*) and Tiny NNUE Benchmark (2,489*) each used 148,033 parameters and shared the same data order, initialization, explicit heuristics, classical rules and search. Only the former trained with the masked forecast objective and variance penalty. These terms changed many scores. Validation errors were 1.2051 and 1.2023 pawns, respectively. The former scored 49% directly, with a field difference of {interval(gaps["jepaVsNnue"])}.</p>
 <p><b>Play.</b> JEPAfish used its live forecast to set the window. The control used identical weights and a fixed ±40 cp window. A <a href="./?games=743">fixed window alone</a> scored 58% against full bounds with supervised weights, so that distinction matters.</p></div>
 <h3>Does the predictor save work?</h3>
 {trials}
@@ -336,7 +336,7 @@ def representation_checks():
 {feature_error()}
 <div class="prose"><h3>Did the representation collapse?</h3>
 <p>All 384 current features and all 384 forecast values varied across positions. Among the 360 latent features, the smallest standard deviation was 0.041 and the median was 0.115 on a scale from zero to one.</p>
-<p>Features can vary together. Effective rank measures how many equally variable directions would give the same spread of variance. The latent features reached an effective rank of 110.8 in JEPAfish, 82.2 in Tiny NNUE Benchmark (2,489 at 20 ms) and 71.7 in the JEPA forecast. These values offer little evidence of wholesale collapse. They cannot establish how many chess concepts the engine understands.</p>
+<p>Features can vary together. Effective rank measures how many equally variable directions would give the same spread of variance. The latent features reached an effective rank of 110.8 in JEPAfish, 82.2 in Tiny NNUE Benchmark (2,489* at 20 ms) and 71.7 in the JEPA forecast. These values offer little evidence of wholesale collapse. They cannot establish how many chess concepts the engine understands.</p>
 <p>The predictor adds a correction to the current vector. That shortcut can preserve variation even if the correction is weak. On unmasked inputs, 31 of 64 hidden units never activated. Six directions explained 90% of the correction’s variance before clipping. A smaller predictor is worth testing.</p>
 <h3>Could a simple average do as well?</h3>
 <p>JEPA reduced feature error by 12.46% [12.22%, 12.71%] relative to copying the current board’s features. A second baseline moved each feature partway toward its average future value. Four runs each fit those fractions on three groups of 500 games and tested them on the fourth. Every group served once as the test set.</p>
@@ -370,7 +370,7 @@ def discussion():
     return f"""<section class="full discussion" id="dashboard"><h2>8 · Reading a decision in the Arena</h2>
 <figure><a class="snapshot" href="./?test=632&amp;game=1&amp;ply=24&amp;overview=1&amp;feature=192"><img src="./arena-study.png" alt="Three-column Arena after 12…Bxd7. History, moves and recorded search appear on the left, the board and search lines in the middle, and position scores and 384 neurons on the right."></a>
 <a class="snapshot" href="./?test=632&amp;game=1&amp;ply=24&amp;overview=1&amp;feature=192"><img src="./arena-neuron.png" alt="Neuron 192, White’s king safety. Current 81.3, four-ply forecast 76.5, six-ply search line 85.6."></a>
-<figcaption><b>Figure 7. OpenBench match 632, game 1 (20 ms).</b> After 12…Bxd7, JEPAfish scores the board −0.61 pawns and NNUE Benchmark (2,478) −0.42. The bar shows JEPAfish’s recorded search score, +0.86. The small boards show searched lines. The close-up shows White’s king safety (neuron 192) now, as forecast four plies ahead and at the end of JEPAfish’s six-ply line. {COPY["explore"]}</figcaption></figure>
+<figcaption><b>Figure 7. OpenBench match 632, game 1 (20 ms).</b> After 12…Bxd7, JEPAfish scores the board −0.61 pawns and NNUE Benchmark (2,478*) −0.42. The bar shows JEPAfish’s recorded search score, +0.86. The small boards show searched lines. The close-up shows White’s king safety (neuron 192) now, as forecast four plies ahead and at the end of JEPAfish’s six-ply line. {COPY["explore"]}</figcaption></figure>
 <div class="prose"><h3>{COPY["inside"]}</h3>
 <p>{COPY["features"]}</p>
 <p>After 12…Bxd7 the value head reads −0.87 pawns from current features and −0.67 from the predicted features four plies ahead. It makes the latter estimate without playing any moves. A future classical score requires a concrete board, so the Arena shows only the predicted neural value. Search never uses that value as a score.</p>

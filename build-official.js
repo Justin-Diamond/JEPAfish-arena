@@ -407,7 +407,7 @@ for (const game of library) {
   assert.deepEqual(game.record, record.dev === "Super JEPAfish"
     ? [record.w, record.d, record.l] : [record.l, record.d, record.w]);
 }
-for (const game of newHighlights) {
+for (const game of [...newHighlights, ...library]) {
   assert(reportHtml.includes(`?test=${game.test}&amp;game=${game.game}&amp;ply=${game.ply}`));
 }
 const flagship = curve.points.find(row => row.games === 1000000);
