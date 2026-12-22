@@ -215,17 +215,15 @@ def interval(estimate):
     return f'{signed(point)} Elo [{signed(estimate["lo"])}, {signed(estimate["hi"])}]'
 
 
-def choices(table, data, interaction, omitted):
-    effects = interaction["full"]["poolElo"]
-    speed = json.loads((PUBLIC/"arena384/rated-speed-field.json").read_bytes())
-    ratings = {r["name"]:r for r in speed["rows"]+speed["variants"]}
+def choices(table, main):
+    ratings = {r["name"]:r for r in main["rows"]+main["variants"]}
     gap = ratings["Super JEPAfish"]["estimate"] - ratings["Blind JEPAfish"]["estimate"]
     names = [("Super JEPAfish","JEPAfish","12 per side","JEPA window"),("Blind JEPAfish","Tiny Latent JEPAfish","None","Full bounds"),
              ("Super Blind JEPAfish","Latent JEPAfish","None","JEPA window"),("JEPAfish 384 (1M)","Tiny JEPAfish","12 per side","Full bounds")]
     cells = []
     for key,label,targets,search in names:
         r = ratings[key]
-        cells.append([label, targets, search, f"{r['parameters']:,}",f"{r['mb']:.2f}",f"{r['elo']:,}*"])
+        cells.append([label, targets, search, f"{r['parameters']:,}",f"{r['mb']:.2f}",f"{r['elo']:,}"])
     return f"""<section class="full experiments" id="design"><h2>4 · Why JEPAfish combines prediction and search</h2>
 <p>Against Leela Chess Zero (2,596), JEPAfish (2,709) offered a knight to open the d-file. Searchless JEPAfish (1,393) preferred 18.Nxd5.</p>
 {tactical_example()}
@@ -236,21 +234,21 @@ def choices(table, data, interaction, omitted):
 <p>With the same JEPA-trained evaluator, the searchless player ranked Ne4 <b>28th of 41</b>. It scored the board after the knight move without checking Black’s reply. In a fresh search with the recorded budget of 2,160,874 nodes, JEPAfish chose Kb1 at depth one and switched to Ne4 at depth two.</p>
 <p>JEPA selected the default ±40 cp window. A fixed window and a separately supervised evaluator also found Ne4 at depth two. This example shows the value of checking replies. It cannot establish that JEPA was necessary for the move. Both alpha-beta {cite(11)} and Monte Carlo tree search {cite(12)} test replies.</p>
 <h3>Why average the two scores?</h3>
-<p>JEPAfish scored <a href="./?games=758">94.5% against classical evaluation alone</a>. That comparison also changed window selection. A second match isolated the classical term by removing it from one player’s static score. Both players kept the same learned weights and live search. The blend <a href="./?games=816">won 43, drew 31 and lost 26</a> at 8,000 nodes, scoring 58.5% (+60 match Elo, 95% interval −4 to +127).</p>
+<p>JEPAfish scored <a href="./?games=960">96.5% against Classical Eval Benchmark (2,411)</a> in the Main Arena. That comparison also changed window selection. A second match isolated the classical term by removing it from one player’s static score. Both players kept the same learned weights and live search. The blend <a href="./?games=816">won 43, drew 31 and lost 26</a> at 8,000 nodes, scoring 58.5% (+60 match Elo, 95% interval −4 to +127).</p>
 <p>The blend responds immediately to exchanges through the classical rules. The network distinguishes positions with similar material. The neural score alone fit the annotations better, and the match interval includes a tie. The best mixing weight remains open.</p></div>
 <h3>A smaller alternative</h3>
-{table(["JEPA-trained player","Explicit heuristics","Search","Parameters","Size (MB)","20 ms Elo"],cells)}
-<p class="caption">* All 20 ms ratings are provisional. Each pool includes 17 external entries and the matched benchmark when available. Stockfish 19 (2,400 setting) anchors the scale at 2,400 because 20 ms is not a standard CCI clock.</p>
-<div class="prose"><p><b>Tiny Latent JEPAfish (2,499*)</b> finished {gap:.0f} Elo behind JEPAfish (2,558*) with 25.1% fewer parameters and no explicit heuristic targets. It still used JEPA training. JEPAfish scored <a href="./?games=628">54% head to head</a> (40 wins, 28 draws, 32 losses). Tiny Latent is a strong choice for a tight size budget.</p>
-<p>In the original 27-engine speed analysis, the field Elo difference with explicit heuristics was {signed(effects["labelsFull"]["estimate"])} with full bounds and {signed(effects["labelsLive"]["estimate"])} with live guidance. Direct scores were <a href="./?games=575">50.5%</a> and <a href="./?games=672">49%</a>. Omitting two outlier opponents reduced the apparent interaction from {signed(effects["interaction"]["estimate"])} to <a href="./study-data/concept-interaction.json">{interval(omitted["poolElo"]["interaction"])}</a>. The heuristics improve interpretability. Their strength benefit remains uncertain.</p></div></section>"""
+{table(["JEPA-trained player","Explicit heuristics","Search","Parameters","Size (MB)","Main Arena Elo"],cells)}
+<p class="caption">Main Arena · 60 seconds plus 0.6 seconds per move. Ratings use the same 17 external entries and each model’s matched benchmark where available. The internal matches below are separate from these ratings.</p>
+<div class="prose"><p><b>Tiny Latent JEPAfish (2,676)</b> finished {gap:.0f} Elo behind JEPAfish (2,709) with 25.1% fewer parameters. It retained predictive training but omitted explicit heuristic targets and the live predictor. In their <a href="./?games=955">100 direct games</a>, Tiny Latent won 29, drew 49 and lost 22, scoring 53.5%. It remains a strong choice for a tight size budget.</p>
+<p>With full search bounds, Tiny JEPAfish (2,687) scored <a href="./?games=1136">50.5%</a> against Tiny Latent JEPAfish (2,676). With live guidance, JEPAfish (2,709) scored <a href="./?games=959">49%</a> against Latent JEPAfish (2,712). The explicit heuristics make the evaluation easier to interpret. Neither comparison establishes a gain or loss in strength.</p></div></section>"""
 
 
-def effects(attribution, trials, gaps):
+def effects(attribution, trials):
     return f"""<section class="full experiments" id="effects"><h2>5 · What does JEPA contribute?</h2>
-<p><b>JEPAfish’s head-to-head edge grew at the faster clock but remained modest.</b> JEPAfish (2,709) scored 51% against NNUE Benchmark (2,701) at 60 + 0.6 and <a href="./?games=632">56.5% at a flexible 20 ms per move</a> (2,558* vs. 2,478*). The 100 speed games yielded 38 wins, 37 draws and 25 losses. The 95% score interval (49–64%) includes an even match. The benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four explicit heuristics per side and full search bounds. The training comparison uses the earlier 20 ms event. The live test holds the evaluator fixed.</p>
+<p><b>JEPAfish’s head-to-head edge grew at the faster clock but remained modest.</b> JEPAfish (2,709) scored 51% against NNUE Benchmark (2,701) at 60 + 0.6 and <a href="./?games=632">56.5% at a flexible 20 ms per move</a> (2,558* vs. 2,478*). The 100 speed games yielded 38 wins, 37 draws and 25 losses. The 95% score interval (49–64%) includes an even match. The benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four explicit heuristics per side and full search bounds. The live test holds the evaluator fixed.</p>
 {attribution}
-<div class="prose"><p><b>Training.</b> Tiny JEPAfish (2,451*) and Tiny NNUE Benchmark (2,489*) each used 148,033 parameters and shared the same data order, initialization, explicit heuristics, classical rules and search. Only the former trained with the masked forecast objective and variance penalty. These terms changed many scores. Validation errors were 1.2051 and 1.2023 pawns, respectively. The former scored 49% directly, with a field difference of {interval(gaps["jepaVsNnue"])}.</p>
-<p><b>Play.</b> JEPAfish used its live forecast to set the window. The control used identical weights and a fixed ±40 cp window. A <a href="./?games=743">fixed window alone</a> scored 58% against full bounds with supervised weights, so that distinction matters.</p></div>
+<div class="prose"><p><b>Training.</b> Tiny JEPAfish (2,687) and Tiny NNUE Benchmark (2,709) each used 148,033 parameters and shared the same data order, initialization, explicit heuristics, classical rules and search. Only the former trained with the masked forecast objective and variance penalty. These terms changed many scores. Validation errors were 1.2051 and 1.2023 pawns, respectively. Tiny JEPAfish scored <a href="./?games=1135">47% head to head</a> in the Main Arena (22 wins, 50 draws, 28 losses).</p>
+<p><b>Play.</b> JEPAfish used its live forecast to set the window. The control used identical weights and a fixed ±40 cp window. A <a href="./?games=743">fixed window alone</a> scored 58% at 20 ms against full bounds with supervised weights, so that distinction matters.</p></div>
 <h3>Does the predictor save work?</h3>
 {trials}
 <p class="caption">Each row compares live JEPA with a fixed window. The 95% intervals resample opening pairs within cohorts. The last row uses 500 pairs and 5,000 resamples stratified by host type (732 local games, 268 cloud games).</p>
@@ -336,7 +334,7 @@ def representation_checks():
 {feature_error()}
 <div class="prose"><h3>Did the representation collapse?</h3>
 <p>All 384 current features and all 384 forecast values varied across positions. Among the 360 latent features, the smallest standard deviation was 0.041 and the median was 0.115 on a scale from zero to one.</p>
-<p>Features can vary together. Effective rank measures how many equally variable directions would give the same spread of variance. The latent features reached an effective rank of 110.8 in JEPAfish, 82.2 in Tiny NNUE Benchmark (2,489* at 20 ms) and 71.7 in the JEPA forecast. These values offer little evidence of wholesale collapse. They cannot establish how many chess concepts the engine understands.</p>
+<p>Features can vary together. Effective rank measures how many equally variable directions would give the same spread of variance. The latent features reached an effective rank of 110.8 in JEPAfish, 82.2 in Tiny NNUE Benchmark (2,709) and 71.7 in the JEPA forecast. These values offer little evidence of wholesale collapse. They cannot establish how many chess concepts the engine understands.</p>
 <p>The predictor adds a correction to the current vector. That shortcut can preserve variation even if the correction is weak. On unmasked inputs, 31 of 64 hidden units never activated. Six directions explained 90% of the correction’s variance before clipping. A smaller predictor is worth testing.</p>
 <h3>Could a simple average do as well?</h3>
 <p>JEPA reduced feature error by 12.46% [12.22%, 12.71%] relative to copying the current board’s features. A second baseline moved each feature partway toward its average future value. Four runs each fit those fractions on three groups of 500 games and tested them on the fourth. Every group served once as the test set.</p>

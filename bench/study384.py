@@ -152,9 +152,6 @@ def report(data,final):
         "JEPAfish 384 (1M)", FISH, "Classic Benchmark NNUE",
         "Smallbrain 7", "ChessDux", "TinyPawn David",
     )]
-    interaction = read("public/study-data/concept-interaction.json")
-    assert interaction["full"]["engines"] == len(rows)
-    omitted = next(item for item in interaction["sensitivity"] if set(item["omitted"]) == {"RubiChess 20240817","Weiss 2"})
     fish=next(r for r in data["rows"] if r["name"]==FISH)
     clock = read("public/study-data/clock-study.json")
     standard = clock["standings"]["JEPAfish"]
@@ -195,8 +192,8 @@ def report(data,final):
 {architecture.evaluation()}
 {architecture.search_path(standard)}
 {home_paper.walkthrough()}
-{architecture.choices(table,data,interaction,omitted)}
-{architecture.effects(attribution(),search(data),data["poolGaps"])}
+{architecture.choices(table,main)}
+{architecture.effects(attribution(),search(data))}
 {architecture.replay_effects()}
 {architecture.representation_checks()}
 {training_study(table,fish["elo"],rows["Stockfish 19 (2400)"]["elo"])}
