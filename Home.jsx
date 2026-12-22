@@ -132,11 +132,11 @@ export default function Home(){
       <Highlights/>
       <div className="home-research">
         <section id="arena-results">
-          <div className="home-eyebrow">OpenBench · 60 seconds + 600 ms per move</div>
+          <div className="home-eyebrow">OpenBench · Main Arena</div>
           <h2>{field.games.toLocaleString("en-US")} games. {field.players} engines.</h2>
           <p>{copy.rank.replace("{rank}", field.rank).replace("{players}", field.players)} {copy.record}</p>
-          <p>No player lost on time under the Arena’s 250 ms grace rule. The Elo estimate uses five matching releases from the <a href="https://computer-chess-index.github.io/cci/CCIRatings2.html">Computer Chess Index</a> at the same clock.</p>
-          <a className="home-row" href="./?leaderboard=all">Main Arena · 60 + 0.6 <ChevronRight size={17}/></a>
+          <p>The Arena estimates Elo using five engine versions that the <a href="https://computer-chess-index.github.io/cci/CCIRatings2.html">Computer Chess Index</a> tested at the same time control.</p>
+          <a className="home-row" href="./?leaderboard=all">Main Arena leaderboard <ChevronRight size={17}/></a>
           {showSpeedLeaderboard && <a className="home-row" href="./?leaderboard=all&event=speed">Speed Chess · 20 ms target <ChevronRight size={17}/></a>}
           <a className="home-row" href="./?games=877">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
           {field.stockfish2400 && <a className="home-row" href="./?games=876">JEPAfish vs Stockfish 19 · 2,400 setting <ChevronRight size={17}/></a>}
