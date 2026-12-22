@@ -56,12 +56,12 @@ function Tactic(){
 
 function Highlights(){
   const teasers = {
-    881: "White gives up the queen on move 12. A knight seals the escape square on g8.",
+    "875-27": "The pawn is one step from promotion. A rook sacrifice turns that last step into checkmate.",
     882: "The rooks take turns chasing the king across the back rank.",
     963: "A bishop draws the queen away from the file Black needs for the attack.",
     964: "A queen sacrifice traps the king behind its own pieces. The knight finishes on f2.",
     880: "A passed pawn on c2 turns the tables against Weiss, the highest-rated engine JEPAfish beat.",
-    877: "A rook sweeps across the sixth rank. Black has to take it, setting up mate on b6.",
+    877: "White lets Black take the knight with check. The recapture puts the queen right where it needs to be.",
     875: "Leela takes the knight. Three moves later, White mates on the open d-file.",
     876: "The rook and bishop take turns giving check. Black has only one legal reply each time.",
   };
@@ -70,11 +70,11 @@ function Highlights(){
       <a href="./?games=best">All {mainGames.length} Main Arena highlights <ArrowRight size={17}/></a></div>
     <div className="home-picks">{mainGames.map(g=>{
       const mark = logoFor(g.opponent);
-      return <a href={url(g)} key={g.test}>
+      return <a href={url(g)} key={g.test+"-"+g.game}>
         <div className="pick-title"><span>{mark?<img src={mark} alt=""/>:initialsFor(g.opponent)}</span>
           <b>vs {g.test === 875 ? "Leela Chess Zero" : g.test === 876 ? "Stockfish 19 · 2,400" : g.opponent}</b><ArrowUpRight size={19}/></div>
         <h3>{g.title}</h3>
-        <p>{teasers[g.test]}</p>
+        <p>{teasers[g.test+"-"+g.game] ?? teasers[g.test]}</p>
         <small>{g.color} to move <span>{g.color==='White'?'1–0':'0–1'}</span></small>
       </a>
     })}</div>
