@@ -106,7 +106,7 @@ for (const [key, player] of players) {
 }
 assert.deepEqual(seen, ids);
 
-function verifyReplays(tests, games, matches, root) {
+function verifyReplays(tests, games, matches, root, checkReplay) {
   const ids = new Set(matches.map((m) => m.id));
   assert.equal(ids.size, matches.length);
   const byId = new Map(games.map((game) => [game.id, game]));
@@ -122,7 +122,8 @@ function verifyReplays(tests, games, matches, root) {
     for (let n = 0; n < t.games; n += 10) {
       const chunk = read(t.id + "-" + n / 10, root);
       assert.equal(chunk.length, 10);
-      for (const { testId, gameNumber, pgn, changes } of chunk) {
+      for (const replay of chunk) {
+        const { testId, gameNumber, pgn, changes } = replay;
         const key = testId + "-" + gameNumber,
           game = byId.get(key);
         assert(
@@ -135,6 +136,7 @@ function verifyReplays(tests, games, matches, root) {
         assert.equal(game.names[gameNumber % 2], t.base);
         assert(pgn.includes('[White "' + game.names[0] + '"]'));
         assert(pgn.includes('[Black "' + game.names[1] + '"]'));
+        checkReplay?.(replay, game);
         pgns.push(pgn.trim());
         results[
           game.result === "1/2-1/2"
@@ -210,34 +212,160 @@ assert.deepEqual(new Set(limitedTests.map(m => m.id)), new Set(referenceGames.ma
 assert(current.rows.every(r => r.games === 2600 && r.acplComplete && r.name !== "Stockfish 16"));
 const primary = JSON.parse(readFileSync(arena + "/long-field.json", "utf8"));
 const longBatches = read("long", arena);
-const rawName = name => ({"Super JEPAfish": "JEPAfish", "Classic Benchmark NNUE": "NNUE Benchmark"})[name] || name;
+const clockPairs = JSON.parse(readFileSync("public/study-data/clock-pairs.json", "utf8"));
+const aliases = JSON.parse(readFileSync("arena-names.json", "utf8"));
+const rawName = name => aliases[name] ?? name;
+const eventIds = new Map(clockPairs.long.map(m => [m.id, m]));
+const primaryMatches = new Map(primary.matches.map(m => [m.id, m]));
+
+// The paper's 13-player event is an immutable subset of the extended event.
+// Pin the ordered player IDs and all 7,800 results in opening-book order,
+// independently of the rescaled Elo estimates and the order of new matches.
+const originalPlayers = new Set();
+const originalScores = Array.from({length: pairs(13)}, (_, i) => {
+  const m = eventIds.get(875 + i);
+  assert(m, "Missing original long-clock match " + (875 + i));
+  originalPlayers.add(m.dev).add(m.base);
+  return [m.id, m.dev, m.base, clockPairs.scores[m.id]];
+});
+assert.equal(originalPlayers.size, 13);
+assert.equal(createHash("sha256").update(JSON.stringify(originalScores)).digest("hex"),
+  "611480586574d4e17697c3844be33aba8644413afde8fc14a07f1f6c4209fc11",
+  "The 13-player study results must not be replaced when expanding the field");
+
+// Only the complete original field or the entire speed roster can be published.
+const expanded = primary.rows.length === current.rows.length;
+const expectedPlayers = expanded ? new Set(current.rows.map(r => r.name)) : originalPlayers;
+const playerCount = expectedPlayers.size;
+const pairCount = pairs(playerCount);
+const perMatch = clockPairs.openings.length * 2;
+const longGames = pairCount * perMatch;
+assert.equal(perMatch, 100);
+assert.deepEqual(clockPairs.openings, [...new Set(clockPairs.openings)].sort());
+assert.equal(new Set([...expectedPlayers].map(rawName)).size, playerCount);
+assert.equal(primary.rows.length, playerCount);
+assert.deepEqual(new Set(primary.rows.map(r => r.name)), expectedPlayers);
+assert(primary.final && primary.poolComplete && primary.dashboardComplete && !primary.provisional);
+assert.equal(primary.event, "long");
+assert.equal(clockPairs.long.length, pairCount);
+assert.equal(eventIds.size, pairCount);
+assert.equal(primary.matches.length, pairCount);
+assert.equal(primaryMatches.size, pairCount);
+assert.equal(longBatches.length, pairCount);
+assert.deepEqual(new Set(longBatches.map(item => item.test.id)), new Set(eventIds.keys()));
+assert.deepEqual(new Set(primaryMatches.keys()), new Set(eventIds.keys()));
+assert.deepEqual(new Set(Object.keys(clockPairs.scores)),
+  new Set([...currentIds, ...eventIds.keys()].map(String)));
+assert.equal(primary.counts.games, longGames);
+assert.equal(primary.counts.expectedGames, longGames);
+assert.equal(primary.counts.pairings, pairCount);
+assert.equal(primary.counts.expectedPairings, pairCount);
+assert.equal(primary.counts.gamesPerPlayerAtCompletion, (playerCount - 1) * perMatch);
 const longFish = primary.rows.find(r => r.name === topFish.name);
-const {speed, ...summary} = homepage;
-assert.deepEqual(summary, {elo: longFish.elo, rank: longFish.rank, games: 7800, players: 13,
+const {speed, rated, matchIds, flags, ...summary} = homepage;
+assert.deepEqual(matchIds, primary.matches.map(m=>m.id).sort((a,b)=>a-b));
+assert.equal(flags,primary.flags);
+const comparison = JSON.parse(readFileSync(arena + "/rated-field.json","utf8"));
+const keep = new Set(primary.rows.filter(r=>r.group==="External" || ["LeWM-Chess","Super JEPAfish","Classic Benchmark NNUE"].includes(r.name)).map(r=>r.name));
+assert.equal(keep.size,19);
+assert.deepEqual(comparison.matches,primary.matches.filter(m=>keep.has(m.dev)&&keep.has(m.base)));
+assert.deepEqual([rated.games,rated.rank,rated.elo,comparison.matches.length],[17100,11,2709,171]);
+assert.deepEqual(comparison.rows.map(r=>r.name).sort(),[...keep].sort());
+assert.deepEqual(rated.ratings,Object.fromEntries(comparison.rows.map(r=>[r.name,r.elo])));
+for(const r of comparison.rows){
+  const games = comparison.matches.filter(m=>[m.dev,m.base].includes(r.name));
+  assert.equal(games.length,18);
+  for(const k of "wdl") assert.equal(r[k],games.reduce((s,m)=>s+m[m.dev===r.name?k:({w:"l",d:"d",l:"w"})[k]],0));
+}
+const retry = JSON.parse(readFileSync("public/study-data/retry-1000.json","utf8"));
+assert.equal(retry.games,1000);
+assert.equal((100*(1-(retry.totals.dev.retries/retry.totals.dev.moves)/(retry.totals.base.retries/retry.totals.base.moves))).toFixed(1),"13.3");
+assert.deepEqual(summary, {elo: longFish.elo, rank: longFish.rank, games: longGames, players: playerCount,
   stockfish2400: true, engineBytes: topFish.engineBytes,
   ratings: Object.fromEntries(primary.rows.map(r=>[r.name,r.elo]))});
 assert.equal(primary.calibration.source, "CCI E1 LTC");
 assert.equal(current.calibration.source, "CCI E1 STC");
 assert.equal(primary.tc, "60+0.6");
 assert.equal(primary.flagToleranceMs, 250);
-assert.equal(primary.rows.length, 13);
-assert(primary.rows.every(r => r.games === 1200 && r.flags === 0 && r.acpl == null));
-assert.deepEqual([longFish.elo, longFish.rank, longFish.w, longFish.d, longFish.l], [2664,8,358,112,730]);
-assert.equal(longBatches.length, 78);
-assert.equal(primary.matches.length, 78);
-assert.equal(new Set(primary.matches.map(m=>[m.dev,m.base].sort().join("|"))).size,78);
-assert.deepEqual(new Set(longBatches.map(item => item.test.id)), new Set(primary.matches.map(m=>m.id)));
+if (!expanded)
+  assert.deepEqual([longFish.elo, longFish.rank, longFish.w, longFish.d, longFish.l], [2664,8,358,112,730]);
+const longPairs = new Set();
+const records = new Map([...expectedPlayers].map(name => [name, { w:0, d:0, l:0, flags:0 }]));
+const openingIndex = new Map(clockPairs.openings.map((name, i) => [name, i]));
 for (const {test:t,games:rows} of longBatches) {
-  const m = primary.matches.find(m=>m.id===t.id);
-  assert(!currentIds.has(m.id) && t.tc==="60+0.6" && m.verified && m.games===100);
+  const m = primaryMatches.get(t.id);
+  const source = eventIds.get(t.id);
+  assert(Number.isSafeInteger(t.id) && t.id > 0 && !catalogue.entries.has(t.id) && !currentIds.has(t.id));
+  assert(m.verified && t.finished && m.games === perMatch && rows.length === perMatch);
+  assert(t.tc === primary.tc && t.btc === primary.tc && m.tc === primary.tc);
+  assert(expectedPlayers.has(m.dev) && expectedPlayers.has(m.base) && m.dev !== m.base);
+  longPairs.add(JSON.stringify([m.dev, m.base].sort()));
+  assert.deepEqual([m.dev,m.base,m.w,m.d,m.l], [source.dev,source.base,source.w,source.d,source.l]);
   assert.deepEqual([t.wins,t.draws,t.losses], [m.w,m.d,m.l]);
-  verifyReplays([t],rows,[{...m,dev:rawName(m.dev),name:rawName(m.base)}],arena);
+  const flags = {dev:0, base:0};
+  const scores = Array(perMatch);
+  verifyReplays([t], rows, [{...m,dev:rawName(m.dev),name:rawName(m.base)}], arena, (replay, game) => {
+    const { pgn, gameNumber, changes, flag } = replay;
+    assert.equal(game.testId, t.id);
+    assert.equal(game.gameNumber, gameNumber);
+    assert(openingIndex.has(game.opening) && pgn.includes('[Opening "' + game.opening + '"]'));
+    assert(pgn.includes('[TimeControl "' + primary.tc + '"]') && pgn.includes('[SearchLimit "' + primary.tc + '"]'));
+    const devColor = (gameNumber - 1) % 2;
+    const white = {"1-0":2, "1/2-1/2":1, "0-1":0}[game.result];
+    assert(Number.isInteger(white));
+    const idx = 2 * openingIndex.get(game.opening) + devColor;
+    assert.equal(scores[idx], undefined, "Repeated opening/color in match " + t.id);
+    scores[idx] = devColor ? 2 - white : white;
+    assert.equal(Boolean(flag), pgn.includes('[Termination "time forfeit"]'));
+    if (flag) {
+      const color = (changes.length - 1) % 2;
+      const side = color === devColor ? "dev" : "base";
+      assert.equal(flag.side, side);
+      assert.notEqual(white, color ? 0 : 2, "Flagged player cannot win");
+      const previous = changes[changes.length - 3]?.find(([i]) => i === color);
+      const remaining = previous ? previous[1].clockNs : 60_000_000_000;
+      assert(Number.isSafeInteger(flag.wallNs) && Number.isSafeInteger(flag.overNs));
+      assert.equal(flag.wallNs - remaining, flag.overNs);
+      assert(flag.overNs >= primary.flagToleranceMs * 1e6);
+      flags[side]++;
+    }
+  });
+  assert.equal(scores.join(""), clockPairs.scores[t.id], "Wrong opening results in match " + t.id);
+  for (const side of ["dev","base"]) {
+    assert.equal(flags[side], source[side + "_stats"].flags);
+    assert.equal(flags[side], m[side + "Stats"].flags);
+    if (t.id >= 875 && t.id <= 952) assert.equal(flags[side], 0);
+    const row = records.get(m[side]);
+    row.w += side === "dev" ? m.w : m.l;
+    row.l += side === "dev" ? m.l : m.w;
+    row.d += m.d;
+    row.flags += flags[side];
+  }
 }
+assert.equal(longPairs.size, pairCount);
+let longFlags = 0;
+for (const [i, row] of primary.rows.entries()) {
+  const {w, d, l, flags} = row;
+  assert.deepEqual({w, d, l, flags}, records.get(row.name));
+  assert.equal(row.games, w + d + l);
+  assert.equal(row.games, primary.counts.gamesPerPlayerAtCompletion);
+  assert.equal(row.rank, i + 1);
+  assert(Number.isFinite(row.estimate) && (!i || row.estimate <= primary.rows[i-1].estimate));
+  assert(row.acpl == null);
+  longFlags += flags;
+}
+assert.equal(primary.flags, longFlags);
+assert.equal(primary.counts.flags, longFlags);
 const newHighlights=JSON.parse(readFileSync("best-games-long.json","utf8"));
-assert.equal(newHighlights[0].test,880);
+if (!expanded) assert.equal(newHighlights[0].test,880);
+for (const [test, game] of [[880,44],[877,47],[876,63],[875,21]])
+  assert(newHighlights.some(g => g.test === test && g.game === game));
 for (const game of newHighlights) {
-  const m=primary.matches.find(m=>m.id===game.test);
-  assert.deepEqual(game.record,[m.w,m.d,m.l]);
+  const m=primaryMatches.get(game.test);
+  const dev=m.dev === topFish.name;
+  assert(dev || m.base === topFish.name);
+  assert.equal(game.opponent, rawName(dev ? m.base : m.dev));
+  assert.deepEqual(game.record, dev ? [m.w,m.d,m.l] : [m.l,m.d,m.w]);
   const raw=read(game.test+"-"+Math.floor((game.game-1)/10),arena)[(game.game-1)%10];
   assert(raw.gameNumber===game.game && raw.testId===game.test);
   assert(raw.pgn.includes('['+game.color+' "JEPAfish"]'));
@@ -249,9 +377,10 @@ const curve = JSON.parse(readFileSync("public/study-data/flagship-mae.json","utf
 assert.equal(curve.complete, true);
 assert.deepEqual(curve.points.map(p => p.games), Array.from({length:20}, (_, i) => (i + 1) * 50000));
 const reportHtml = readFileSync("public/JEPAfish-Study.html", "utf8");
-for (const label of ["JEPAfish v0.1.0", "December 21, 2026", "7,800", "35,100", "2,664", "2,944", "CCI", "250 ms", "2,400 setting", "MAE · centipawns",
+// Pin the rated comparison and the independent retry study.
+for (const label of ["JEPAfish v0.1.0", "December 22, 2026", "13.3%", "17,100", "2,709", "35,100", "2,672", "2,944", "CCI", "250 ms", "2,400 setting", "MAE · centipawns",
                      "950,000", "120.44", "120.51", "145.50", "?games=876", "?games=877"]) {
-  assert(reportHtml.includes(label), "Missing current report metric " + label);
+  assert(reportHtml.includes(label), "Missing historical study evidence " + label);
 }
 assert(!reportHtml.includes("Stockfish 16"));
 for (const file of ["Championship.xlsx", "JEPAfish-Study.pdf", "JEPAfish-Study.docx",
@@ -277,7 +406,8 @@ for (const [path, hash] of [
 ]) {
   assert.equal(createHash("sha256").update(readFileSync("public/" + path)).digest("hex"),hash,path);
 }
-console.log("Verified 7,800 Main Arena games, 35,100 Speed Chess games, 1,200 independent ladder games, replays and release weights.");
+console.log("Verified", longGames.toLocaleString("en-US"), "Main Arena games with", longFlags,
+  "time forfeits, 35,100 archived Speed Chess games, 1,200 independent ladder games, replays and release weights.");
 if (existsSync("calibration/index.json")) {
   const t = JSON.parse(readFileSync("calibration/index.json", "utf8"));
   assets.add("calibration/index.json");

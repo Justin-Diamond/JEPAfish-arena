@@ -1,4 +1,5 @@
 import { usePreference } from "./ArenaPanels";
+import { forfeitLabel } from "./games.js";
 import { trainingGames } from "./training-games.js";
 import EngineProfile, { ParamCount } from "./EngineProfile";
 import { displayProfile, pilotRows, profileKey } from "./engine-profiles.js";
@@ -200,7 +201,7 @@ function EngineRow({
   return (
     <tr className={[featured && "lb-featured", summary && "lb-summary"].filter(Boolean).join(" ")}>
       <td className="lb-rank">
-        <span>{engine.rank ?? "—"}</span>
+        <span>{engine.supplemental ? "—" : engine.rank ?? "—"}</span>
       </td>
       <th scope="row" className="four-name">
         <div className="lb-identity">
@@ -297,7 +298,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
   );
   const [family, setFamily] = useState(false);
   const [showVariants, saveVariants] = usePreference(
-    standard ? "jepafish.leaderboard.standard.variants" : "jepafish.leaderboard.variants", standard);
+    standard ? "jepafish.leaderboard.comparison.variants" : "jepafish.leaderboard.variants", false);
   const [chosenOrder, setOrder] = useState(null);
   const archived=(legacy?.rows ?? []).filter(r=>!data?.rows.some(other=>r.name===other.name))
     .map(r=>({...r,rank:null,pilot:true,frozen:true}));
@@ -309,7 +310,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
     })
     .concat(archived)
     .sort((a,b)=>(b.elo ?? -Infinity)-(a.elo ?? -Infinity));
-  const profile = [...(data?.rows ?? []), ...pilots].find(
+  const profile = [...(data?.rows ?? []), ...(data?.variants ?? []), ...pilots].find(
     (r) => profileKey(r.name) === active,
   );
   function openProfile(name) {
@@ -347,7 +348,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
   };
   // Direct profile links can open an otherwise hidden engine without changing
   // the saved preference. The same is true for its head-to-head view.
-  const expanded = showVariants || isVariant(field) || isVariant(profile?.name);
+  const expanded = showVariants || (data?.variants ? data.variants.some(r => r.name === field || r.name === profile?.name) : isVariant(field) || isVariant(profile?.name));
   const toggleVariants = () => {
     if (expanded) {
       setFamily(false);
@@ -374,6 +375,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
     phase: data.training?.find((t) => t.name === engine.name)?.state,
   });
   const { counts } = data;
+  const forfeits = standard && complete && forfeitLabel(data.flags ?? counts.flags);
   const name = subject && arenaName(subject.name);
   const logo = name && logoFor(name);
   return (
@@ -384,7 +386,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
         </h2>
         <span className="four-progress" role="status">
           {count(counts.games)} games · {count(counts.pairings)}{!complete && "/" + count(counts.expectedPairings)} matches
-          {standard && complete && " · 0 time forfeits"}
+          {forfeits && " · " + forfeits}
         </span>
         <div className="lb-switch" role="group" aria-label="Results view">
           <button
@@ -455,11 +457,11 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             <strong>
               {family
                 ? "JEPAfish and controls"
-                : expanded ? data.rows.length + " tournament engines"
+                : data.variants ? (expanded ? "19 engines + 8 comparisons" : "19 rated engines") : expanded ? data.rows.length + " tournament engines"
                 : visible.length + " of " + data.rows.length + " engines"}
             </strong>
             <span>
-              Select a column to sort, a name for its profile or the arrow for head-to-head records.
+              {standard && data.rows.length === 19 ? "JEPAfish ratings use games against 17 external entries and the matching non-JEPA benchmark, when available." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
             </span>
           </>
         )}
@@ -469,7 +471,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
         <div className="pe-options four-models">
           <button type="button" role="switch" aria-checked={expanded} onClick={toggleVariants}>
             <i aria-hidden="true" />
-            <span>{standard ? "Show NNUE Benchmark" : "Show benchmarks and other modes of JEPAfish"}</span>
+            <span>{data.variants ? "Show variants and controls" : "Show benchmarks and other modes of JEPAfish"}</span>
           </button>
         </div>
       </div>
@@ -557,12 +559,12 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
         {data.calibration && (
           <details className="rating-method">
             <summary>How the Arena estimates Elo</summary>
-            <p>Each entry starts with a rating from its games in this event. The Arena adds the
+            <p>Each rating pool uses only games between its members. The main pool contains 17 external entries plus JEPAfish and NNUE Benchmark. The Arena adds the
               average difference between {data.calibration.anchors.length} matched releases and their{" "}
               <a href={data.calibration.url} target="_blank" rel="noreferrer">
                 Computer Chess Index (CCI) {standard ? "LTC" : "STC"} ratings
               </a>{" "}
-              ({Number(data.calibration.offset) >= 0 ? "+" : ""}{fixed(Number(data.calibration.offset))} Elo).
+              (main pool {Number(data.calibration.offset) >= 0 ? "+" : ""}{fixed(Number(data.calibration.offset))} Elo).
               The shift preserves every rank and rating gap.</p>
             <p>{standard
               ? "CCI uses the same clock and one thread. Hardware and openings differ."
@@ -574,7 +576,8 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             )}</ul>
           </details>
         )}
-        {!expanded && "Ranks and overall records include all " + data.rows.length + " tournament engines. "}
+        {data.variants && "Main ranks cover JEPAfish, NNUE Benchmark and 17 external entries. Each extra model gets a separate fit against the external field plus its matched counterpart, if available. Unpaired models play only the external field. "}
+        {!data.variants && !expanded && "Ranks and overall records include all " + data.rows.length + " tournament engines. "}
         {counts.historicalPairings > 0 &&
           count(counts.historicalPairings) +
             " matches carry over from the original tournament. "}

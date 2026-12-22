@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { archivePage, archivePlayers, arenaEvent, matchEvent } from "./games.js";
+import { archivePage, archivePlayers, arenaEvent, arenaRoutes, entrantKey, entrantKeys, forfeitLabel, matchEvent, playerKey } from "./games.js";
 import { profileKey } from "./engine-profiles.js";
 import { arenaCatalogue, gameListing, gameNames } from "./replay-archive.js";
 
@@ -39,21 +39,43 @@ test("The two public tournaments remain separate even where the PGN tags differ 
   const speed = JSON.parse(read("field.json"));
   const batches = JSON.parse(gunzipSync(read("long.bin")));
   const { entries, tests } = arenaCatalogue([], [], batches, [], long.matches);
-  assert.equal(tests.length, 78);
-  assert.equal(archivePlayers(tests).size, 13);
+  const size = long.rows.length;
+  const pairings = size * (size - 1) / 2;
+  assert.ok(size === 13 || size === 27);
+  assert.equal(tests.length, pairings);
+  assert.equal(archivePlayers(tests).size, size);
+  assert.equal(forfeitLabel(), forfeitLabel(long.flags));
+  for (const { name } of [...long.rows, ...speed.rows]) {
+    assert.ok(entrantKeys.includes(playerKey(name)), name);
+    assert.equal(entrantKey(profileKey(name), profileKey), playerKey(name), name);
+  }
   assert(speed.matches.every(m => !entries.has(m.id) && matchEvent(m.id) === "speed"));
   assert(tests.every(t => !t.pending && t.tc === "60+0.6" && matchEvent(t.id) === "long"));
   const games = gameListing(entries, batches.flatMap(b => b.games));
-  assert.equal(games.length, 7800);
+  assert.equal(games.length, 100 * pairings);
   const page = (key, outcome) => archivePage({tests, games},key,0,outcome);
-  assert.equal(page("super-jepafish").total, 1200);
-  assert.equal(page("classic-benchmark-nnue").total, 1200);
+  assert.equal(page("super-jepafish").total, 100 * (size - 1));
+  assert.equal(page("classic-benchmark-nnue").total, 100 * (size - 1));
   assert.equal(page("877","super-jepafish-w").total, 29);
   assert.equal(page("877","classic-benchmark-nnue-w").total, 27);
   assert.equal(page("877","d").total, 44);
   assert.deepEqual(page("877").rows[0].names,[modern,benchmark]);
   assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=tiny-jepafish"),profileKey), "long");
   assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=nnue-benchmark"),profileKey), "long");
+});
+
+test("Public profile slugs resolve to their original checkpoint keys as the roster expands", () => {
+  const main = {"Super JEPAfish": 2600};
+  const speed = {ratings: {...main, "JEPAfish 384 (1M)": 2400, "Blind Benchmark NNUE": 2350}};
+  const before = arenaRoutes({ratings:main, speed});
+  const after = arenaRoutes({ratings:speed.ratings, speed});
+  for (const key of ["tiny-jepafish", "tiny-latent-nnue-benchmark"]) {
+    const query = new URLSearchParams("?games=" + key);
+    assert.equal(before.arenaEvent(query, profileKey), "speed");
+    assert.equal(after.arenaEvent(query, profileKey), "long");
+  }
+  assert.equal(after.entrantKey("tiny-jepafish", profileKey), "jepafish-384-1m");
+  assert.equal(after.entrantKey("tiny-latent-nnue-benchmark", profileKey), "blind-benchmark-nnue");
 });
 
 test("the verified field admits pilots once and keeps unranked controls accessible only by ID", () => {

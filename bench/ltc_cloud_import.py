@@ -13,7 +13,7 @@ from pathlib import Path
 
 import arena_ltc as arena
 import chess.pgn
-from arena_ltc_worker import BOOK, OUT, PAIRS, ROOT, TC, options, run, verify_core
+from arena_ltc_worker import BOOK, OUT, PAIRS, ROOT, TC, options, run, verify_core, FULL
 from audit import audit_clock, check
 from openbench_local import SERVER, LocalTest
 
@@ -105,7 +105,12 @@ def prepare(folder, leg):
     args = options(leg, 1)
     openings = run.schedule(args)
     with ExitStack() as cleanup:
-        _, hashes = run.start_players(args, cleanup)
+        if FULL:
+            # Probe exactly the same CPU policy adapters that played on the VMs.
+            from ltc_cloud_play import start_players
+            _, hashes = start_players(args, cleanup)
+        else:
+            _, hashes = run.start_players(args, cleanup)
     cfg = {k: v.name if isinstance(v, Path) else v for k, v in vars(args).items()}
     pairs = []
     for index, opening in enumerate(openings):

@@ -63,7 +63,7 @@ export default function EngineProfile({
   const name = displayProfile(engine.name);
   const spec = describeEngine(engine.name);
   const logo = logoFor(name);
-  const matches = recordsFor(engine.name, engine.frozen ? legacy?.matches : data.matches);
+  const matches = recordsFor(engine.name, engine.frozen ? legacy?.matches : engine.supplemental ? data.variantMatches : data.matches);
   const ranked = new Set(matches.map((record) => String(record.id)));
   const history = new Map([...(profiles?.matches ?? []),...(legacy?.matches ?? [])].map(m=>[m.id,m]));
   const pilots = recordsFor(engine.name, [...history.values()]).filter(
@@ -141,6 +141,7 @@ export default function EngineProfile({
             <b>{event === "long" ? "Main Arena · 60 s + 600 ms" : "Speed Chess · 20 ms target"}</b>{" "}
             {event === "long" ? "CCI-aligned estimate" : "Approximate CCI estimate"}
             {" · "}95% opening interval {num(engine.eloLo)}–{num(engine.eloHi)}
+            {engine.supplemental && <><br />Separate rating against 17 external entries{engine.counterpart ? " and " + displayProfile(engine.counterpart) : " only"}.</>}
           </p>
         )}
         {engine.frozen && <p className="ep-corpus">Preserved from the earlier field · 95% interval {num(engine.eloLo)}–{num(engine.eloHi)}. These games are excluded from the main field’s totals and ratings.</p>}
@@ -211,7 +212,7 @@ export default function EngineProfile({
               View head-to-head results <ArrowUpRight size={15} />
             </button>
           )}
-          {spec.peer && data.rows.some(r => r.name === spec.peer) && (
+          {spec.peer && [...data.rows, ...(data.variants ?? [])].some(r => r.name === spec.peer) && (
             <button type="button" onClick={() => navigate(spec.peer)}>
               <ArrowLeftRight size={14} /> {displayProfile(spec.peer)}
             </button>

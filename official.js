@@ -1,6 +1,6 @@
 // Pages has no OpenBench database. Keep each audited collection separate.
 import report from "./championship.json";
-import { archivePage, playerKey, matchEvent } from "./games.js";
+import { archiveFrames, archivePage, entrantKeys, playerKey, matchEvent } from "./games.js";
 import {
   archivedName,
   archiveEntry,
@@ -16,23 +16,11 @@ export const official =
 const direct = report.matches.find((m) => m.name === "Benchmark NNUE");
 export const participantKeys = [
   ...new Set([
-    playerKey("Stockfish 19 (2400)"),
+    ...entrantKeys,
     ...report.rows.map((row) => playerKey(row.name)),
     ...report.rows.map((row) => playerKey(archivedName(row.name))),
-    ...[
-      "JEPAfish 384 (1M)",
-      "Benchmark NNUE 384 (1M)",
-      "Blind JEPAfish",
-      "Blind Benchmark NNUE",
-      "JEPAfish Large",
-      "Super JEPAfish",
-      "Super Benchmark NNUE",
-      "Classical Benchmark",
-      "Super Blind JEPAfish",
-      "Searchless JEPAfish",
-      "Oracle JEPAfish",
-      "LeWM-Chess",
-    ].map(playerKey),
+    // Older experiment links refer to names retired from both fields.
+    ...["Classic JEPAfish", "Classic Benchmark NNUE", "JEPAfish Large", "Super Benchmark NNUE"].map(playerKey),
     "lewm",
   ]),
 ];
@@ -291,17 +279,12 @@ export async function getGame(id) {
   if (!item || item.testId + "-" + item.gameNumber !== id)
     throw Error("Archive data mismatch");
   const { testId, gameNumber } = item;
-  const reports = [{}, {}];
-  const frames = item.changes.map((changes) => {
-    for (const [i, report] of changes) reports[i] = report;
-    return { engines: [...reports] };
-  });
   return {
     testId,
     gameNumber,
     matchGames: entry?.test.games,
     pgn: item.pgn,
-    frames,
+    frames: archiveFrames(item),
     names: gameNames(item.pgn, entry),
   };
 }

@@ -21,6 +21,8 @@ import {
   engineName,
   arenaPlayerLabel,
   arenaEvent,
+  arenaRoutes,
+  forfeitLabel,
   eventLink,
   matchEvent,
   remainingClock,
@@ -62,14 +64,14 @@ test("The Arasan homepage puzzle uses the recorded move and both pawn pins", () 
 
 test("Arena seats identify the entrant's Elo independently of its display name or UCI target", () => {
   const summary = JSON.parse(readFileSync(new URL("./arena-summary.json", import.meta.url)));
-  for (const [event, entry] of [["long",summary],["speed",summary.speed]]) {
+  for (const [event, entry] of [["long",summary.rated ?? summary],["speed",summary.speed]]) {
     for (const [raw, elo] of Object.entries(entry.ratings)) {
       assert.ok(arenaPlayerLabel(raw, undefined, event).endsWith(" (" + elo + ")"), raw);
     }
   }
-  assert.equal(arenaPlayerLabel("Super JEPAfish"), "JEPAfish (2664)");
+  assert.equal(arenaPlayerLabel("Super JEPAfish"), "JEPAfish (" + (summary.rated ?? summary).elo + ")");
   assert.equal(arenaPlayerLabel("Super JEPAfish",undefined,"speed"), "JEPAfish (2944)");
-  assert.equal(arenaPlayerLabel("Stockfish 19 (2400)"), "Stockfish 19 · 2,400 setting (2278)");
+  assert.equal(arenaPlayerLabel("Stockfish 19 (2400)"), "Stockfish 19 · 2,400 setting (" + (summary.rated ?? summary).ratings["Stockfish 19 (2400)"] + ")");
   assert.equal(arenaPlayerLabel("HQ flex6 foresight"), "JEPAfish");
   assert.equal(engineName("Super JEPAfish"), "JEPAfish");
 });
@@ -80,7 +82,7 @@ test("Match IDs restore their own tournament even when a stale event is present"
   assert.equal(eventOf("?test=632&game=1&ply=24"), "speed");
   assert.equal(eventOf("?games=634&event=long"), "speed");
   assert.equal(eventOf("?test=877&game=1&event=speed"), "long");
-  assert.equal(eventOf("?games=arasan-26-1"), "speed");
+  assert.equal(eventOf("?games=arasan-26-1&event=speed"), "speed");
   assert.equal(eventOf("?games=stockfish-19-2400"), "long");
   for (const page of ["games","openbench"]) {
     for (const event of ["long","speed"])
@@ -88,6 +90,31 @@ test("Match IDs restore their own tournament even when a stale event is present"
   }
   assert.equal(matchEvent(875), "long");
   assert.equal(matchEvent(952), "long");
+});
+
+test("Match routing accepts only listed IDs and keeps legacy and new player links working", () => {
+  const ratings = {"Super JEPAfish": 2600};
+  const speed = {ratings: {...ratings, "Arasan 26.1": 3000, "LeWM-Chess": 1600}};
+  const original = arenaRoutes({ratings, speed});
+  const expanded = arenaRoutes({ratings: speed.ratings, speed, matchIds: [875, 952, 953, 1001, 1225]});
+  const open = (routes, query) => routes.arenaEvent(new URLSearchParams(query));
+  assert.equal(original.matchEvent(953), "speed");
+  assert.equal(expanded.matchEvent(953), "long");
+  assert.equal(expanded.matchEvent(1000), "speed");
+  assert.equal(open(expanded, "?test=1001&game=5&event=speed"), "long");
+  assert.equal(open(expanded, "?games=1225"), "long");
+  for (const key of ["lewm", "lewm-chess", "arasan-26-1"]) {
+    assert.equal(open(original, "?games=" + key), "speed");
+    assert.equal(open(expanded, "?games=" + key), "long");
+    assert.equal(open(expanded, "?games=" + key + "&event=speed"), "speed");
+  }
+});
+
+test("Time forfeits use the verified event count, including zero and missing data", () => {
+  assert.equal(forfeitLabel(0), "0 time forfeits");
+  assert.equal(forfeitLabel(1), "1 time forfeit");
+  assert.equal(forfeitLabel(2), "2 time forfeits");
+  assert.equal(forfeitLabel(null), "");
 });
 
 test("All public leaderboard links land on the Main Arena, including links from speed replays", () => {

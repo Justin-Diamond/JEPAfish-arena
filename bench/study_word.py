@@ -191,11 +191,11 @@ class Paper:
         weights=[
             [25,18,17,16,10,14], [29,18,18,17,18], [16,8,15,19,13,13,16],
             [30,16,27,27],[30,16,27,27],[16,12,12,12,12,10,26],
-            [28,30,21,21],[4,18,7,12,14,8,9,7,13,7],[4,18,14,9,12,16,15,9]
+            [28,30,21,21],[3,23,6,11,14,8,9,7,12,7],[3,24,13,8,12,16,15,9]
         ][i]
         half=width<100
-        size = 8 if half else {7:8,8:8.5}.get(i,9)
-        padding=24 if half else {7:48,8:65}.get(i,42)
+        size = 8 if half else {7:7.5,8:8}.get(i,9)
+        padding=24 if half else {7:42,8:42}.get(i,42)
         tab=frame(parent,len(rows),[width*w/sum(weights) for w in weights],padding)
         tab.rows[0]._tr.get_or_add_trPr().append(elem("tblHeader"))
         for j,(tr,row) in enumerate(zip(rows,tab.rows)):

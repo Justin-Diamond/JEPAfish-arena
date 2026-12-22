@@ -330,3 +330,28 @@ test("the flagship profile and its opponent use the live and full windows",()=>{
   assert.equal(describeEngine("Blind JEPAfish").live,"Training only");
   assert.equal(displayProfile("Classical Benchmark"),"Classical Eval Benchmark");
 });
+
+import rated from "./public/arena384/rated-field.json" with { type: "json" };
+
+test("The external field and NNUE Benchmark always determine JEPAfish's rating", () => {
+  const main = standings(rated, "", false);
+  assert.equal(main.visible.length, 19);
+  assert.equal(main.complete, true);
+  const plus = standings(rated, "", true);
+  assert.equal(plus.visible.length, 27);
+  const flagship = plus.visible.find(row => row.name === FLAGSHIP);
+  assert.deepEqual([flagship.rank, flagship.games, flagship.elo], [11, 1800, 2709]);
+  assert.deepEqual(standings(rated, FLAGSHIP, true).rows, standings(rated, FLAGSHIP, false).rows);
+  assert.equal(standings(rated, "Classic Benchmark NNUE", false).rows.length, 18);
+  const external = main.visible.filter(r=>r.name !== FLAGSHIP && r.name !== "Classic Benchmark NNUE");
+  for (const engine of rated.variants) {
+    const {rows} = standings(rated, engine.name, true);
+    const expected = external.map(r => r.name);
+    if (engine.counterpart) expected.push(engine.counterpart);
+    assert.deepEqual(rows.map(r => r.engine.name).sort(),expected.sort());
+    assert.equal(engine.games, 100 * expected.length);
+    for (const key of ["w","d","l"]) {
+      assert.equal(rows.reduce((n,r)=>n+r.result[key],0),engine[key]);
+    }
+  }
+});

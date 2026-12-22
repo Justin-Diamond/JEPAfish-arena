@@ -34,10 +34,18 @@ class WineEngine(chess.engine.SimpleEngine):
         # Native engines run from the repository and use a relative Model.
         kwargs.setdefault("cwd", str(arena.ROOT))
         kwargs.setdefault("timeout", 30)
-        return super().popen_uci([wine_path(), command], **kwargs)
+        if arena.FULL and Path(command).suffix == ".py":
+            # The two CPU policy adapters share code across both operating systems.
+            from ltc_rivals_extra import python_command
+            python = python_command(command)
+            if not python:
+                raise ValueError(f"Unknown policy adapter: {command}")
+            return super().popen_uci(python, **kwargs)
+        launch = [command] if os.name == "nt" else [wine_path(), command]
+        return super().popen_uci(launch, **kwargs)
 
     def configure(self, options):
-        if "Model" in options and Path(options["Model"]).is_absolute():
+        if os.name != "nt" and "Model" in options and Path(options["Model"]).is_absolute():
             model = Path(options["Model"]).relative_to(arena.ROOT)
             options = {**options, "Model": model.as_posix()}
         super().configure(options)
@@ -97,6 +105,8 @@ def load_queue(path, opening_count):
                 or any(type(n) is not int for n in item)
                 or not 0 <= item[0] < len(arena.PAIRS) or not 0 <= item[1] < opening_count):
             raise ValueError(f"Invalid pair: {item!r}")
+        if arena.FULL and item[0] < arena.extension.OLD_LEGS:
+            raise ValueError(f"Already played in the first 7,800 games: {item!r}")
         if tuple(item) in seen:
             raise ValueError(f"Duplicate pair: {item!r}")
         seen.add(tuple(item))

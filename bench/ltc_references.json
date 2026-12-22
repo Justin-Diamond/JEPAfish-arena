@@ -1,0 +1,90 @@
+{
+  "cci": {
+    "label": "CCI",
+    "published": "2026-12-21",
+    "url": "https://computer-chess-index.github.io/cci/CCIRatings2.html",
+    "protocol": "E1, one thread, LTC 60+0.60",
+    "engines": {
+      "Stockfish 19": {
+        "entry": "Stockfish 19.0",
+        "rating": 3640,
+        "listed_margin": 18,
+        "games": 700
+      },
+      "PlentyChess 8": {
+        "entry": "PlentyChess 8.0.0",
+        "rating": 3602,
+        "listed_margin": 32,
+        "games": 222
+      },
+      "Reckless 0.9.0": {
+        "entry": "Reckless 0.9.0",
+        "rating": 3613,
+        "listed_margin": 25,
+        "games": 414
+      },
+      "Berserk 14": {
+        "entry": "Berserk 14",
+        "rating": 3567,
+        "listed_margin": 26,
+        "games": 340
+      },
+      "Koivisto 9": {
+        "entry": "Koivisto 9.0",
+        "rating": 3406,
+        "listed_margin": 23,
+        "games": 484
+      }
+    }
+  },
+  "ccrl": {
+    "label": "CCRL Blitz",
+    "published": "2026-12-20",
+    "url": "https://computerchess.org.uk/404/rating_list_all.html",
+    "protocol": "64-bit, one CPU, 120+1 equivalent",
+    "engines": {
+      "Stockfish 19": {
+        "entry": "Stockfish 19 64-bit",
+        "rating": 3793,
+        "listed_margin": 9,
+        "games": 4625
+      },
+      "PlentyChess 8": {
+        "entry": "PlentyChess 8.0.0 64-bit",
+        "rating": 3773,
+        "listed_margin": 10,
+        "games": 3242
+      },
+      "Reckless 0.9.0": {
+        "entry": "Reckless 0.9.0 64-bit",
+        "rating": 3770,
+        "listed_margin": 9,
+        "games": 4351
+      },
+      "Berserk 14": {
+        "entry": "Berserk 14 64-bit",
+        "rating": 3743,
+        "listed_margin": 9,
+        "games": 4038
+      },
+      "Koivisto 9": {
+        "entry": "Koivisto 9.0 64-bit",
+        "rating": 3632,
+        "listed_margin": 7,
+        "games": 8825
+      },
+      "Smallbrain 7": {
+        "entry": "Smallbrain 7.0 64-bit",
+        "rating": 3456,
+        "listed_margin": 8,
+        "games": 5802
+      },
+      "Weiss 2": {
+        "entry": "Weiss 2.0 64-bit",
+        "rating": 3319,
+        "listed_margin": 7,
+        "games": 6750
+      }
+    }
+  }
+}

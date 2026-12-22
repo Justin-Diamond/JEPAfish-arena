@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { resolveOpponent } from "./browser-engines.js";
 import { exportArenaGame, exportGame } from "./game-export.js";
-import { parse, telemetry } from "./games.js";
+import { archiveFrames, parse, telemetry } from "./games.js";
 import { buildGame, outcome } from "./play-game.js";
 import { forecastFeatures, loadFeaturePredictor, loadForecastWeights, loadMatchWeights, readFeatures } from "./match-weights.js";
 import { ruleScore } from "./rule-score.js";
@@ -143,13 +143,22 @@ function arenaFixture(batch,field="field.json") {
   const { matches } = JSON.parse(read("./public/arena384/"+field));
   const match = matches.find(m => m.id === item.testId && m.verified);
   assert.equal(item.gameNumber, 1);
-  const reports = [{}, {}];
-  const frames = item.changes.map(changes => {
-    for (const [side, report] of changes) reports[side] = report;
-    return { engines: [...reports] };
-  });
+  const frames = archiveFrames(item);
   return { ...telemetry({ ...item, frames }), names: [match.dev, match.base] };
 }
+
+test("A time forfeit survives replay and full JSON download without adding a move", async () => {
+  const flag = { side:"base", wallNs:60_300_000_000, overNs:300_000_000 };
+  const frames = archiveFrames({changes:[[[0, {ply:0, clockNs:59e9}]], []], flag});
+  const pgn = '[White "Weiss 2"]\n[Black "Stockfish 19"]\n[Termination "time forfeit"]\n[SearchLimit "60+0.6"]\n[Result "1-0"]\n\n1. e4 1-0';
+  const game = telemetry({testId:1001, gameNumber:1, frames, pgn});
+  const data = await exportArenaGame(game);
+  assert.equal(data.end, "time forfeit");
+  assert.equal(data.moves.length, 1);
+  assert.equal(data.frames[0].flag, undefined);
+  assert.deepEqual(data.frames.at(-1).flag, flag);
+  assert.equal(data.positions.at(-1).recorded, null);
+});
 
 test("Main Arena downloads retain the 60+0.6 clock, correct checkpoints and original reports", async t => {
   localWeights(t);

@@ -1,4 +1,4 @@
-"""Build the 13-player Wine worker bundle from the verified local Arena inputs."""
+"""Build the Wine worker bundle from the verified local Arena inputs."""
 import argparse
 import gzip
 import io
@@ -38,10 +38,20 @@ def inputs(include_player=True):
     if include_player:
         files.add(PLAYER)
 
+    internal = {}
+    allowed = {".exe", ".bin", ".dll", ".nnue", ".gz"}
+    if arena.FULL:
+        import ltc_rivals_extra
+        internal = arena.extension.internal_hashes()
+        files.update(ROOT / rel for rel in internal)
+        files.update(ROOT / "bench" / rel for rel in
+                     ("ltc_full_field.py", "ltc_rivals_extra.py", "ltc_rivals_cpu.py"))
+        arena.FIELD.update(ltc_rivals_extra.additional_field())
+        allowed.update({".py", ".pt"})
     field = {}
     for name in arena.NAMES:
         # The two Stockfish entries share an executable and embedded weights.
-        if name in (arena.FISH, arena.CONTROL):
+        if name in (arena.FISH, arena.CONTROL) or (arena.FULL and name in arena.extension.INTERNAL):
             continue
         key = "Stockfish 19" if name == arena.CAPPED else name
         spec = arena.FIELD[key]
@@ -51,7 +61,7 @@ def inputs(include_player=True):
         for rel in spec["files"]:
             path = Path(rel)
             if (len(path.parts) != 2 or ".." in path.parts or path.anchor
-                    or path.suffix not in {".exe", ".bin", ".dll", ".nnue", ".gz"}):
+                    or path.suffix not in allowed):
                 raise ValueError(f"Unexpected rival file {rel}")
             files.add(ROOT / ".rivals" / path)
 
@@ -60,12 +70,19 @@ def inputs(include_player=True):
         "bench/field.json": field,
         "runs/match-632.json": {k: reference[k] for k in ("sha256", "openings")},
     }
+    if arena.FULL:
+        manifests["runs/match-632.json"]["internal"] = internal
     for name, data in manifests.items():
         yield name, io.BytesIO(json.dumps(data, indent=2).encode())
     sources = dict(chess_sources())
     if not {"pylib/chess/__init__.py", "pylib/chess/engine.py", "pylib/chess/LICENSE.txt"} <= sources.keys():
         raise ValueError("Incomplete chess installation")
     sources.update((path.relative_to(ROOT).as_posix(), path) for path in sorted(files))
+    if arena.FULL:
+        for name, path in ltc_rivals_extra.additional_sources():
+            if (Path(name).anchor or ".." in Path(name).parts or name in manifests
+                    or sources.setdefault(name, path) != path):
+                raise ValueError(f"Invalid additional source: {name}")
     for name, path in sources.items():
         if path.resolve(strict=True) != path or not path.is_file():
             raise ValueError(f"Expected a regular file at {path}")

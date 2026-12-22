@@ -137,6 +137,10 @@ def search(data):
         a,b=r["devStats"],r["baseStats"]
         trials.append([label,r["games"],f'{r["wins"]}/{r["draws"]}/{r["losses"]}',f'{r["scorePct"]:.1f}% [{lo:.1f}, {hi:.1f}]',
                        *[f'{a[k]:.3f} / {b[k]:.3f}' for k in ("retries","depth","ms")]])
+    r=read("public/study-data/retry-1000.json")
+    assert r["games"]==1000 and round(r["retryReductionPct"]["estimate"],1)==13.3
+    trials.append(["60 + 0.6","1,000",f'{r["wins"]}/{r["draws"]}/{r["losses"]}',"48.85% [46.9, 50.9]",
+                   *[f'{r["devStats"][k]:.3f} / {r["baseStats"][k]:.3f}' for k in ("retries","depth","ms")]])
     return table(["Budget","Games","JEPAfish W/D/L","JEPAfish score [95%]","Retries / move","Depth","Wall ms / move"],trials)
 def report(data,final):
     index = (ROOT / "index.html").read_text(encoding="utf8")
@@ -154,13 +158,13 @@ def report(data,final):
     fish=next(r for r in data["rows"] if r["name"]==FISH)
     clock = read("public/study-data/clock-study.json")
     standard = clock["standings"]["JEPAfish"]
-    main = read("public/arena384/long-field.json")
+    main = read("public/arena384/rated-field.json")
     assert main["event"]=="long" and main["tc"]==clock["tc"] and main["flags"]==0
-    assert main["counts"]["games"]==clock["games"]==7800 and len(main["rows"])==13
+    assert main["counts"]["games"]==clock["games"]==17100 and len(main["rows"])==19
     assert data["event"]=="speed" and data["calibration"]["proxy"] and not main["calibration"]["proxy"]
-    assert standard["rank"] == 8 and round(standard["estimate"]) == 2664 and fish["elo"]==2944
+    assert standard["rank"] == 11 and round(standard["estimate"]) == 2709 and fish["elo"]==2944
     for row in main["rows"]:
-        name = {"Super JEPAfish":"JEPAfish","Classic Benchmark NNUE":"NNUE Benchmark"}.get(row["name"],row["name"])
+        name = read("arena-names.json").get(row["name"],row["name"])
         result = clock["standings"][name]
         assert row["elo"] == round(result["estimate"]) and row["rank"] == result["rank"]
         assert [row["w"],row["d"],row["l"]] == [result[k] for k in ("wins","draws","losses")]
@@ -171,17 +175,17 @@ def report(data,final):
 <meta property="og:type" content="article">
 <meta property="og:title" content="JEPAfish · Predictive learning for chess evaluation and search">
 <meta property="og:description" content="How a 197,633-parameter chess engine uses JEPA to train its evaluator and guide alpha-beta search.">
-<meta property="og:image" content="https://jepafish.com/logos/jepafish-arena-2664.png">
+<meta property="og:image" content="https://jepafish.com/logos/jepafish-arena-2709.png">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="JEPAfish, Estimated 2,664 Arena Elo. 79 wins, 13 draws and 8 losses against Stockfish 19 at its 2,400 setting.">
+<meta property="og:image:alt" content="JEPAfish, Estimated 2,709 Arena Elo. 79 wins, 13 draws and 8 losses against Stockfish 19 at its 2,400 setting.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@justindiamondhq">
-<meta name="twitter:image" content="https://jepafish.com/logos/jepafish-arena-2664.png">
+<meta name="twitter:image" content="https://jepafish.com/logos/jepafish-arena-2709.png">
 <link rel="icon" href="./jepafish.png"><link rel="stylesheet" href="./study384.css"><link rel="stylesheet" href="./contact.css">
 <link rel="stylesheet" href="./site-nav.css">
 {site_nav.navigation(final=final)}
 <main><header><img src="./jepafish-paper.png" alt=""><h1>JEPA<em>fish</em><br><span>Predictive learning for chess evaluation and search</span></h1>
 {architecture.BYLINE}
-<p class="edition">JEPAfish v0.1.0 · {status} · December 21, 2026</p></header>
+<p class="edition">JEPAfish v0.1.0 · {status} · December 22, 2026</p></header>
 {compact_rank(clock,fish)}
 {home_paper.abstract(standard, len(clock["standings"]), clock["games"])}
 {mechanism()}
@@ -236,7 +240,7 @@ def build(final=False):
         assert read("runs/super384/oracle-quality.json") and read("runs/single/large_quality.json")
         assert {"Oracle Benchmark NNUE","Benchmark NNUE Large"}<={r["base"] for r in pilots["matches"]}
     put(OUTPUT,report(data,final))
-    print(OUTPUT, "Main Arena 7800", "Speed Chess",data["counts"]["games"],"final",final,flush=True)
+    print(OUTPUT, "Main Arena 17100", "Speed Chess",data["counts"]["games"],"final",final,flush=True)
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--final",action="store_true")

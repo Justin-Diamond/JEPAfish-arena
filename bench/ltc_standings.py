@@ -23,6 +23,9 @@ from rr_ratings import centered
 ROOT = Path(__file__).resolve().parents[1]
 FISH, CONTROL = worker.FISH, worker.CONTROL
 OLD_NAMES = {"Super JEPAfish": FISH, "Classic Benchmark NNUE": CONTROL}
+if worker.FULL:
+    OLD_NAMES.update(readable for readable in json.loads((ROOT / "arena-names.json").read_bytes()).items()
+                     if readable[1] in worker.NAMES)
 LABELS = {"Stockfish 19": "Stockfish 19 (uncapped)",
           "Stockfish 19 (2400)": "Stockfish 19 (2,400 setting)",
           "Lc0 0.32.1": "Leela Chess Zero 0.32.1"}
@@ -418,7 +421,7 @@ These percentages measure sensitivity to the opening mix. They exclude uncertain
 at {data['scale_mean']:,.1f}, the published average for these engines. Local Elo measures relative strength within this field.
 The 20 ms target was flexible. Hardware, concurrency and time management changed between runs. Intervals use 5,000 resamples of the same 50 openings with both colors. A perfect score gives a zero-width interval because resampling those openings cannot introduce a loss.</p>
 <p>Both players pay the full elapsed time. Flags count clock expirations at 250 ms or more past zero. A flag loses the game unless the opponent lacks mating material. Engines report depth differently.</p>
-<p>All 78 pairings run on ten shared AMD hosts, five openings per host per pairing with colors reversed. Each engine uses one thread where supported. Leela uses a CPU backend. Only completed matches enter the standings.</p>
+<p>All {data['pairings']} pairings run on ten shared AMD hosts, five openings per host per pairing with colors reversed. Each engine uses one thread where supported. Leela uses a CPU backend. Only completed matches enter the standings.</p>
 <nav><a href="standings.csv" download>Standings CSV</a><a href="jepafish-vs-field.csv" download>Head-to-head CSV</a>
 <a href="standings.json" download>Full results JSON</a></nav>
 <p>Updated {update}{'' if final else ' · Reloads every 30 seconds'}</p></footer></main></body></html>"""

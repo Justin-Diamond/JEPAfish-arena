@@ -23,8 +23,8 @@ def abstract(fish, count, games):
 <p>{c["intro"]} {c["jepa"]} {c["purpose"]} One predictor forecasts 384 features four plies ahead without predicting moves.</p>
 <p>The theory is that JEPA can train an NNUE to use latent and heuristic concepts to help predict how a position will develop, to assist traditional chess search in exploiting that development.</p>
 <p><b>JEPA trains the NNUE evaluator to understand both latent and heuristic concepts, and guides alpha-beta search,</b> which tests legal replies. At every depth, the evaluator draws on 360 latent features and 12 explicit chess heuristics per side.</p>
-<p>The Main Arena ran {games:,} games at its standard time control of 60 seconds per side plus a 600 ms increment per move. No game ended in a timeout. {rank} Using five matching releases on the Computer Chess Index (CCI) scale, the Arena estimates JEPAfish at {fish["estimate"]:,.0f} Elo (95% opening interval 2,590–2,742).</p>
-<p>{c["record"]} A separate 500-game test at 20 ms per move found 19.4% fewer search retries with live prediction. The study found no clear strength gain from JEPA alone. Future tests will vary the training schedule, forecast horizon, explicit heuristics and time control.</p></section>"""
+<p>The Main Arena ran {games:,} games at its standard time control of 60 seconds per side plus a 600 ms increment per move. No game ended in a timeout. {rank} Using five matching releases on the Computer Chess Index (CCI) scale, the Arena estimates JEPAfish at {fish["estimate"]:,.0f} Elo (95% opening interval 2,636–2,779).</p>
+<p>{c["record"]} In 1,000 separate games at the same clock, live prediction cut full-window retries by 13.3% (95% interval 12.2–14.4%) with no clear change in speed or strength. Future tests will vary the training schedule, forecast horizon, explicit heuristics and time control.</p></section>"""
 
 
 def board(position):

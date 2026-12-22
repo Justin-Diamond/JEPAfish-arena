@@ -1,7 +1,8 @@
-"""One color-balanced OpenBench match from the reduced long-clock field."""
+"""One color-balanced OpenBench match from either long-clock field."""
 import argparse
 import json
 import os
+import sys
 from itertools import combinations
 
 for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
@@ -23,12 +24,20 @@ MODEL = ROOT / "models/super384/live.nnue"
 NET = "models/million-baseline.nnue"
 ENGINE = ROOT / "engine/super384.exe"
 BASE = ROOT / "engine/jepa.exe"
+FULL = os.environ.get("JEPA_LTC_FULL") == "1"
+if FULL:
+    import ltc_full_field as extension
+    OUT = extension.OUT
+    NAMES, PAIRS = extension.schedule(NAMES)
 
 
 def external(name, side):
     if name == CONTROL:
         exe, opts = BASE, ["Model=../" + NET, "Mode=tuned"]
     else:
+        if FULL and name in extension.RIVALS and "LeWM-Chess" not in FIELD:
+            from ltc_rivals_extra import additional_field
+            FIELD.update(additional_field())
         spec = FIELD["Stockfish 19" if name == CAPPED else name]
         exe, opts = ROOT / ".rivals" / spec["exe"], spec["options"]
         if name == CAPPED:
@@ -42,13 +51,16 @@ def external(name, side):
 def options(index, jobs):
     a, b = PAIRS[index]
     flags = ["--dev-label", a, "--base-label", b]
-    if a in (FISH, CONTROL):
-        flags += ["--engine", str(ENGINE if a == FISH else BASE),
-                  "--dev-model", str(MODEL if a == FISH else ROOT / NET),
-                  "--dev-mode", "super" if a == FISH else "tuned"]
+    if FULL and index >= extension.OLD_LEGS:
+        flags += extension.player_flags((a, b), sys.modules[__name__])
     else:
-        flags += external(a, "dev")
-    flags += external(b, "base")
+        if a in (FISH, CONTROL):
+            flags += ["--engine", str(ENGINE if a == FISH else BASE),
+                      "--dev-model", str(MODEL if a == FISH else ROOT / NET),
+                      "--dev-mode", "super" if a == FISH else "tuned"]
+        else:
+            flags += external(a, "dev")
+        flags += external(b, "base")
     opts = run.options(flags + ["--clock", TC, "--hash", "16", "--seed", "701",
                                "--games", "100", "--max-plies", "300", "--no-adjudication",
                                "--book", str(BOOK), "--jobs", str(jobs), "--no-feed"])
@@ -64,6 +76,13 @@ def verify_core():
             raise ValueError(f"Changed input: {path}")
     if [title for title, _ in run.schedule(options(0, 1))] != reference["openings"]:
         raise ValueError("Opening order changed")
+    if FULL:
+        if "internal" in reference:
+            for rel, expected in reference["internal"].items():
+                if digest(ROOT / rel) != expected:
+                    raise ValueError(f"Changed internal engine input: {rel}")
+        else:
+            extension.internal_hashes()
 
 
 if __name__ == "__main__":

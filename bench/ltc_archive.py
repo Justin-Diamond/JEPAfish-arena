@@ -30,8 +30,9 @@ NAMES = {
 REPORT_FIELDS = set("""
     mode ply wallNs clockNs pv timeMs depth nodes nps seldepth hashfull tbhits
     eval mate current blendCp driftMse windowCp attempts retries failLow failHigh
-    horizon tt predictions
+    horizon tt predictions candidates ties horizons chosen rulesCp
 """.split())
+CHOSEN_FIELDS = set("move originPly current currentCp rulesCp blendedCp forecastCp forecastCps forecasts".split())
 
 
 def read(path):
@@ -46,8 +47,8 @@ def install(path, data):
     Path(tmp.name).replace(path)
 
 
-def pack(key, obj, check):
-    path = POOL / f"{key}.bin"
+def pack(key, obj, check, pool=POOL):
+    path = pool / f"{key}.bin"
     if check:
         assert json.loads(gzip.decompress(path.read_bytes())) == obj, path
     else:
@@ -56,10 +57,10 @@ def pack(key, obj, check):
     return path.stat().st_size
 
 
-def game(test, number, opening, book, points):
+def game(test, number, opening, book, points, run=RUN):
     test_id = test["id"]
     key = f"{test_id}-{number}"
-    item = read(RUN / "replays" / f"{key}.json")
+    item = read(run / "replays" / f"{key}.json")
     assert (item["testId"], item["gameNumber"]) == (test_id, number)
     sides = ["dev", "base"] if number % 2 else ["base", "dev"]
     names = [test[s] for s in sides]
@@ -69,7 +70,7 @@ def game(test, number, opening, book, points):
     result = tags["Result"]
     assert re.fullmatch(r"\d{4}\.\d{2}\.\d{2}", tags["Date"])
     assert tags["Termination"] in {"repetition", "checkmate", "insufficient material",
-                                    "stalemate", "ply limit", "fifty moves"}
+                                    "stalemate", "ply limit", "fifty moves", "time forfeit"}
     expected = dict(Event=f"OpenBench {test_id}", Site="Local", Date=tags["Date"],
                     Round=str(number), White=names[0], Black=names[1], Result=result,
                     Opening=opening, SearchLimit=TC, Termination=tags["Termination"], TimeControl=TC)
@@ -87,8 +88,16 @@ def game(test, number, opening, book, points):
     old = [{}, {}]
     clocks = [60_000_000_000] * 2
     changes = []
+    flag = None
     for ply, frame in enumerate(frames):
-        assert set(frame) == {"engines"}
+        if ply == len(tokens) and tags["Termination"] == "time forfeit":
+            assert set(frame) == {"engines", "flag"}
+            flag = frame["flag"]
+            assert set(flag) == {"side", "wallNs", "overNs"}
+            assert flag["side"] == sides[ply % 2]
+            assert flag["wallNs"] - clocks[ply % 2] == flag["overNs"] >= 250_000_000
+        else:
+            assert set(frame) == {"engines"}
         reports = frame["engines"]
         if ply < len(book) or ply == len(tokens):
             assert reports == old
@@ -99,6 +108,12 @@ def game(test, number, opening, book, points):
         report = reports[side]
         assert report.keys() <= REPORT_FIELDS and report["ply"] == ply
         assert report["mode"] == test[sides[side] + "_options"]
+        if report["mode"] in {"greedy", "multioracle"}:
+            chosen = report["chosen"]
+            assert chosen.keys() <= CHOSEN_FIELDS and chosen["originPly"] == 1
+            assert re.fullmatch(r"[a-h][1-8][a-h][1-8][qrbn]?", chosen["move"])
+        else:
+            assert "chosen" not in report
         assert re.fullmatch(r"[a-h1-9KQRBNO0x+=#. -]*", report.get("pv", "")), key
         clocks[side] -= report["wallNs"]
         assert clocks[side] > -250_000_000
@@ -108,21 +123,24 @@ def game(test, number, opening, book, points):
         old = reports
     listing = dict(id=key, testId=test_id, gameNumber=number, names=names,
                    result=result, opening=opening)
-    return listing, dict(pgn=pgn, testId=test_id, gameNumber=number, changes=changes)
+    replay = dict(pgn=pgn, testId=test_id, gameNumber=number, changes=changes)
+    if flag:
+        replay["flag"] = flag
+    return listing, replay
 
 
-def batch(match, book, check):
+def batch(match, book, check, run=RUN, pool=POOL):
     i = match["id"]
-    receipt = (RUN / "verified" / f"{i}.txt").read_text(encoding="utf-8")
+    receipt = (run / "verified" / f"{i}.txt").read_text(encoding="utf-8")
     assert receipt.startswith(f"#{i} verified 100 legal games, 50 paired starts,")
-    trial = read(RUN / f"match-{i}.json")
+    trial = read(run / f"match-{i}.json")
     cfg, results = trial["config"], trial["results"]
     assert match["done"] and results["id"] == i and not results["error"]
     assert cfg["tc"] == cfg["base_tc"] == results["tc"] == TC
     assert (cfg["initial_ns"], cfg["inc_ns"], cfg["time_margin_ns"]) == (
         60_000_000_000, 600_000_000, 250_000_000)
     assert cfg["book"] == "final50.txt" and cfg["games"] == 100
-    assert cfg["dev_mode"] in {"external", "tuned", "super"} and cfg["base_mode"] == "external"
+    assert {cfg["dev_mode"], cfg["base_mode"]} <= {"external", "tuned", "super", "greedy", "multioracle"}
     assert cfg["dev_label"] == results["dev"] and cfg["base_label"] == results["base"]
     assert len(trial["pairs"]) == 50 and set(trial["openings"]) == set(book)
     assert [p["opening"] for p in trial["pairs"]] == trial["openings"]
@@ -143,11 +161,11 @@ def batch(match, book, check):
         for j in range(10 * chunk, 10 * chunk + 10):
             pair = trial["pairs"][j//2]
             name = pair["opening"]
-            row, record = game(test, j+1, name, book[name], pair["dev_points"][j%2])
+            row, record = game(test, j+1, name, book[name], pair["dev_points"][j%2], run)
             games.append(row)
             items.append(record)
             pgns.append(record["pgn"].strip())
-        size += pack(f"{i}-{chunk}", items, check)
+        size += pack(f"{i}-{chunk}", items, check, pool)
     filename = f'{i} - {test["dev"]} vs {test["base"]}.pgn'
     return {"test": test, "games": games}, filename, ("\n\n".join(pgns) + "\n").encode(), size
 
@@ -160,18 +178,27 @@ def export(check):
     matches = sorted(table["matches"], key=lambda row: row["id"])
     assert len(matches) == len(IDS) and {m["id"] for m in matches} == IDS
     assert {frozenset((m["dev"], m["base"])) for m in matches} == set(map(frozenset, combinations(NAMES, 2)))
+    export_matches(matches, check, run=RUN, pool=POOL, pgns_zip=PGNS)
+
+
+def export_matches(matches, check, *, run, pool, pgns_zip):
+    """Archive an explicitly validated set of matches at the caller's destination."""
+    if not __debug__:
+        raise RuntimeError("Run with Python assertions enabled")
+    ids = {m["id"] for m in matches}
+    assert len(matches) == len(ids)
     for other in ("index", "pilots", "reference", "calibrations"):
         archive = json.loads(gzip.decompress((POOL / f"{other}.bin").read_bytes()))
-        assert not IDS.intersection(item["test"]["id"] for item in archive)
+        assert not ids.intersection(item["test"]["id"] for item in archive)
     lines = (ROOT / "bench/final50.txt").read_text(encoding="utf-8").splitlines()
     book = {name.strip(): sans.split() for name, sans in
             (line.split("|") for line in lines if line.strip() and not line.startswith("#"))}
     assert len(book) == 50
     index, filenames, size = [], [], 0
-    with NamedTemporaryFile(suffix=".zip", dir=RUN) as tmp:
-        with ZipFile(PGNS if check else tmp, "r" if check else "w") as archive:
+    with NamedTemporaryFile(suffix=".zip", dir=run) as tmp:
+        with ZipFile(pgns_zip if check else tmp, "r" if check else "w") as archive:
             for match in matches:
-                record, name, pgns, length = batch(match, book, check)
+                record, name, pgns, length = batch(match, book, check, run, pool)
                 size += length
                 index.append(record)
                 filenames.append(name)
@@ -182,10 +209,10 @@ def export(check):
             assert archive.namelist() == filenames
         if not check:
             tmp.seek(0)
-            install(PGNS, tmp.read())
-    size += pack("long", index[::-1], check)
-    print("Verified" if check else "Exported", len(index), "matches, 7,800 games,",
-          f"{size:,} replay bytes and {PGNS.stat().st_size:,} PGN ZIP bytes")
+            install(pgns_zip, tmp.read())
+    size += pack("long", index[::-1], check, pool)
+    print("Verified" if check else "Exported", len(index), f"matches, {100*len(index):,} games,",
+          f"{size:,} replay bytes and {pgns_zip.stat().st_size:,} PGN ZIP bytes")
 
 
 if __name__ == "__main__":

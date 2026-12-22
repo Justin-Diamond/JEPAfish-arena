@@ -232,7 +232,8 @@ def audit(test_id):
                         )
                         if model in ("concepts.nnue", "structural-only.nnue"):
                             check(parts[4] == 0, "Nonzero residual in control")
-                    if cfg.get("engine") in ("searchless384.exe","oracle384.exe"):
+                    native = cfg.get("dev_native", cfg.get("engine")) if side == "dev" else cfg.get("engine")
+                    if native in ("searchless384.exe","oracle384.exe"):
                         mode=e["mode"]
                         check(mode in {"greedy","oracle","multioracle"}, "Unknown one-ply policy")
                         check(e["nodes"]==e["depth"]==0, "Expected no search")
@@ -250,7 +251,7 @@ def audit(test_id):
                                 check(len(vals)==6 and abs(sum(vals)/6-chosen["forecastCp"])<=.5, "Wrong mean")
                         neural=chosen["currentCp"] if mode=="greedy" else chosen["forecastCp"]
                         check(chosen["blendedCp"]==int((neural+chosen["rulesCp"])/2), "Wrong one-ply score")
-                    elif cfg.get("engine") == "super384.exe":
+                    elif native == "super384.exe":
                         mode = e["mode"]
                         check(mode in ("fixed","tuned") or side + "_pred" in manifest["sha256"], "Missing predictor hash")
                         check(mode in {"tuned", "fixed", "super", "classic4"}, "Unknown search")

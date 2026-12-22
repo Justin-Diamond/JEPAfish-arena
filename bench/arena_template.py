@@ -45,7 +45,7 @@ site-nav-inter.woff2 site-nav-lucide-LICENSE.txt site-nav.css study384.css
 """.split()
 
 ARCHIVES = {
-    "public/arena384": "field.json long-field.json long.bin index.bin pilots.bin calibrations.bin reference.bin",
+    "public/arena384": "field.json long-field.json rated-field.json long.bin index.bin pilots.bin calibrations.bin reference.bin",
     "official": "index.bin games.bin benchmark.bin examples.bin historic.bin",
     "calibration": "forecast.bin games.bin",
     "supplement": "games.bin",

@@ -1,0 +1,450 @@
+M1603-0667 Sicilian | e4 c5 d3 d6 Nf3 g6 g3 Bg7 Bg2 Nf6
+M1603-1819 Open Game | e4 e5 Nf3 d6 Bc4 Be7 O-O Nf6 d3 O-O Nc3
+M1603-2499 d4 e6 | d4 e6 e4 d5 exd5 exd5 Bd3 c5 dxc5 Bxc5 Nf3 Nf6
+M1603-2269 d4 c5 | d4 c5 e4 cxd4 Qxd4 Nc6 Qd1 e5 Bc4 Nf6 Nf3
+M1603-2544 Queen's Pawn | d4 d5 Nf3 h6 Nc3 Nf6 h3 Bf5 Bf4 e6
+M1603-3279 Indian Game | d4 Nf6 Nc3 e6 Bf4 Nc6 Qd3 Bd6 Bxd6 cxd6 O-O-O O-O e4
+M1603-2585 French | e4 e6 d4 Ne7 Nc3 d5 exd5 exd5 Bg5 h6
+M1603-3379 e4 d6 | e4 d6 Nc3 g6 g3 Bg7 Bg2 Nc6 Nge2 e5 O-O
+M1603-0721 Caro-Kann | e4 c6 f4 d5 Nc3 dxe4 Nxe4 Nd7 Nf3 Ngf6 d3 e6
+M1603-3127 English | c4 e5 Nc3 Nf6 d3 b6 e4 Bc5 Na4 Be7 Nf3
+M1603-0727 Knight Opening | Nf3 d5 d4 Nf6 e3 e6 Nbd2 c5 c3 Nc6 Bd3 Be7 O-O O-O
+M1603-1072 Sicilian | e4 c5 Nc3 d6 g3 g6 Bg2 Bg7 d3 Nf6 f4
+M1603-2679 d4 e6 | d4 e6 Nf3 d5 Bf4 Nf6 e3 Bb4+ c3 Bd6 Bg3 O-O
+M1603-2498 Queen's Pawn | d4 d5 Bg5 f6 Bh4 Bf5 e3 e6 Bd3 Bxd3 Qxd3
+M1603-3813 Open Game | e4 e5 Nc3 Nc6 Bb5 a6 Ba4 Nf6 d3 b5
+M1603-1329 Sicilian | e4 c5 d4 cxd4 Qxd4 Nc6 Qd3 d6 Nd2 Nf6 Ngf3
+M1603-0959 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qd8 Bc4 c6 Nge2 Bf5 Bb3 e6 d3 h6 Bf4 Bd6
+M1603-1515 Indian Game | d4 Nf6 c4 e6 e3 d5 a3 Be7 Nf3 O-O Nc3
+M1603-0388 e4 d6 | e4 d6 Bc4 e6 Nc3 Nf6 d4 d5 exd5 exd5 Bb3 Be7 h3 O-O
+M1603-3903 Knight Opening | Nf3 Nf6 g3 g6 Bg2 Bg7 d3 c6 Nbd2 O-O O-O
+M1603-3958 Queen's Pawn | d4 d5 g3 c6 Bg2 h5 Nf3 Bg4 h4 Nf6 Nbd2 e6
+M1603-0163 French | e4 e6 d4 c6 c4 d5 cxd5 exd5 exd5 cxd5 Nc3 Nc6 Nf3
+M1603-3342 King's Fianchetto | g3 d5 Bg2 e6 d4 Be7 c4 Nf6 cxd5 exd5 Nc3 c6
+M1603-0653 d4 g6 | d4 g6 e4 Bg7 Nc3 e6 f4 d5 Nf3 dxe4 Nxe4 Nf6 Bd3 Nxe4 Bxe4
+M1603-3454 e4 b6 | e4 b6 f4 Bb7 e5 e6 Nf3 Be7 Bc4 Bh4+ g3 Be7 O-O d5
+M1603-3054 d4 b6 | d4 b6 Nf3 Bb7 Bf4 Nf6 h3 e6 e3 Be7 Nbd2
+M1603-0329 Knight Opening | Nf3 c5 c4 Nc6 Nc3 Nf6 g3 g6 Bg2 Bg7 O-O O-O d3 d6 a3 Rb8
+M1603-3372 Open Game | e4 e5 Nf3 Nf6 d3 Nc6 c3 d5 Nbd2 Bc5 Be2 O-O b4
+M1603-0879 King's Fianchetto | g3 Nf6 Bg2 Nc6 Nf3 g6 O-O Bg7 d3 O-O
+M1603-0755 English | c4 c6 Nc3 d6 d3 g6 g3 Bg7 Bg2 Nf6 f4 O-O Nf3
+M1603-1119 Larsen | b3 e6 Bb2 d5 e3 Nf6 Be2 Be7 Nf3 O-O d4 c5
+M1603-1056 English | c4 Nf6 g3 g6 Bg2 Bg7 Nf3 Nc6 O-O d6 Nc3 e5 Rb1 O-O d3
+M1603-1738 e4 g6 | e4 g6 Nf3 Bg7 c3 d6 d3 Nf6 g3 O-O
+M1603-1468 d4 e6 | d4 e6 g3 Bb4+ Bd2 a5 Bxb4 axb4 a3 Qe7 Bg2
+M1603-3795 Indian Game | d4 Nf6 Nc3 d5 Nf3 Bf5 Ne5 e6 Bf4 Bd6 e3 Nbd7
+M1603-1497 Sicilian | e4 c5 Nf3 Nc6 Nc3 g6 a3 Bg7 d3 a6 Bd2 e6 Be2
+M1603-0166 d4 c6 | d4 c6 Bf4 d5 e3 Bf5 Nc3 Nd7 Bd3 Bxd3 Qxd3 Ngf6
+M1603-2601 King's Fianchetto | g3 d5 Bg2 e5 d4 e4 c4 c6 Nc3 Nf6 f3
+M1603-0712 Scandinavian | e4 d5 exd5 Qxd5 Nf3 Bg4 Be2 Nc6 Nc3 Qd7 d3 O-O-O Be3 e5
+M1603-3622 e4 b6 | e4 b6 d3 Bb7 Nc3 Nf6 Nf3 e6 e5 Nd5 Bd2 Nxc3 Bxc3
+M1603-1628 d4 d6 | d4 d6 c4 Nd7 Nc3 Ngf6 e4 g6 Nf3 Bg7 Bg5 O-O Be2 h6 Bh4 g5
+M1603-1487 d4 g6 | d4 g6 d5 d6 e4 Nf6 Nc3 Bg7 Be2 c6 Bg5
+M1603-1891 English | c4 e5 Nc3 Nf6 g3 Bc5 Bg2 O-O d3 d6 Nf3 Nbd7 O-O c6 Bg5 h6
+M1603-1769 King's Fianchetto | g3 e5 Bg2 d6 b3 c5 Bb2 Nc6 Nf3 Bg4 O-O Be7 h3
+M1603-1933 d4 c5 | d4 c5 e3 e6 dxc5 Bxc5 c3 Be7 Be2 d5
+M1603-2011 Knight Opening | Nf3 d5 b3 c5 Bb2 Nc6 d4 Bg4 e3 e6 Nbd2
+M1603-0261 Queen's Pawn | d4 d5 Nf3 c6 g3 Nf6 Bg2 Bg4 O-O Nbd7 Nc3 e6
+M1603-3634 English | c4 c5 Nc3 e6 e3 Nf6 g3 Be7 Bg2 O-O Nge2
+M1603-2301 Indian Game | d4 Nf6 e3 e6 g3 Bb4+ Bd2 Bxd2+ Nxd2 O-O Bg2 d5 Ne2 Nc6 O-O e5
+M1603-1744 Larsen | b3 Nf6 Bb2 g6 Nc3 Bg7 g3 O-O Bg2 d6 Nf3 Nbd7 O-O e5 e4
+M1603-2843 Open Game | e4 e5 Nf3 Nc6 a3 Nf6 Nc3 d5 exd5 Nxd5
+M1603-3174 d4 e6 | d4 e6 c4 d5 e3 c5 a3 Nc6 Nc3 cxd4 exd4
+M1603-1715 English | c4 e6 g3 Nf6 Bg2 d5 Nf3 d4 O-O c5
+M1603-3562 Dutch | d4 f5 Nc3 d5 g3 Nf6 Bg2 e6 Nh3 c5 e3 Nc6 O-O
+M1603-2972 French | e4 e6 Nf3 b6 Nc3 Bb7 Bc4 Bb4 d3 d5
+M1603-0087 Caro-Kann | e4 c6 Nf3 d5 exd5 cxd5 Nc3 Nf6 d4 Nc6 Bg5
+M1603-3216 e4 g6 | e4 g6 Nf3 Bg7 Nc3 e6 b3 Ne7 Bb2 O-O
+M1603-3449 Sicilian | e4 c5 d3 d6 Be3 Nf6 Nf3 g6 h3 Bg7 Be2
+M1603-0932 English | c4 Nc6 Nc3 Nf6 g3 b6 Bg2 Bb7 d3 g6 Bf4 Bg7 e4 Nd4 b3 O-O
+M1603-2615 d4 b6 | d4 b6 e3 g6 f4 Nf6 Nf3 Bb7 Bd3 d6 Nbd2 Nbd7 Qe2 Bg7 c3
+M1603-3552 Knight Opening | Nf3 d5 d4 Bf5 b3 e6 Bb2 Nf6 Nbd2 Bd6
+M1603-2461 Larsen | b3 e5 Bb2 Nc6 g3 d5 Bg2 Nf6 e3 Bc5 Ne2 Bg4 h3
+M1603-2714 Scandinavian | e4 d5 e5 f6 exf6 exf6 d4 Bd6 Nc3 Ne7
+M1603-2587 King's Fianchetto | g3 c6 Bg2 d5 d3 Bf5 e3 h6 h3 e6 Ne2
+M1603-2986 English | c4 Nf6 Nf3 g6 g3 Bg7 Bg2 d6 O-O e5 d3 O-O Nc3 Nc6 Ng5 h6
+M1603-3734 e4 d6 | e4 d6 Bc4 Nf6 Nc3 g6 h3 Bg7 Nf3 b6 O-O Bb7 d3 O-O Be3
+M1603-2863 Larsen | b3 c5 Bb2 d5 g3 e6 Bg2 Nf6 Nf3 g6 Ne5 Bg7
+M1603-0912 e4 Nc6 | e4 Nc6 Nf3 e5 Bc4 Be7 Nc3 Nf6 O-O O-O d4
+M1603-3462 King's Fianchetto | g3 d6 Bg2 Nf6 c3 Nbd7 e4 e5 d4 Be7
+M1603-1288 Queen's Pawn | d4 d5 c4 e6 Nf3 Nf6 cxd5 exd5 g3 Bf5 Bg2 c6 O-O Nbd7 Nh4
+M1603-3635 French | e4 e6 Nf3 d5 exd5 exd5 Be2 Nf6 O-O Nc6
+M1603-2053 Open Game | e4 e5 Nf3 Nc6 Bc4 Bc5 h3 d6 Nc3 Nf6 d3
+M1603-3165 King's Fianchetto | g3 e5 Bg2 d5 b3 e4 Bb2 Nc6 e3 Qg5 d3 Bg4
+M1603-3291 Indian Game | d4 Nf6 Bf4 e6 e3 c5 c3 d5 Nf3 Bd6 Bxd6 Qxd6 Bd3
+M1603-3176 Knight Opening | Nf3 e6 g3 d5 Bg2 Nf6 O-O Bd6 d4 O-O e3 c5
+M1603-0842 d4 c5 | d4 c5 c4 cxd4 Qxd4 Nc6 Qd1 e6 e3 Bb4+ Bd2 Bxd2+ Nxd2 d6 a3
+M1603-0884 English | c4 e5 e3 Nf6 Nc3 Bb4 Nge2 d5 cxd5 Nxd5 a3 Be7
+M1603-1085 Caro-Kann | e4 c6 d4 d5 e5 Bf5 f4 e6 Nf3 c5 Bd3 Bxd3 Qxd3 cxd4 Nxd4
+M1603-2821 e4 b6 | e4 b6 Nf3 Bb7 d3 e6 g3 Be7 Bg2 Nf6 O-O d6
+M1603-0189 English | c4 g6 Nc3 Bg7 d4 Nf6 e4 O-O e5 Ne8 f4 d6 Be3
+M1603-2872 Sicilian | e4 c5 d3 d6 f4 e6 Nf3 Nc6 Be2 Nf6 O-O Be7
+M1603-2264 d4 d6 | d4 d6 c4 Nf6 Nc3 g6 e3 Bg7 Bd3 b6 Qc2 Bb7 Nf3
+M1603-2902 King's Fianchetto | g3 d5 Bg2 e6 Nf3 Bd6 O-O Bd7 d3 Nf6 Be3 a6 b3 b6 Bd4 c5
+M1603-1851 Dutch | d4 f5 Nf3 Nf6 e3 e6 Bd3 b6 Nbd2 Bb7 c3
+M1603-0663 e4 g6 | e4 g6 Nc3 Bg7 d4 c6 Be3 d5 exd5 cxd5 Nf3 Bg4 Bb5+ Nc6
+M1603-1204 English | c4 Nf6 g3 g6 Bg2 Bg7 e4 d6 d3 e5 Nc3
+M1603-1572 Knight Opening | Nf3 d5 e3 Nf6 c3 g6 d4 Bg7 Nbd2 O-O b3 Nbd7 Bb2 c5
+M1603-1585 Queen's Pawn | d4 d5 Nf3 c6 Nc3 Nf6 Bf4 g6 e3 Bg7 Bd3 O-O O-O Bg4 h3
+M1603-2424 Larsen | b3 Nf6 Bb2 a5 Nf3 g6 d3 Bg7 Nbd2 d6
+M1603-1895 d4 e6 | d4 e6 e3 Nf6 Nf3 Be7 c4 O-O Nc3 d5 Bd3
+M1603-0870 d4 c5 | d4 c5 dxc5 Na6 Nf3 Nxc5 Nc3 Nf6 Be3 Ne6 h3 g6 Qd2 Bg7
+M1603-3105 e4 d6 | e4 d6 f4 c5 Nf3 Nc6 Be2 g6 O-O Bg7 c3
+M1603-0900 French | e4 e6 f4 d5 e5 c5 Nf3 Qb6 c3 Bd7 Be2 Nc6 O-O Nh6
+M1603-1326 Open Game | e4 e5 Nf3 Nf6 d4 Nxe4 dxe5 d5 exd6 Bxd6 Bd3 Nc5 Be2
+M1603-3131 Indian Game | d4 Nf6 Nf3 g6 h3 Bg7 c3 e6 Bf4 d5 Bg5 O-O
+M1603-1563 English | c4 e6 b3 d5 Bb2 dxc4 bxc4 Nf6 d3 Bb4+ Nc3
+M1603-3152 Sicilian | e4 c5 c4 Nc6 Nc3 Nf6 d3 g6 Nf3 Bg7 Bd2 d6
+M1603-0286 e4 b6 | e4 b6 d3 Bb7 Be3 e6 Nc3 d6 Qd2 Nd7 Be2
+M1603-0576 d4 g6 | d4 g6 Nc3 Bg7 Nf3 e6 Bg5 Ne7 Qd2 h6 Bh4 g5 Bg3 Nbc6 h3 d6
+M1603-3578 English | c4 e5 Nc3 Nf6 g3 d6 Bg2 Nc6 d3 Rb8 Nf3 Be7 a3 Bg4 O-O
+M1603-1246 Knight Opening | Nf3 Nf6 b3 e6 Bb2 Be7 d3 d5 Nbd2 c5
+M1603-0809 Knight Opening | Nf3 c5 d3 d6 g3 e6 Bg2 Nf6 Bg5 Be7 O-O
+M1603-2530 d4 e6 | d4 e6 c4 d5 Nc3 c6 e4 dxe4 Nxe4 Nd7 Qc2 Ngf6
+M1603-2691 Queen's Pawn | d4 d5 Nf3 c5 e3 Nf6 c3 cxd4 cxd4 Nc6 Bb5 Bd7 O-O
+M1603-0935 d4 Nc6 | d4 Nc6 Nf3 d6 d5 Ne5 Nxe5 dxe5 g3 e6
+M1603-3743 Knight Opening | Nf3 d5 d4 e6 c4 f5 Nc3 Nf6 e3 c6 Ne5 Be7 f4 O-O Be2
+M1603-1327 King's Fianchetto | g3 c5 Bg2 Nc6 c4 Nf6 Nf3 g6 O-O Bg7
+M1603-0930 d4 d6 | d4 d6 e3 g6 Bb5+ c6 Ba4 Bg7 Bb3 e6 Nf3
+M1603-0321 English | c4 g6 Nc3 Bg7 d4 e5 d5 d6 e4 f5 f3 fxe4 fxe4 Nf6 h3 O-O
+M1603-2458 Indian Game | d4 Nf6 c3 d6 Nf3 g6 e3 Bg7 Be2 O-O h4 Nbd7 c4 h6 Nc3
+M1603-2834 Open Game | e4 e5 d4 exd4 Qxd4 Nc6 Qe3 d6 Bb5 Bd7 Nc3 a6
+M1603-2355 King's Fianchetto | g3 d5 Bg2 e6 c4 dxc4 Qa4+ Bd7 Qxc4 Nc6 Nc3
+M1603-3657 Sicilian | e4 c5 Nc3 e6 f4 d5 Bb5+ Nc6 exd5 exd5 Nf3 Nf6 O-O a6 Qe1+ Be7
+M1603-2729 French | e4 e6 d3 c5 f4 Nc6 Nf3 d5 Be2 dxe4 dxe4
+M1603-3689 Alekhine | e4 Nf6 e5 Nd5 Bc4 Nb6 Bb3 a5 a3 Nc6
+M1603-0038 English | c4 c5 Nc3 Nf6 e3 g6 Nf3 Bg7 d4 O-O Be2 cxd4 Nxd4
+M1603-2443 English | c4 Nf6 Nc3 g6 g3 Bg7 Bg2 c5 Nf3 Nc6 O-O O-O a3 b6 Rb1 Bb7
+M1603-3325 e4 d6 | e4 d6 f4 Nf6 Nc3 e5 Nf3 Be7 Bc4 Nc6 O-O
+M1603-1107 d4 g6 | d4 g6 c4 Bg7 Nc3 Nc6 Nf3 d6 e3 e5 Be2 exd4 Nxd4 Nf6
+M1603-3188 Queen's Pawn | d4 d5 Bf4 e6 e3 h6 Bb5+ Bd7 Nc3 Bxb5 Nxb5
+M1603-1754 d4 Nc6 | d4 Nc6 Nf3 d5 Bf4 Nf6 e3 e6 c3 Bd7 Be2 a6 Nbd2 Be7 c4 O-O
+M1603-1663 French | e4 e6 d3 d5 Nd2 Nf6 Ngf3 Bc5 e5 Nfd7 d4 Be7 Bd3 c5 c3
+M1603-3857 Scandinavian | e4 d5 exd5 Qxd5 Nf3 Bg4 Nc3 Qf5 Be2 Nc6 d4 O-O-O
+M1603-2547 Knight Opening | Nf3 c6 g3 d5 Bg2 g6 d3 Bg7 O-O e5 Nbd2
+M1603-2813 Knight Opening | Nf3 c5 g3 e6 Bg2 Be7 O-O h5 d4 cxd4 Nxd4 h4 c4 hxg3 fxg3 Nc6
+M1603-3589 King's Fianchetto | g3 g6 Bg2 Bg7 d3 Nf6 Nd2 O-O c3 d6 Qc2 c6 e4
+M1603-3230 Knight Opening | Nf3 d5 c4 e6 g3 c5 Bg2 Nc6 O-O d4 d3 e5 e3 Bd6
+M1603-3619 Open Game | e4 e5 Qh5 Nc6 Bc4 g6 Qd1 Nf6 Nc3 a6 Nf3
+M1603-1447 Knight Opening | Nf3 Nc6 g3 e5 d3 Nf6 Bg2 Be7 O-O O-O
+M1603-3950 King's Fianchetto | g3 d5 Bg2 c6 c4 e6 cxd5 exd5 Qb3 Qc7 Nc3
+M1603-1645 Indian Game | d4 Nf6 c4 c5 Nc3 cxd4 Qxd4 Nc6 Qd1 e5 Nf3 Bb4 Bd2 O-O
+M1603-0304 Sicilian | e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 Nc3 e6 Re1 Be7 d4
+M1603-1717 d4 c6 | d4 c6 Nf3 d5 Bf4 Nf6 e3 Bg4 Be2 Nbd7 c3 e6
+M1603-3282 Larsen | b3 e5 Bb2 Nc6 e3 f5 Bb5 e4 d3 Nf6 dxe4 fxe4 Ne2
+M1603-2485 English | c4 e5 Nc3 Nc6 g3 Bb4 Bg2 Nf6 d3 d6
+M1603-3361 Queen's Pawn | d4 d5 g3 Bf5 Bg2 e6 Nf3 c5 Nbd2 Nc6 c4 cxd4 cxd5
+M1603-1839 Knight Opening | Nf3 Nf6 g3 g6 Bg2 Bg7 h4 d5 d4 O-O
+M1603-0081 d4 e6 | d4 e6 e4 d5 Nd2 Nf6 Bd3 c5 c3 Nc6 Ngf3 cxd4 cxd4
+M1603-1206 Caro-Kann | e4 c6 Nf3 d5 e5 e6 d4 c5 Be3 cxd4 Bxd4 Nc6
+M1603-0517 e4 Nc6 | e4 Nc6 d4 d5 e5 Bf5 Bb5 Qd7 c3 a6 Ba4
+M1603-3845 Dutch | d4 f5 c4 Nf6 g3 g6 Bg2 Bg7 Nf3 O-O O-O d6 Nc3 Nc6 Re1 e5
+M1603-1035 e4 b6 | e4 b6 Nf3 Bb7 d3 e6 Be3 d5 e5 c5 d4
+M1603-0638 Knight Opening | Nf3 c6 g3 d5 Bg2 Nf6 O-O g6 d3 Bg7
+M1603-1313 e4 d6 | e4 d6 Nf3 Nf6 d3 g6 Nc3 Bg7 Bg5 O-O Be2
+M1603-1657 Indian Game | d4 Nf6 Nf3 e6 Bg5 c5 c3 Qb6 Qb3 Nc6
+M1603-1670 d4 c5 | d4 c5 e3 cxd4 exd4 Nf6 c4 e6 Bg5 Be7 Nf3
+M1603-0472 French | e4 e6 Nc3 d5 d4 Nc6 Nf3 Bb4 exd5 exd5 Bd2 Nf6
+M1603-1807 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qa5 Nf3 Bg4 Be2 c6 O-O Nf6 Nd4 Bxe2 Qxe2
+M1603-0996 Larsen | b3 e6 Bb2 d5 g3 Qd6 Bg2 Nc6 e3 b6 Qe2 Bb7 Qb5 O-O-O
+M1603-3283 Knight Opening | Nf3 d5 d4 Bg4 Bf4 Nf6 Nbd2 e6 e3 Nbd7 h3
+M1603-2927 Sicilian | e4 c5 Nf3 Nc6 d3 e6 g3 d6 Bg2 Be7
+M1603-0416 Open Game | e4 e5 Bc4 Nc6 Ne2 d6 O-O Nf6 d3 Be7 f4 O-O Nbc3 exf4 Bxf4
+M1603-3237 English | c4 e5 Nc3 Nf6 g3 Bc5 Bg2 c6 e3 d5
+M1603-3420 Queen's Pawn | d4 d5 e3 Nf6 f4 e6 Nf3 c5 c3 cxd4 exd4
+M1603-1863 Knight Opening | Nf3 Nf6 g3 g6 Bg2 Bg7 c4 O-O O-O c6 Nc3 d5
+M1603-2701 Dutch | d4 f5 c4 Nf6 Nc3 e6 Nf3 Bb4 Qb3 c5 Bd2 b6 d5 d6 e3
+M1603-2200 Caro-Kann | e4 c6 d4 d5 e5 Bf5 Ne2 h6 Ng3 Bh7 c3 e6 a4 Ne7
+M1603-3738 English | c4 Nf6 g3 c6 Bg2 e6 Nc3 d5 b3 Be7 e3 O-O Bb2 Nbd7 d4
+M1603-1348 French | e4 e6 d3 d5 Nc3 dxe4 dxe4 Qxd1+ Nxd1 Nf6
+M1603-1637 d4 e6 | d4 e6 e3 d5 Bd3 c6 Nd2 Nf6 f4 Nbd7 Ngf3
+M1603-1524 King's Fianchetto | g3 c5 Bg2 d5 e3 e5 Ne2 Nc6 O-O f5
+M1603-1665 Indian Game | d4 Nf6 c4 e6 Nc3 Bb4 Bd2 O-O a3 Bxc3 Bxc3 Ne4 Nf3 Nxc3 bxc3
+M1603-0544 Alekhine | e4 Nf6 e5 Nd5 d4 d6 exd6 exd6 Nf3 Bg4 Be2 Be7 c4 Nb6 Nbd2 O-O
+M1603-2072 e4 d6 | e4 d6 Be2 c6 Nf3 g6 c3 Bg7 O-O Qb6 h3 Nf6 e5 dxe5 Nxe5
+M1603-2808 Knight Opening | Nf3 d5 e3 e6 c4 Be7 b3 Nf6 Bb2 O-O
+M1603-3470 English | c4 e5 g3 Nc6 Bg2 Bc5 a3 d6 Nc3 Nf6 e3
+M1603-3068 Sicilian | e4 c5 Nf3 d6 b3 e5 Bb2 Nf6 d3 Bg4 c4 Be7
+M1603-2836 King's Fianchetto | g3 d5 Bg2 Nc6 Nf3 e6 O-O Nf6 d4 Bd6 Nc3
+M1603-0452 Queen's Pawn | d4 d5 Nc3 Nf6 Nf3 e6 Bg5 Bb4 Bh4 Bxc3+ bxc3 O-O e3 h6 Bxf6 Qxf6
+M1603-3629 Open Game | e4 e5 Nc3 d6 Bc4 Nf6 d3 Be7 Bg5 O-O f4 a6 Nf3 exf4 Bxf4
+M1603-1399 French | e4 e6 Nf3 d5 exd5 exd5 d4 Be6 Nc3 Nf6 Bg5 h6
+M1603-2898 d4 b6 | d4 b6 Nf3 Bb7 e3 e6 Be2 c5 c3 cxd4 cxd4
+M1603-1858 d4 c6 | d4 c6 Bf4 d5 e3 Nf6 h3 Bf5 Nf3 e6
+M1603-1910 Caro-Kann | e4 c6 d4 d5 e5 Bf5 Nc3 e6 Bd3 Bxd3 Qxd3
+M1603-2126 Scandinavian | e4 d5 exd5 Nf6 c4 c6 b3 cxd5 cxd5 Nxd5
+M1603-1025 Sicilian | e4 c5 Nc3 d6 Nge2 Nc6 g3 Nf6 Bg2 e6 O-O
+M1603-0784 Indian Game | d4 Nf6 Bf4 g6 Nc3 Bg7 e3 d6 Bb5+ Bd7
+M1603-2245 e4 b6 | e4 b6 d3 Bb7 Nf3 d6 h3 Nd7 Be2 c5 O-O
+M1603-0789 Queen's Pawn | d4 d5 e3 f5 Nf3 e6 Bb5+ c6 Ba4 b5 Bb3 Bb4+ c3 Bd6
+M1603-2327 Dutch | d4 f5 Nf3 Nf6 e3 d5 Bd3 e6 Nc3 Bd6 h3 Ne4 O-O
+M1603-0910 English | c4 e6 e3 d5 cxd5 exd5 Nc3 c6 a3 Nf6
+M1603-0168 Open Game | e4 e5 Nf3 Nf6 d4 Nxe4 dxe5 Bc5 Be3 Bxe3 fxe3
+M1603-1020 King's Fianchetto | g3 d5 Bg2 Nc6 Nf3 Bf5 O-O e6 d3 Be7
+M1603-0481 e4 Nc6 | e4 Nc6 d4 e6 Nf3 d5 e5 Nge7 Bb5 a6 Bd3
+M1603-0043 d4 b6 | d4 b6 Nf3 Bb7 Nc3 Nf6 e3 e6 Bd3 Bb4
+M1603-1979 e4 d6 | e4 d6 d3 Nf6 Nf3 e5 g3 Bg4 Bg2 Nc6 O-O
+M1603-1152 Knight Opening | Nf3 Nf6 d4 g6 c3 Bg7 Bg5 O-O Nbd2 d5
+M1603-2528 Knight Opening | Nf3 d5 g3 Nc6 Bg2 e5 d3 Nf6 O-O Bg4 Nbd2
+M1603-1268 Larsen | b3 d5 Bb2 c6 g3 Nf6 Bg2 g6 f3 Bg7
+M1603-3704 Knight Opening | Nf3 e6 d3 Be7 g3 Nf6 Bg2 h6 O-O d6 e4
+M1603-2572 French | e4 e6 d4 d5 Nd2 c5 c3 Qb6 Ne2 Nc6
+M1603-1890 Sicilian | e4 c5 Ne2 d6 c4 Nf6 Nbc3 g6 d3 Bg7 g3
+M1603-0836 Indian Game | d4 Nf6 c4 e5 Nc3 exd4 Qxd4 Nc6 Qd1 Bc5 Nf3 d6
+M1603-1903 English | c4 e5 g3 Nf6 Bg2 Nc6 Nc3 Bc5 e3 O-O Nge2
+M1603-1786 Queen's Pawn | d4 d5 Nf3 Nf6 h4 c6 Bg5 e6 e3 Nbd7
+M1603-2054 d4 d6 | d4 d6 e3 Nf6 h3 g6 Bd3 Bg7 Nf3 O-O c4
+M1603-0537 King's Fianchetto | g3 Nf6 Bg2 d5 Nf3 c6 Ne5 e6 d4 c5
+M1603-0851 Open Game | e4 e5 Nf3 Nc6 Bb5 Nf6 d3 d6 h3 a6 Ba4 b5 Bb3
+M1603-0736 d4 e6 | d4 e6 c4 Nf6 e3 Bb4+ Bd2 Be7 Bc3 O-O
+M1603-1875 Knight Opening | Nf3 d5 g3 Nc6 Bg2 Nf6 O-O e5 d3 Bd6 Bg5
+H0122 Indian Game | d4 Nf6 e3 e6 Bd3 d5 Nf3 c5 c3 c4 Bc2 Be7 Nbd2 O-O Qe2
+H1709 Open Game | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 Be3 Bxe3 fxe3
+H0328 Open Game | e4 e5 c3 Nc6 Bb5 Nf6 d3 Bc5 Bg5 h6 Bh4
+H0057 French | e4 e6 d3 d6 Nd2 c6 g3 b6 Bg2 Bb7 Ngf3
+H1766 d4 g6 | d4 g6 c4 Bg7 Nc3 e6 e4 Ne7 f4 d5
+H0006 e4 Nc6 | e4 Nc6 d4 e5 dxe5 Nxe5 Nf3 Qf6 Nxe5 Qxe5 Nc3
+H1476 Indian Game | d4 Nf6 Nf3 g6 e3 Bg7 Nbd2 d6 Bd3 a5 O-O O-O Re1 Nfd7 e4 e5
+H0689 Indian Game | d4 Nf6 Bf4 e6 e3 c5 c3 Nc6 Nf3 Nh5 Bg5
+H0084 Knight Opening | Nf3 Nf6 e3 e6 d4 g6 Bd3 Bg7 c4 d5 Nc3 dxc4 Bxc4
+H1491 Knight Opening | Nf3 e6 g3 d5 Bg2 c5 d4 Nc6 c3 cxd4 cxd4 Bb4+ Bd2
+H0723 Queen's Pawn | d4 d5 Nf3 Nf6 g3 e6 Bg2 Be7 O-O O-O c4 Nbd7 Nc3
+H1626 Caro-Kann | e4 c6 Nf3 d5 e5 Bf5 d4 e6 Bd3 Bxd3 Qxd3 Nd7
+H1429 Indian Game | d4 Nf6 c4 d5 Nc3 e6 Bg5 Be7 e3 h6
+H0822 e4 d6 | e4 d6 d4 Nf6 Nc3 g6 h3 Bg7 Be3 O-O Qd2 e5
+H1352 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Bf5 Be2 e6 a3 Nc6 Nf3
+H1954 Sicilian | e4 c5 c4 e5 Nc3 d6 g3 Nc6 Bg2 Be7 d3 Nf6 Nge2 O-O O-O
+H1684 Sicilian | e4 c5 Nc3 a6 g3 Nc6 d3 d6 Be3 Bd7 Qd2 Nf6
+H1458 Sicilian | e4 c5 f4 Nc6 Nf3 h6 d3 b6 c3 Bb7 Be3
+H1081 Indian Game | d4 Nf6 e3 e6 f4 c5 c3 a6 Bd3 Nc6 Nf3 d5
+H0298 Queen's Pawn | d4 d5 c4 c6 Nf3 e6 Nc3 Nf6 g3 Nbd7
+H0138 Larsen | b3 c6 Bb2 d5 Nf3 Nf6 e3 Bf5 h3 e6 g4 Bg6 Ne5 Nbd7
+H1284 d4 e6 | d4 e6 Nc3 d5 e3 Nf6 Nf3 Be7 Bb5+ Bd7 Bd3 c5
+H1171 Knight Opening | Nf3 e6 d4 d5 g3 c6 Bg2 Nd7 O-O Bd6 c4
+H1248 Queen's Pawn | d4 d5 Nf3 e6 Bg5 Nf6 Bh4 Be7 c3 h6 Bg3 O-O Nbd2 b6 e3
+H0341 English | c4 Nf6 Nc3 e6 Nf3 d5 e3 c5 d4 cxd4 Nxd4 Nc6 cxd5 exd5 Bb5
+H0782 Open Game | e4 e5 d3 Nc6 Be3 d5 exd5 Qxd5 Nc3 Qd8
+H0009 Sicilian | e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 e5 Bf5
+H1672 Indian Game | d4 Nf6 Bf4 e6 h3 d5 e3 c5 c3 Nc6
+H1596 d4 d6 | d4 d6 c4 e5 Nf3 e4 Ng5 f5 Nc3 Nf6 g3 h6 Nh3 g5 Bg2
+H0179 Indian Game | d4 Nf6 c4 g6 Nc3 d6 Nf3 Bg7 Bg5 O-O e3 c5 d5
+H1125 Queen's Pawn | d4 d5 Nf3 e6 Bf4 Nf6 e3 Bd6 Bg3 Bxg3 hxg3 h6 Nbd2
+H0867 d4 c5 | d4 c5 e3 e6 a3 d5 dxc5 Bxc5 b4 Bd6 Bb2
+H0076 Sicilian | e4 c5 Nf3 g6 c3 Bg7 d4 cxd4 cxd4 d5 e5 Nc6 Nc3 Bg4 Be3
+H0098 Indian Game | d4 Nf6 c4 e5 e3 Nc6 d5 Bb4+ Bd2 Bxd2+ Qxd2 Ne7 Bd3 d6 e4
+H1471 Open Game | e4 e5 f4 Bc5 Nf3 d6 c3 Nc6 d4 exd4 cxd4 Bb6 Nc3
+H1170 d4 d6 | d4 d6 Nf3 Nf6 Bf4 g6 Nc3 Bg7 Qd2 O-O Bh6
+H0035 Caro-Kann | e4 c6 d4 d5 exd5 cxd5 Bd3 Nf6 Nf3 Nc6 h3 e6 c4 Bb4+ Nc3
+H0039 Queen's Pawn | d4 d5 Nf3 c6 Bf4 Nf6 e3 Bf5 c4 e6 Nc3 Bd6 Qb3
+H0969 French | e4 e6 Nc3 d5 exd5 exd5 d4 Nf6 Be2 Bd6 Nf3 O-O O-O
+H0949 Open Game | e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 O-O Nxe5 dxe5 Nc5 f4 c6
+H1387 Caro-Kann | e4 c6 d4 d5 exd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bb5
+H0757 English | c4 e6 Nf3 d5 cxd5 exd5 Nc3 Nf6 d4 Nc6
+H1223 French | e4 e6 Nf3 d5 exd5 exd5 d4 Nf6 Bg5 Bd6 Bd3 Bg4 Nbd2 O-O O-O
+H0992 Open Game | e4 e5 d3 Nf6 Nf3 d5 Be2 dxe4 Nxe5 exd3 Nxd3
+H0217 English | c4 e6 e4 c6 Nc3 d5 exd5 exd5 cxd5 cxd5 d4 Nf6 Nf3 Be7 Be2 O-O
+H0772 d4 c5 | d4 c5 c3 d5 Nf3 Nf6 e3 Nc6 Be2 Bg4
+H0719 Queen's Pawn | d4 d5 c4 dxc4 Nf3 Nf6 e3 Bg4 Bxc4 e6 a3 Bd6 O-O O-O Nbd2
+H1265 French | e4 e6 Bc4 d5 exd5 exd5 Bb5+ c6 Be2 Nf6 Nf3 Be7 O-O O-O Re1
+H0510 Indian Game | d4 Nf6 c4 g6 Nc3 d5 e3 Bg7 h3 c6 Nf3 Nbd7 Qc2 O-O Bd2
+H0963 Indian Game | d4 Nf6 Nf3 d6 g3 g6 Bg2 Bg7 O-O O-O c3 Nbd7 Bf4 c6
+H0839 French | e4 e6 e5 d5 d4 f6 Nf3 Nc6 exf6 Nxf6
+H1928 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qd6 Nf3 Nf6 d4 c6 g3 Bf5 Bf4 Qd8 Bg2 e6
+H1623 d4 e6 | d4 e6 Nf3 c5 e3 cxd4 exd4 Nf6 Bd3 Be7 O-O O-O c3 Nc6 Qe2 d5
+H0908 Indian Game | d4 Nf6 g3 d5 Nf3 h6 Bg2 e6 Nbd2 Bd6
+H1378 Larsen | b3 e6 Bb2 f5 c4 Nf6 e3 Be7 d4 O-O Be2 b6 Nf3 Bb7 h3
+H1360 English | c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bc5 Bg2 O-O O-O
+H1589 Sicilian | e4 c5 Nf3 d6 Nc3 Nf6 d4 cxd4 Nxd4 a6 Bg5 e6 Qf3 Be7 Bc4 Bd7
+H0983 Alekhine | e4 Nf6 e5 Nd5 c4 Nb6 c5 Nd5 d4 d6 cxd6 cxd6 Nf3
+H0709 Indian Game | d4 Nf6 Bf4 c5 c3 cxd4 cxd4 d5 h3 Nc6 e3
+H1418 Queen's Pawn | d4 d5 c4 e6 Nf3 Nf6 Nc3 Be7 e3 b6 Be2 Bb7 O-O O-O
+H0054 French | e4 e6 f4 d5 e5 c5 Nf3 Nc6 c3 Nge7 d4 Nf5 Bd3
+H0019 Queen's Pawn | d4 d5 Nf3 Nf6 Bf4 Bf5 Nbd2 e6 e3 a6 Bd3 Bxd3 cxd3
+H0334 French | e4 e6 d3 d5 Nd2 Nf6 g3 Be7 Bg2 O-O Ngf3
+H0160 Knight Opening | Nf3 Nc6 d3 e5 h3 Nf6 Bg5 d6 Nbd2 h6 Bh4 Be7 e4
+H1305 d4 e6 | d4 e6 c4 f5 f4 Nf6 Nf3 d6 e3 Be7
+H1427 French | e4 e6 d4 d5 exd5 exd5 Bd3 Nf6 Bg5 Bd6 Nf3 O-O O-O
+H0650 Alekhine | e4 Nf6 e5 Nd5 d4 d6 exd6 cxd6 c4 Nb6 Be2 g6 Be3 Bg7 Nc3 O-O
+H1007 Queen's Pawn | d4 d5 Bf4 Nc6 e3 Nf6 Nd2 e6 c3 Bd6 Bg5 h6
+H1051 Sicilian | e4 c5 b3 e6 Bb2 Nc6 Nf3 Nf6 e5 Nd5 c4 Nb6 Na3
+H1137 Indian Game | d4 Nf6 c4 e6 Nc3 d5 e3 c5 Nf3 Nc6 a3 a6 h3 dxc4 Bxc4 b5
+H1890 Indian Game | d4 Nf6 Bf4 g6 e3 Bg7 h3 d5 Be2 c5 c3 Qb6 Qb3
+H1675 d4 g6 | d4 g6 e4 d6 h3 Bg7 Nf3 Nf6 Bd3 O-O c3 Nbd7 Be3 e5 d5 c6
+H0523 Indian Game | d4 Nf6 c4 e6 Nf3 d5 Nc3 c5 cxd5 exd5 e3 Nc6 Bb5
+H0799 English | c4 c5 g3 Nc6 Bg2 g6 e3 Bg7 Nf3 d6 O-O e5 Nc3
+H0443 Open Game | e4 e5 Nc3 Nf6 Nf3 Nc6 Bc4 Bc5 d3 h6 Be3 Bxe3 fxe3 d6
+H1029 Queen's Pawn | d4 d5 c4 e6 Nf3 Nf6 e3 c5 Nc3 Nc6 a3
+H1832 Indian Game | d4 Nf6 c4 e6 Nc3 Bb4 Qc2 c5 Nf3 cxd4 Nxd4 Nc6 Nf3 O-O
+H1960 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Bc4 Bf5 Nge2 e6 O-O Be7 f3 O-O
+H1678 French | e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O
+H0091 Sicilian | e4 c5 c3 e6 d4 d5 Bb5+ Bd7 Bxd7+ Qxd7 e5 Nc6 Be3 b6 Ne2
+H1971 Queen's Pawn | d4 d5 g3 e6 Bg2 Nf6 Nf3 c5 O-O Nc6 c3 Be7 a3 O-O
+H0682 d4 e6 | d4 e6 Nf3 Nf6 Bg5 d5 e3 c5 Be2 cxd4 Nxd4 Be7
+H1774 French | e4 e6 Nf3 Be7 Bc4 d6 O-O Bd7 d3 Nf6 c3
+H1240 Sicilian | e4 c5 Nf3 d6 g3 g6 Bg2 Bg7 c3 Nc6 O-O Nf6 Re1 O-O
+H0796 Sicilian | e4 c5 d3 Nf6 Be2 d6 Nf3 e5 h3 Be7
+H1979 Queen's Pawn | d4 d5 c4 Nf6 e3 Bf5 Nc3 e6 Nf3 Bb4 Bd2 O-O a3
+H1144 Sicilian | e4 c5 c4 Nc6 Nc3 a6 g3 Nf6 Rb1 e6 Bg2
+H0948 Scandinavian | e4 d5 exd5 Nf6 Nc3 Nxd5 Bc4 c6 Nf3 e6 O-O Nd7 d3 N7f6 Bg5 Be7
+H1586 Queen's Pawn | d4 d5 Nc3 e6 Nf3 Nf6 Bg5 h6 Bh4 Bb4 Qd3
+H0190 Sicilian | e4 c5 f4 e6 Nf3 a6 Be2 b5 O-O Bb7 e5 d6
+H0688 e4 d6 | e4 d6 d4 Nf6 Nc3 Nbd7 Nf3 e5 dxe5 dxe5 Bg5 Be7 Bc4 O-O O-O
+H0654 Indian Game | d4 Nf6 Nf3 c5 Nc3 cxd4 Nxd4 e5 Nf3 Nc6 Bg5 Be7 e3 O-O Bb5
+H0528 Open Game | e4 e5 Nc3 Nf6 Nf3 Nc6 Bd3 Bc5 O-O d6 a3
+H1316 French | e4 e6 d4 d5 exd5 exd5 Be2 Nc6 c3 Nf6 Bg5 Bd6 Nf3
+H1557 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qa5 a3 Nc6 d3 Nf6 Bd2 Bf5 h3 e5 g4
+H1421 Knight Opening | Nf3 Nf6 g3 g6 Bg2 Bg7 c3 O-O d4 c6
+H1522 Queen's Pawn | d4 d5 Nf3 c5 c3 Nf6 g3 Nc6 Bg2 e6 O-O Be7 Nbd2 O-O Re1
+H0577 French | e4 e6 Nf3 d5 exd5 exd5 d4 Bd6 Bd3 Bg4 h3 Bh5 g4 Bg6 Bxg6 hxg6
+H0342 Open Game | e4 e5 d3 Bc5 a3 Nc6 c3 d6 b4 Bb6 Nf3 Bg4 h3 Bh5 g4 Bg6
+H0042 Alekhine | e4 Nf6 e5 Nd5 c4 Nb6 a4 d6 a5 N6d7
+H0817 Indian Game | d4 Nf6 c4 g6 Nc3 Bg7 Nf3 d5 e3 O-O Be2 c5 dxc5 dxc4 O-O Na6
+H0371 Knight Opening | Nf3 Nf6 c4 c5 g3 g6 Bg2 Bg7 O-O O-O Nc3 Nc6 Rb1 a6 d3 Rb8
+H0350 English | c4 Nf6 Nc3 e6 g3 Bb4 Bg2 Nc6 Nf3 b6 O-O Bb7 d3 d5
+H0980 King's Fianchetto | g3 b6 e4 Bb7 Bg2 e6 Nc3 Nf6 d3 Bb4 Bg5 h6
+H0728 d4 e6 | d4 e6 c4 d5 Nc3 Bb4 Nf3 Ne7 Bf4 O-O e3 Nd7 Bd3 c5
+H0761 Knight Opening | Nf3 c6 c4 Nf6 e3 g6 b3 Bg7 Bb2 d6 d4 O-O Nbd2 Nbd7 Be2
+H1274 Dutch | d4 f5 Qd3 e6 Nf3 Nf6 g3 Be7 Bh3 O-O O-O
+H1178 Scandinavian | e4 d5 exd5 Qxd5 Nf3 Qd8 Nc3 e6 d4 Bd6 Be3 Nf6 Bc4 b6
+H1726 Alekhine | e4 Nf6 Nc3 d6 d4 e6 f3 Be7 Be3 a6
+H1975 French | e4 e6 Nf3 d5 e5 c5 c3 Nc6 d4 cxd4 cxd4
+H1254 d4 b6 | d4 b6 e4 Bb7 d5 Nf6 Nc3 e6 Bg5 exd5 exd5
+H1976 e4 d6 | e4 d6 f4 e6 Nf3 c5 Bb5+ Bd7 Qe2 Nc6
+H0323 Open Game | e4 e5 f4 Nc6 Nf3 d5 exd5 Qxd5 Nc3 Qe6
+H0911 Knight Opening | Nf3 d5 g3 Nc6 Bg2 e5 d4 e4 Ne5 Nxe5 dxe5 f6 exf6 Nxf6
+H0116 Knight Opening | Nf3 e6 Nc3 d5 d4 Nf6 Bg5 Be7 Bxf6 Bxf6 e4 dxe4 Nxe4 Nd7 Nxf6+ Nxf6
+H0586 Sicilian | e4 c5 c3 Nf6 e5 Nd5 Nf3 Nc6 Bc4 Nb6 Bb3 c4 Bc2
+H0647 Sicilian | e4 c5 Bc4 e6 d3 d6 Nc3 Nf6 Nf3 Nbd7 O-O a6 Bb3 b5 a4
+H0474 e4 Nc6 | e4 Nc6 Nf3 e5 Bb5 d6 d4 exd4 O-O Bg4 Qxd4 Bxf3 gxf3 Qf6 Bxc6+ bxc6
+H1882 French | e4 e6 d4 d5 exd5 exd5 Nf3 Bg4 Be2 Nf6 O-O Bd6 Bg5 O-O
+H0429 English | c4 e5 g3 Nf6 Bg2 c6 d4 e4 Nc3 d5 cxd5 cxd5 Bg5 Bb4
+H1600 King's Fianchetto | g3 e5 Bg2 Nf6 c3 d5 d4 Nc6 dxe5 Nxe5 Nf3 Bd6 O-O Be6 Bf4
+H1719 d4 c5 | d4 c5 d5 d6 e4 g6 Nc3 Bg7 Nf3 Nf6 a3 O-O h3 a6
+H0183 Queen's Pawn | d4 d5 Nf3 Nc6 g3 h5 Bg2 e6 O-O Be7 c3 h4
+H1965 d4 c6 | d4 c6 Nf3 d5 g3 Nf6 Bg2 Nbd7 e3 Qc7
+H0550 Open Game | e4 e5 Nc3 Nc6 Nf3 Nf6 Bb5 d6 d3 Bd7 Bg5 Be7
+H0048 Open Game | e4 e5 Nf3 Nf6 d3 Bd6 Bg5 O-O Nc3 h6
+H0902 Queen's Pawn | d4 d5 e3 Nc6 h3 g6 Nc3 Bg7 a3 e5
+H1230 Sicilian | e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nxc6 bxc6
+H0763 French | e4 e6 d4 c5 Nc3 cxd4 Qxd4 a6 Nf3 b5 a3 Bb7 Bf4 Nc6 Qd2 Nf6
+H1555 English | c4 e5 Nc3 Nf6 d3 Bb4 g3 O-O Bg2 Nc6 Bg5
+H1913 Knight Opening | Nf3 d5 d4 Nc6 e3 Nf6 Be2 Bf5 Bd3 e6
+H0361 Scandinavian | e4 d5 exd5 Nf6 Nc3 Nxd5 Nxd5 Qxd5 d4 Qe4+ Ne2
+H1024 Sicilian | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nxc6 bxc6 Bd3 Bg7
+H1956 Caro-Kann | e4 c6 Nf3 d5 exd5 cxd5 Be2 Nf6 Nc3 Nc6 d4
+H1736 Alekhine | e4 Nf6 Nc3 d6 g3 e5 Bg2 Be7 Nge2 Nbd7 O-O b6 d3 Bb7 f4
+H1490 Sicilian | e4 c5 Bc4 e6 Nc3 Nf6 Qe2 a6 e5 d5
+H1220 e4 Nc6 | e4 Nc6 d4 d5 e5 Bf5 f4 Qd7 Nf3 e6 c3 Be7 Bb5
+H0907 Queen's Pawn | d4 d5 e3 c6 f4 Nf6 Nf3 Ne4 Nc3 Bf5
+H0272 English | c4 c5 g3 d6 Nc3 Nc6 Bg2 g6 Nf3 Bg7 e3 Nf6
+H0354 d4 c5 | d4 c5 dxc5 e6 Nf3 Bxc5 b3 Qf6 c3 Nc6
+H1870 Knight Opening | Nf3 d5 g3 Nc6 Bg2 e5 d4 exd4 Nxd4 Nxd4 Qxd4 Be6 O-O c6 Nc3
+H1043 Knight Opening | Nf3 b6 g3 c6 Bg2 Bb7 O-O d5 c4 Nf6 b3 e6 Bb2 Be7 d3 O-O
+H0302 d4 e6 | d4 e6 Bf4 d5 h3 Nf6 a3 Bd6 Bxd6 Qxd6 e3
+H1258 d4 d6 | d4 d6 d5 c6 dxc6 Nxc6 c4 Bd7 Nc3 Ne5 Nf3
+H0823 Indian Game | d4 Nf6 Nc3 d5 Bf4 e6 a3 c5 e3 c4 Nf3 Bd6 Bg3 O-O Be2
+H1072 Indian Game | d4 Nf6 c3 g6 e3 Bg7 Nf3 c5 Nbd2 cxd4 cxd4 O-O Be2
+H0774 Sicilian | e4 c5 Nc3 d6 f4 e6 Nf3 Be7 d3 a6 Be2
+H0369 Open Game | e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 h3 Na5 Bb3
+H0857 Sicilian | e4 c5 Nc3 e6 g3 Nc6 Bg2 Nf6 Nge2 d5 exd5 Nxd5 O-O Be7 d4
+H0958 Knight Opening | Nf3 d5 g3 Nf6 Bg2 e6 O-O c5 d3 Nc6 Nbd2 Be7 e4 O-O Re1
+H0683 Open Game | e4 e5 Nf3 d6 Nc3 Nf6 Bc4 Be7 d3 c6 h3 b5 Bb3
+H0618 e4 g6 | e4 g6 Nf3 Bg7 Bc4 e6 d4 Ne7 Bb3 O-O c4 d5 cxd5 exd5
+H1893 Sicilian | e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4
+H0593 d4 e6 | d4 e6 Nf3 d5 e3 c5 c4 cxd4 Nxd4 Nc6
+H0034 d4 e6 | d4 e6 Nf3 d5 Bf4 Be7 e3 Nf6 c4 O-O Nc3
+H0420 Caro-Kann | e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Bb5 a6 Ba4 Nf6 Nc3 Bf5 Ne5
+H1420 Knight Opening | Nf3 Nc6 g3 Nf6 Bg2 g6 O-O d5 d3 e5 Nc3 d4 Ne4
+H1187 French | e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 Qb3 cxd4 Qxb6 axb6 Nxd4 Nc6
+H1872 d4 c5 | d4 c5 e3 Nf6 Nc3 e6 Nf3 Be7 Be2 O-O O-O a6 e4
+H1133 Caro-Kann | e4 c6 f4 d5 exd5 cxd5 Nf3 Nc6 d4 Nf6
+H0100 d4 e6 | d4 e6 e4 d5 e5 c5 Nf3 cxd4 Nxd4 Bc5 c3 Ne7
+H0600 Open Game | e4 e5 Bc4 Nc6 d3 h6 Qf3 Nf6 Qg3 d6
+H0403 Indian Game | d4 Nf6 g3 d5 Bg2 e6 Bg5 c5 c3 cxd4 cxd4 Bb4+ Nd2 Nc6 a3
+H0086 English | c4 d6 e3 e5 Nf3 f5 d3 Nf6 Be2 Be7 b4
+H0770 d4 g6 | d4 g6 c4 Bg7 Nc3 d6 e4 Nc6 Nf3 Bg4 d5 Nd4
+H1353 Queen's Pawn | d4 d5 c4 c6 Nc3 Nf6 e3 e6 Nf3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7
+H0956 Open Game | e4 e5 d3 Nc6 Be2 Nf6 Nf3 Bc5 O-O O-O Nc3
+H1828 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qd8 d3 Bf5 Be3 e6 Qd2 Nc6 O-O-O h6 Nf3 Nf6
+H0929 Indian Game | d4 Nf6 Nf3 e6 Bf4 d5 e3 Bd7 c3 Be7 Nbd2 O-O Be2 Nh5
+H0248 Sicilian | e4 c5 d3 d6 Nc3 Nf6 Nf3 e6 Bg5 Be7 Be2
+H1288 Open Game | e4 e5 Nc3 Nc6 Bc4 Be7 d3 Nf6 f4 d6 Nf3
+H1881 e4 d6 | e4 d6 d3 Nf6 c3 e5 Nd2 c5 Qe2 Nc6 Ngf3 g6 g3
+H0802 e4 g6 | e4 g6 d4 Bg7 Nf3 e6 Nc3 Ne7 Be3 O-O Bc4 d5
+H1362 English | c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 Nh6 e4 d6
+H0066 French | e4 e6 d4 b6 c4 Bb7 Nc3 Bb4 Bd3 f5 Qe2 Nf6
+H1547 Sicilian | e4 c5 d4 cxd4 Qxd4 Nc6 Qd1 d6 Nd2 g6 Nb3 Bg7
+H0609 Open Game | e4 e5 Bc4 Nf6 Nc3 Nc6 d3 d6 Bg5 Be7
+H1888 Sicilian | e4 c5 Bc4 e6 Nc3 a6 d3 b5 Bb3 Nc6 Nge2 Na5 Ng3
+H1861 Caro-Kann | e4 c6 d4 d5 exd5 cxd5 c3 Nf6 Bd3 Bg4 Ne2 e6 h3
+H0351 Open Game | e4 e5 Bc4 a6 a4 Bc5 Nf3 d6 h3 h6
+H1588 French | e4 e6 d4 c6 Nf3 d5 exd5 cxd5 Bd3 Nc6 h3 Nf6 c3 Bd6 O-O
+H1934 Open Game | e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 Bxc6 bxc6 O-O d6 d3 Bxc3 bxc3
+H1329 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qd8 Nf3 Nf6 Bb5+ c6 Ba4 Bg4 O-O e6 d3 Be7
+H1790 Open Game | e4 e5 d4 exd4 Qxd4 Nc6 Qa4 d6 Nf3 Bd7
+H1310 Larsen | b3 Nf6 Bb2 g6 g3 Bg7 Bg2 O-O c3 d6 d4
+H0692 Indian Game | d4 Nf6 h3 g6 Nf3 Bg7 Bf4 d6 Bh2 O-O e3 Nbd7 Be2
+H0696 Queen's Pawn | d4 d5 e3 c6 Nf3 Bf5 c4 e6 Bd3 Bg6 Bxg6 hxg6 cxd5 exd5
+H1796 e4 d6 | e4 d6 f4 c5 Nf3 g6 Bc4 Nf6 Nc3 Nc6 O-O
+H0615 Sicilian | e4 c5 Bc4 d6 Nc3 e6 a3 Be7 d3 Nf6 Nf3 a6 h3 Qc7 Ba2
+H1966 English | c4 Nf6 g3 g6 Bg2 Bg7 Nc3 c6 e3 d5 cxd5 cxd5 d4
+H0897 d4 e6 | d4 e6 Nf3 Nf6 Bg5 h6 Bh4 c5 c3 cxd4 cxd4 Bb4+ Nbd2
+H0401 Larsen | b3 e6 Bb2 d5 d3 f5 Nd2 Nf6 g3 Bd6 Bg2
+H0011 Knight Opening | Nf3 d5 g3 d4 d3 Nc6 Bd2 h6 Bg2 e5 O-O Nf6
+H1860 Queen's Pawn | d4 d5 Nf3 c6 e3 Nf6 Bd3 Bg4 Nbd2 e6 a3 Nbd7 c4 Bd6
+H1648 French | e4 e6 g3 d5 Bg2 dxe4 Bxe4 c6 d3 Nf6 Bg2
+H1705 d4 e6 | d4 e6 Nf3 c5 e3 cxd4 Nxd4 a6 c4 b6 Nc3
+H0730 Caro-Kann | e4 c6 Nf3 d5 exd5 cxd5 d4 Bg4 Be2 Nf6 c3 Nc6 Be3 Qc7
+H1788 d4 d6 | d4 d6 c3 Nd7 Nf3 b6 g3 Bb7 Bg2 Ngf6 O-O e5 e3
+H0360 Open Game | e4 e5 Nc3 Nc6 Bc4 h6 d3 Nf6 Nge2 Bb4 Ng3 O-O Bd2 d6
+H1677 Queen's Pawn | d4 d5 Nf3 Nf6 c3 Bf5 Bf4 Nc6 Nbd2 e6 e3 h6 h3
+H0263 Knight Opening | Nf3 d6 c4 e5 g3 f5 Bg2 Nf6 O-O Be7 b3 O-O
+H1867 Open Game | e4 e5 d4 exd4 Qxd4 Nc6 Qd2 Bb4 c3 Bd6 Nf3 Nf6 Bd3 O-O
+H0603 d4 e6 | d4 e6 Bf4 d5 Nc3 c5 e3 cxd4 exd4 Bb4 Ne2 Ne7 Qd3
+H1267 e4 g6 | e4 g6 d4 Bg7 Nf3 d6 Nc3 Nf6 Be3 O-O Qd2 Na6 h3 c5 dxc5 Nxc5
+H0204 e4 d6 | e4 d6 Nf3 Nf6 Nc3 g6 Bc4 Bg7 O-O O-O
+H1440 Indian Game | d4 Nf6 e3 e6 c4 d5 Nf3 Be7 Bd3 O-O b3 c5 Bb2 Nc6 a3
+H1313 English | c4 e5 Nc3 Nf6 e4 Nc6 Nf3 Bb4 Bd3 O-O O-O d6 a3
+H0852 Indian Game | d4 Nf6 Nf3 c5 d5 b5 a4 b4 c4 d6 b3 Bf5 Bb2 g6 Nbd2
+H1687 e4 Nc6 | e4 Nc6 Nf3 g6 d4 Bg7 d5 Ne5 Nxe5 Bxe5 a4 c6 f4 Bg7
+H0576 Open Game | e4 e5 Nf3 d6 h3 Nf6 Nc3 Nc6 Bb5 a6 Ba4 b5
+H0439 Indian Game | d4 Nf6 c3 d6 Nf3 c6 Bf4 g6 Bg3 Bg7 Qb3 O-O e3
+H1018 English | c4 c5 g3 Nc6 Bg2 d6 Nf3 Nf6 O-O g6 Nc3 Bg7 e3 O-O
+H0175 King's Fianchetto | g3 e5 Bg2 d5 c4 dxc4 Qa4+ Bd7 Qxc4 Nc6 d3 Nf6 Nf3 Bb4+ Nc3 Be6
+H1640 Knight Opening | Nf3 c5 g3 Nc6 d4 cxd4 Nxd4 g6 Bg2 Bg7 Nxc6 bxc6 c4
+H1941 Sicilian | e4 c5 f4 d5 Bb5+ Bd7 Bxd7+ Qxd7 Nc3 d4 Nb1 e6 d3 Bd6
+H1658 Caro-Kann | e4 c6 d4 d5 e5 Bf5 c4 e6 c5 Nd7 Nc3
+H0649 Sicilian | e4 c5 Bc4 g6 d3 Nc6 Bd2 Bg7 Nc3 Nf6 h3 O-O Nf3
+H1762 Queen's Pawn | d4 d5 Bf4 Nf6 Nf3 Bf5 e3 e6 Nc3 a6 Nh4 Bg6 a3 c5
+H1798 Caro-Kann | e4 c6 Nf3 d5 exd5 cxd5 d4 Bf5 Nc3 e6 Bf4 a6
+H0261 French | e4 e6 d4 d5 e5 c5 c3 Nc6 Be3 Qb6 Qd2 cxd4 cxd4 Bd7 Nf3 Rc8
+H0596 d4 g6 | d4 g6 Nf3 Bg7 Bg5 c5 e3 Qb6 b3 Nc6 c3
+H0637 Caro-Kann | e4 c6 Nc3 d5 d4 dxe4 Nxe4 Nf6 Nxf6+ exf6 Nf3 Na6 a3 Nc7 h3 Bd6
+H1910 Larsen | b3 e5 Bb2 d6 d3 Nc6 e4 Nge7 Nd2 g6
+H1752 Scandinavian | e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Bf5 Nf3 c6 Bd2 Qc7 a4 Nd7 Bc4 e6
+H1655 Queen's Pawn | d4 d5 Nc3 Nf6 Bg5 e6 e4 Be7 e5 Nfd7 Bxe7 Qxe7 f4
+H0552 Indian Game | d4 Nf6 c4 e6 Nf3 d5 e3 b6 Qc2 Ba6 a3 Be7
+H0975 Indian Game | d4 Nf6 c3 g6 g3 Bg7 Nf3 c5 Bg2 b6 O-O Bb7
+H1464 Open Game | e4 e5 Bc4 Nf6 Nc3 Nc6 d3 Bb4 Bd2 O-O Nge2
+H0192 Scandinavian | e4 d5 exd5 Nf6 d4 Nxd5 c4 Nf6 Nc3 e5 d5 c6
+H1785 Queen's Pawn | d4 d5 c4 dxc4 e3 e6 Bxc4 c5 Ne2 a6 a3 Nc6
+H0667 Alekhine | e4 Nf6 Nc3 e6 Nf3 d5 exd5 exd5 d3 Qe7+ Qe2
+H0872 Knight Opening | Nf3 f5 g3 Nf6 Bg2 g6 O-O Bg7 d3 d6 Nbd2 Nc6 e4 O-O exf5 Bxf5
+H0646 d4 e6 | d4 e6 Nf3 Nf6 c4 c5 g3 cxd4 Nxd4 Nc6
+H1808 Indian Game | d4 Nf6 e3 d5 Bd3 Nc6 f4 e6 c3 Be7 Nd2
+H0886 English | c4 c5 Nc3 e6 e4 a6 d4 cxd4 Qxd4 Nc6 Qd1 b6 Bd2 Bb7 Be2 Qc7
+H0977 English | c4 c5 Nc3 Nc6 g3 e5 Bg2 Nge7 a3 g6 e3 Bg7 e4 Nd4 d3 O-O
+H0141 Knight Opening | Nf3 c5 g3 g6 Bg2 Bg7 O-O Nc6 c4 d6 Nc3 e5 e3 Nge7 d4
+H0930 d4 c5 | d4 c5 Nf3 cxd4 Nxd4 Nc6 c4 g6 Nc3 Bg7 e3 Nf6
+H1026 French | e4 e6 Nc3 d5 exd5 exd5 d3 Nf6 Nf3 Be7 Bf4 c6 Be2
+H1536 Queen's Pawn | d4 d5 Nf3 Nc6 Bg5 h6 Bf4 Nf6 e3 e6 h4 Be7 Nc3 O-O
+H0525 e4 b6 | e4 b6 Nf3 Bb7 Nc3 e6 d4 Bb4 Bd3 Nf6
+H0244 Sicilian | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nxc6 bxc6
+H1742 Sicilian | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Bb5+ Bd7 Nc3 a6 Bxd7+ Nbxd7 O-O g6
+H0581 French | e4 e6 d3 c5 Nd2 Nc6 Ngf3 d6 g3 Nf6 Bg2
+H0182 Sicilian | e4 c5 Nc3 d6 g3 Nc6 Bg2 Nf6 a3 e5 d3 Nd4 Bg5 Be7
+H1692 Indian Game | d4 Nf6 Nf3 e6 g3 b6 Bg2 Bb7 O-O c5 e3 Be7 Re1 O-O c3
+H1931 Queen's Pawn | d4 d5 e3 Nf6 f4 c5 Bd3 e6 c3 c4 Bc2 b6 Nf3
+H0236 Sicilian | e4 c5 Nf3 Nf6 e5 Nd5 Be2 Nc6 O-O g6 Nc3
+H0426 Sicilian | e4 c5 Nc3 Nc6 Nf3 d6 Bc4 Nf6 O-O e6
+H1435 Open Game | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d3 Nf6 d4 g6 Nc3 Bg7 Bg5 O-O

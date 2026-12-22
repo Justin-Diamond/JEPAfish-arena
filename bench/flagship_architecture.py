@@ -244,14 +244,14 @@ def choices(table, data, interaction, omitted):
 
 def effects(attribution, trials, gaps):
     return f"""<section class="full experiments" id="effects"><h2>5 · What does JEPA contribute?</h2>
-<p><b>JEPAfish scored 51% against NNUE Benchmark at 60 + 0.6</b> and <a href="./?games=632">56.5% at 20 ms</a>. The benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four explicit heuristics per side and full search bounds. To separate these differences, the following tests use the earlier 20 ms event, fixed node budgets and controlled replays.</p>
+<p><b>JEPAfish scored 51% against NNUE Benchmark at 60 + 0.6</b> and <a href="./?games=632">56.5% at 20 ms</a>. The benchmark uses supervised training without JEPA, 201,481 parameters, 512 features, four explicit heuristics per side and full search bounds. The training comparison uses the earlier 20 ms event. The live test holds the evaluator fixed.</p>
 {attribution}
 <div class="prose"><p><b>Training.</b> Tiny JEPAfish and Tiny NNUE Benchmark each used 148,033 parameters and shared the same data order, initialization, explicit heuristics, classical rules and search. Only Tiny JEPAfish’s NNUE trained with the masked forecast objective and variance penalty. These terms changed many scores. Validation errors were 1.2051 and 1.2023 pawns, respectively. Tiny JEPAfish scored 49% directly, with a field difference of {interval(gaps["jepaVsNnue"])}.</p>
 <p><b>Play.</b> JEPAfish used its live forecast to set the window. The control used identical weights and a fixed ±40 cp window. A <a href="./?games=743">fixed window alone</a> scored 58% against full bounds with supervised weights, so that distinction matters.</p></div>
 <h3>Does the predictor save work?</h3>
 {trials}
-<p class="caption">Each row compares live JEPA with a fixed window. The 95% intervals for each budget come from resampling opening pairs within two cohorts of 50 and 200 pairs.</p>
-<div class="prose"><p>In the timed games, retries fell from 0.630 to 0.507 per move, a <b>19.4% reduction</b> using unrounded values. Wall time changed by −0.127 ms per move [−0.275, +0.025] and depth by −0.0006 ply [−0.028, +0.024]. A forecast and change calculation cost 6.9 μs in a warm microbenchmark. At depth five, JEPAfish searched 0.29% fewer nodes, though the interval also allows for an increase.</p>
+<p class="caption">Each row compares live JEPA with a fixed window. The 95% intervals resample opening pairs within cohorts. The last row uses 500 pairs and 5,000 resamples stratified by host type (732 local games, 268 cloud games).</p>
+<div class="prose"><p>At 60 + 0.6, <a href="./study-data/retry-1000.json">1,000 separate games</a> showed 13.3% fewer full-window retries per move (95% interval 12.2–14.4%). Mean time changed by +0.54 ms [−0.96, +2.02]. Both versions searched about 2.29 million nodes per move. The earlier 20 ms test found 19.4% fewer retries.</p>
 <p>At fixed depths five and six on the 500 boards, retries per position actually rose from 0.236 to 0.272 and from 0.320 to 0.368. The benefit depends on the search budget.</p><p>With full bounds, scores shifted at least 40 cp between successive depths (three to five) in 0.8%, 13.8% and 16.9% of transitions for narrow, middle and wide windows.</p>
 <p>The 24 estimates of explicit heuristics account for 6.25% of the vector and 11.32% of total squared change. Excluding them from the average while holding everything else fixed <a href="./study-data/forecast-channels.json">changed 35 of 500 windows</a>. These estimates can therefore influence search.</p>
 <p><a href="./?window=H0887">Seven choices changed</a> at 16,000 nodes. Three improved, three worsened and one tied. The change in average centipawn loss (ACPL) was +1.25 [−0.54, +4.34]. In one case an extra completed ply saved 100 cp. In another a lost ply cost 662 cp. The predictor reduced retries without a statistically clear gain in speed or strength.</p></div>
@@ -286,7 +286,7 @@ def replay_effects():
 <p><b>JEPA changed the search range on nearly half the turns.</b> Two searches replayed each decision with equal budgets and chose different moves in <b>3.56% of positions</b>. The timed match measured game results separately.</p>
 {range_example()}
 <div class="prose"><h3>What happened on the clock?</h3>
-<p>JEPAfish made 34,829 decisions after the opening moves in 500 games. The forecast selected ±20 centipawns on 3,763 turns, the default ±40 on 17,338 and ±60 on 13,728. It chose a nondefault width on 50.22% of turns.</p>
+<p>In the earlier 20 ms test, JEPAfish made 34,829 decisions after the opening moves in 500 games. The forecast selected ±20 centipawns on 3,763 turns, the default ±40 on 17,338 and ±60 on 13,728. It chose a nondefault width on 50.22% of turns.</p>
 <p>The engine only tries a window if it reaches an eligible search depth. It actually tried a nondefault width on 16,782 turns (48.18%). In 1,068 decisions it never tried any window.</p>
 <h3>What changed under equal budgets?</h3>
 <p>Before each JEPAfish turn, the replay restored the game history and cleared the 16 MiB cache. Both searches used the same evaluator and a budget of 16,000 nodes. Only the window policy differed. One followed JEPA’s forecast and the other stayed at ±40 centipawns.</p>
@@ -294,9 +294,9 @@ def replay_effects():
 <p>At least one choice differed in 376 of the 500 games. Each replay resumed the recorded game after the comparison. Alternative moves would lead to different positions, so these tests cannot show how many game outcomes would have changed.</p>
 <h3>Why did time barely change?</h3>
 <p>A wider first pass can examine more positions before a cutoff. A retry can reuse work from the first pass. With a flexible time target, the engine can also spend spare time on the next depth.</p>
-<p>Live JEPA triggered 17,671 retries across 34,829 moves. The fixed window triggered 21,922 across 34,822 moves. That saved about one retry every eight moves. The average number of nodes fell from 15,706 to 15,685, just 0.13%. The 95% interval for the difference ran from 121 fewer to 82 more nodes per move.</p>
-<p>Wall time fell from 25.821 to 25.693 ms per move, about 0.49%. Depth barely changed. With 170 wins, 165 draws and 165 losses, JEPAfish scored 50.5% [47.2%, 53.8%]. The clearest effect was fewer retries. The results show no consistent reduction in total work or clear gain in playing strength.</p></div>
-<p class="caption"><b>Scope.</b> The timed comparison used OpenBench tests 556 and 594 with a flexible 20 ms target. The replays used fresh caches and a fixed node budget. They isolate the effect of the window on those positions, without recreating the original clock or cache state.</p></section>"""
+<p>At 60 + 0.6, live JEPA triggered 97,269 retries in 71,495 moves. The fixed window triggered 112,222 in 71,519 moves. That saved about one retry every five moves. The share of moves needing any retry fell from 44.8% to 42.6%.</p>
+<p>The two versions averaged 1.084 seconds per move and reached depths of 14.70 and 14.68 plies. JEPAfish scored 48.85% [46.9%, 50.9%]. Fewer retries did not translate into a clear improvement in speed or playing strength.</p></div>
+<p class="caption"><b>Scope.</b> The original 500 games used OpenBench tests 556 and 594 with a flexible 20 ms target. The replays used fresh caches and a fixed node budget. They isolate the effect of the window on those positions, without recreating the original clock or cache state.</p></section>"""
 
 
 def feature_error():
@@ -346,7 +346,7 @@ def representation_checks():
 
 def size(table, bars, footprint, rows):
     return f"""<section class="full experiments" id="size"><h2>7 · Where the 197,633 parameters go</h2>
-<p>JEPAfish was the highest-rated neural engine under 2 MB in the Main Arena. Weiss 2, a classical engine, scored higher with a smaller file. Smallbrain 7 reached an estimated {rows["Smallbrain 7"]["estimate"]:,.0f} Elo with 394,753 parameters, almost twice as many as JEPAfish.</p>
+<p>In a separate external-only fit, Latent JEPAfish reached 2,712 Elo with the same parameter count as JEPAfish. Weiss 2, a classical engine, scored higher with a smaller file. Smallbrain 7 reached an estimated {rows["Smallbrain 7"]["estimate"]:,.0f} Elo with 394,753 parameters, almost twice as many as JEPAfish.</p>
 {table(["Component","Dimensions including biases","Learned parameters","Storage (bytes)"],[
     ["Shared piece-square table","768 × 192 + 192","147,648","590,592"],
     ["Scalar value","384 + 1","385","1,540"],

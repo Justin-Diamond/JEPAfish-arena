@@ -1,9 +1,11 @@
 # JEPAfish Main Arena and Speed Chess
 
-The [Main Arena](https://jepafish.com/?leaderboard=1) contains 7,800 games
+The [Main Arena](https://jepafish.com/?leaderboard=1) archive contains 35,100 games
 at 60 seconds per side plus a 600 ms increment after each accepted move.
 The [Speed Chess archive](https://jepafish.com/?openbench=1&event=speed)
 retains the original 35,100 games at a flexible 20 ms target per move.
+
+The rated table uses 17,100 games between JEPAfish, NNUE Benchmark and 17 external entries. The other controls have separate fits against the external field, with a matched counterpart where available. The full 27-entry archive remains available for sensitivity analysis. The separate 1,000-game retry study contributes no rated games.
 
 ## Reproducing the public ratings
 
@@ -43,7 +45,7 @@ exclude uncertainty from the published ratings, hardware and differing pools.
 [CCI methodology](https://github.com/computer-chess-index/cci/blob/main/METHODOLOGY.md)
 describes those testing conditions.
 
-## Original local experiment
+## Original 13-engine experiment (first 7,800 games)
 
 The private run produced local standings in `runs/arena-ltc-250/standings.html`.
 This round robin started from zero with a 250 ms flag tolerance. The earlier
