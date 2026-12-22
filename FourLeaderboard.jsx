@@ -56,11 +56,11 @@ const metrics = [
   ],
 ];
 
-function ColumnHeaders({ order, setOrder, complete, name, moveMetrics }) {
+function ColumnHeaders({ order, setOrder, complete, name, moveMetrics, standard }) {
   const columns = [
     ["rank", "#", "lb-rank", "Official Elo rank", "Rank"],
     ["name", name ? "Opponent" : "Engine", "four-name"],
-    ["elo", "Est. Elo", "lb-elo", complete ? "Arena estimate aligned to the Computer Chess Index" : "Provisional local Elo"],
+    ["elo", "Est. Elo", "lb-elo", complete && standard ? "Arena estimate aligned to the Computer Chess Index" : "Provisional local Elo"],
     ["w", "W", "lb-record", "Wins", "Wins"],
     ["d", "D", "lb-record", "Draws", "Draws"],
     ["l", "L", "lb-record", "Losses", "Losses"],
@@ -236,7 +236,7 @@ function EngineRow({
           engine.frozen ? "Frozen from previous standings · 95% interval "+count(engine.eloLo)+"–"+count(engine.eloHi) :
           engine.pilot ? engine.estimate?.note || "Awaiting timed matches" :
           !Number.isFinite(engine.elo) ? "Awaiting rated matches" :
-          (complete ? "CCI-aligned estimate" : "Provisional local Elo") +
+          (complete ? "Arena estimate" : "Provisional local Elo") +
             " · 95% opening interval " + count(engine.eloLo) + "–" + count(engine.eloHi)
         }
       >
@@ -382,7 +382,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
     <section className="lb-panel four-lb" aria-labelledby="four-title" ref={panel}>
       <div className="lb-top">
         <h2 id="four-title">
-          Elo leaderboard
+          {standard ? "Elo leaderboard" : "Provisional Elo leaderboard"}
         </h2>
         <span className="four-progress" role="status">
           {count(counts.games)} games · {count(counts.pairings)}{!complete && "/" + count(counts.expectedPairings)} matches
@@ -461,7 +461,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
                 : visible.length + " of " + data.rows.length + " engines"}
             </strong>
             <span>
-              {standard && data.rows.length === 19 ? "JEPAfish ratings use games against 17 external entries and the matching non-JEPA benchmark, when available." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
+              {data.variants ? "JEPAfish ratings use games against 17 external entries and the matching non-JEPA benchmark, when available." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
             </span>
           </>
         )}
@@ -487,7 +487,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
           aria-describedby="four-caption four-note"
         >
           <thead>
-            <ColumnHeaders {...{ order, setOrder, complete, name, moveMetrics }} />
+            <ColumnHeaders {...{ order, setOrder, complete, name, moveMetrics, standard }} />
           </thead>
           <tbody>
             {subject && (
@@ -559,18 +559,14 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
         {data.calibration && (
           <details className="rating-method">
             <summary>How the Arena estimates Elo</summary>
-            <p>Each rating pool uses only games between its members. The main pool contains 17 external entries plus JEPAfish and NNUE Benchmark. The Arena adds the
-              average difference between {data.calibration.anchors.length} matched releases and their{" "}
-              <a href={data.calibration.url} target="_blank" rel="noreferrer">
-                Computer Chess Index (CCI) {standard ? "LTC" : "STC"} ratings
-              </a>{" "}
-              (main pool {Number(data.calibration.offset) >= 0 ? "+" : ""}{fixed(Number(data.calibration.offset))} Elo).
-              The shift preserves every rank and rating gap.</p>
-            <p>{standard
-              ? "CCI uses the same clock and one thread. Hardware and openings differ."
-              : "The speed event targets 20 ms per move. CCI’s shortest clock gives 8 seconds per side plus 80 ms per move, so this comparison is approximate."}{" "}
-              All reference engines ranked above JEPAfish. The 95% intervals in profiles measure opening
-              variation and exclude uncertainty in the reference scale. These are Arena estimates.</p>
+            {standard ? <p>The 19-engine pool matches the average rating of five releases on the{" "}
+              <a href={data.calibration.url} target="_blank" rel="noreferrer">Computer Chess Index (CCI)</a>
+              {" "}at the same clock. Hardware and openings differ.</p> :
+              <p>All Speed Chess ratings are provisional. The 20 ms target per move is not a standard CCI time control.
+              Each rating pool assigns 2,400 Elo to Stockfish 19 at its 2,400 setting. The unrestricted engine earns
+              a separate rating. The reference value is an assumption, not a measured playing strength.</p>}
+            <p>The adjustment preserves ranks and Elo gaps within each pool. The 95% intervals measure variation
+              across openings. They exclude systematic uncertainty in the rating scale.</p>
             <ul>{data.calibration.anchors.map(a =>
               <li key={a.name}>{arenaName(a.name)} <b>{count(a.elo)}</b></li>
             )}</ul>

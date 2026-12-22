@@ -637,5 +637,44 @@
       "LeWM-Chess": 1650,
       "ChessJEPA Difference": 1650
     }
+  },
+  "ratedSpeed": {
+    "elo": 2558,
+    "rank": 9,
+    "games": 17100,
+    "players": 19,
+    "stockfish2400": true,
+    "engineBytes": 1460736,
+    "ratings": {
+      "Stockfish 19": 3212,
+      "Berserk 14": 3084,
+      "Arasan 26.1": 3053,
+      "Stormphrax 8": 3047,
+      "PlentyChess 8": 3035,
+      "Reckless 0.9.0": 2912,
+      "Smallbrain 7": 2802,
+      "Koivisto 9": 2654,
+      "Super JEPAfish": 2558,
+      "Lc0 0.32.1": 2557,
+      "TinyPawn Goliath": 2524,
+      "Weiss 2": 2495,
+      "RubiChess 20240817": 2493,
+      "Classic Benchmark NNUE": 2478,
+      "Stockfish 19 (2400)": 2400,
+      "TinyPawn David": 2338,
+      "ChessDux": 1406,
+      "ChessJEPA Difference": 1406,
+      "LeWM-Chess": 1400
+    },
+    "variantRatings": {
+      "Benchmark NNUE 384 (1M)": 2489,
+      "JEPAfish 384 (1M)": 2451,
+      "Blind Benchmark NNUE": 2501,
+      "Blind JEPAfish": 2499,
+      "Super Blind JEPAfish": 2464,
+      "Searchless JEPAfish": 1487,
+      "Oracle JEPAfish": 1506,
+      "Classical Benchmark": 2197
+    }
   }
 }

@@ -66,5 +66,73 @@
       20,
       13
     ]
+  },
+  {
+    "test": 881,
+    "game": 94,
+    "ply": 97,
+    "opponent": "TinyPawn Goliath",
+    "title": "The queen comes full circle",
+    "note": "Black’s queen leaves b1 to check on b4 and b3. The rook drives the king to e1, where the queen mates from b1.",
+    "color": "Black",
+    "fen": "8/4k3/6p1/4N3/3K4/7p/6r1/1q6 b - - 3 49",
+    "move": "b1b4",
+    "line": "49... Qb4+ 50. Nc4 Rg4+ 51. Ke3 Qb3+ 52. Kf2 Rg2+ 53. Ke1 Qb1#",
+    "record": [
+      86,
+      12,
+      2
+    ]
+  },
+  {
+    "test": 882,
+    "game": 5,
+    "ply": 48,
+    "opponent": "TinyPawn David",
+    "title": "A rook on each file",
+    "note": "One rook clears h4. The other races up the g-file, taking a bishop and a rook before delivering mate on e8.",
+    "color": "White",
+    "fen": "r1b3rk/pp3p2/4pN2/4P1b1/3R3p/3B3P/PPP5/1K4R1 w - - 8 25",
+    "move": "d4h4",
+    "line": "25. Rxh4+ Kg7 26. Rxg5+ Kf8 27. Rxg8+ Ke7 28. Re8#",
+    "record": [
+      96,
+      3,
+      1
+    ]
+  },
+  {
+    "test": 963,
+    "game": 6,
+    "ply": 41,
+    "opponent": "ChessDux",
+    "title": "Deflecting the queen",
+    "note": "The bishop takes the rook on f2, drawing White’s queen off the d-file. Black’s rook enters on d1 with check.",
+    "color": "Black",
+    "fen": "rnbr2k1/pp3p1p/4pbp1/8/2NP4/5q1P/P2Q4/5RK1 b - - 3 21",
+    "move": "f6d4",
+    "line": "21... Bxd4+ 22. Rf2 Bxf2+ 23. Qxf2 Rd1+ 24. Qf1 Qg3+ 25. Kh1 Rxf1#",
+    "record": [
+      100,
+      0,
+      0
+    ]
+  },
+  {
+    "test": 964,
+    "game": 40,
+    "ply": 27,
+    "opponent": "LeWM-Chess",
+    "title": "Smothered mate",
+    "note": "The knight leaves f2 with a double check. Black offers the queen on g1, forcing White’s rook to seal its own king in.",
+    "color": "Black",
+    "fen": "r1bqkb1r/pp3p1p/4p3/3p2p1/8/N1Pn4/PP1P2PP/R1BR2K1 b kq - 1 14",
+    "move": "d8b6",
+    "line": "14... Qb6+ 15. Kh1 Nf2+ 16. Kg1 Nh3+ 17. Kh1 Qg1+ 18. Rxg1 Nf2#",
+    "record": [
+      100,
+      0,
+      0
+    ]
   }
 ]

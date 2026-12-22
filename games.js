@@ -25,12 +25,13 @@ export function ratedLabel(name) {
 // Look up the exact entrant before applying display aliases. Older checkpoints
 // can share today's display name without sharing the same Arena rating.
 export function arenaPlayerLabel(name, label = ratedLabel(name), event = "long") {
-  const elo = event === "speed" ? arena.speed?.ratings[name] : (arena.rated ?? arena).ratings[name] ?? arena.rated?.variantRatings[name];
+  const field = event === "speed" ? arena.ratedSpeed ?? arena.speed : arena.rated ?? arena;
+  const elo = field.ratings[name] ?? field.variantRatings?.[name];
   return Number.isFinite(elo) ? label + " (" + elo + ")" : label;
 }
 
 // The archived 20 ms games stay available independently of their standings.
-export const showSpeedLeaderboard = false;
+export const showSpeedLeaderboard = true;
 
 export function arenaRoutes(summary) {
   // The first 13-player release predates the ID manifest. Subsequent events

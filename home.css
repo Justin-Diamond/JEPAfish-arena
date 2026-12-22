@@ -39,7 +39,8 @@
 .home-heading{margin-bottom:15px}
 .home-inner h2{font-size:clamp(31px,3.1vw,43px);line-height:1.08;letter-spacing:-.04em;margin:0;display:block}
 .home-library,.home-learning,.home-research,.home-footer{padding:48px 0 54px;border-top:1px solid var(--line)}
-.home-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.home-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1140px){.home-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .home-picks>a{display:flex;flex-direction:column;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:10px;padding:23px 25px;background:linear-gradient(115deg,#26221c,#1d1a17)}
 .home-picks>a:hover{border-color:#997752;background:#29241e}
 .pick-title{justify-content:start;gap:10px;font-size:15px}
