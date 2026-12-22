@@ -80,7 +80,7 @@ export function standings(data, selected, showVariants = true) {
     counts.pairings === counts.expectedPairings &&
     rows.every((r) => Number.isFinite(r.rank) && Number.isFinite(r.elo));
   // Visibility affects only the list. All published ranks, games and totals stay intact.
-  const visible = rows.filter(row => showVariants || !isVariant(row.name));
+  const visible = data.variants ? (showVariants ? [...rows, ...data.variants] : rows) : rows.filter(row => showVariants || !isVariant(row.name));
   const subject = visible.find((row) => row.name === selected);
   const names = (a, b) =>
     arenaName(a.name).localeCompare(arenaName(b.name), "en");
@@ -91,7 +91,7 @@ export function standings(data, selected, showVariants = true) {
   const sorted = visible.slice().sort(complete || data.provisional ? byRating : names);
   const legs = new Map();
   if (subject) {
-    for (const leg of data.matches) {
+    for (const leg of subject.supplemental ? data.variantMatches : data.matches) {
       if (leg.dev !== selected && leg.base !== selected) continue;
       const record = matchup(leg, selected);
       legs.set(record.opponent, record);
@@ -102,7 +102,7 @@ export function standings(data, selected, showVariants = true) {
     visible,
     subject,
     rows: sorted
-      .filter((row) => row !== subject)
+      .filter((row) => row !== subject && (!subject || !data.variants || legs.has(row.name)))
       .map((engine) => ({
         engine,
         result: subject ? legs.get(engine.name) : engine,

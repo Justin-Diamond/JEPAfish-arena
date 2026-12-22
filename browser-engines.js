@@ -20,7 +20,7 @@ const players = [
 
 export const browserEngines = players.map(([id,raw,path,group]) => ({
   id, raw, name:id==="searchless" || id==="classical" ? raw : engineName(raw), path, group,
-  elo:arena.ratings[raw] ?? arena.speed?.ratings[raw],
+  elo:arena.rated?.ratings[raw] ?? arena.rated?.variantRatings[raw] ?? arena.ratings[raw] ?? arena.speed?.ratings[raw],
   timed:!["searchless","david","goliath"].includes(id),
 }));
 export const stockfishLevels = [1320,1500,1700,1900,2100,2200,2300,2400,2500,2600,2800,3000,3190,0];

@@ -54,6 +54,8 @@ import {
   engineName,
   arenaPlayerLabel,
   arenaEvent,
+  entrantKey,
+  forfeitLabel,
   matchEvent,
   eventLink,
   showSpeedLeaderboard,
@@ -77,10 +79,11 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
     const limit = playerLimit(g, f, j, tc);
     // The report at position i already includes the search for move i+1.
     // The clock visible on this board comes from the previous snapshot.
+    const flagged = f.flag && j === turn;
     const clock = limit === "60+0.6" && g.testId
-      ? remainingClock(g.frames[i - 1]?.engines?.[j]?.clockNs ?? 60e9)
+      ? remainingClock(flagged ? 0 : g.frames[i - 1]?.engines?.[j]?.clockNs ?? 60e9)
       : report?.clock;
-    const policy = g.names[j] === "LeWM-Chess";
+    const policy = g.names[j] === "LeWM-Chess" && limit !== "60+0.6";
     const timed = /^MT=\d+$/.test(limit);
     const budget = /^D=\d+$/.test(limit)
       ? "Depth " + limit.slice(2)
@@ -100,7 +103,7 @@ function Board({ g, i, flip, setFlip, seek, playing, setPlay, f, tc, visible, pl
             {g.sample ? (
               "   ·   " + (g.names[j].includes("JEPA") ? "JEPA" : "NNUE")
             ) : (
-              <>{active && "   ·   To move"}</>
+              <>{flagged ? "   ·   Time forfeit" : active && "   ·   To move"}</>
             )}
           </small>
         </div>
@@ -214,11 +217,12 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
   const [opponent, setOpponent] = state("");
   const standard = event === "long";
   const pgn = standard ? "./JEPAfish-60s-PGN.zip" : "./JEPAfish-OpenBench-PGN.zip";
-  const csv = "./study-data/" + event + "-";
+  const csv = "./study-data/" + (standard ? "rated" : event) + "-";
   const label = name => arenaPlayerLabel(name, undefined, event);
   const matches = tests ?? [];
   const players = [...archivePlayers(matches).values()];
   const total = matches.reduce((sum, t) => sum + t.games, 0);
+  const forfeits = standard && forfeitLabel();
   // The archive puts JEPAfish first. Keep the chosen engine on the left,
   // including when OpenBench recorded it as the second side of the match.
   const focus = engine || players[0];
@@ -245,7 +249,7 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
         <p role="status">{tests === null ? "Loading official matches…" : "Official match results are temporarily unavailable. Retrying…"}</p>
       ) : <>
         <p>Official round robin · {players.length} engines · {matches.length} matches · {total.toLocaleString("en-US")} games
-          {standard && " · 0 time forfeits with a 250 ms tolerance"}
+          {forfeits && " · " + forfeits + " with a 250 ms tolerance"}
         </p>
         <div className="ob-filters">
           <label>Engine
@@ -839,10 +843,10 @@ function App() {
   const query = new URLSearchParams(location.search);
   const event = official ? arenaEvent(query, profileKey) : "speed";
   const opener = openingReplay(event);
-  const requested = query.get("games")==="lewm"?"lewm-chess":query.get("games") || query.get("test");
+  const requested = entrantKey(query.get("games"), profileKey) || query.get("test");
   const initialTest = /^[1-9]\d{0,8}$/.test(requested) ? requested : "";
   const fieldFilter =
-    official && (participantKeys.includes(requested) || ["classic-jepafish","classic-benchmark-nnue","jepafish-384-1m","benchmark-nnue-384-1m","blind-jepafish","blind-benchmark-nnue","jepafish-large"].includes(requested)) ? requested : "";
+    official && participantKeys.includes(requested) ? requested : "";
   const view = query.get("leaderboard");
   const [tab, T] = state(
       query.has("leaderboard")

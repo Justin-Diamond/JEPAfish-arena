@@ -4,11 +4,11 @@
 
 All three PNGs use the same 1,254 × 1,254 artwork. The Arena uses cream and the whitepaper uses the transparent original. The engine downloads contain no logo files.
 
-**Share JEPAfish** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepafish-arena-2664.png) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepafish-story.png?v=8) · [Captions](https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/public/logos/social-posts.md)
+**Share JEPAfish** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepafish-arena-2709.png) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepafish-story.png?v=8) · [Captions](https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/public/logos/social-posts.md)
 
-Link to [jepafish.com](https://jepafish.com/) when posting. Both graphics include a QR code to the Arena. The record covers [100 games against Stockfish 19 at its 2,400 setting](https://jepafish.com/?games=840).
+Link to [jepafish.com](https://jepafish.com/) when posting. Both graphics include a QR code to the Arena. The record covers [100 games against Stockfish 19 at its 2,400 setting](https://jepafish.com/?games=876).
 
-The Windows executable in the [v0.1.0 release](https://github.com/Justin-Diamond/JEPAfish/releases/tag/v0.1.0) is 1,460,736 bytes (1.46 MB). The ZIP download is 1.02 MB. The [2,664 Arena Elo estimate](https://jepafish.com/?leaderboard=all) uses five [Computer Chess Index](https://computer-chess-index.github.io/cci/CCIRatings2.html) releases at 60 seconds plus 600 ms per move.
+The Windows executable in the [v0.1.0 release](https://github.com/Justin-Diamond/JEPAfish/releases/tag/v0.1.0) is 1,460,736 bytes (1.46 MB). The ZIP download is 1.02 MB. The [2,709 Arena Elo estimate](https://jepafish.com/?leaderboard=all) uses five [Computer Chess Index](https://computer-chess-index.github.io/cci/CCIRatings2.html) releases at 60 seconds plus 600 ms per move.
 
 JEPAfish [trains and exports a four-ply predictor alongside its NNUE](https://github.com/Justin-Diamond/JEPAfish/blob/0474b8efa285ff95c85d6b23432414de6a6bd611/training/dozen_million.py#L217-L248). At each turn, [the predicted change across 384 features sets the initial alpha-beta window](https://github.com/Justin-Diamond/JEPAfish/blob/0474b8efa285ff95c85d6b23432414de6a6bd611/engine/search.hpp#L647-L670). The Arena shows the explicit heuristics for each side so players can compare the current values with the four-ply forecast.
 

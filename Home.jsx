@@ -4,13 +4,15 @@ import { ArrowRight, ArrowUpRight, ChevronRight, Download, FileText, Lightbulb, 
 import { ArenaHeader, PlayBoard } from "./Play";
 import { logoFor, initialsFor } from "./badges";
 import { showSpeedLeaderboard } from "./games";
-import field from "./arena-summary.json";
+import archive from "./arena-summary.json";
 import games from "./best-games.json";
 import mainGames from "./best-games-long.json";
 import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
 import Welcome from "./Welcome";
+
+const field = archive.rated ?? archive;
 
 
 const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
