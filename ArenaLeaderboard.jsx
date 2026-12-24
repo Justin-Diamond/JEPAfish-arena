@@ -48,7 +48,7 @@ export default function ArenaLeaderboard(props) {
       timer;
     async function load() {
       try {
-        const file = props.event === "long" ? "rated-field.json" : "rated-speed-field.json";
+        const file = props.event === "long" ? "fixed-field.json" : "fixed-speed-field.json";
         const response = await fetch(
           import.meta.env.BASE_URL + "arena384/" + file,
           { cache: "no-store" },

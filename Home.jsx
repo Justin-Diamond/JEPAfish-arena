@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronRight, Download, FileText, Lightbulb, 
 import { ArenaHeader, PlayBoard } from "./Play";
 import { logoFor, initialsFor } from "./badges";
 import { showSpeedLeaderboard } from "./games";
-import archive from "./arena-summary.json";
+import archive from "./fixed-summary.json";
 import games from "./best-games.json";
 import mainGames from "./best-games-long.json";
 import copy from "./home-copy.json";
@@ -140,7 +140,7 @@ export default function Home(){
             <a className="home-text-link" href="./arena-study.png" target="_blank" rel="noopener">Full-size image <ArrowUpRight size={15}/></a>
           </div>
         </div>
-        <a className="home-preview" href="./?test=632&game=1&ply=24&overview=1&feature=192" aria-label="Replay JEPAfish versus NNUE Benchmark after 12…Bxd7">
+        <a className="home-preview" href="./?test=632&game=1&ply=24&overview=1&feature=192" aria-label="Replay JEPAfish versus the original four-label benchmark after 12…Bxd7">
           <img loading="lazy" src="./arena-study.png" width="2840" height="2290" alt="Three-column Arena after 12…Bxd7. Evaluation history and moves are on the left, the board and search lines in the center, and the position scores and 384 neurons on the right."/>
         </a>
       </section>
@@ -172,7 +172,7 @@ export default function Home(){
           <p>The Arena estimates Elo using five engine versions that the <a href="https://computer-chess-index.github.io/cci/CCIRatings2.html">Computer Chess Index</a> tested at the same time control.</p>
           <a className="home-row" href="./?leaderboard=all">Main Arena leaderboard <ChevronRight size={17}/></a>
           {showSpeedLeaderboard && <a className="home-row" href="./?leaderboard=all&event=speed">Speed Chess · 20 ms target <ChevronRight size={17}/></a>}
-          <a className="home-row" href="./?games=877">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
+          <a className="home-row" href="./?games=94000">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
           {field.stockfish2400 && <a className="home-row" href="./?games=876">JEPAfish vs Stockfish 19 · 2,400 setting <ChevronRight size={17}/></a>}
           <a className="home-row" href="./?leaderboard=super-jepafish">JEPAfish vs the field <ChevronRight size={17}/></a>
           <a className="home-row" href="./?games=">Game database <ChevronRight size={17}/></a>

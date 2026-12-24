@@ -7,14 +7,14 @@ JEPAfish and NNUE Benchmark share iterative deepening, alpha-beta, tactical exte
 | Player | Parameters | Activations | Concepts per side | Search window |
 |---|---:|---:|---:|---|
 | JEPAfish | 197,633 | 384 | 12 | ±20, ±40 or ±60 cp from depth four |
-| NNUE Benchmark | 201,481 | 512 | 4 | Full |
+| NNUE Benchmark | 148,033 | 384 | 12 | ±40 cp from depth four |
 | Tiny JEPAfish | 148,033 | 384 | 12 | Full |
 | Tiny NNUE Benchmark | 148,033 | 384 | 12 | Full |
 | Large NNUE Benchmark | 400,921 | 1,040 | 12 | Full |
 
-JEPAfish’s 49,600-parameter predictor estimates four-ply change once per turn. Its search starts near the previous score and retries with full bounds on failure. Both Tiny players use the same full-window search, so their comparison isolates predictive training. The 201k model matches the total parameter budget more closely. Miniature boards show searched continuations.
+JEPAfish’s 49,600-parameter predictor estimates four-ply change once per turn. Its search starts near the previous score and retries with full bounds on failure. Both Tiny players use the same full-window search, so their comparison isolates predictive training. The primary NNUE matches the evaluator width, score targets, training data and concept labels. The primary games measure predictive training together with live window selection. Miniature boards show searched continuations.
 
-Run `node engine/headless.mjs --model jepafish --nodes 8000 e2e4 e7e5` or select `--model benchmark` for the 201k control. The Watch workers are `engine/worker.js?model=jepafish` and `opponents/worker.js?engine=baseline`. The Tiny models use `--model 384` and `--model benchmark384`. The old 148k control with a fixed ±40 cp window is retained under `--model fixed384` and `engine/worker.js?model=benchmark` for the research archive.
+Run `node engine/headless.mjs --model jepafish --nodes 8000 e2e4 e7e5` or select `--model benchmark` for the matched control. The Watch workers are `engine/worker.js?model=jepafish` and `engine/worker.js?model=benchmark`. The Tiny models use `--model 384` and `--model benchmark384`. For the original four-label comparison use `--model archived201`.
 
 Latent players omit the named concept labels. Super JEPAfish uses only the neural value at every static evaluation, retaining the live predictor. Classical Eval Benchmark uses only material and placement with a fixed ±40 cp window. Tiny Searchless JEPAfish and Oracle JEPAfish rank legal successors without searching replies. See the [Arena study](../public/JEPAfish-Study.html) for comparisons.
 

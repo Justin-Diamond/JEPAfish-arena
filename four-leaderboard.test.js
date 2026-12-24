@@ -61,7 +61,7 @@ test("New, blind, large and historical competitors retain separate identities", 
     "Tiny JEPAfish",
     "Classic JEPAfish",
     "Tiny NNUE Benchmark",
-    "NNUE Benchmark",
+    "NNUE Benchmark (4 labels)",
     "Tiny Latent JEPAfish",
     "Tiny Latent NNUE Benchmark",
     "JEPAfish Large",
@@ -317,14 +317,15 @@ test("Direct scores and paired pool intervals stay independent, with optional wi
   );
 });
 
-test("the flagship profile and its opponent use the live and full windows",()=>{
+test("the flagship profile and its opponent use the live and fixed windows",()=>{
   assert.equal(profileKey("Super JEPAfish"),"jepafish");
   assert.equal(profileKey(FISH),"tiny-jepafish");
   const j=describeEngine("Super JEPAfish");
   assert.equal(j.live,"One forecast per turn");
   assert.equal(displayProfile(j.peer),"NNUE Benchmark");
   assert.equal(describeEngine(j.peer).live,"No JEPA");
-  assert.match(describeEngine(j.peer).play,/full score bounds/);
+  assert.match(describeEngine(j.peer).play,/fixed ±40 centipawn window/);
+  assert.equal(describeEngine(j.peer).concepts,"12 concepts per side");
   assert.equal(displayProfile(describeEngine(FISH).peer),"Tiny NNUE Benchmark");
   assert.equal(describeEngine("Super Blind JEPAfish").concepts,"No concept labels");
   assert.equal(describeEngine("Blind JEPAfish").live,"Training only");

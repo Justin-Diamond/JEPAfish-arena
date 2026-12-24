@@ -2,11 +2,11 @@
 
 ## X
 
-[Download the 1280 × 640 card](https://jepafish.com/logos/jepafish-arena-2709.png)
+[Download the 1280 × 640 card](https://jepafish.com/logos/jepafish-arena-2708.png)
 
 Tiny engine. Tough opponent. 🐟
 
-2,709 estimated Arena Elo · 197,633 parameters · 1.46 MB EXE (1.02 MB ZIP)
+2,708 estimated Arena Elo · 197,633 parameters · 1.46 MB EXE (1.02 MB ZIP)
 
 A single JEPA predictor trains an NNUE evaluator and guides alpha-beta search, with labeled neurons to improve interpretability.
 
@@ -23,7 +23,7 @@ Link sticker · [Challenge JEPAfish](https://jepafish.com/?play=1)
 Tiny engine. Tough opponent. 🐟
 
 1.46 MB DOWNLOAD
-JEPAfish runs as a single 1.46 MB Windows executable (1.02 MB zipped). With just 197,633 parameters, it reached an estimated 2,709 Arena Elo.
+JEPAfish runs as a single 1.46 MB Windows executable (1.02 MB zipped). With just 197,633 parameters, it reached an estimated 2,708 Arena Elo.
 
 A single JEPA predictor trains an NNUE evaluator and guides alpha-beta search, with labeled neurons to improve interpretability.
 

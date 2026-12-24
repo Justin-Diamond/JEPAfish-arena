@@ -215,7 +215,8 @@ const primary = JSON.parse(readFileSync(arena + "/long-field.json", "utf8"));
 const longBatches = read("long", arena);
 const clockPairs = JSON.parse(readFileSync("public/study-data/clock-pairs.json", "utf8"));
 const aliases = JSON.parse(readFileSync("arena-names.json", "utf8"));
-const rawName = name => aliases[name] ?? name;
+// Original long-clock PGNs kept the four-label checkpoint under its original name.
+const rawName = name => name === "Classic Benchmark NNUE" ? "NNUE Benchmark" : aliases[name] ?? name;
 const eventIds = new Map(clockPairs.long.map(m => [m.id, m]));
 const primaryMatches = new Map(primary.matches.map(m => [m.id, m]));
 
@@ -287,6 +288,38 @@ for(const r of comparison.rows){
   assert.equal(games.length,18);
   for(const k of "wdl") assert.equal(r[k],games.reduce((s,m)=>s+m[m.dev===r.name?k:({w:"l",d:"d",l:"w"})[k]],0));
 }
+// Verify the active comparison independently of the archived paper snapshot.
+const activeSummary = JSON.parse(readFileSync("fixed-summary.json","utf8"));
+const fresh = read("fixed-index",arena);
+assert.equal(fresh.length,19);
+for (const {test,games} of fresh) {
+  const batch = read(test.id,arena);
+  assert.equal(batch.length,100);
+  assert.equal(games.length,100);
+  assert.equal(activeSummary.matchIds.includes(test.id),test.tc==="60+0.6");
+  batch.forEach(({testId,gameNumber,pgn},i)=>{
+    assert.equal(testId,test.id);
+    assert.equal(gameNumber,i+1);
+    assert.ok(pgn.includes('[Result "' + games[i].result + '"]'));
+  });
+}
+for(const [name,snapshot,previous] of [["fixed",activeSummary.rated,comparison],["fixed-speed",activeSummary.ratedSpeed,speedSubset]]){
+  const field=JSON.parse(readFileSync(arena+"/"+name+"-field.json","utf8"));
+  const members=new Set(field.rows.map(r=>r.name));
+  assert.equal(members.size,19);
+  assert.ok(!members.has("Classic Benchmark NNUE"));
+  assert.equal(field.rows.find(r=>r.name==="Super Benchmark NNUE").parameters,148033);
+  assert.deepEqual(snapshot.ratings,Object.fromEntries(field.rows.map(r=>[r.name,r.elo])));
+  assert.deepEqual(field.variants,previous.variants);
+  assert.equal(field.matches.length,171);
+  for (const row of field.rows) {
+    const legs=field.matches.filter(m=>[m.dev,m.base].includes(row.name));
+    assert.equal(legs.length,18);
+    assert.equal(new Set(legs.flatMap(m=>[m.dev,m.base])).size,19);
+    for(const k of "wdl") assert.equal(row[k],legs.reduce((s,m)=>s+m[m.dev===row.name?k:({w:"l",d:"d",l:"w"})[k]],0));
+  }
+}
+
 const retry = JSON.parse(readFileSync("public/study-data/retry-1000.json","utf8"));
 assert.equal(retry.games,1000);
 assert.equal((100*(1-(retry.totals.dev.retries/retry.totals.dev.moves)/(retry.totals.base.retries/retry.totals.base.moves))).toFixed(1),"13.3");
@@ -391,8 +424,8 @@ assert.equal(curve.complete, true);
 assert.deepEqual(curve.points.map(p => p.games), Array.from({length:20}, (_, i) => (i + 1) * 50000));
 const reportHtml = readFileSync("public/JEPAfish-Study.html", "utf8");
 // Pin the rated comparison and the independent retry study.
-for (const label of ["JEPAfish v0.1.0", "December 22, 2026", "13.3%", "17,100", "2,709", "35,100", "2,672", "2,558", "CCI", "250 ms", "2,400 setting", "MAE · centipawns",
-                     "950,000", "120.44", "120.51", "145.50", "?games=876", "?games=877"]) {
+for (const label of ["JEPAfish v0.1.0", "December 24, 2026", "13.3%", "17,100", "2,708", "2,695", "2,672", "2,556", "CCI", "250 ms", "2,400 setting", "MAE · centipawns",
+                     "950,000", "120.44", "120.51", "145.50", "?games=876", "?games=94000"]) {
   assert(reportHtml.includes(label), "Missing historical study evidence " + label);
 }
 assert(!reportHtml.includes("Stockfish 16"));

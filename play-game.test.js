@@ -44,20 +44,20 @@ test("browser history preserves the source ply, missing scores, and actual mate 
   assert.equal(history[5][1].ply, 3);
 });
 
-test("Watch starts the million-game 512 NNUE on either side, Play loads only JEPAfish", () => {
+test("Watch starts the million-game 384 NNUE on either side, Play loads only JEPAfish", () => {
   for (const side of ["w", "b"]) {
     const fish = { [side]: "engine/worker.js?model=jepafish" };
     assert.deepEqual(playWorkers(side, false), fish);
     assert.deepEqual(playWorkers(side, true), {
       ...fish,
-      [side === "w" ? "b" : "w"]: "opponents/worker.js?engine=baseline",
+      [side === "w" ? "b" : "w"]: "engine/worker.js?model=benchmark",
     });
   }
-  const weights = readFileSync(new URL("./public/opponents/hq-baseline.nnue", import.meta.url));
-  assert.equal(weights.length, 201481 * 4);
+  const weights = readFileSync(new URL("./public/engine/Benchmark-384.nnue", import.meta.url));
+  assert.equal(weights.length, 151113 * 4);
   assert.equal(
     createHash("sha256").update(weights).digest("hex"),
-    "c7cf51e7c0c516d4c253f23f4123f0628123dd266ac3519780f76adecd7a4802",
+    "41123c864870403fb20d2f9e14c38a35b889a71b4223e3f8848868f4b06ca855",
   );
 });
 

@@ -236,7 +236,7 @@ function GamesNav({ tab, event, navigate }) {
     <button aria-current={tab === "OpenBench" ? "page" : undefined}
       onClick={() => navigate("OpenBench")}>{official ? "OpenBench archive" : "OpenBench"}</button>
     {official && tab === "Games" &&
-      <a href={archiveDownload(event)} download><Download size={15}/>Download all games · PGN ZIP</a>}
+      <a href={archiveDownload(event)} download><Download size={15}/>Original archive · PGN ZIP</a>}
   </nav>;
 }
 
@@ -245,7 +245,7 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
   const [opponent, setOpponent] = state("");
   const standard = event === "long";
   const pgn = archiveDownload(event);
-  const csv = "./study-data/" + (standard ? "rated" : "rated-speed") + "-";
+  const csv = "./study-data/" + (standard ? "fixed" : "fixed-speed") + "-";
   const label = name => arenaPlayerLabel(name, undefined, event);
   const matches = tests ?? [];
   const players = [...archivePlayers(matches).values()];
@@ -268,7 +268,8 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
       <div className="ob-heading">
         <h2>OpenBench <small>Read-only archive</small></h2>
         <div className="result-links">
-          <a href={pgn} download><Download size={15} /> {total ? "All " + total.toLocaleString("en-US") + " games" : "All games"} · PGN ZIP</a>
+          <a href={pgn} download><Download size={15} /> Original archive · PGN ZIP</a>
+          <a href={csv+"benchmark.zip"} download><Download size={15} /> Matched NNUE · PGN ZIP</a>
           {(standard || showSpeedLeaderboard) && <a href={csv+"field.csv"} download><Download size={15} /> Standings CSV</a>}
           <a href={csv+"opponents.csv"} download><Download size={15} /> JEPAfish vs. field CSV</a>
         </div>
@@ -276,7 +277,7 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
       {!matches.length ? (
         <p role="status">{tests === null ? "Loading official matches…" : "Official match results are temporarily unavailable. Retrying…"}</p>
       ) : <>
-        <p>Official round robin · {players.length} engines · {matches.length} matches · {total.toLocaleString("en-US")} games
+        <p>Game archive · {players.length} engines · {matches.length} matches · {total.toLocaleString("en-US")} games
           {forfeits && " · " + forfeits + " with a 250 ms tolerance"}
         </p>
         <div className="ob-filters">
@@ -511,7 +512,7 @@ function BestGames({ replay, event }) {
           <section className="best-win" key={test+"-"+game}>
             <div className="best-opponent">
               <EngineBadge name={opponent} compact />
-              <strong>{arenaPlayerLabel(opponent === "NNUE Benchmark" ? "Classic Benchmark NNUE" : opponent, undefined, matchEvent(test))}</strong>
+              <strong>{arenaPlayerLabel(opponent === "NNUE Benchmark" ? "Super Benchmark NNUE" : opponent, undefined, matchEvent(test))}</strong>
               <small>{color === "White" ? "1–0" : "0–1"}</small>
             </div>
             <a href={href} onClick={event=>{

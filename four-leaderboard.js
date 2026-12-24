@@ -111,6 +111,7 @@ export function standings(data, selected, showVariants = true) {
 }
 
 const comparisons = [
+  ["superVsRegularBenchmark", FLAGSHIP, "Super Benchmark NNUE"],
   ["superVsRegularBenchmark", FLAGSHIP, "Classic Benchmark NNUE"],
   ["regularBenchmarkVsClassical", "Classic Benchmark NNUE", "Classical Benchmark"],
   ["superVsClassical", FLAGSHIP, "Classical Benchmark"],

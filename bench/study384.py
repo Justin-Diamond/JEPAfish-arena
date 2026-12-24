@@ -125,7 +125,7 @@ def attribution():
     return """<h3>Does JEPA change the evaluation?</h3>"""+table(
         ["Comparison on 500 boards","Neural scores changed","Static scores changed","Median |Δ static|","Moves changed"],rows)+"""
         <p class=caption>With both windows fixed at ±40 cp, predictive training changed 150 moves. The reference engine judged 71 better, 70 worse and nine tied. The change in mean loss was +0.24 cp [−4.84, +5.45].</p>
-        <p><b>Breaking a pin.</b> At 20 ms against Lc0 (2,557*), JEPAfish (2,558*) played <a href="./?test=654&amp;game=6&amp;ply=17">9…g5!</a> Searchless (1,487*) and Oracle (1,506*) chose 9…Nxe4, losing the queen to 10.Bxd8. After 9…g5! 10.fxg5, White’s own pawn blocks the bishop’s path to d8. Now 10…Nxe4 works. In a <a href="./study-data/lc0-replay.json">fixed-window replay</a> at 9,068 nodes the JEPA-trained engine found …g5 at depth five. The supervised control castled and only found …g5 at 12,235 nodes. The live forecast chose the same ±40 cp window. This example comes from a review of completed games. It cannot establish the average effect.</p>"""
+        <p><b>Breaking a pin.</b> At 20 ms against Lc0 (2,543*), JEPAfish (2,556*) played <a href="./?test=654&amp;game=6&amp;ply=17">9…g5!</a> Searchless (1,487*) and Oracle (1,506*) chose 9…Nxe4, losing the queen to 10.Bxd8. After 9…g5! 10.fxg5, White’s own pawn blocks the bishop’s path to d8. Now 10…Nxe4 works. In a <a href="./study-data/lc0-replay.json">fixed-window replay</a> at 9,068 nodes the JEPA-trained engine found …g5 at depth five. The supervised control castled and only found …g5 at 12,235 nodes. The live forecast chose the same ±40 cp window. This example comes from a review of completed games. It cannot establish the average effect.</p>"""
 
 def search(data):
     c=read("runs/super384/confirmation.json")
@@ -149,17 +149,17 @@ def report(data,final):
     contact = contact.replace("X · @justindiamondhq", "X Account")
     rows = {r["name"]: r for r in data["rows"]}
     size_chart = [(display(key), rows[key]["parameters"]) for key in (
-        "JEPAfish 384 (1M)", FISH, "Classic Benchmark NNUE",
+        "JEPAfish 384 (1M)", FISH, "Super Benchmark NNUE",
         "Smallbrain 7", "ChessDux", "TinyPawn David",
     )]
     fish=next(r for r in data["rows"] if r["name"]==FISH)
     clock = read("public/study-data/clock-study.json")
     standard = clock["standings"]["JEPAfish"]
-    main = read("public/arena384/rated-field.json")
+    main = read("public/arena384/fixed-field.json")
     assert main["event"]=="long" and main["tc"]==clock["tc"] and main["flags"]==0
     assert main["counts"]["games"]==clock["games"]==17100 and len(main["rows"])==19
     assert data["event"]=="speed" and data["calibration"]["proxy"] and not main["calibration"]["proxy"]
-    assert standard["rank"] == 11 and round(standard["estimate"]) == 2709 and fish["elo"]==2944
+    assert standard["rank"] == 11 and round(standard["estimate"]) == 2708 and fish["elo"]==2944
     for row in main["rows"]:
         name = read("arena-names.json").get(row["name"],row["name"])
         result = clock["standings"][name]
@@ -172,17 +172,17 @@ def report(data,final):
 <meta property="og:type" content="article">
 <meta property="og:title" content="JEPAfish · Predictive learning for chess evaluation and search">
 <meta property="og:description" content="How a 197,633-parameter chess engine uses JEPA to train its evaluator and guide alpha-beta search.">
-<meta property="og:image" content="https://jepafish.com/logos/jepafish-arena-2709.png">
+<meta property="og:image" content="https://jepafish.com/logos/jepafish-arena-2708.png">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="JEPAfish, Estimated 2,709 Arena Elo. 79 wins, 13 draws and 8 losses against Stockfish 19 at its 2,400 setting.">
+<meta property="og:image:alt" content="JEPAfish, Estimated 2,708 Arena Elo. 79 wins, 13 draws and 8 losses against Stockfish 19 at its 2,400 setting.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@justindiamondhq">
-<meta name="twitter:image" content="https://jepafish.com/logos/jepafish-arena-2709.png">
+<meta name="twitter:image" content="https://jepafish.com/logos/jepafish-arena-2708.png">
 <link rel="icon" href="./jepafish.png"><link rel="stylesheet" href="./study384.css"><link rel="stylesheet" href="./contact.css">
 <link rel="stylesheet" href="./site-nav.css">
 {site_nav.navigation(final=final)}
 <main><header><img src="./jepafish-paper.png" alt=""><h1>JEPA<em>fish</em><br><span>Predictive learning for chess evaluation and search</span></h1>
 {architecture.BYLINE}
-<p class="edition">JEPAfish v0.1.0 · {status} · December 22, 2026</p></header>
+<p class="edition">JEPAfish v0.1.0 · {status} · December 24, 2026</p></header>
 {compact_rank(clock,fish)}
 {home_paper.abstract(standard, len(clock["standings"]), clock["games"])}
 {mechanism()}

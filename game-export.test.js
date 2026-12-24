@@ -50,7 +50,7 @@ test("Watch includes every root, both checkpoints, forecast and actual PV even w
   Object.assign(first.info, { windowCp: 40, retries: 1, openingVariation: true });
   const data = JSON.parse(JSON.stringify(await exportGame(game)));
   assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]).sort(), [
-    "/engine/JEPAfish-384.nnue", "/engine/JEPAfish-live.pred", "/opponents/hq-baseline.nnue",
+    "/engine/Benchmark-384.nnue", "/engine/JEPAfish-384.nnue", "/engine/JEPAfish-live.pred",
   ]);
   assert.deepEqual(data.warnings, []);
   assert.equal(data.mode, "watch");
@@ -58,7 +58,7 @@ test("Watch includes every root, both checkpoints, forecast and actual PV even w
   assert.equal(data.viewedPly, 0);
   assert.equal(data.positions.length, 3);
   assert.equal(data.players.w.namedIndices["King safety"], 191);
-  assert.equal(data.players.b.namedIndices, null);
+  assert.deepEqual(data.players.b.namedIndices, data.players.w.namedIndices);
   const [start, reply, last] = data.positions;
   assert.equal(start.move.san, "e4");
   assert.equal(start.recorded.budgetMs, 100);
@@ -81,8 +81,8 @@ test("Watch includes every root, both checkpoints, forecast and actual PV even w
     assert.equal(w.concepts["King safety"].b, w.activations[383] * 100);
     assert.equal(w.forecast4.concepts.Material.w, w.forecast4.activations[188] * 40);
     assert.equal(Object.keys(w.concepts).length, 12);
-    assert.equal(Object.keys(b.concepts).length, 4);
-    assert.equal(b.activations.length, 512);
+    assert.equal(Object.keys(b.concepts).length, 12);
+    assert.equal(b.activations.length, 384);
     assert.equal(b.forecast4, null);
     assert.equal(w.pieces.length, 32);
     assert.ok(Number.isFinite(w.pieces[0].combined));
@@ -187,7 +187,7 @@ test("Arena 632-1 preserves the entire replay and separates search, static score
   assert.deepEqual(data.positions.map(row => row.fen), game.positions);
   assert.equal(data.players.w.name, "JEPAfish");
   assert.equal(data.players.w.checkpoint, "fish");
-  assert.equal(data.players.b.name, "NNUE Benchmark");
+  assert.equal(data.players.b.name, "NNUE Benchmark (4 labels)");
   assert.equal(data.players.b.checkpoint, "regularBenchmark");
   assert.ok(data.positions.slice(0, 16).every(row => row.recorded === null));
   assert.equal(data.positions[16].recorded.whiteScorePawns, -0.1);

@@ -25,7 +25,7 @@ export const participantKeys = [
   ]),
 ];
 export const openingReplay = (event) => ({
-  id: event === "speed" ? "632-1" : "877-1",
+  id: event === "speed" ? "573-1" : "94000-1",
   ply: 24,
 });
 // The original LeWM batches retain their URLs but now belong to the field.
@@ -96,11 +96,25 @@ const pendingMessage =
 // The standard tournament has its own immutable, complete catalogue. A
 // missing file must not silently pair long-clock replays with speed ratings.
 let longCatalogue;
+async function updatedPool(name, speed) {
+  const [pool, extra] = await Promise.all([read(name, "arena384"), read("fixed-index", "arena384")]);
+  return pool.concat(extra.filter(({ test }) => (test.tc === "MT=20") === speed));
+}
+async function updatedMatches(speed) {
+  const [archive, active] = await Promise.all(
+    (speed ? ["field","fixed-speed-field"] : ["long-field","fixed-field"]).map(async file => {
+      const response = await fetch(import.meta.env.BASE_URL+"arena384/"+file+".json", {cache:"no-store"});
+      if (!response.ok) throw Error("Missing tournament data");
+      return response.json();
+    })
+  );
+  const matches = [...new Map([...archive.matches, ...active.matches].map(m => [m.id, m])).values()];
+  return {...active, matches, counts: {...active.counts, pairings: matches.filter(m=>m.verified).length}};
+}
 function standardEvent() {
   return longCatalogue ??= Promise.all([
-    read("long", "arena384"),
-    fetch(import.meta.env.BASE_URL + "arena384/long-field.json", {cache:"no-store"})
-      .then(response => response.json()),
+    updatedPool("long",false),
+    updatedMatches(false),
   ]).then(([pool, field]) => {
     const archive = arenaCatalogue([], [], pool, [], field.matches.filter(m => m.verified));
     if (!field.dashboardComplete || archive.tests.length !== field.counts.pairings ||
@@ -121,15 +135,11 @@ async function catalogue(force = false) {
   if (inFlight) return inFlight;
   inFlight = Promise.all([
     data(),
-    read("index", "arena384").catch(() => null),
+    updatedPool("index",true).catch(() => null),
     read("pilots", "arena384").catch(() => null),
     read("calibrations", "arena384").catch(() => []),
     read("reference", "arena384").catch(() => []),
-    fetch(import.meta.env.BASE_URL + "arena384/field.json", {
-      cache: "no-store",
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null),
+    updatedMatches(true).catch(() => null),
   ])
     .then(([original, pool, pilots, calibrations, referenceGames, field]) => {
       // On a temporary outage, retain the last complete catalogue. A first
@@ -271,7 +281,7 @@ export async function getGame(id) {
       throw Error("Unknown game");
     if (entry.test.pending) throw Error(pendingMessage);
     const batch = await read(
-      testId + "-" + Math.floor((gameNumber - 1) / 10),
+      testId >= 94000 && testId <= 94018 ? String(testId) : testId + "-" + Math.floor((gameNumber - 1) / 10),
       entry.source,
     );
     item = batch.find((g) => g.gameNumber === gameNumber);
@@ -284,7 +294,7 @@ export async function getGame(id) {
     gameNumber,
     matchGames: entry?.test.games,
     pgn: item.pgn,
-    frames: archiveFrames(item),
+    frames: item.changes ? archiveFrames(item) : [],
     names: gameNames(item.pgn, entry),
   };
 }

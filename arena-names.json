@@ -3,7 +3,7 @@
   "JEPAfish ladder (1000k)": "JEPAfish",
   "JEPAfish ladder (500k)": "JEPAfish · 500k",
   "JEPAfish ladder (50k)": "JEPAfish · 50k",
-  "Super Benchmark NNUE": "Fixed-window 148k NNUE Benchmark",
+  "Super Benchmark NNUE": "NNUE Benchmark",
   "Super Blind JEPAfish": "Latent JEPAfish",
   "JEPAfish 384 (1M)": "Tiny JEPAfish",
   "Benchmark NNUE 384 (1M)": "Tiny NNUE Benchmark",
@@ -29,7 +29,7 @@
   "Classical Benchmark": "Classical Eval Benchmark",
   "Oracle Benchmark NNUE": "Oracle NNUE Benchmark",
   "Benchmark NNUE Large": "Large NNUE Benchmark",
-  "Classic Benchmark NNUE": "NNUE Benchmark",
+  "Classic Benchmark NNUE": "NNUE Benchmark (4 labels)",
   "Benchmark NNUE (lab)": "NNUE Benchmark",
   "Benchmark NNUE (supplement)": "NNUE Benchmark",
   "HQ supervised": "NNUE Benchmark"

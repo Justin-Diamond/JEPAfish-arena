@@ -126,7 +126,7 @@ const specs = {
 };
 
 const pilots = [
-  ["Super JEPAfish", 197633, arena.engineBytes, "Classic Benchmark NNUE"],
+  ["Super JEPAfish", 197633, arena.engineBytes, "Super Benchmark NNUE"],
   ["Super Blind JEPAfish", 197633, 1570852],
   ["Searchless JEPAfish", 148033, 1301284, "Searchless Benchmark NNUE"],
   ["Searchless Benchmark NNUE", 148033, 1301284],
@@ -240,7 +240,9 @@ export function describeEngine(key) {
   const direct = name.startsWith("Searchless");
   const oracle = name.startsWith("Oracle ") || name === "Four-ply Oracle";
   const width = large ? 1040 : classic ? 512 : 384;
-  const task = supervised
+  const task = name === "Super Benchmark NNUE"
+    ? "The same 148,033 evaluator parameters, 12 concept labels per side and annotated scores as JEPAfish were trained on the same million games. There is no predictive task."
+    : supervised
     ? "The encoder learns annotated position values without a JEPA objective."
     : "During training a masked representation predicts the embedding four plies later. A moving average of the encoder supplies the target. The encoder also learns annotated position values.";
   const architecture = cnn
@@ -264,7 +266,7 @@ export function describeEngine(key) {
     "Iterative deepening and alpha-beta search select the move. The evaluator averages the neural value and a material and piece-placement score. No live prediction runs.";
   let live = "Training only";
   if (name === "Classic Benchmark NNUE")
-    play = "Alpha-beta uses full score bounds at each new depth. The neural head predicts a value and four concepts per side. This is a similar-size competitor. Tiny NNUE Benchmark matches the JEPAfish evaluator and its 12 labels per side.";
+    play = "Alpha-beta uses full score bounds at each new depth. The neural head predicts a value and four concepts per side. This four-label competitor belongs to the original archive. The current benchmark matches all 12 labels per side.";
   if (supervised) live = "No JEPA";
   if (direct)
     play =

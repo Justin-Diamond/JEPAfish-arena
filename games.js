@@ -1,5 +1,5 @@
 import arenaNames from "./arena-names.json" with { type: "json" };
-import arena from "./arena-summary.json" with { type: "json" };
+import arena from "./fixed-summary.json" with { type: "json" };
 import { Chess } from "chess.js";
 
 // Keep PGNs, match presets and OpenBench labels unchanged for historical lookups.
@@ -37,7 +37,7 @@ export function arenaRoutes(summary) {
   // The first 13-player release predates the ID manifest. Subsequent events
   // list their exact verified matches so gaps never absorb unrelated trials.
   const matches = new Set(summary.matchIds ?? Array.from({length: 78}, (_, i) => 875 + i));
-  const main = Object.keys(summary.ratings);
+  const main = Object.keys({...summary.ratings,...summary.rated?.ratings});
   const speed = Object.keys(summary.speed?.ratings ?? {});
   const players = [...new Set([...main, ...speed])];
   const entrantKeys = players.map(playerKey);

@@ -9,8 +9,8 @@ const usage = `JEPAfish • offline position analysis
 
 Moves use UCI coordinates from the initial board. Omit them for the initial board.
 Search defaults to 8,000 nodes. Choose --model jepafish for live prediction,
---model benchmark for the 201k NNUE Benchmark, --model fixed384 for the archived
-148k fixed-window control, --model 384 or --model benchmark384 for
+--model benchmark (alias fixed384) for the matched 12-label NNUE, --model archived201 for the old
+201k full-window control, --model 384 or --model benchmark384 for
 the Tiny players, --model minnow for JEPAminnow, --model guppy for labeled JEPAguppy, or --model classic for the legacy default. Use --evaluate for a static reading. The classic model also supports
 --explain for forecast scoring and piece sensitivity. Output is JSON.`;
 
@@ -35,8 +35,8 @@ async function main() {
     },
   });
   if (values.help) return console.log(usage);
-  if (!["jepafish","benchmark","fixed384","classic","384","minnow","guppy","benchmark384"].includes(values.model))
-    throw Error("Choose --model jepafish, benchmark, fixed384, classic, minnow, guppy, 384 or benchmark384.");
+  if (!["jepafish","benchmark","archived201","fixed384","classic","384","minnow","guppy","benchmark384"].includes(values.model))
+    throw Error("Choose --model jepafish, benchmark, archived201, fixed384, classic, minnow, guppy, 384 or benchmark384.");
   if (values.model !== "classic" && values.explain)
     throw Error("--explain requires the classic model's live predictor.");
   if (values.fen !== undefined && (!values.fen.trim() || moves.length)) {
@@ -54,7 +54,7 @@ async function main() {
   // Supply the worker's two browser APIs locally. All assets are local
   // and the engine never makes a network request.
   const worker = new URL("../public/engine/worker.js", import.meta.url);
-  const regular = values.model === "benchmark";
+  const regular = values.model === "archived201";
   const location = regular ? new URL("../opponents/worker.js?engine=baseline",worker) : worker;
   if (!regular && values.model !== "classic")
     location.searchParams.set("model", values.model === "fixed384" ? "benchmark" : values.model);

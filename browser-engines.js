@@ -1,4 +1,4 @@
-import arena from "./arena-summary.json" with { type: "json" };
+import arena from "./fixed-summary.json" with { type: "json" };
 import { arenaPlayerLabel, engineName } from "./games.js";
 import { fishWorker } from "./active384.js";
 
@@ -12,7 +12,7 @@ const players = [
   ["guppy","JEPAguppy",model("guppy"),"JEPAfish"],
   ["tiny","JEPAfish 384 (1M)",model("384"),"JEPAfish"],
   ["searchless","Searchless JEPAfish",compact("searchless"),"JEPAfish"],
-  ["nnue","Classic Benchmark NNUE","opponents/worker.js?engine=baseline","Benchmarks"],
+  ["nnue","Super Benchmark NNUE",model("benchmark"),"Benchmarks"],
   ["classical","Classical Benchmark",compact("classical"),"Benchmarks"],
   ["stockfish","Stockfish 19 Lite","opponents/stockfish/worker.js","Other engines"],
   ["smallbrain","Smallbrain 7","opponents/smallbrain/worker.js","Other engines"],

@@ -468,7 +468,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
                 : visible.length + " of " + data.rows.length + " engines"}
             </strong>
             <span>
-              {data.variants ? "Main ratings use 17 external engines. The 201k NNUE is a size comparison. The Tiny pair isolates predictive training." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
+              {data.variants ? "Main ratings use 17 external engines. The NNUE matches the evaluator and uses a fixed ±40 cp window. The Tiny pair isolates predictive training." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
             </span>
           </>
         )}

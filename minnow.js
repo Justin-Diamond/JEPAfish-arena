@@ -9,7 +9,7 @@ export function withMinnows(field, study) {
     study.players.length !== 2 ||
     Object.keys(study.fixed).length !== 17 ||
     !Object.entries(study.fixed).every(([name, rating]) =>
-      field.rows.some((row) => row.name === name && row.estimate === rating),
+      field.rows.some((row) => row.name === name && (field.replacement ? row.originalEstimate : row.estimate) === rating),
     )
   )
     throw Error("Incompatible Minnow field");

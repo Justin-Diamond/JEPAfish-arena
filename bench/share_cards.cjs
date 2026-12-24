@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const QRCode = require("qrcode-terminal/vendor/QRCode");
 const levels = require("qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel");
-const field = require("../public/arena384/rated-field.json");
+const field = require("../public/arena384/fixed-field.json");
 const match = {test:876, opponent:"Stockfish 19", setting:2400};
 const game = field.matches.find(m => m.id === match.test);
 const player = field.rows.find(row => row.name === game.dev);

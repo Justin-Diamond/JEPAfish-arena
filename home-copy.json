@@ -1,10 +1,10 @@
 {
-  "tagline": "A 1.46 MB chess engine with an estimated 2,709 Arena Elo.",
+  "tagline": "A 1.46 MB chess engine with an estimated 2,708 Arena Elo.",
   "intro": "With only ~198k parameters, JEPAfish uses a",
   "jepa": "Joint-Embedding Predictive Architecture",
   "purpose": "(JEPA) to train an efficiently updatable neural network (NNUE) for evaluation and to guide alpha-beta search during play.",
   "rank": "JEPAfish ranked {rank} of {players} in the round robin. Its rating uses games against 17 external entries and NNUE Benchmark.",
-  "record": "JEPAfish won 29 games, drew 44 and lost 27 against NNUE Benchmark. Its 7 Elo lead across the field is too small to establish which engine was stronger.",
+  "record": "JEPAfish won 28 games, drew 47 and lost 25 against NNUE Benchmark. Its field lead of 12.5 Elo (95% interval −20.5 to +43.2) leaves relative strength uncertain.",
   "hypothesis": "This study tests whether a small engine can spend less time searching while maintaining its playing strength.",
   "approach": "JEPA trains the evaluator and guides alpha-beta search",
   "finding": ", which checks the opponent’s replies. In a separate 1,000-game test, the forecast cut full-window retries by 13.3% compared with a fixed search window. Time per move and playing strength showed no clear change.",

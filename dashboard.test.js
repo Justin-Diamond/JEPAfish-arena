@@ -63,14 +63,14 @@ test("The Arasan homepage puzzle uses the recorded move and both pawn pins", () 
 });
 
 test("Arena seats identify the entrant's Elo independently of its display name or UCI target", () => {
-  const summary = JSON.parse(readFileSync(new URL("./arena-summary.json", import.meta.url)));
+  const summary = JSON.parse(readFileSync(new URL("./fixed-summary.json", import.meta.url)));
   for (const [event, entry] of [["long",summary.rated ?? summary],["speed",summary.ratedSpeed]]) {
     for (const [raw, elo] of Object.entries(entry.ratings)) {
       assert.ok(arenaPlayerLabel(raw, undefined, event).endsWith(" (" + elo + ")"), raw);
     }
   }
   assert.equal(arenaPlayerLabel("Super JEPAfish"), "JEPAfish (" + (summary.rated ?? summary).elo + ")");
-  assert.equal(arenaPlayerLabel("Super JEPAfish",undefined,"speed"), "JEPAfish (2558)");
+  assert.equal(arenaPlayerLabel("Super JEPAfish",undefined,"speed"), "JEPAfish (" + summary.ratedSpeed.elo + ")");
   assert.equal(arenaPlayerLabel("Stockfish 19 (2400)"), "Stockfish 19 · 2,400 setting (" + (summary.rated ?? summary).ratings["Stockfish 19 (2400)"] + ")");
   assert.equal(arenaPlayerLabel("HQ flex6 foresight"), "JEPAfish");
   assert.equal(engineName("Super JEPAfish"), "JEPAfish");

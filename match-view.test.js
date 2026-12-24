@@ -95,8 +95,8 @@ test("player profiles enforce archive identity even for a familiar name",()=>{
 test("flagship controls and Tiny players keep their own names and score sources",()=>{
   const checks=[
     ["Super JEPAfish","JEPAfish","fish"],
-    ["Classic Benchmark NNUE","NNUE Benchmark","regularBenchmark"],
-    ["Super Benchmark NNUE","Fixed-window 148k NNUE Benchmark","benchmark"],
+    ["Classic Benchmark NNUE","NNUE Benchmark (4 labels)","regularBenchmark"],
+    ["Super Benchmark NNUE","NNUE Benchmark","benchmark"],
     ["Super Blind JEPAfish","Latent JEPAfish","blind"],
     ["JEPAfish 384 (1M)","Tiny JEPAfish","fish"],
     ["Benchmark NNUE 384 (1M)","Tiny NNUE Benchmark","benchmark"],

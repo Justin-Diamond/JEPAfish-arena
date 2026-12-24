@@ -9,7 +9,7 @@ const out = path.join(root,"tmp","study-word");
   try {
     fs.mkdirSync(out,{recursive:true});
     const page = await browser.newPage({viewport:{width:1100,height:1000},deviceScaleFactor:2.5});
-    await page.goto(pathToFileURL(path.join(root,"public","JEPAfish-Study.html")).href);
+    await page.goto(process.env.STUDY_URL || pathToFileURL(path.join(root,"public","JEPAfish-Study.html")).href);
     await page.evaluate(()=>document.fonts.ready);
     const figures=page.locator("main .diagram, main .bars, main figure > svg, main .scaling svg, main .slope svg");
     for (const [i,figure] of (await figures.all()).entries()){
