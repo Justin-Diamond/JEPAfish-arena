@@ -25,7 +25,7 @@ export const fieldRoles = {
 
 const stockfish19Eval = "Its feature set includes which pieces attack or defend other pieces. Eight output stacks specialize the score for different amounts of material.";
 const specs = {
-  "JEPAminnow": ["Latent NNUE · 12 units per side","A shared piece-square table feeds a linear score head. Training combines annotated scores with prediction of features four plies ahead. No heuristic labels are used.","The Guppy search uses the 9,253-parameter evaluator. The predictor and target encoder are removed for play."],
+  "JEPAminnow": ["Latent NNUE · 12 units per side","All 12 neurons per side are latent. JEPAminnow trained on 20,000 games with position scores and four-ply feature prediction. Unlike JEPAfish and the playable JEPAguppy, it used no heuristic labels.","The Guppy search uses the 9,253-parameter evaluator. The predictor and target encoder are removed for play."],
   "NNUE Minnow Benchmark": ["Latent NNUE · 12 units per side","The same 9,253-parameter architecture trained on the same 20,000 games with only annotated scores. There are no concept targets or predictive loss.","Uses exactly the same Guppy search as JEPAminnow."],
   "Classical Benchmark": [
     "Material and placement · Alpha-beta",

@@ -9,6 +9,7 @@ const compact = id => "opponents/compact/worker.js?model=" + id;
 const players = [
   ["jepafish","Super JEPAfish",fishWorker,"JEPAfish"],
   ["minnow","JEPAminnow",model("minnow"),"JEPAfish"],
+  ["guppy","JEPAguppy",model("guppy"),"JEPAfish"],
   ["tiny","JEPAfish 384 (1M)",model("384"),"JEPAfish"],
   ["searchless","Searchless JEPAfish",compact("searchless"),"JEPAfish"],
   ["nnue","Classic Benchmark NNUE","opponents/worker.js?engine=baseline","Benchmarks"],
@@ -58,6 +59,7 @@ export function setMatchParams(params, {challenger, opponent}) {
 }
 
 export function opponentLabel(engine) {
+  if(engine.id==="guppy")return "JEPAguppy · labeled";
   if(engine.id==="minnow")return "JEPAminnow (2403)";
   if(engine.id==="stockfish")return "Stockfish 19 Lite · Adjustable";
   if(!arena.ratings[engine.raw] && arena.speed?.ratings[engine.raw])

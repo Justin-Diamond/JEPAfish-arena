@@ -226,6 +226,8 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
   const [drawnSide, setDrawnSide] = useState(replay?.side ?? "w");
   const side = watch ? "w" : started ? drawnSide : colorChoice === "b" ? "b" : "w";
   const canOpen = !started && !watch && side === "w";
+  const [showVariants, setShowVariants] = useState(false);
+  const hasGuppy = opponent.id === "guppy" || challenger?.id === "guppy";
   function startGame(choice) {
     if (!watch) {
       const color = challengeColor(choice);
@@ -486,7 +488,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     return <div className={"play-player box"+(active?" to-move":"")} data-side={color}>
       {(watch || started) && <i className={color === "w" ? "white-side" : "black-side"} />}
       {bot && allowChange ?
-        <OpponentPicker player={bot} other={engines[color==="w"?"b":"w"]} color={watch ? colorName(color) : "Opponent"}
+        <OpponentPicker showVariants={showVariants || hasGuppy} player={bot} other={engines[color==="w"?"b":"w"]} color={watch ? colorName(color) : "Opponent"}
           change={(id,level)=>change(color,id,level)}>{logo}</OpponentPicker> :
         <>{logo}<strong title={displayName}>{displayName}</strong></>}
       {credits && !started && <a className="engine-credit" href={"./opponents/"+credits}
@@ -510,6 +512,10 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
               <option value="b">Black</option>
             </select>
           </label>}
+        {allowChange && <label title={hasGuppy ? "Choose another opponent to hide variants" : undefined}>
+          <input type="checkbox" checked={showVariants || hasGuppy} disabled={hasGuppy}
+            onChange={e=>setShowVariants(e.target.checked)}/>Show variants
+        </label>}
         <label className="move-budget" title={untimed ? "This player needs no clock" : "Time per engine move"}>
           <Clock3 size={15} aria-hidden="true"/>
           <select

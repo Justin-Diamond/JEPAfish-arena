@@ -121,7 +121,7 @@ test("renamed engines preserve the correct family marks",()=>{
 });
 
 test("JEPAminnow and all JEPAfish aliases share the family artwork", () => {
-  const names = ["JEPAminnow", "JEPAminnow (2403)", "Oracle JEPAfish", "JEPAfish Large"];
+  const names = ["JEPAguppy", "JEPAminnow", "JEPAminnow (2403)", "Oracle JEPAfish", "JEPAfish Large"];
   for (const [raw, label] of Object.entries(json("./arena-names.json"))) {
     if (label.includes("JEPAfish")) names.push(raw, label);
   }

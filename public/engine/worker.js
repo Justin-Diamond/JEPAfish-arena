@@ -3,7 +3,8 @@
 "use strict";
 
 const requestModel = new URL(self.location.href).searchParams.get("model");
-const minnow = requestModel === "minnow";
+const guppy = requestModel === "guppy";
+const minnow = guppy || requestModel === "minnow";
 const liveWindow = self.jepaOpponent !== "baseline" && ["jepafish","benchmark"].includes(requestModel);
 const compact384 = self.jepaOpponent !== "baseline" &&
   (liveWindow || requestModel === "384" || requestModel === "benchmark384");
@@ -65,7 +66,7 @@ async function loadFile(name, expected) {
 
 async function start() {
   const baseline = self.jepaOpponent === "baseline";
-  const model = minnow ? "../minnow/JEPAminnow.nnue" : compact384
+  const model = guppy ? "../minnow/JEPAguppy.nnue" : minnow ? "../minnow/JEPAminnow.nnue" : compact384
     ? (["benchmark384","benchmark"].includes(requestModel) ? "Benchmark-384.nnue" : "JEPAfish-384.nnue")
     : (baseline ? "hq-baseline.nnue" : "JEPAfish-v1.nnue");
   const wasm = minnow ? "../minnow/JEPAminnow.wasm" : liveWindow ? "JEPAfish-live.wasm" : compact384 ? "JEPAfish-384.wasm" : baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm";

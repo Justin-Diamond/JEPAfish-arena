@@ -31,7 +31,7 @@ const marks = [
 ];
 
 const own =
-  /^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*JEPAfish|JEPAminnow|HQ|JEPA|one ply|structural|residual|concepts only|refined|future concepts|frozen JEPA|latent only|multi[- ]horizon|multi \+ handcrafted|S73)\b/i;
+  /^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*JEPAfish|JEPAminnow|JEPAguppy|HQ|JEPA|one ply|structural|residual|concepts only|refined|future concepts|frozen JEPA|latent only|multi[- ]horizon|multi \+ handcrafted|S73)\b/i;
 const clean = (name) =>
   String(name ?? "")
     .trim()

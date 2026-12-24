@@ -543,6 +543,16 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
           )}
         </table>
       </div>
+      {standard && data.variants && expanded && !subject && (
+        <section className="minnow-card" aria-label="JEPAguppy variant">
+          <details>
+            <summary>JEPAguppy (9.3k params) · 1,811*</summary>
+            <p>Like JEPAfish, JEPAguppy uses heuristic labels. It trained on 10,000 games with all 12 neurons per side labeled. JEPAminnow trained on 20,000 games with only latent neurons.</p>
+          </details>
+          <small>* Provisional Elo</small>
+          <a href="./?play=1&opponent=guppy">Challenge JEPAguppy</a>
+        </section>
+      )}
       {standard && data.minnow && expanded && !subject && <MinnowComparison data={data.minnow} />}
       {profile && (
         <EngineProfile
