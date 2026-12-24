@@ -7,11 +7,11 @@ const header = (raw, key) =>
     .match(new RegExp("\\[" + key + ' "([^"]+)"'))?.[1]
     ?.replace("NNUEminnow", "NNUE Minnow Benchmark");
 
-export default function MinnowReplay({ id, close }) {
+export default function MinnowReplay({ id, close, initialGame = 1, initialPly = 0 }) {
   const ref = useRef(null);
   const [games, set] = useState(null),
-    [index, select] = useState(0),
-    [ply, seek] = useState(0);
+    [index, select] = useState(initialGame - 1),
+    [ply, seek] = useState(initialPly);
   useEffect(() => {
     ref.current.showModal();
     const controller = new AbortController();

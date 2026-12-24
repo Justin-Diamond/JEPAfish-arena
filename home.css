@@ -29,12 +29,12 @@
 .home-puzzle .board>div:not(.dark){background:#f4dfbf}
 .puzzle-heading,.puzzle-row,.home-heading,.pick-title,.home-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .puzzle-heading strong{font-size:18px;letter-spacing:-.02em}
-.puzzle-heading a,.puzzle-row button,.home-heading a,.home-footer a,.home-text-link{gap:6px;color:var(--gold);font-size:14px;font-weight:550;padding:3px 0}
+.puzzle-heading :is(a,button),.puzzle-row button,.home-heading a,.home-footer a,.home-text-link{gap:6px;color:var(--gold);font-size:14px;font-weight:550;padding:3px 0}
 .home-inner :is(.puzzle-heading,.puzzle-row,.home-heading,.home-footer) :is(a,button):hover,.home-text-link:hover{background:none;text-decoration:underline;text-underline-offset:4px}
 .puzzle-row{min-height:34px}
 .puzzle-row p{font-size:14px;line-height:1.35}
 .puzzle-row strong{color:var(--gold);white-space:nowrap}
-.puzzle-row button,.puzzle-heading a{flex-shrink:0}
+.puzzle-row button,.puzzle-heading :is(a,button){flex-shrink:0}
 @media(max-width:480px){.puzzle-heading strong{font-size:clamp(14px,4.2vw,17px)}}
 .home-heading{margin-bottom:15px}
 .home-inner h2{font-size:clamp(31px,3.1vw,43px);line-height:1.08;letter-spacing:-.04em;margin:0;display:block}
@@ -97,7 +97,7 @@
 }
 @media(max-width:480px){
  .home-inner{padding:0 6px}
- .home-facts dt,.puzzle-row p,.home-heading a,.puzzle-heading a{font-size:12px}
+ .home-facts dt,.puzzle-row p,.home-heading a,.puzzle-heading :is(a,button){font-size:12px}
  .home-facts div{padding-right:4%}
  .home-facts div+div{padding-left:4%}
  .home-cta a{padding:13px 9px;font-size:13px}
@@ -116,7 +116,7 @@
   .home-intro .home-mobile-explore {display:inline-flex;color:var(--gold);font-weight:600;
     gap:7px;margin-top:8px;padding:0;min-height:44px}
   .home-mobile-explore+.home-facts {margin-top:6px}
-  .home-inner .puzzle-row button,.home-inner .puzzle-heading a,.home-inner .home-heading a,
+  .home-inner .puzzle-row button,.home-inner .puzzle-heading :is(a,button),.home-inner .home-heading a,
   .home-inner .home-footer :is(a,button),.engine-diagram summary {min-height:40px}
   .engine-diagram .ed-modes button {min-height:42px;font-size:12px}
   .engine-diagram .ed-readout {align-items:center;font-size:14px}
@@ -167,9 +167,9 @@
 @media(max-width:800px){.home-minnow{grid-template-columns:1fr;gap:24px}.home-minnow .home-eyebrow{letter-spacing:.08em}.home-minnow .home-cta a{flex:1 1 185px}}
 .home-minnow p+p{margin-top:12px}.home-minnow strong{color:var(--cream)}
 .home-minnow h2 img{width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;margin-right:.22em}
-.minnow-page h1{font-size:clamp(34px,5.7vw,76px)}
+.minnow-page h1{font-size:clamp(54px,6.8vw,95px)}
 .minnow-page .home-cta{display:flex}
-.minnow-page .home-cta a{padding:13px 15px;font-size:14px}
+.minnow-page .home-copy p a{display:inline;color:var(--gold);padding:0;text-decoration:underline;text-underline-offset:3px}
 .minnow-results{display:block;background:linear-gradient(115deg,#2a241b,#1b1916);border:1px solid #514332;border-radius:16px;padding:clamp(16px,2.4vw,30px);min-width:0}
 .minnow-results table{border-collapse:collapse;width:100%;margin:18px 0;font-variant-numeric:tabular-nums}
 .minnow-results :is(th,td){white-space:normal;text-align:right;font-size:clamp(13px,1.1vw,16px);padding:13px 0 13px 8px;border-bottom:1px solid #514332;color:var(--cream);font-weight:500}
@@ -178,4 +178,10 @@
 .minnow-results thead th{color:var(--muted);font-size:12px}
 .minnow-results tbody tr:first-child>*{color:var(--gold)}
 .minnow-results p{font-size:14px;line-height:1.55}
-@media(max-width:800px){.minnow-page .home-hero{display:grid;grid-template-columns:1fr;gap:28px}.minnow-page .home-cta a{flex:1 1 200px}.minnow-page h1{font-size:clamp(32px,9.3vw,59px)}}
+@media(max-width:815px){
+  .minnow-page h1{font-size:clamp(36px,12.1vw,80px)}
+  .minnow-page .home-learning{order:0}
+  .minnow-page .home-cta{margin-top:20px}
+}
+.minnow-page .home-research p{flex:none}
+.minnow-page .home-research .home-row:first-of-type{margin-top:auto}

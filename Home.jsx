@@ -20,8 +20,16 @@ const report = "./JEPAfish-Study.html";
 const source = "https://github.com/Justin-Diamond/JEPAfish";
 
 // Start at 14…b5 in the same game and position as the Best Games replay.
-const puzzle = games.find(g => g.test === 634 && g.game === 37);
-function Tactic(){
+const featured = games.find(g => g.test === 634 && g.game === 37);
+export function Tactic({
+  puzzle = featured,
+  engine = "JEPAfish",
+  prompt = "White to move. Can you find JEPAfish’s move?",
+  retry = "Try again. Can you save both bishops in one move?",
+  hint = "The bishop on c4 pins f7. How can you pin g7 too?",
+  solution = <><strong>15.Qg6!!</strong> The queen pins g7 and the bishop pins f7. If Black takes on c4, Qxg7 is mate.</>,
+  onReplay,
+}){
   const [solved, setSolved] = useState(false);
   const [info, setInfo] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -30,7 +38,7 @@ function Tactic(){
   function choose(move) {
     if(move !== puzzle.move) {
       setAttempt(n=>n+1);
-      setInfo("Try again. Can you save both bishops in one move?");
+      setInfo(retry);
       return;
     }
     setInfo("");
@@ -38,17 +46,16 @@ function Tactic(){
   }
   return <section className="home-puzzle" aria-label="Featured puzzle">
     <div className="puzzle-heading">
-      <strong>JEPAfish vs {puzzle.opponent}</strong>
-      <a href={url(solved ? {...puzzle, ply:puzzle.ply+1} : puzzle)}>Replay game <ArrowUpRight size={15}/></a>
+      <strong>{engine} vs {puzzle.opponent}</strong>
+      {onReplay ? <button type="button" onClick={()=>onReplay(solved)}>Replay game <ArrowUpRight size={15}/></button> :
+      <a href={url(solved ? {...puzzle, ply:puzzle.ply+1} : puzzle)}>Replay game <ArrowUpRight size={15}/></a>}
     </div>
     <PlayBoard key={solved+"-"+attempt} board={board} last={last} flipped={false}
       active={!solved} onMove={choose}/>
     <div className="puzzle-row">
-      <p role="status">{solved
-        ? <><strong>15.Qg6!!</strong> The queen pins g7 and the bishop pins f7. If Black takes on c4, Qxg7 is mate.</>
-        : info || "White to move. Can you find JEPAfish’s move?"}</p>
+      <p role="status">{solved ? solution : info || prompt}</p>
       {solved ? <button onClick={()=>setSolved(false)}><RotateCcw size={15}/>Reset</button>
-        : <button onClick={()=>setInfo("The bishop on c4 pins f7. How can you pin g7 too?")}>
+        : <button onClick={()=>setInfo(hint)}>
           <Lightbulb size={15}/>Hint</button>}
     </div>
   </section>
