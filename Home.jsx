@@ -98,7 +98,7 @@ export default function Home(){
               {copy.jepa}
             </a>{" "}
             {copy.purpose}{" "}
-            <a href="#minnow">JEPAminnow</a>, an ultralight JEPAfish variant, reaches 2,403 Arena Elo with just 9,253 parameters and 20,000 training games.
+            <a href="./?minnow=1">JEPAminnow</a>, an ultralight JEPAfish variant, reaches 2,403 Arena Elo with just 9,253 parameters and 20,000 training games.
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
@@ -141,21 +141,19 @@ export default function Home(){
         <div>
           <div className="home-eyebrow">Featured variant · 179 kB Linux engine</div>
           <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
-          <p>Compared with JEPAfish, JEPAminnow uses 188,380 fewer parameters (−95.3%) and trained on 980,000 fewer games (−98%).</p>
-          <p>Unlike JEPAfish, it trained without heuristic labels. Pre-search evaluation error averaged 3.33 cp lower than the matched NNUE’s.</p>
+          <p>JEPAminnow uses 188,380 fewer parameters (−95.3%) and trained on 980,000 fewer games (−98%) than JEPAfish. Unlike JEPAfish, it learned without heuristic labels.</p>
+          <p>It reached 2,403 Arena Elo, slightly ahead of its matched NNUE at 2,383. The clearer gain was 3.33 cp lower evaluation error before search.</p>
           <div className="home-cta">
-            <a href="./?play=1&opponent=minnow"><Swords size={18}/>Play JEPAminnow</a>
-            <a href="./?leaderboard=1&profile=jepaminnow">View Arena results</a>
+            <a href="./?play=1&opponent=minnow"><Swords size={18}/>Challenge JEPAminnow</a>
           </div>
         </div>
         <div className="minnow-scale">
-          <div className="minnow-scale-title">Evaluator parameters <span>Arena Elo</span></div>
-          <a href="./?leaderboard=1&profile=jepaminnow">JEPAminnow · 9,253 <b>2,403</b></a>
+          <div className="minnow-scale-title">Evaluator parameters</div>
+          <div className="minnow-count">JEPAminnow <b>9,253</b></div>
           <div className="minnow-track"><i style={{width:"4.68%"}}/></div>
-          <a href="./?leaderboard=super-jepafish">JEPAfish · 197,633 <b>2,709</b></a>
+          <div className="minnow-count">JEPAfish <b>197,633</b></div>
           <div className="minnow-track"><i/></div>
-          <p>JEPAminnow still reached 2,403 Arena Elo, slightly ahead of NNUE Minnow Benchmark at 2,383 (95% interval for the gap −16 to +55 Elo).</p>
-          <a href="./minnow/JEPAminnow-Linux.zip" download>Linux x86-64 · 179 kB with weights <Download size={14}/></a>
+          <a href="./?minnow=1">Explore JEPAminnow <ArrowRight size={15}/></a>
         </div>
       </section>
       <Highlights/>

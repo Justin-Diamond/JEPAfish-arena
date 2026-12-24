@@ -643,6 +643,7 @@ const arenaPages = [
   ["Leaderboard", "./?leaderboard=1"],
   ["Games", "./?games="],
   ["OpenBench", "./?openbench=1"],
+  ["JEPAminnow", "./?minnow=1"],
 ];
 
 export function ArenaHeader({ page, navigate, children }) {
@@ -660,7 +661,7 @@ export function ArenaHeader({ page, navigate, children }) {
       <nav className="arena-tabs" aria-label="Main">
         {arenaPages.map(([name, href]) => {
           const current = page === name ? "page" : undefined;
-          return navigate ? (
+          return navigate && name !== "JEPAminnow" ? (
             <button key={name} className={current ? "active" : ""}
                     aria-current={current} onClick={() => navigate(name)}>
               {name}

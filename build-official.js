@@ -559,7 +559,8 @@ for (const [file, prefix] of [
   const reportLink = '<a class="dashboard-report"';
   assert(page.includes(reportLink));
   const community = `<span class="community-slot"><a class="home-community-link" href="${prefix}#community">Join the Community</a></span>`;
-  writeFileSync("dist/"+file, page.replace(anchor,[anchor,...tags].join("\n"))
+  writeFileSync("dist/"+file, page.replace('>OpenBench</a>', '>OpenBench</a>\n    <a href="' + prefix + '?minnow=1">JEPAminnow</a>')
+    .replace(anchor,[anchor,...tags].join("\n"))
     .replace(reportLink, community + "\n  " + reportLink));
 }
 // Maintain historical Pages URLs with the current public artifacts. The root

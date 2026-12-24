@@ -45,6 +45,7 @@ import "./game-explorer.css";
 import bestGames from "./best-games.json";
 import mainGames from "./best-games-long.json";
 import Home from "./Home";
+import MinnowPage from "./MinnowPage";
 import "./replay.css";
 import { ReplayBar, MoveList, WatchLiveGame } from "./ReplayBar";
 import { ArenaDownloads } from "./GameExport";
@@ -1644,6 +1645,7 @@ const routes = new URLSearchParams(location.search);
 const study = routes.get("study");
 const windowExample=windowStudy(routes.get("window"));
 createRoot(document.querySelector("#root")).render(
+  routes.get("minnow") === "1" ? <MinnowPage/> :
   official && !["arena","games","leaderboard","test","openbench","play","watch","window","study"].some(k=>routes.has(k)) ? <Home/> :
   windowExample ? <WindowStudy row={windowExample} header={<ArenaHeader/>}/> : paperStudies.has(study) ? (
     <PositionStudy code={study} />
