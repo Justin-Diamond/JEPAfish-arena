@@ -141,8 +141,8 @@ export default function Home(){
         <div>
           <div className="home-eyebrow">Featured variant · 179 kB Linux engine</div>
           <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
-          <p>JEPAminnow uses 95.3% fewer evaluator parameters than JEPAfish. Its 12 latent neurons per side learned from 20,000 games using position scores and JEPA prediction, without heuristic labels.</p>
-          <p>JEPAminnow had 3.33 cp lower evaluation error than the matched NNUE before search (168.77 vs 172.10 cp, averaged over ten training seeds).</p>
+          <p>Compared with JEPAfish, JEPAminnow uses 188,380 fewer parameters (−95.3%) and trained on 980,000 fewer games (−98%).</p>
+          <p>Unlike JEPAfish, it trained without heuristic labels. Pre-search evaluation error averaged 3.33 cp lower than the matched NNUE’s.</p>
           <div className="home-cta">
             <a href="./?play=1&opponent=minnow"><Swords size={18}/>Play JEPAminnow</a>
             <a href="./?leaderboard=1&profile=jepaminnow">View Arena results</a>
@@ -154,7 +154,7 @@ export default function Home(){
           <div className="minnow-track"><i style={{width:"4.68%"}}/></div>
           <a href="./?leaderboard=super-jepafish">JEPAfish · 197,633 <b>2,709</b></a>
           <div className="minnow-track"><i/></div>
-          <p>Over 1,800 games per engine, JEPAminnow finished slightly ahead of NNUE Minnow Benchmark (2,403 vs 2,383 CCI-aligned Elo). The 95% interval for the difference spans −16 to +55 Elo.</p>
+          <p>JEPAminnow still reached 2,403 Arena Elo, slightly ahead of NNUE Minnow Benchmark at 2,383 (95% interval for the gap −16 to +55 Elo).</p>
           <a href="./minnow/JEPAminnow-Linux.zip" download>Linux x86-64 · 179 kB with weights <Download size={14}/></a>
         </div>
       </section>
