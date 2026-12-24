@@ -142,7 +142,7 @@ export default function Home(){
           <div className="home-eyebrow">Featured variant · 179 kB Linux engine</div>
           <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
           <p>JEPAminnow uses 188,380 fewer parameters (−95.3%) and trained on 980,000 fewer games (−98%) than JEPAfish. Unlike JEPAfish, it learned without heuristic labels.</p>
-          <p>It reached 2,403 Arena Elo, slightly ahead of its matched NNUE at 2,383. The clearer gain was 3.33 cp lower evaluation error before search.</p>
+          <p>At 20,000 training games, JEPA reduced evaluation error by 3.33 cp without adding inference cost. Its slight Arena Elo lead over the matched NNUE (2,403 vs 2,383) was inconclusive.</p>
           <div className="home-cta">
             <a href="./?play=1&opponent=minnow"><Swords size={18}/>Challenge JEPAminnow</a>
           </div>
