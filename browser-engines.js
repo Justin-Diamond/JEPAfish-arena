@@ -8,6 +8,7 @@ const model = id => "engine/worker.js?model=" + id;
 const compact = id => "opponents/compact/worker.js?model=" + id;
 const players = [
   ["jepafish","Super JEPAfish",fishWorker,"JEPAfish"],
+  ["minnow","JEPAminnow",model("minnow"),"JEPAfish"],
   ["tiny","JEPAfish 384 (1M)",model("384"),"JEPAfish"],
   ["searchless","Searchless JEPAfish",compact("searchless"),"JEPAfish"],
   ["nnue","Classic Benchmark NNUE","opponents/worker.js?engine=baseline","Benchmarks"],
@@ -20,7 +21,7 @@ const players = [
 
 export const browserEngines = players.map(([id,raw,path,group]) => ({
   id, raw, name:id==="searchless" || id==="classical" ? raw : engineName(raw), path, group,
-  elo:arena.rated?.ratings[raw] ?? arena.rated?.variantRatings[raw] ?? arena.ratings[raw] ?? arena.speed?.ratings[raw],
+  elo:id==="minnow" ? 2403 : arena.rated?.ratings[raw] ?? arena.rated?.variantRatings[raw] ?? arena.ratings[raw] ?? arena.speed?.ratings[raw],
   timed:!["searchless","david","goliath"].includes(id),
 }));
 export const stockfishLevels = [1320,1500,1700,1900,2100,2200,2300,2400,2500,2600,2800,3000,3190,0];
@@ -57,6 +58,7 @@ export function setMatchParams(params, {challenger, opponent}) {
 }
 
 export function opponentLabel(engine) {
+  if(engine.id==="minnow")return "JEPAminnow (2403)";
   if(engine.id==="stockfish")return "Stockfish 19 Lite · Adjustable";
   if(!arena.ratings[engine.raw] && arena.speed?.ratings[engine.raw])
     return arenaPlayerLabel(engine.raw, engine.name, "speed") + " · 20 ms";

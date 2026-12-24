@@ -3,6 +3,7 @@
 "use strict";
 
 const requestModel = new URL(self.location.href).searchParams.get("model");
+const minnow = requestModel === "minnow";
 const liveWindow = self.jepaOpponent !== "baseline" && ["jepafish","benchmark"].includes(requestModel);
 const compact384 = self.jepaOpponent !== "baseline" &&
   (liveWindow || requestModel === "384" || requestModel === "benchmark384");
@@ -64,15 +65,15 @@ async function loadFile(name, expected) {
 
 async function start() {
   const baseline = self.jepaOpponent === "baseline";
-  const model = compact384
+  const model = minnow ? "../minnow/JEPAminnow.nnue" : compact384
     ? (["benchmark384","benchmark"].includes(requestModel) ? "Benchmark-384.nnue" : "JEPAfish-384.nnue")
     : (baseline ? "hq-baseline.nnue" : "JEPAfish-v1.nnue");
-  const wasm = liveWindow ? "JEPAfish-live.wasm" : compact384 ? "JEPAfish-384.wasm" : baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm";
+  const wasm = minnow ? "../minnow/JEPAminnow.wasm" : liveWindow ? "JEPAfish-live.wasm" : compact384 ? "JEPAfish-384.wasm" : baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm";
   const [module, net, pred] = await Promise.all([
     loadFile(wasm),
-    loadFile(model, compact384 ? 604452 : 805924),
+    loadFile(model, minnow ? 37812 : compact384 ? 604452 : 805924),
     requestModel === "jepafish" && liveWindow ? loadFile("JEPAfish-live.pred",198400) :
-      baseline || compact384 ? null : loadFile(model + ".pred", 793344),
+      minnow || baseline || compact384 ? null : loadFile(model + ".pred", 793344),
   ]);
   const { instance } = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: wasi });
   engine = instance.exports;
@@ -155,9 +156,9 @@ function run(operation, ms, nodes, seed=0) {
   const summary = lines.findLast(line => line.startsWith("info depth "));
   const telemetry = lines.find(line => line.startsWith("info string jepa "));
   const move = lines.find(line => line.startsWith("bestmove "))?.split(" ")[1];
-  if (!summary || !telemetry || !move || move === "0000") throw Error("No legal search result.");
+  if (!summary || (!minnow && !telemetry) || !move || move === "0000") throw Error("No legal search result.");
   return { move, info: {
-    ...JSON.parse(telemetry.slice("info string jepa ".length)),
+    ...(minnow ? {mode:"minnow"} : JSON.parse(telemetry.slice("info string jepa ".length))),
     ...parseInfo(summary),
   }};
 }
@@ -170,7 +171,7 @@ function search(data) {
   if (data.type === "evaluate") return { type: "evaluation", info: run(EVALUATE, ms, nodes) };
   if (data.type === "explain") {
     const report = run(OCCLUSION, 0, 0);
-    if (compact384) {
+    if (compact384 || minnow) {
       return { type: "explanation", model: requestModel, ...report, fen: fen || report.fen };
     }
     // Each call replays the same input buffer. A fixed budget isolates the
@@ -182,7 +183,7 @@ function search(data) {
       withoutForecast: run(CONTROL, 0, budget),
     };
   }
-  const seed=exhibitionSeed(data);
+  const seed=minnow ? 0 : exhibitionSeed(data);
   const result=run(PLAY, ms, nodes, seed);
   if (seed) result.info.openingVariation=true;
   return {type:"bestmove", ...result};

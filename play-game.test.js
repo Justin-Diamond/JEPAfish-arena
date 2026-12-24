@@ -110,7 +110,7 @@ test("all challenge choices resolve to local workers with the correct Watch side
   assert.equal(resolveOpponent("stockfish",false,0).path,"opponents/stockfish/worker.js");
   const ids = new Set(browserEngines.map(p=>p.id));
   assert.equal(ids.size,browserEngines.length);
-  for(const key of ["jepafish","tiny","searchless","nnue","classical","stockfish"])assert.ok(ids.has(key));
+  for(const key of ["jepafish","minnow","tiny","searchless","nnue","classical","stockfish"])assert.ok(ids.has(key));
   for(const key of ["50k","500k","classic","latent","tiny-latent","tiny-nnue","tiny-latent-nnue"])assert.ok(!ids.has(key));
   for(const {id} of browserEngines){
     const player=resolveOpponent(id);

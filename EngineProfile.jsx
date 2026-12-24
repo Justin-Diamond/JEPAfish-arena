@@ -189,6 +189,7 @@ export default function EngineProfile({
             Read evaluation code <ArrowUpRight size={14} />
           </a>
         )}
+        {engine.name==="JEPAminnow" && <p><a className="ep-primary" href="./?play=1&opponent=minnow">Play JEPAminnow</a></p>}
         {engine.minnow && <p><a href={import.meta.env.BASE_URL+"minnow/"+(engine.name==="JEPAminnow"?"JEPAminnow":"NNUEminnow")+".nnue"} download>Download weights · 37,812 bytes</a></p>}
         {engine.source?.startsWith("https://") && (
           <a

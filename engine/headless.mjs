@@ -11,7 +11,7 @@ Moves use UCI coordinates from the initial board. Omit them for the initial boar
 Search defaults to 8,000 nodes. Choose --model jepafish for live prediction,
 --model benchmark for the 201k NNUE Benchmark, --model fixed384 for the archived
 148k fixed-window control, --model 384 or --model benchmark384 for
-the Tiny players, or --model classic for the legacy default. Use --evaluate for a static reading. The classic model also supports
+the Tiny players, --model minnow for JEPAminnow, or --model classic for the legacy default. Use --evaluate for a static reading. The classic model also supports
 --explain for forecast scoring and piece sensitivity. Output is JSON.`;
 
 function limit(name, raw, min, max) {
@@ -35,8 +35,8 @@ async function main() {
     },
   });
   if (values.help) return console.log(usage);
-  if (!["jepafish","benchmark","fixed384","classic","384","benchmark384"].includes(values.model))
-    throw Error("Choose --model jepafish, benchmark, fixed384, classic, 384 or benchmark384.");
+  if (!["jepafish","benchmark","fixed384","classic","384","minnow","benchmark384"].includes(values.model))
+    throw Error("Choose --model jepafish, benchmark, fixed384, classic, minnow, 384 or benchmark384.");
   if (values.model !== "classic" && values.explain)
     throw Error("--explain requires the classic model's live predictor.");
   if (values.fen !== undefined && (!values.fen.trim() || moves.length)) {
@@ -51,8 +51,8 @@ async function main() {
   if (values.ms !== undefined) request.ms = limit("ms", values.ms, 20, 10000);
   else if (type === "go") request.nodes = limit("nodes", values.nodes ?? "8000", 128, 1000000);
 
-  // Supply the worker's two browser APIs locally. All assets are siblings
-  // of the worker and the engine never makes a network request.
+  // Supply the worker's two browser APIs locally. All assets are local
+  // and the engine never makes a network request.
   const worker = new URL("../public/engine/worker.js", import.meta.url);
   const regular = values.model === "benchmark";
   const location = regular ? new URL("../opponents/worker.js?engine=baseline",worker) : worker;
