@@ -9,7 +9,7 @@ const interval = ([estimate, lo, hi]) =>
 export default function MinnowComparison({ data }) {
   return (
     <section className="minnow-card" aria-label="Minnow comparison">
-      <h3>Minnow · provisional CCI-aligned Elo</h3>
+      <h3>Minnow · CCI-aligned Elo</h3>
       <p>
         9,253 parameters · 20,000 training games · 12 latent units per side ·
         37,812 bytes per network · 60 + 0.6

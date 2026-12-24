@@ -193,7 +193,6 @@ function EngineRow({
           </span>
         )}
         {summary && <> <small className="lb-total">Overall</small></>}
-        {engine.minnow && <span className="strength-mark">Provisional</span>}
         {engine.frozen && <span className="strength-mark">Frozen Elo</span>}
         <small className="lb-mini-record">{record(result)}</small>
       </span>

@@ -128,7 +128,7 @@ export default function EngineProfile({
             <dd>{num(engine.games)}</dd>
           </div>
           <div>
-            <dt>{engine.frozen ? "Frozen Elo" : engine.pilot ? "Tentative Elo" : (data.provisional || engine.minnow) ? "Provisional Elo" : "Est. Elo"}</dt>
+            <dt>{engine.frozen ? "Frozen Elo" : engine.pilot ? "Tentative Elo" : data.provisional ? "Provisional Elo" : "Est. Elo"}</dt>
             <dd>
               {engine.pilot && !engine.frozen
                 ? Number.isFinite(engine.elo) ? "≈" + num(engine.elo) : engine.games ? "Unrated" : state

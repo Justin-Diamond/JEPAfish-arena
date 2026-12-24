@@ -134,7 +134,7 @@ export default function Home(){
           <div className="minnow-track"><i style={{width:"4.68%"}}/></div>
           <a href="./?leaderboard=super-jepafish">JEPAfish · 197,633 <b>2,709</b></a>
           <div className="minnow-track"><i/></div>
-          <p>JEPAminnow finished 306 Elo below JEPAfish. Its provisional CCI-aligned rating covers 1,800 games with search. The 37,812-byte download contains the weights only.</p>
+          <p>JEPAminnow finished 306 Elo below JEPAfish. Its CCI-aligned rating covers 1,800 games with search. The 37,812-byte download contains the weights only.</p>
           <a href="./minnow/JEPAminnow.nnue" download>Download weights <Download size={14}/></a>
         </div>
       </section>

@@ -18,6 +18,6 @@ To audit, use Python 3.12 with python-chess and NumPy 2. From the root run `pyth
 
 ## Browser play
 
-Use `?play=1&opponent=minnow` or select JEPAminnow in Play or Watch. The browser loads the same 37,812-byte all-latent checkpoint and a separate WebAssembly build of the Guppy search. Position scores and JEPA prediction were used in training, without heuristic supervision. The provisional rating was measured on native CPUs. Browser speed varies by device.
+Use `?play=1&opponent=minnow` or select JEPAminnow in Play or Watch. The browser loads the same 37,812-byte all-latent checkpoint and a separate WebAssembly build of the Guppy search. Position scores and JEPA prediction were used in training, without heuristic supervision. The CCI-aligned rating was measured on native CPUs. Browser speed varies by device.
 
 With Zig 0.14.1 on PATH, run `python engine/minnow/build_web.py` to rebuild the WASM module. Set ZIG to an absolute compiler path if needed.
