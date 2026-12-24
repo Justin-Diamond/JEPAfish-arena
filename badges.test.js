@@ -119,3 +119,17 @@ test("renamed engines preserve the correct family marks",()=>{
     assert.equal(logoFor(name),logoFor("Benchmark NNUE"));
   assert.equal(initialsFor("Classical Eval Benchmark"),"CB");
 });
+
+test("JEPAminnow and all JEPAfish aliases share the family artwork", () => {
+  const names = ["JEPAminnow", "JEPAminnow (2403)", "Oracle JEPAfish", "JEPAfish Large"];
+  for (const [raw, label] of Object.entries(json("./arena-names.json"))) {
+    if (label.includes("JEPAfish")) names.push(raw, label);
+  }
+  for (const name of names) {
+    assert.equal(logoFor(name), "./jepafish-320.webp", name);
+    assert.equal(initialsFor(name), "JF", name);
+  }
+  for (const name of ["NNUE Minnow Benchmark", "NNUEminnow"])
+    assert.equal(logoFor(name), logoFor("NNUE Benchmark"));
+  assert.notEqual(logoFor("ChessJEPA Difference"), logoFor("JEPAminnow"));
+});

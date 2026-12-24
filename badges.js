@@ -1,6 +1,9 @@
+import arenaNames from "./arena-names.json" with { type: "json" };
+
 // Prefer the official artwork listed in public/logos/README.md. Never build
 // a file path from an engine label supplied by a replay or imported PGN.
 const marks = [
+  [/^(?:NNUE Minnow Benchmark|NNUEminnow)\b/i, "benchmark-nnue.svg", "BN"],
   [/^Classical (?:Eval )?Benchmark$/i, null, "CB"],
   [
     /^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*benchmark NNUE|HQ supervised|baseline|NNUE baseline)\b/i,
@@ -28,24 +31,29 @@ const marks = [
 ];
 
 const own =
-  /^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*JEPAfish|HQ|JEPA|one ply|structural|residual|concepts only|refined|future concepts|frozen JEPA|latent only|multi[- ]horizon|multi \+ handcrafted|S73)\b/i;
+  /^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*JEPAfish|JEPAminnow|HQ|JEPA|one ply|structural|residual|concepts only|refined|future concepts|frozen JEPA|latent only|multi[- ]horizon|multi \+ handcrafted|S73)\b/i;
 const clean = (name) =>
   String(name ?? "")
     .trim()
     .replace(/\s+/g, " ");
 
+// Archived pairings can use the original experiment name instead of its public label.
+function isFish(label) {
+  return own.test(label) || (Object.hasOwn(arenaNames, label) && own.test(arenaNames[label]));
+}
+
 export function logoFor(name) {
   const label = clean(name);
   const hit = marks.find(([match]) => match.test(label));
   if (hit) return hit[1] ? "./logos/" + hit[1] : null;
-  return own.test(label) ? "./jepafish-320.webp" : null;
+  return isFish(label) ? "./jepafish-320.webp" : null;
 }
 
 export function initialsFor(name) {
   const label = clean(name);
   const hit = marks.find(([match]) => match.test(label));
   if (hit) return hit[2];
-  if (/^(?:(?:Tiny |Latent |Blind |Classic |Searchless |Super |Oracle |Grid )*JEPAfish|HQ flex6 foresight)\b/i.test(label)) return "JF";
+  if (isFish(label)) return "JF";
   const words = label.match(/[\p{L}\p{N}]+/gu) ?? [];
   return (
     words.length > 1 ? words[0][0] + words[1][0] : words[0]?.slice(0, 2) || "?"

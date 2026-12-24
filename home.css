@@ -166,3 +166,4 @@
 .minnow-scale a:last-child{justify-content:start;gap:7px;font-size:14px}
 @media(max-width:800px){.home-minnow{grid-template-columns:1fr;gap:24px}.home-minnow .home-eyebrow{letter-spacing:.08em}.home-minnow .home-cta a{flex:1 1 185px}}
 .home-minnow p+p{margin-top:12px}.home-minnow strong{color:var(--cream)}
+.home-minnow h2 img{width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;margin-right:.22em}

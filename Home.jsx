@@ -120,7 +120,7 @@ export default function Home(){
       <section className="home-minnow" aria-labelledby="minnow-title">
         <div>
           <div className="home-eyebrow">Featured variant · 37.8 kB evaluator</div>
-          <h2 id="minnow-title">JEPA<i>minnow</i></h2>
+          <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
           <p>JEPAminnow uses 95.3% fewer evaluator parameters than JEPAfish. Its 12 latent neurons per side learned from 20,000 games using position scores and JEPA prediction, without heuristic labels.</p>
           <p><strong>3.33 cp lower evaluation error</strong> than the matched NNUE before search (168.77 vs 172.10 cp, averaged over ten training seeds).</p>
           <div className="home-cta">
