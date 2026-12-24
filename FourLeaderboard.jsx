@@ -20,6 +20,11 @@ import {
 import "./leaderboard.css";
 import "./four-leaderboard.css";
 
+// Display only. The six-player Guppy study is outside the CCI fit and field totals.
+const guppy = {
+  name:"JEPAguppy", provisionalGuppy:true, supplemental:true, pilot:true,
+  elo:1811, parameters:9253, games:500, w:221, d:56, l:223, scorePct:49.8,
+};
 const integer = new Intl.NumberFormat("en-US");
 const compact = new Intl.NumberFormat("en-US", {
   notation: "compact",
@@ -234,14 +239,14 @@ function EngineRow({
       <td
         className="lb-elo"
         title={
-          engine.frozen ? "Frozen from previous standings · 95% interval "+count(engine.eloLo)+"–"+count(engine.eloHi) :
+          engine.provisionalGuppy ? "* Provisional Elo" : engine.frozen ? "Frozen from previous standings · 95% interval "+count(engine.eloLo)+"–"+count(engine.eloHi) :
           engine.pilot ? engine.estimate?.note || "Awaiting timed matches" :
           !Number.isFinite(engine.elo) ? "Awaiting rated matches" :
           (complete ? "Arena estimate" : "Provisional local Elo") +
             " · 95% opening interval " + count(engine.eloLo) + "–" + count(engine.eloHi)
         }
       >
-        {engine.pilot && !engine.frozen && Number.isFinite(engine.elo) ? "≈" : ""}{fixed(engine.elo, 0)}{engine.estimate?.sparse && "†"}
+        {engine.provisionalGuppy ? "" : engine.pilot && !engine.frozen && Number.isFinite(engine.elo) ? "≈" : ""}{fixed(engine.elo, 0)}{engine.provisionalGuppy && "*"}{engine.estimate?.sparse && "†"}
       </td>
       <td className="lb-record">{count(result?.w)}</td>
       <td className="lb-record">{count(result?.d)}</td>
@@ -311,7 +316,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
     })
     .concat(archived)
     .sort((a,b)=>(b.elo ?? -Infinity)-(a.elo ?? -Infinity));
-  const profile = [...(data?.rows ?? []), ...(data?.variants ?? []), ...pilots].find(
+  const profile = [...(data?.rows ?? []), ...(data?.variants ?? []), ...(standard && data?.variants && showVariants ? [guppy] : []), ...pilots].find(
     (r) => profileKey(r.name) === active,
   );
   function openProfile(name) {
@@ -366,7 +371,8 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
     );
   const { subject, complete, rows, visible } = standings(data, field, expanded);
   const order = chosenOrder ?? nextOrder(null, complete || data.provisional ? "elo" : "name");
-  const rankedRows = sortStandings(rows, order);
+  const showGuppy = standard && data.variants && expanded && !subject;
+  const rankedRows = sortStandings(showGuppy ? [...rows, {engine:guppy,result:guppy}] : rows, order);
   const pilotRowsByColumn = sortStandings(
     pilots.map((engine) => ({ engine, result: engine.games ? engine : null })),
     order,
@@ -458,11 +464,11 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             <strong>
               {family
                 ? "JEPAfish and controls"
-                : data.variants ? (expanded ? ("19 engines + " + data.variants.length + " comparisons") : "19 rated engines") : expanded ? data.rows.length + " tournament engines"
+                : data.variants ? (expanded ? ("19 engines + " + (data.variants.length + (showGuppy ? 1 : 0)) + " comparisons") : "19 rated engines") : expanded ? data.rows.length + " tournament engines"
                 : visible.length + " of " + data.rows.length + " engines"}
             </strong>
             <span>
-              {data.variants ? "JEPAfish ratings use games against 17 external entries and the matching non-JEPA benchmark, when available." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
+              {data.variants ? "Main ratings use 17 external engines. The 201k NNUE is a size comparison. The Tiny pair isolates predictive training." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
             </span>
           </>
         )}
@@ -543,16 +549,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
           )}
         </table>
       </div>
-      {standard && data.variants && expanded && !subject && (
-        <section className="minnow-card" aria-label="JEPAguppy variant">
-          <details>
-            <summary>JEPAguppy (9.3k params) · 1,811*</summary>
-            <p>Like JEPAfish, JEPAguppy uses heuristic labels. It trained on 10,000 games with all 12 neurons per side labeled. JEPAminnow trained on 20,000 games with only latent neurons.</p>
-          </details>
-          <small>* Provisional Elo</small>
-          <a href="./?play=1&opponent=guppy">Challenge JEPAguppy</a>
-        </section>
-      )}
+      {showGuppy && <small>* Provisional Elo</small>}
       {standard && data.minnow && expanded && !subject && <MinnowComparison data={data.minnow} />}
       {profile && (
         <EngineProfile
@@ -584,7 +581,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             )}</ul>
           </details>
         )}
-        {data.variants && "Main ranks cover JEPAfish, NNUE Benchmark and 17 external entries. Each extra model gets a separate fit against the external field plus its matched counterpart, if available. Unpaired models play only the external field. "}
+        {data.variants && "Main ranks cover JEPAfish, NNUE Benchmark and 17 external entries. CCI-aligned variants are fitted separately against external engines and their counterpart when available. "}
         {!data.variants && !expanded && "Ranks and overall records include all " + data.rows.length + " tournament engines. "}
         {counts.historicalPairings > 0 &&
           count(counts.historicalPairings) +

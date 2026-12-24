@@ -25,6 +25,7 @@ export const fieldRoles = {
 
 const stockfish19Eval = "Its feature set includes which pieces attack or defend other pieces. Eight output stacks specialize the score for different amounts of material.";
 const specs = {
+  "JEPAguppy": ["Labeled NNUE · 12 units per side","Like JEPAfish, JEPAguppy learns named chess concepts. All 12 neurons per side are labeled. JEPAminnow uses only latent neurons.","Trained on 10,000 games. Its provisional rating comes from a separate six-engine study."],
   "JEPAminnow": ["Latent NNUE · 12 units per side","All 12 neurons per side are latent. JEPAminnow trained on 20,000 games with position scores and four-ply feature prediction. Unlike JEPAfish and the playable JEPAguppy, it used no heuristic labels.","The Guppy search uses the 9,253-parameter evaluator. The predictor and target encoder are removed for play."],
   "NNUE Minnow Benchmark": ["Latent NNUE · 12 units per side","The same 9,253-parameter architecture trained on the same 20,000 games with only annotated scores. There are no concept targets or predictive loss.","Uses exactly the same Guppy search as JEPAminnow."],
   "Classical Benchmark": [
@@ -263,7 +264,7 @@ export function describeEngine(key) {
     "Iterative deepening and alpha-beta search select the move. The evaluator averages the neural value and a material and piece-placement score. No live prediction runs.";
   let live = "Training only";
   if (name === "Classic Benchmark NNUE")
-    play = "Alpha-beta uses full score bounds at each new depth. The neural head predicts a value and four concepts per side. The complete package is close in parameter count to JEPAfish, whose live predictor uses part of its parameter budget.";
+    play = "Alpha-beta uses full score bounds at each new depth. The neural head predicts a value and four concepts per side. This is a similar-size competitor. Tiny NNUE Benchmark matches the JEPAfish evaluator and its 12 labels per side.";
   if (supervised) live = "No JEPA";
   if (direct)
     play =
@@ -275,7 +276,7 @@ export function describeEngine(key) {
       : "For each legal move, predict six representations at 2, 4, 6, 8, 10 and 12 plies beyond the candidate. Average their neural values, then blend equally with the candidate’s material and placement score. The engine never generates a reply.";
     if (supervised)
       play +=
-        " Its forecast module learns from labeled scores and concepts only, with no future embedding target.";
+        " This historical comparison also changed predictor initialization. Only the JEPA side started with a pretrained predictor.";
     else
       live = single
         ? "One forecast per candidate"

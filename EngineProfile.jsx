@@ -128,9 +128,9 @@ export default function EngineProfile({
             <dd>{num(engine.games)}</dd>
           </div>
           <div>
-            <dt>{engine.frozen ? "Frozen Elo" : engine.pilot ? "Tentative Elo" : data.provisional ? "Provisional Elo" : "Est. Elo"}</dt>
+            <dt>{engine.provisionalGuppy ? "* Provisional Elo" : engine.frozen ? "Frozen Elo" : engine.pilot ? "Tentative Elo" : data.provisional ? "Provisional Elo" : "Est. Elo"}</dt>
             <dd>
-              {engine.pilot && !engine.frozen
+              {engine.provisionalGuppy ? num(engine.elo)+"*" : engine.pilot && !engine.frozen
                 ? Number.isFinite(engine.elo) ? "≈" + num(engine.elo) : engine.games ? "Unrated" : state
                 : num(engine.elo)}
             </dd>
@@ -189,6 +189,7 @@ export default function EngineProfile({
             Read evaluation code <ArrowUpRight size={14} />
           </a>
         )}
+        {engine.provisionalGuppy && <p><a className="ep-primary" href="./?play=1&opponent=guppy">Challenge JEPAguppy</a></p>}
         {engine.name==="JEPAminnow" && <p><a className="ep-primary" href="./?play=1&opponent=minnow">Play JEPAminnow</a></p>}
         {engine.minnow && <p><a href={import.meta.env.BASE_URL+"minnow/"+(engine.name==="JEPAminnow"?"JEPAminnow":"Minnow")+"-Linux.zip"} download>{engine.name==="JEPAminnow" ? "Download Linux engine" : "Download Linux pair"}</a></p>}
         {engine.source?.startsWith("https://") && (
