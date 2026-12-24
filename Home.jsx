@@ -105,7 +105,7 @@ export default function Home(){
               {copy.jepa}
             </a>{" "}
             {copy.purpose}{" "}
-            <a href="./?minnow=1">JEPAminnow</a>, an ultralight JEPAfish variant, reaches 2,403 Arena Elo with just 9,253 parameters and 20,000 training games.
+            <a href="./?minnow=1">JEPAminnow</a>, an ultralight JEPAfish variant, reaches 2,403 Arena Elo with just 9,253 params and 20k training games.
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
