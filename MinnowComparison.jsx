@@ -9,7 +9,7 @@ const interval = ([estimate, lo, hi]) =>
 export default function MinnowComparison({ data }) {
   return (
     <section className="minnow-card" aria-label="Minnow comparison">
-      <h3>Minnow · provisional Elo</h3>
+      <h3>Minnow · provisional CCI-aligned Elo</h3>
       <p>
         9,253 parameters · 20,000 training games · 12 latent units per side ·
         37,812 bytes per network · 60 + 0.6
@@ -35,7 +35,7 @@ export default function MinnowComparison({ data }) {
             difference across all matches {interval(data.gap)}.
           </p>
           <p>
-            Each model played 1,800 games. The 17 external ratings stay fixed.
+            Each model played 1,800 games. A separate fit includes 136 existing external matches and aligns five references to CCI E1 LTC.
             Intervals cover 95% of opening resamples. These games do not change
             main ratings or records.
           </p>

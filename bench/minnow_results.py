@@ -9,7 +9,7 @@ import chess.pgn
 import numpy as np
 import run
 from minnow import DEST, MINNOW, ROOT, opponents, options, pairings
-from publish_clocks import REPS, SEED
+from publish_clocks import REPS, SEED, REFS, SOURCE, INPUT, centered
 
 PUBLIC = ROOT / "public/minnow"
 
@@ -61,25 +61,47 @@ def validate(path, book, stats=None):
     return k,opening,rev,2-points if rev else points
 
 
-def fit(points, anchors):
-    """Solve only the two newcomers' score equations, with one virtual draw each."""
-    if points.shape[1] != 2 or len(anchors) != 17:
-        raise ValueError("Expected two newcomers and 17 fixed opponents")
-    scale = np.log(10) / 400
-    target = (points + .5) * 18 / 1801
-    ratings = np.full(points.shape, 2400., dtype=float)
-    for _ in range(100):
-        external = 1 / (1 + np.exp((anchors - ratings[:, :, None])*scale))
-        direct = 1 / (1 + np.exp((ratings[:, ::-1] - ratings)*scale))
-        residual = target - external.sum(axis=2) - direct
-        if np.max(np.abs(residual)) < 1e-10:
-            return ratings
-        off = direct[:,0] * direct[:,1]
-        diag = (external * (1-external)).sum(axis=2) + off[:,None]
-        determinant = diag[:,0]*diag[:,1] - off**2
-        step = (diag[:,::-1]*residual + off[:,None]*residual[:,::-1]) / (scale*determinant[:,None])
-        ratings += np.clip(step,-300,300)
-    raise ArithmeticError("Minnow fit did not converge")
+def draws():
+    # Same opening order, generator and resamples as publish_clocks.main.
+    sampled = np.random.default_rng(SEED).integers(50, size=(REPS,50))
+    weights = np.zeros((REPS+1,50))
+    weights[0] = 1
+    np.add.at(weights, (np.arange(1,REPS+1)[:,None], sampled), 1)
+    return weights
+
+
+def fit(field, source, scores, samples):
+    """Refit the 19-player variant pool, reporting only the Minnows."""
+    names = list(MINNOW) + opponents()
+    points = np.zeros((50,19))
+    external = set(names[2:])
+    seen = set()
+
+    def add(a,b,v):
+        key = frozenset((a,b))
+        if len(key)!=2 or key in seen:
+            raise ValueError(key)
+        seen.add(key)
+        points[:,names.index(a)] += v
+        points[:,names.index(b)] += 2-v
+
+    for m in field["matches"]:
+        if {m["dev"],m["base"]} <= external:
+            s = source["scores"][str(m["id"])]
+            if len(s)!=100 or [s.count(v) for v in "210"] != [m[k] for k in "wdl"]:
+                raise ValueError(m["id"])
+            add(m["dev"],m["base"],np.fromiter(map(int,s),float).reshape(50,2).sum(axis=1)/2)
+    if len(seen)!=136:
+        raise ValueError("Missing external pairings")
+    for (a,b), values in zip(pairings(), scores, strict=True):
+        add(a,b,values.sum(axis=1))
+    totals = samples @ points
+    raw = np.vstack([centered(totals[i:i+200],100) for i in range(0,len(totals),200)])
+    columns = [names.index(n) for n in REFS]
+    target = np.mean([v[0] for v in REFS.values()])
+    aligned = raw + (target - raw[:,columns].mean(axis=1))[:,None]
+    np.testing.assert_allclose(aligned[:,columns].mean(axis=1), target)
+    return aligned[:,:2]
 
 
 def interval(vals):
@@ -91,7 +113,9 @@ def publish(directory, audit=False):
     from minnow import FIELD
     import hashlib
     book = run.schedule(options(0))
-    starts = [title for title,_ in book]
+    source = json.loads(INPUT.read_bytes())
+    starts = source["openings"]
+    assert sorted(title for title,_ in book) == starts
     field = json.loads(FIELD.read_bytes())
     anchors = {r["name"]:r["estimate"] for r in field["rows"] if r["name"] in opponents()}
     games = sorted(directory.glob("*.pgn"))
@@ -106,20 +130,17 @@ def publish(directory, audit=False):
         pgn.append(path.read_text(encoding="utf8"))
     if not np.isfinite(scores).all():
         raise ValueError("Incomplete or duplicated pair")
-    by_opening = np.zeros((50,2))
     total = np.zeros((2,3),dtype=int)
     matches = []
-    samples = np.vstack([np.ones((1,50)),np.random.default_rng(SEED).multinomial(50,[.02]*50,REPS)])
+    samples = draws()
     for (a,b),values in zip(pairings(),scores,strict=True):
         w,d,l = [int((values==x).sum()) for x in (1,.5,0)]
-        by_opening[:,MINNOW.index(a)] += values.sum(axis=1)
         total[MINNOW.index(a)] += [w,d,l]
         if b in MINNOW:
-            by_opening[:,MINNOW.index(b)] += 2-values.sum(axis=1)
             total[MINNOW.index(b)] += [l,d,w]
         dev, base = stats[len(matches)]
         matches.append(dict(devStats=metrics(dev), baseStats=metrics(base), player=a, opponent=b, w=w,d=d,l=l,score=interval(samples@values.sum(axis=1))))
-    estimates = fit(samples@by_opening,np.array(list(anchors.values())))
+    estimates = fit(field,source,scores,samples)
     players = []
     for i,name in enumerate(MINNOW):
         w,d,l = map(int,total[i])
@@ -129,6 +150,9 @@ def publish(directory, audit=False):
         players.append(dict(stats=metrics(overall),name=name,w=w,d=d,l=l,elo=interval(estimates[:,i])))
     summary = dict(players=players, matches=matches, fixed=anchors, games=len(games),
                    gap=interval(estimates[:,0]-estimates[:,1]), clock="60+0.6",
+                   calibration=dict(source="CCI E1 LTC",url=SOURCE,date=field["calibration"]["date"],
+                                    anchors={n:v[0] for n,v in REFS.items()},externalPairings=136,
+                                    repetitions=REPS,seed=SEED,clockPairsSHA256=hashlib.sha256(INPUT.read_bytes()).hexdigest()),
                    fieldSHA256=hashlib.sha256(FIELD.read_bytes()).hexdigest())
     if audit:
         if summary != json.loads((PUBLIC/"results.json").read_text()):

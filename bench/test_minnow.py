@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 
 from minnow import FIELD, MINNOW, opponents, pairings
-from minnow_results import PUBLIC, fit
+from minnow_results import PUBLIC, fit, draws, INPUT, interval
 
 
 class MinnowTest(unittest.TestCase):
@@ -19,13 +19,22 @@ class MinnowTest(unittest.TestCase):
         self.assertFalse(set(opponents()) & {p['name'] for p in field['variants']})
         self.assertFalse(set(opponents()) & {"Super JEPAfish", "Classic Benchmark NNUE"})
 
-    def test_symmetric_fit(self):
-        anchors = np.full(17, 2500.)
-        ratings = fit(np.array([[900,900],[950,850],[850,950]]), anchors)
-        np.testing.assert_allclose(ratings[0], [2500,2500])
-        np.testing.assert_allclose(ratings[1], ratings[2,::-1])
-        self.assertGreater(ratings[1,0], ratings[1,1])
-        np.testing.assert_array_equal(anchors, np.full(17,2500.))
+    def test_reproduces_existing_variant(self):
+        field = json.loads(FIELD.read_text())
+        source = json.loads(INPUT.read_bytes())
+        previous = ["JEPAfish 384 (1M)", "Benchmark NNUE 384 (1M)"]
+        names = dict(zip(MINNOW,previous))
+        scores = []
+        for a,b in pairings():
+            dev,base = names[a],names.get(b,b)
+            leg = next(m for m in field["variantMatches"] if {m["dev"],m["base"]}=={dev,base})
+            s = source["scores"][str(leg["id"])]
+            pts = np.fromiter(map(int,s),float).reshape(50,2)/2
+            scores.append(pts if leg["dev"]==dev else 1-pts)
+        ratings = fit(field,source,scores,draws())
+        for i,name in enumerate(previous):
+            row = next(r for r in field["variants"] if r["name"]==name)
+            self.assertEqual(interval(ratings[:,i]), [row["estimate"],*row["openingCI"]])
 
     def test_public_data(self):
         data = json.loads((PUBLIC/"results.json").read_text())
