@@ -225,11 +225,26 @@ function EventPicker({event, tab, best}) {
       : "20 ms per move, not a standard CCI clock. All ratings provisional, anchored to Stockfish 19 (2400) fixed at 2,400 Elo."}</span>
   </div>;
 }
+function archiveDownload(event) {
+  return event === "long" ? "./JEPAfish-60s-PGN.zip" : "./JEPAfish-OpenBench-PGN.zip";
+}
+
+function GamesNav({ tab, event, navigate }) {
+  return <nav className="games-nav" aria-label="Games">
+    <button aria-current={tab === "Games" ? "page" : undefined}
+      onClick={() => navigate("Games")}>Game Explorer</button>
+    <button aria-current={tab === "OpenBench" ? "page" : undefined}
+      onClick={() => navigate("OpenBench")}>{official ? "OpenBench archive" : "OpenBench"}</button>
+    {official && tab === "Games" &&
+      <a href={archiveDownload(event)} download><Download size={15}/>Download all games · PGN ZIP</a>}
+  </nav>;
+}
+
 function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.search)) }) {
   const [engine, setEngine] = state("");
   const [opponent, setOpponent] = state("");
   const standard = event === "long";
-  const pgn = standard ? "./JEPAfish-60s-PGN.zip" : "./JEPAfish-OpenBench-PGN.zip";
+  const pgn = archiveDownload(event);
   const csv = "./study-data/" + (standard ? "rated" : "rated-speed") + "-";
   const label = name => arenaPlayerLabel(name, undefined, event);
   const matches = tests ?? [];
@@ -298,7 +313,7 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
                   <a href={"./?test=" + t.id + "&game=1"} aria-label={"Replay game 1 of " + pair}>
                     <Play size={13} /> Game 1
                   </a>
-                  <a href={"./?games=" + t.id} aria-label={"All " + t.games + " games of " + pair}>
+                  <a href={eventLink("games", t.id, event)} aria-label={"All " + t.games + " games of " + pair}>
                     All {t.games} <ChevronRight size={14} />
                   </a>
                 </div>}</td>
@@ -1440,11 +1455,11 @@ function App() {
       history.replaceState(null, "", eventLink("openbench", 1, event));
     if (official && name === "Arena" && selected?.testId)
       history.replaceState(null, "", `?test=${selected.testId}&game=${selected.gameNumber}&ply=${pos}`);
-    if (name === "Games") filterGames(tab === "Arena" ? filter : "");
+    if (name === "Games") filterGames(["Arena", "OpenBench", "Games"].includes(tab) ? filter : "");
   }
   return (
     <main>
-      <ArenaHeader page={tab} navigate={navigate}>
+      <ArenaHeader page={tab === "OpenBench" ? "Games" : tab} navigate={navigate}>
         {!official && <span>{status}</span>}
       </ArenaHeader>
       {tab === "Arena" && !setup && launcher.problem && (
@@ -1457,6 +1472,7 @@ function App() {
           {tab==="Arena" && !selected && <button type="button" onClick={()=>filterGames(initialTest)}>View games</button>}
         </article>
       )}
+      {(tab === "Games" || tab === "OpenBench") && <GamesNav {...{tab, event, navigate}}/>}
       {official && tab !== "Arena" &&
         <EventPicker tab={tab} event={event} best={filter === "best"}/>}
       {tab==="Arena" && reviewing ?

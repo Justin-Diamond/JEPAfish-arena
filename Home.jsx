@@ -85,7 +85,7 @@ function Highlights(){
 export default function Home(){
   useEffect(()=>{document.title="JEPAfish · A tiny chess engine for play and research"},[]);
   return <main className="home">
-    <ArenaHeader/>
+    <ArenaHeader page="JEPAfish"/>
     <div className="home-inner">
       <div className="home-hero">
         <div className="home-intro">

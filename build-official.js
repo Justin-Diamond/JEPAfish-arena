@@ -1,3 +1,4 @@
+import { arenaPages } from "./arena-pages.js";
 // Publish only the portable client and public, pre-verified results.
 import { build } from "vite";
 import { readdirSync, statSync, readFileSync, cpSync, writeFileSync, existsSync } from "node:fs";
@@ -559,7 +560,11 @@ for (const [file, prefix] of [
   const reportLink = '<a class="dashboard-report"';
   assert(page.includes(reportLink));
   const community = `<span class="community-slot"><a class="home-community-link" href="${prefix}#community">Join the Community</a></span>`;
-  writeFileSync("dist/"+file, page.replace('>OpenBench</a>', '>OpenBench</a>\n    <a href="' + prefix + '?minnow=1">JEPAminnow</a>')
+  const tabs = arenaPages.map(([name, href]) =>
+    `    <a href="${prefix}${href.slice(2)}">${name}</a>`).join("\n");
+  const nav = /<nav class="arena-tabs" aria-label="Main">[\s\S]*?<\/nav>/;
+  assert.match(page, nav);
+  writeFileSync("dist/"+file, page.replace(nav, `<nav class="arena-tabs" aria-label="Main">\n${tabs}\n  </nav>`)
     .replace(anchor,[anchor,...tags].join("\n"))
     .replace(reportLink, community + "\n  " + reportLink));
 }

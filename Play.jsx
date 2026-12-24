@@ -1,3 +1,4 @@
+import { arenaPages } from "./arena-pages";
 import {useAnalysisControls} from "./AnalysisControls";
 import { createPortal } from "react-dom";
 import "./site-nav.js";
@@ -638,14 +639,6 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
 }
 
 const playTitle = "Challenge JEPAfish";
-const arenaPages = [
-  ["Arena", "./?arena=1"],
-  ["Leaderboard", "./?leaderboard=1"],
-  ["Games", "./?games="],
-  ["OpenBench", "./?openbench=1"],
-  ["JEPAminnow", "./?minnow=1"],
-];
-
 export function ArenaHeader({ page, navigate, children }) {
   return createPortal(
     <header className="arena-header">
@@ -661,7 +654,7 @@ export function ArenaHeader({ page, navigate, children }) {
       <nav className="arena-tabs" aria-label="Main">
         {arenaPages.map(([name, href]) => {
           const current = page === name ? "page" : undefined;
-          return navigate && name !== "JEPAminnow" ? (
+          return navigate && name !== "JEPAfish" && name !== "JEPAminnow" ? (
             <button key={name} className={current ? "active" : ""}
                     aria-current={current} onClick={() => navigate(name)}>
               {name}
