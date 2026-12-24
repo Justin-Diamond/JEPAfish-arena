@@ -372,3 +372,33 @@ test("Speed uses the same player pools, with its own results and a fixed Stockfi
     assert.equal(subject.games,100*rows.length);
   }
 });
+
+import { withMinnows } from "./minnow.js";
+import minnowStudy from "./public/minnow/results.json" with { type: "json" };
+
+test("Minnows receive isolated supplemental rows and no existing record changes", () => {
+  const before = JSON.stringify(rated);
+  const data = withMinnows(rated, minnowStudy);
+  assert.equal(JSON.stringify(rated), before);
+  assert.equal(data.variants.length, rated.variants.length+2);
+  assert.equal(data.variantMatches.length, rated.variantMatches.length+35);
+  assert.deepEqual(standings(data,"",false),standings(rated,"",false));
+  for (const row of [...rated.rows,...rated.variants]) {
+    assert.deepEqual(standings(data,row.name,true).rows,standings(rated,row.name,true).rows);
+  }
+  for (const name of ["JEPAminnow","NNUE Minnow Benchmark"]) {
+    const {subject,rows} = standings(data,name,true);
+    assert.equal(subject.parameters,9253);
+    assert.equal(trainingGames(name).total,20000);
+    assert.equal(subject.games,1800);
+    assert.equal(rows.length,18);
+    assert.equal(recordsFor(name,data.variantMatches).length,18);
+    assert.ok(isVariant(name));
+    for (const {engine,result} of rows) {
+      assert.ok(engine.name in minnowStudy.fixed || engine.name===subject.counterpart);
+      assert.ok(result.id.startsWith("minnow-"));
+      assert.equal(result.games,100);
+    }
+    for (const k of ["w","d","l"]) assert.equal(rows.reduce((v,r)=>v+r.result[k],0),subject[k]);
+  }
+});

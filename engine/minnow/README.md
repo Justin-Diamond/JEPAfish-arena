@@ -1,0 +1,17 @@
+# JEPAminnow and NNUE Minnow Benchmark
+
+JEPAfish by Justin Diamond. See the repository LICENSE and engine/vendor/LICENSE.
+
+JEPAminnow is the original GJF9.3 latent 20K evaluator, seed 42. NNUEminnow is the score-only control. Both use the same fixed Guppy search, a shared 768 × 12 piece-square table, 12 biases and a 24-to-1 linear readout with bias. No heuristic labels, forecast head or classical blend are used during play. Both trained on position scores. JEPAminnow also learned to predict the embedding four plies ahead during training. The 9,253 parameters describe the evaluator, excluding search and training-only components. Each checkpoint contains 37,012 bytes of float32 parameters and 800 bytes of unused padding.
+
+## Play
+
+On Linux x86-64 with AVX2, BMI2 and FMA, unzip public/minnow/Minnow-Linux.zip and add either executable to a UCI GUI. The weights are embedded. To rebuild from source run `python3 engine/minnow/build.py` from the checkout with g++ installed. The build checks both weights against their original SHA-256 digests. The resulting binaries are runs/minnow/JEPAminnow and runs/minnow/NNUEminnow. These are independent UCI players. The raw files require the width-12 loader.
+
+## Supplemental event
+
+List the 35 pairings with `python bench/minnow.py`. Running a pairing with `--match INDEX` requires the corresponding local UCI engines and assets in .rivals, using bench/field.json and bench/ltc_rivals_extra.py. Supply platform-compatible UCI wrappers when needed. The event used Linux x86-64, native Minnow binaries, the official native Stockfish 19 build for both settings, Wine for the other Windows engines, native TinyPawn and ChessDux builds, and CPU policy adapters. The re-exported LeWM-Chess ONNX file differed in hash from the original export and passed the 103-position parity check. Hardware and time management can affect results.
+
+Only the two Minnows receive new ratings. Each plays the other and the same 17 external entries from public/arena384/rated-field.json. The seed-701 final50 book is color reversed, 60 s + 0.6 s per move, one thread, 16 MiB hash where supported, 250 ms clock tolerance, no score adjudication, 300-ply limit. PGN event numbers are local identifiers. No records are uploaded to OpenBench.
+
+To audit, use Python 3.12 with python-chess and NumPy 2. From the root run `python bench/minnow_results.py --archive` to verify the released PGNs and reproduce the JSON without needing opponents. Omit --archive when publishing a newly completed run from runs/minnow/event/games. Run `python -m unittest discover -s bench -p test_minnow.py`. Ratings use the 17 published estimates as fixed anchors, logistic expected scores and one virtual draw per newcomer. The 5,000 bootstrap samples resample whole openings jointly across all matches. Intervals condition on these anchors, engines and checkpoints. The publication script only writes public/minnow.

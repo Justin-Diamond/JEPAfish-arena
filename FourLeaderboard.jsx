@@ -1,3 +1,4 @@
+import MinnowComparison from "./MinnowComparison";
 import { usePreference } from "./ArenaPanels";
 import { forfeitLabel } from "./games.js";
 import { trainingGames } from "./training-games.js";
@@ -192,6 +193,7 @@ function EngineRow({
           </span>
         )}
         {summary && <> <small className="lb-total">Overall</small></>}
+        {engine.minnow && <span className="strength-mark">Provisional</span>}
         {engine.frozen && <span className="strength-mark">Frozen Elo</span>}
         <small className="lb-mini-record">{record(result)}</small>
       </span>
@@ -457,7 +459,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             <strong>
               {family
                 ? "JEPAfish and controls"
-                : data.variants ? (expanded ? "19 engines + 8 comparisons" : "19 rated engines") : expanded ? data.rows.length + " tournament engines"
+                : data.variants ? (expanded ? ("19 engines + " + data.variants.length + " comparisons") : "19 rated engines") : expanded ? data.rows.length + " tournament engines"
                 : visible.length + " of " + data.rows.length + " engines"}
             </strong>
             <span>
@@ -542,6 +544,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
           )}
         </table>
       </div>
+      {standard && data.minnow && expanded && !subject && <MinnowComparison data={data.minnow} />}
       {profile && (
         <EngineProfile
           engine={profile}

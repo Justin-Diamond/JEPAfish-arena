@@ -25,6 +25,8 @@ constexpr int N = 456;
 constexpr int N = 356;
 #elif defined(JEPA_WIDTH520)
 constexpr int N = 260;
+#elif defined(JEPA_MINNOW)
+constexpr int N = 12;
 #elif defined(JEPA_WIDTH384)
 constexpr int N = 192;
 #else

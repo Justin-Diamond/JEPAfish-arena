@@ -18,6 +18,8 @@ const other = {
   "Arasan 26.1": {note:"The 26.1 release describes a retrained network, with no game count attached.",url:"https://github.com/jdart1/arasan-chess/releases/tag/v26.1"},
 };
 export function trainingGames(name,phase) {
+  if(name==="JEPAminnow" || name==="NNUE Minnow Benchmark")
+    return {total:20000,label:"20,000",note:"80,000 sampled positions from 20,000 annotated Lichess games."};
   if(name==="Stockfish 19 (2400)")name="Stockfish 19";
   if(name==="Classical Eval Benchmark")name="Classical Benchmark";
   if(name==="Antix5 ChessJEPA Difference")name="ChessJEPA Difference";

@@ -1,9 +1,12 @@
+import { withMinnows } from "./minnow.js";
+import MinnowReplay from "./MinnowReplay";
 import React, { useEffect, useState } from "react";
 import FourLeaderboard from "./FourLeaderboard";
 import { arenaName } from "./four-leaderboard";
 import "./arena-progress.css";
 
 export default function ArenaLeaderboard(props) {
+  const [replay, setReplay] = useState(null);
   const [profiles, setProfiles] = useState(null);
   const [legacy, setLegacy] = useState(null);
   useEffect(()=>{
@@ -54,6 +57,11 @@ export default function ArenaLeaderboard(props) {
         const data = await response.json();
         if (!active) return;
         setStatus(data);
+        if (props.event === "long" && data.variants) {
+          fetch(import.meta.env.BASE_URL+"minnow/results.json")
+            .then(r=>r.json()).then(study=>{ if(active) setStatus(withMinnows(data,study)); })
+            .catch(()=>{ /* The main field remains available independently. */ });
+        }
         fail(false);
         if (data.dashboardComplete) return;
       } catch {
@@ -103,13 +111,14 @@ export default function ArenaLeaderboard(props) {
           })}
         </div>
       )}
+      {replay && <MinnowReplay id={replay} close={()=>setReplay(null)} />}
       <FourLeaderboard
         event={props.event}
         data={status}
         showExperiments={!props.official}
         profiles={profiles}
         legacy={legacy}
-        filterGames={props.filterGames}
+        filterGames={id=>String(id).startsWith("minnow-") ? setReplay(String(id)) : props.filterGames(id)}
       />
     </>
   );

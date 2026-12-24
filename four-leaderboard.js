@@ -17,7 +17,7 @@ export const arenaName = (name) => rankedStockfish(name) ? ratedLabel(name) : en
 
 // A model's group alone is ambiguous. Both Oracle and the external LeWM use "Policy".
 export function isVariant(name) {
-  return Boolean(name && name !== FLAGSHIP && /JEPAfish|Benchmark/.test(arenaName(name)));
+  return Boolean(name && name !== FLAGSHIP && /JEPAfish|JEPAminnow|Benchmark/.test(arenaName(name)));
 }
 
 const lowestFirst = new Set(["rank", "name", "ms", "acpl", "mb", "parameters"]);

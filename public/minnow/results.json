@@ -1,0 +1,835 @@
+{
+  "players": [
+    {
+      "stats": {
+        "moves": 78379,
+        "nodes": 4422376.05,
+        "depth": 11.16
+      },
+      "name": "JEPAminnow",
+      "w": 526,
+      "d": 98,
+      "l": 1176,
+      "elo": [
+        2383.31,
+        2359.95,
+        2407.83
+      ]
+    },
+    {
+      "stats": {
+        "moves": 78363,
+        "nodes": 4439303.51,
+        "depth": 11.15
+      },
+      "name": "NNUEminnow",
+      "w": 511,
+      "d": 97,
+      "l": 1192,
+      "elo": [
+        2363.73,
+        2336.85,
+        2390.63
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "devStats": {
+        "moves": 6663,
+        "nodes": 4472469.13,
+        "depth": 12.36
+      },
+      "baseStats": {
+        "moves": 6658,
+        "nodes": 4466538.47,
+        "depth": 12.3
+      },
+      "player": "JEPAminnow",
+      "opponent": "NNUEminnow",
+      "w": 28,
+      "d": 42,
+      "l": 30,
+      "score": [
+        49.0,
+        41.0,
+        56.5
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4107,
+        "nodes": 4963881.88,
+        "depth": 10.82
+      },
+      "baseStats": {
+        "moves": 4157,
+        "nodes": 1145035.91,
+        "depth": 37.29
+      },
+      "player": "JEPAminnow",
+      "opponent": "Stockfish 19",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 3909,
+        "nodes": 4951626.74,
+        "depth": 10.75
+      },
+      "baseStats": {
+        "moves": 3959,
+        "nodes": 1162318.24,
+        "depth": 38.26
+      },
+      "player": "NNUEminnow",
+      "opponent": "Stockfish 19",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4147,
+        "nodes": 4535141.61,
+        "depth": 10.88
+      },
+      "baseStats": {
+        "moves": 4197,
+        "nodes": 1278783.19,
+        "depth": 43.52
+      },
+      "player": "JEPAminnow",
+      "opponent": "PlentyChess 8",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4047,
+        "nodes": 4516647.25,
+        "depth": 10.72
+      },
+      "baseStats": {
+        "moves": 4097,
+        "nodes": 1264547.49,
+        "depth": 43.71
+      },
+      "player": "NNUEminnow",
+      "opponent": "PlentyChess 8",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4035,
+        "nodes": 4554519.97,
+        "depth": 10.8
+      },
+      "baseStats": {
+        "moves": 4085,
+        "nodes": 1265037.63,
+        "depth": 32.04
+      },
+      "player": "JEPAminnow",
+      "opponent": "Reckless 0.9.0",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 3851,
+        "nodes": 4584729.04,
+        "depth": 10.65
+      },
+      "baseStats": {
+        "moves": 3901,
+        "nodes": 1270475.36,
+        "depth": 32.67
+      },
+      "player": "NNUEminnow",
+      "opponent": "Reckless 0.9.0",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4427,
+        "nodes": 4527042.42,
+        "depth": 10.88
+      },
+      "baseStats": {
+        "moves": 4477,
+        "nodes": 1730768.65,
+        "depth": 39.5
+      },
+      "player": "JEPAminnow",
+      "opponent": "Berserk 14",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4363,
+        "nodes": 4556609.71,
+        "depth": 11.01
+      },
+      "baseStats": {
+        "moves": 4413,
+        "nodes": 1732638.85,
+        "depth": 40.25
+      },
+      "player": "NNUEminnow",
+      "opponent": "Berserk 14",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4413,
+        "nodes": 4561719.4,
+        "depth": 10.91
+      },
+      "baseStats": {
+        "moves": 4463,
+        "nodes": 800026.12,
+        "depth": 35.13
+      },
+      "player": "JEPAminnow",
+      "opponent": "Stormphrax 8",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4523,
+        "nodes": 4532244.97,
+        "depth": 10.88
+      },
+      "baseStats": {
+        "moves": 4573,
+        "nodes": 798672.1,
+        "depth": 34.72
+      },
+      "player": "NNUEminnow",
+      "opponent": "Stormphrax 8",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4234,
+        "nodes": 4561036.31,
+        "depth": 10.79
+      },
+      "baseStats": {
+        "moves": 4284,
+        "nodes": 1823109.14,
+        "depth": 17.82
+      },
+      "player": "JEPAminnow",
+      "opponent": "RubiChess 20240817",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4265,
+        "nodes": 4565677.62,
+        "depth": 10.85
+      },
+      "baseStats": {
+        "moves": 4315,
+        "nodes": 1866568.01,
+        "depth": 17.99
+      },
+      "player": "NNUEminnow",
+      "opponent": "RubiChess 20240817",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4603,
+        "nodes": 4529810.5,
+        "depth": 10.83
+      },
+      "baseStats": {
+        "moves": 4653,
+        "nodes": 940518.18,
+        "depth": 17.7
+      },
+      "player": "JEPAminnow",
+      "opponent": "Arasan 26.1",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4448,
+        "nodes": 4530067.03,
+        "depth": 10.82
+      },
+      "baseStats": {
+        "moves": 4498,
+        "nodes": 962381.64,
+        "depth": 17.73
+      },
+      "player": "NNUEminnow",
+      "opponent": "Arasan 26.1",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4661,
+        "nodes": 4511282.73,
+        "depth": 10.89
+      },
+      "baseStats": {
+        "moves": 4711,
+        "nodes": 2698268.99,
+        "depth": 29.42
+      },
+      "player": "JEPAminnow",
+      "opponent": "Koivisto 9",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4616,
+        "nodes": 4582041.47,
+        "depth": 10.91
+      },
+      "baseStats": {
+        "moves": 4666,
+        "nodes": 2698269.76,
+        "depth": 29.24
+      },
+      "player": "NNUEminnow",
+      "opponent": "Koivisto 9",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4961,
+        "nodes": 4521724.35,
+        "depth": 11.17
+      },
+      "baseStats": {
+        "moves": 5011,
+        "nodes": 2148971.15,
+        "depth": 28.87
+      },
+      "player": "JEPAminnow",
+      "opponent": "Smallbrain 7",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4817,
+        "nodes": 4487921.3,
+        "depth": 11.15
+      },
+      "baseStats": {
+        "moves": 4867,
+        "nodes": 2135232.86,
+        "depth": 28.91
+      },
+      "player": "NNUEminnow",
+      "opponent": "Smallbrain 7",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4449,
+        "nodes": 4398485.38,
+        "depth": 10.95
+      },
+      "baseStats": {
+        "moves": 4499,
+        "nodes": 3286596.45,
+        "depth": 30.69
+      },
+      "player": "JEPAminnow",
+      "opponent": "Weiss 2",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 4520,
+        "nodes": 4264906.28,
+        "depth": 10.97
+      },
+      "baseStats": {
+        "moves": 4570,
+        "nodes": 3192081.74,
+        "depth": 30.59
+      },
+      "player": "NNUEminnow",
+      "opponent": "Weiss 2",
+      "w": 0,
+      "d": 0,
+      "l": 100,
+      "score": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 6041,
+        "nodes": 3803404.93,
+        "depth": 11.74
+      },
+      "baseStats": {
+        "moves": 6066,
+        "nodes": 18.41,
+        "depth": 2.97
+      },
+      "player": "JEPAminnow",
+      "opponent": "Lc0 0.32.1",
+      "w": 19,
+      "d": 8,
+      "l": 73,
+      "score": [
+        23.0,
+        15.5,
+        31.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 5664,
+        "nodes": 3880169.15,
+        "depth": 11.5
+      },
+      "baseStats": {
+        "moves": 5697,
+        "nodes": 19.03,
+        "depth": 3.04
+      },
+      "player": "NNUEminnow",
+      "opponent": "Lc0 0.32.1",
+      "w": 12,
+      "d": 7,
+      "l": 81,
+      "score": [
+        15.5,
+        8.5,
+        23.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 6339,
+        "nodes": 4222908.33,
+        "depth": 11.6
+      },
+      "baseStats": {
+        "moves": 6337,
+        "nodes": 1044032.0,
+        "depth": 28.7
+      },
+      "player": "JEPAminnow",
+      "opponent": "Stockfish 19 (2400)",
+      "w": 48,
+      "d": 8,
+      "l": 44,
+      "score": [
+        52.0,
+        43.0,
+        61.5
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 7324,
+        "nodes": 4186245.65,
+        "depth": 11.89
+      },
+      "baseStats": {
+        "moves": 7329,
+        "nodes": 982798.79,
+        "depth": 28.2
+      },
+      "player": "NNUEminnow",
+      "opponent": "Stockfish 19 (2400)",
+      "w": 37,
+      "d": 15,
+      "l": 48,
+      "score": [
+        44.5,
+        36.0,
+        52.5
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 5640,
+        "nodes": 3888690.85,
+        "depth": 11.63
+      },
+      "baseStats": {
+        "moves": 5620,
+        "nodes": 1.0,
+        "depth": 1.0
+      },
+      "player": "JEPAminnow",
+      "opponent": "TinyPawn Goliath",
+      "w": 59,
+      "d": 20,
+      "l": 21,
+      "score": [
+        69.0,
+        61.5,
+        76.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 5687,
+        "nodes": 3974785.88,
+        "depth": 11.69
+      },
+      "baseStats": {
+        "moves": 5662,
+        "nodes": 1.0,
+        "depth": 1.0
+      },
+      "player": "NNUEminnow",
+      "opponent": "TinyPawn Goliath",
+      "w": 59,
+      "d": 20,
+      "l": 21,
+      "score": [
+        69.0,
+        61.0,
+        77.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 5205,
+        "nodes": 4111556.6,
+        "depth": 11.58
+      },
+      "baseStats": {
+        "moves": 5174,
+        "nodes": 1.0,
+        "depth": 1.0
+      },
+      "player": "JEPAminnow",
+      "opponent": "TinyPawn David",
+      "w": 72,
+      "d": 20,
+      "l": 8,
+      "score": [
+        82.0,
+        76.0,
+        87.5
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 5065,
+        "nodes": 4226430.39,
+        "depth": 11.48
+      },
+      "baseStats": {
+        "moves": 5035,
+        "nodes": 1.0,
+        "depth": 1.0
+      },
+      "player": "NNUEminnow",
+      "opponent": "TinyPawn David",
+      "w": 73,
+      "d": 13,
+      "l": 14,
+      "score": [
+        79.5,
+        72.0,
+        86.5
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 1777,
+        "nodes": 5044946.94,
+        "depth": 9.71
+      },
+      "baseStats": {
+        "moves": 1727,
+        "nodes": null,
+        "depth": null
+      },
+      "player": "JEPAminnow",
+      "opponent": "ChessDux",
+      "w": 100,
+      "d": 0,
+      "l": 0,
+      "score": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 1977,
+        "nodes": 5203540.57,
+        "depth": 9.69
+      },
+      "baseStats": {
+        "moves": 1927,
+        "nodes": null,
+        "depth": null
+      },
+      "player": "NNUEminnow",
+      "opponent": "ChessDux",
+      "w": 100,
+      "d": 0,
+      "l": 0,
+      "score": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 1051,
+        "nodes": 5103176.91,
+        "depth": 9.08
+      },
+      "baseStats": {
+        "moves": 1001,
+        "nodes": 22.05,
+        "depth": 1.0
+      },
+      "player": "JEPAminnow",
+      "opponent": "ChessJEPA Difference",
+      "w": 100,
+      "d": 0,
+      "l": 0,
+      "score": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 969,
+        "nodes": 5372318.89,
+        "depth": 9.01
+      },
+      "baseStats": {
+        "moves": 919,
+        "nodes": 22.74,
+        "depth": 1.0
+      },
+      "player": "NNUEminnow",
+      "opponent": "ChessJEPA Difference",
+      "w": 100,
+      "d": 0,
+      "l": 0,
+      "score": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 1626,
+        "nodes": 5215836.09,
+        "depth": 9.59
+      },
+      "baseStats": {
+        "moves": 1576,
+        "nodes": 1.0,
+        "depth": null
+      },
+      "player": "JEPAminnow",
+      "opponent": "LeWM-Chess",
+      "w": 100,
+      "d": 0,
+      "l": 0,
+      "score": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "devStats": {
+        "moves": 1660,
+        "nodes": 5215529.23,
+        "depth": 9.48
+      },
+      "baseStats": {
+        "moves": 1610,
+        "nodes": 1.0,
+        "depth": null
+      },
+      "player": "NNUEminnow",
+      "opponent": "LeWM-Chess",
+      "w": 100,
+      "d": 0,
+      "l": 0,
+      "score": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    }
+  ],
+  "fixed": {
+    "Stockfish 19": 3628.76,
+    "PlentyChess 8": 3597.91,
+    "Reckless 0.9.0": 3594.08,
+    "Berserk 14": 3568.86,
+    "Stormphrax 8": 3563.45,
+    "RubiChess 20240817": 3506.76,
+    "Arasan 26.1": 3471.4,
+    "Koivisto 9": 3438.38,
+    "Smallbrain 7": 3196.33,
+    "Weiss 2": 3029.63,
+    "Lc0 0.32.1": 2595.78,
+    "Stockfish 19 (2400)": 2327.65,
+    "TinyPawn Goliath": 2323.55,
+    "TinyPawn David": 2151.58,
+    "ChessDux": 1200.01,
+    "ChessJEPA Difference": 1196.57,
+    "LeWM-Chess": 1191.99
+  },
+  "games": 3500,
+  "gap": [
+    19.58,
+    -13.26,
+    54.39
+  ],
+  "clock": "60+0.6",
+  "fieldSHA256": "a514e82e661f919ff12ed8acb030d73e6a6557eb6f2247f88ff9a8afbc3abd56"
+}

@@ -128,7 +128,7 @@ export default function EngineProfile({
             <dd>{num(engine.games)}</dd>
           </div>
           <div>
-            <dt>{engine.frozen ? "Frozen Elo" : engine.pilot ? "Tentative Elo" : data.provisional ? "Provisional Elo" : "Est. Elo"}</dt>
+            <dt>{engine.frozen ? "Frozen Elo" : engine.pilot ? "Tentative Elo" : (data.provisional || engine.minnow) ? "Provisional Elo" : "Est. Elo"}</dt>
             <dd>
               {engine.pilot && !engine.frozen
                 ? Number.isFinite(engine.elo) ? "≈" + num(engine.elo) : engine.games ? "Unrated" : state
@@ -189,6 +189,7 @@ export default function EngineProfile({
             Read evaluation code <ArrowUpRight size={14} />
           </a>
         )}
+        {engine.minnow && <p><a href={import.meta.env.BASE_URL+"minnow/"+(engine.name==="JEPAminnow"?"JEPAminnow":"NNUEminnow")+".nnue"} download>Download weights · 37,812 bytes</a></p>}
         {engine.source?.startsWith("https://") && (
           <a
             className="ep-link"
