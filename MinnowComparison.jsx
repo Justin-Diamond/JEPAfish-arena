@@ -12,7 +12,7 @@ export default function MinnowComparison({ data }) {
       <h3>Minnow · CCI-aligned Elo</h3>
       <p>
         9,253 parameters · 20,000 training games · 12 latent units per side ·
-        37,812 bytes per network · 60 + 0.6
+        179 kB per Linux engine including weights · 60 + 0.6
       </p>
       {!data ? (
         <p>{data === null ? "Loading results…" : "Results unavailable."}</p>
@@ -24,8 +24,8 @@ export default function MinnowComparison({ data }) {
                 <b>{i === 0 ? "JEPAminnow" : "NNUE Minnow Benchmark"}</b>
                 <strong>{interval(p.elo)}</strong>
                 {record(p)} W–D–L ·{" "}
-                <a href={base + p.name + ".nnue"} download>
-                  Weights
+                <a href={base + (i ? "Minnow" : "JEPAminnow") + "-Linux.zip"} download>
+                  {i ? "Linux pair" : "Linux engine"}
                 </a>
               </div>
             ))}
@@ -74,8 +74,6 @@ export default function MinnowComparison({ data }) {
         </>
       )}
       <p>
-        <a href={base + "JEPAminnow.pdf"}>Minnows and Guppies</a> ·{" "}
-        <a href={base + "Supplement.pdf"}>Charts</a> ·{" "}
         <a href={base + "study-data.zip"} download>
           Study data
         </a>{" "}

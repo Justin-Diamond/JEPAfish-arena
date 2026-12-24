@@ -10,7 +10,7 @@ To refresh the template from this checkout, run `python bench/arena_template.py`
 
 [Play JEPAfish](https://jepafish.com/?play=1) · [Challenge JEPAfish on Lichess](https://lichess.org/?user=JEPAfish&variant=standard&minutesPerSide=3&increment=2&gameMode=casual#friend) · [Watch](https://jepafish.com/?watch=1) · [OpenBench matches](https://jepafish.com/?openbench=1) · [Research paper](https://jepafish.com/JEPAfish-Study.pdf) · [Engine guide](engine/README.md)
 
-**[Minnows and Guppies · Whitepaper II](public/minnow/JEPAminnow.pdf)** · [Supplement](public/minnow/Supplement.pdf) · [JEPAminnow weights, 37,812 bytes](public/minnow/JEPAminnow.nnue) · [Linux UCI pair](public/minnow/Minnow-Linux.zip) · [Reproduction](engine/minnow/README.md)
+[JEPAminnow · 179 kB Linux executable including weights](public/minnow/JEPAminnow-Linux.zip) · [Linux UCI pair](public/minnow/Minnow-Linux.zip) · [Reproduction](engine/minnow/README.md)
 
 JEPAminnow uses 9,253 evaluator parameters and 20,000 training games. Its 3,500-game comparison with the NNUE Minnow Benchmark and 17 external engines leaves the main standings unchanged. Open **Show variants and controls** in the Main Arena for CCI-aligned ratings.
 

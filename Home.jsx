@@ -97,7 +97,8 @@ export default function Home(){
             <a href="https://en.wikipedia.org/wiki/Self-supervised_learning#Joint-Embedding_and_Predictive_Architectures">
               {copy.jepa}
             </a>{" "}
-            {copy.purpose}
+            {copy.purpose}{" "}
+            <a href="#minnow">JEPAminnow</a>, an ultralight JEPAfish variant, reaches 2,403 Arena Elo with just 9,253 parameters and 20,000 training games.
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
@@ -117,27 +118,6 @@ export default function Home(){
         </div>
         <Tactic/>
       </div>
-      <section className="home-minnow" aria-labelledby="minnow-title">
-        <div>
-          <div className="home-eyebrow">Featured variant · 37.8 kB evaluator</div>
-          <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
-          <p>JEPAminnow uses 95.3% fewer evaluator parameters than JEPAfish. Its 12 latent neurons per side learned from 20,000 games using position scores and JEPA prediction, without heuristic labels.</p>
-          <p><strong>3.33 cp lower evaluation error</strong> than the matched NNUE before search (168.77 vs 172.10 cp, averaged over ten training seeds).</p>
-          <div className="home-cta">
-            <a href="./?play=1&opponent=minnow"><Swords size={18}/>Play JEPAminnow</a>
-            <a href="./minnow/JEPAminnow.pdf"><FileText size={17}/>Minnows and Guppies</a>
-          </div>
-        </div>
-        <div className="minnow-scale">
-          <div className="minnow-scale-title">Evaluator parameters <span>Arena Elo</span></div>
-          <a href="./?leaderboard=1&profile=jepaminnow">JEPAminnow · 9,253 <b>2,403</b></a>
-          <div className="minnow-track"><i style={{width:"4.68%"}}/></div>
-          <a href="./?leaderboard=super-jepafish">JEPAfish · 197,633 <b>2,709</b></a>
-          <div className="minnow-track"><i/></div>
-          <p>JEPAminnow finished 306 Elo below JEPAfish. Its CCI-aligned rating covers 1,800 games with search. The 37,812-byte download contains the weights only.</p>
-          <a href="./minnow/JEPAminnow.nnue" download>Download weights <Download size={14}/></a>
-        </div>
-      </section>
       <EngineDiagram/>
       <section className="home-learning">
         <div className="home-copy">
@@ -156,6 +136,27 @@ export default function Home(){
         <a className="home-preview" href="./?test=632&game=1&ply=24&overview=1&feature=192" aria-label="Replay JEPAfish versus NNUE Benchmark after 12…Bxd7">
           <img loading="lazy" src="./arena-study.png" width="2840" height="2290" alt="Three-column Arena after 12…Bxd7. Evaluation history and moves are on the left, the board and search lines in the center, and the position scores and 384 neurons on the right."/>
         </a>
+      </section>
+      <section id="minnow" className="home-minnow" aria-labelledby="minnow-title">
+        <div>
+          <div className="home-eyebrow">Featured variant · 179 kB Linux engine</div>
+          <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
+          <p>JEPAminnow uses 95.3% fewer evaluator parameters than JEPAfish. Its 12 latent neurons per side learned from 20,000 games using position scores and JEPA prediction, without heuristic labels.</p>
+          <p>JEPAminnow had 3.33 cp lower evaluation error than the matched NNUE before search (168.77 vs 172.10 cp, averaged over ten training seeds).</p>
+          <div className="home-cta">
+            <a href="./?play=1&opponent=minnow"><Swords size={18}/>Play JEPAminnow</a>
+            <a href="./?leaderboard=1&profile=jepaminnow">View Arena results</a>
+          </div>
+        </div>
+        <div className="minnow-scale">
+          <div className="minnow-scale-title">Evaluator parameters <span>Arena Elo</span></div>
+          <a href="./?leaderboard=1&profile=jepaminnow">JEPAminnow · 9,253 <b>2,403</b></a>
+          <div className="minnow-track"><i style={{width:"4.68%"}}/></div>
+          <a href="./?leaderboard=super-jepafish">JEPAfish · 197,633 <b>2,709</b></a>
+          <div className="minnow-track"><i/></div>
+          <p>Over 1,800 games per engine, JEPAminnow finished slightly ahead of NNUE Minnow Benchmark (2,403 vs 2,383 CCI-aligned Elo). The 95% interval for the difference spans −16 to +55 Elo.</p>
+          <a href="./minnow/JEPAminnow-Linux.zip" download>Linux x86-64 · 179 kB with weights <Download size={14}/></a>
+        </div>
       </section>
       <Highlights/>
       <div className="home-research">

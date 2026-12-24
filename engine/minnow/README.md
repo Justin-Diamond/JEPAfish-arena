@@ -6,7 +6,7 @@ JEPAminnow is the original GJF9.3 latent 20K evaluator, seed 42. NNUEminnow is t
 
 ## Play
 
-On Linux x86-64 with AVX2, BMI2 and FMA, unzip public/minnow/Minnow-Linux.zip and add either executable to a UCI GUI. The weights are embedded. To rebuild from source run `python3 engine/minnow/build.py` from the checkout with g++ installed. The build checks both weights against their original SHA-256 digests. The resulting binaries are runs/minnow/JEPAminnow and runs/minnow/NNUEminnow. These are independent UCI players. The raw files require the width-12 loader.
+On Linux x86-64 with AVX2, BMI2 and FMA, unzip public/minnow/Minnow-Linux.zip and add either executable to a UCI GUI. The single-engine download is JEPAminnow-Linux.zip. Each released executable is 179,000 bytes uncompressed with search and weights embedded. It uses standard system libraries including libstdc++. No separate network is required. To rebuild from source run `python3 engine/minnow/build.py` from the checkout with g++ installed. The build checks both weights against their original SHA-256 digests. The resulting binaries are runs/minnow/JEPAminnow and runs/minnow/NNUEminnow. Run `python3 engine/minnow/package.py` to strip symbols and package both downloads. Sizes vary with the toolchain. The raw files require the width-12 loader.
 
 ## Supplemental event
 

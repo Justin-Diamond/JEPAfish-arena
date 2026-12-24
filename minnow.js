@@ -34,7 +34,7 @@ export function withMinnows(field, study) {
     group: i ? "Control" : "Candidate",
     parameters: 9253,
     weightMB: 0.037812,
-    mb: 0.196536,
+    mb: 0.179,
     games: 1800,
     source:
       "https://github.com/Justin-Diamond/JEPAfish-arena/tree/main/engine/minnow",
