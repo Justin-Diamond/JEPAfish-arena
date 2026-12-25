@@ -167,9 +167,6 @@
 @media(max-width:800px){.home-minnow{grid-template-columns:1fr;gap:24px}.home-minnow .home-eyebrow{letter-spacing:.08em}.home-minnow .home-cta a{flex:1 1 185px}}
 .home-minnow p+p{margin-top:12px}.home-minnow strong{color:var(--cream)}
 .home-minnow h2 img{width:.9em;height:.9em;border-radius:50%;vertical-align:-.1em;margin-right:.22em}
-.minnow-page h1{font-size:clamp(54px,6.8vw,95px)}
-.minnow-page .home-cta{display:flex}
-.minnow-page .home-copy p a{display:inline;color:var(--gold);padding:0;text-decoration:underline;text-underline-offset:3px}
 .minnow-results{display:block;background:linear-gradient(115deg,#2a241b,#1b1916);border:1px solid #514332;border-radius:16px;padding:clamp(16px,2.4vw,30px);min-width:0}
 .minnow-results table{border-collapse:collapse;width:100%;margin:18px 0;font-variant-numeric:tabular-nums}
 .minnow-results :is(th,td){white-space:normal;text-align:right;font-size:clamp(13px,1.1vw,16px);padding:13px 0 13px 8px;border-bottom:1px solid #514332;color:var(--cream);font-weight:500}
@@ -178,14 +175,11 @@
 .minnow-results thead th{color:var(--muted);font-size:12px}
 .minnow-results tbody tr:first-child>*{color:var(--gold)}
 .minnow-results p{font-size:14px;line-height:1.55}
-@media(max-width:815px){
-  .minnow-page h1{font-size:clamp(36px,12.1vw,80px)}
-  .minnow-page .home-learning{order:0}
-  .minnow-page .home-cta{margin-top:20px}
-}
-.minnow-page .home-research p{flex:none}
-.minnow-page .home-research .home-row:first-of-type{margin-top:auto}
-
+.minnow-details{order:-1;margin:0 0 28px}
+.minnow-details summary{cursor:pointer;color:var(--gold);font-size:15px;padding:16px 0}
+.minnow-details .home-puzzle{display:block;min-width:0}
+.minnow-details .home-copy p{margin-bottom:18px}
+#minnow{scroll-margin-top:24px}
 .home-minnow h2,.home-guppy{display:flex;align-items:center;gap:14px}
 .home-minnow p+p{margin-top:12px}
 .home-minnow strong{color:var(--cream)}

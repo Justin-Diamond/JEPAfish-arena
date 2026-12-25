@@ -10,6 +10,7 @@ import mainGames from "./best-games-long.json";
 import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
+import MinnowDetails from "./MinnowPage";
 import Welcome from "./Welcome";
 
 const field = archive.rated ?? archive;
@@ -79,7 +80,9 @@ function Highlights(){
 }
 
 export default function Home(){
-  useEffect(()=>{document.title="JEPAfish · Interpretable chess engines and ultralight JEPAminnow"},[]);
+  useEffect(()=>{document.title="JEPAfish · Interpretable chess engines and ultralight JEPAminnow";
+    if (location.hash === "#minnow") document.getElementById("minnow")?.scrollIntoView();
+  },[]);
   return <main className="home">
     <ArenaHeader page="JEPAfish"/>
     <div className="home-inner">
@@ -94,10 +97,11 @@ export default function Home(){
               {copy.jepa}
             </a>{" "}
             {copy.purpose}{" "}
-            Our ultralight <a href="./?minnow=1">JEPAminnow</a> reaches 2,403 Arena Elo with just 9,253 parameters.
+            Our ultralight <a href="#minnow">JEPAminnow</a> reaches 2,403 Arena Elo with just 9,253 parameters.
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
+            <a href="#minnow">Explore JEPAminnow <ArrowRight size={16}/></a>
           </div>
           <div className="home-quick-links">
             <div className="home-download">
@@ -130,17 +134,18 @@ export default function Home(){
           <div className="minnow-track"><i style={{width:"6.25%"}}/></div>
           <div className="minnow-count">JEPAfish <b>148,033</b></div>
           <div className="minnow-track"><i/></div>
-          <a href="./?minnow=1">Explore JEPAminnow <ArrowRight size={15}/></a>
+          <a href="./minnow/JEPAminnow-Linux.zip" download>Download JEPAminnow · Linux x86-64 <Download size={15}/></a>
         </div>
       </section>
       <section className="home-guppy" aria-labelledby="guppy-title">
         <img src={logoFor("JEPAguppy")} alt="" width="44" height="44"/>
         <div>
           <h2 id="guppy-title">JEPA<i>guppy</i></h2>
-          <p>Minnow’s interpretable cousin reached 1,987 Arena Elo. It labels all 12 neurons per side and uses the same 9,253 parameters with half the training games.</p>
+          <p>Minnow’s interpretable cousin reached 1,987 Arena Elo. It labels all 12 neurons per side and has the same 9,253 parameters. It trained on just 10,000 games, half as many as Minnow.</p>
         </div>
         <a className="home-text-link" href="./?play=1&opponent=guppy">Challenge JEPAguppy <ArrowRight size={16}/></a>
       </section>
+      <MinnowDetails Tactic={Tactic}/>
       <EngineDiagram/>
       <section className="home-learning">
         <div className="home-copy">
