@@ -1,8 +1,8 @@
 {
-  "tagline": "A 1.26 MB chess engine rated 2,687 Arena Elo.",
-  "intro": "With 148,033 parameters, JEPAfish uses a",
+  "tagline": "Our strongest interpretable JEPA-trained engine.",
+  "intro": "At 2,687 Arena Elo, JEPAfish lets you inspect what it sees. Twelve neurons per side track named concepts including material, space, activity and king safety. We use a",
   "jepa": "Joint-Embedding Predictive Architecture",
-  "purpose": "(JEPA) to train an efficiently updatable neural network (NNUE). During play, alpha-beta search uses the trained evaluator.",
+  "purpose": "(JEPA) to train the evaluator.",
   "rank": "JEPAfish ranked {rank} of {players} in the round robin. Its rating uses games against 17 external entries and NNUE Benchmark.",
   "record": "Against its matched NNUE, JEPAfish won 22 games, drew 50 and lost 28. The benchmark led by 22 Elo across the field, with a 95% interval from −9 to +54.",
   "hypothesis": "Does predicting future board features help a chess engine learn from fewer games?",

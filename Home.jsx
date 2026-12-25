@@ -79,13 +79,13 @@ function Highlights(){
 }
 
 export default function Home(){
-  useEffect(()=>{document.title="JEPAfish · A tiny chess engine for play and research"},[]);
+  useEffect(()=>{document.title="JEPAfish · Interpretable chess engines and ultralight JEPAminnow"},[]);
   return <main className="home">
     <ArenaHeader page="JEPAfish"/>
     <div className="home-inner">
       <div className="home-hero">
         <div className="home-intro">
-          <div className="home-eyebrow">Source-available chess engine</div>
+          <div className="home-eyebrow">The JEPAfish family · Flagship</div>
           <h1><img alt="" width="96" height="96" src="./jepafish-320.webp"/><span>JEPA<i>fish</i></span></h1>
           <p>
             <strong>{copy.tagline}</strong>{" "}
@@ -94,7 +94,7 @@ export default function Home(){
               {copy.jepa}
             </a>{" "}
             {copy.purpose}{" "}
-            <a href="./?minnow=1">JEPAminnow</a>, our most parameter-efficient release, reaches 2,403 Arena Elo with just 9,253 params and 20k training games.
+            Our ultralight <a href="./?minnow=1">JEPAminnow</a> reaches 2,403 Arena Elo with just 9,253 parameters.
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
@@ -114,6 +114,33 @@ export default function Home(){
         </div>
         <Tactic/>
       </div>
+      <section id="minnow" className="home-minnow" aria-labelledby="minnow-title">
+        <div>
+          <div className="home-eyebrow">Ultralight · 179 kB Linux engine</div>
+          <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
+          <p><strong>2,403 Arena Elo with just 20,000 training games.</strong> JEPAminnow finishes 284 Elo behind JEPAfish with roughly one-sixteenth the parameters and 98% fewer training games. All 12 neurons per side learn without heuristic labels.</p>
+          <p>Across ten training seeds, JEPAminnow averaged 3.33 centipawns less evaluation error than its matched NNUE. Its 20 Elo lead in the Arena was inconclusive.</p>
+          <div className="home-cta">
+            <a href="./?play=1&opponent=minnow"><Swords size={18}/>Challenge JEPAminnow</a>
+          </div>
+        </div>
+        <div className="minnow-scale">
+          <div className="minnow-scale-title">Evaluator parameters · 93.7% fewer in Minnow</div>
+          <div className="minnow-count">JEPAminnow <b>9,253</b></div>
+          <div className="minnow-track"><i style={{width:"6.25%"}}/></div>
+          <div className="minnow-count">JEPAfish <b>148,033</b></div>
+          <div className="minnow-track"><i/></div>
+          <a href="./?minnow=1">Explore JEPAminnow <ArrowRight size={15}/></a>
+        </div>
+      </section>
+      <section className="home-guppy" aria-labelledby="guppy-title">
+        <img src={logoFor("JEPAguppy")} alt="" width="44" height="44"/>
+        <div>
+          <h2 id="guppy-title">JEPA<i>guppy</i></h2>
+          <p>Minnow’s interpretable cousin reached 1,987 Arena Elo. It labels all 12 neurons per side and uses the same 9,253 parameters with half the training games.</p>
+        </div>
+        <a className="home-text-link" href="./?play=1&opponent=guppy">Challenge JEPAguppy <ArrowRight size={16}/></a>
+      </section>
       <EngineDiagram/>
       <section className="home-learning">
         <div className="home-copy">
@@ -132,25 +159,6 @@ export default function Home(){
         <a className="home-preview" href="./?test=632&game=1&ply=24&overview=1&feature=192" aria-label="Replay JEPAfish versus the original four-label benchmark after 12…Bxd7">
           <img loading="lazy" src="./arena-study.png" width="2840" height="2290" alt="Three-column Arena after 12…Bxd7. Evaluation history and moves are on the left, the board and search lines in the center, and the position scores and 384 neurons on the right."/>
         </a>
-      </section>
-      <section id="minnow" className="home-minnow" aria-labelledby="minnow-title">
-        <div>
-          <div className="home-eyebrow">Featured variant · 179 kB Linux engine</div>
-          <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
-          <p>JEPAminnow uses 138,780 fewer parameters (−93.7%) and trained on 980,000 fewer games (−98%) than JEPAfish. It learned without heuristic labels. Its interpretable cousin, <a href="./?play=1&opponent=guppy">JEPAguppy</a>, labels all 12 neurons per side and trains on just 10,000 games.</p>
-          <p>At 20,000 training games, JEPA reduced evaluation error by 3.33 cp without adding inference cost. Its slight Arena Elo lead over the matched NNUE (2,403 vs 2,383) was inconclusive.</p>
-          <div className="home-cta">
-            <a href="./?play=1&opponent=minnow"><Swords size={18}/>Challenge JEPAminnow</a>
-          </div>
-        </div>
-        <div className="minnow-scale">
-          <div className="minnow-scale-title">Evaluator parameters</div>
-          <div className="minnow-count">JEPAminnow <b>9,253</b></div>
-          <div className="minnow-track"><i style={{width:"6.25%"}}/></div>
-          <div className="minnow-count">JEPAfish <b>148,033</b></div>
-          <div className="minnow-track"><i/></div>
-          <a href="./?minnow=1">Explore JEPAminnow <ArrowRight size={15}/></a>
-        </div>
       </section>
       <Highlights/>
       <div className="home-research">
