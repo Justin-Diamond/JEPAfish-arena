@@ -4,6 +4,10 @@
 
 All three PNGs use the same 1,254 × 1,254 artwork. The Arena uses cream and the whitepaper uses the transparent original. The engine downloads contain no logo files.
 
+**Share JEPAminnow** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepaminnow-share.png) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepaminnow-story.png)
+
+The 179 kB figure is the size of the standalone Linux executable. Run `node bench/share_cards.cjs --minnow` to regenerate these copies.
+
 **Share JEPAfish** · [X and link preview, 1,280 × 640](https://jepafish.com/logos/jepafish-arena-2687.png) · [Instagram Story, 1,080 × 1,920](https://jepafish.com/logos/jepafish-story.png?v=11) · [Captions](https://github.com/Justin-Diamond/JEPAfish-arena/blob/main/public/logos/social-posts.md)
 
 Link to [jepafish.com](https://jepafish.com/) when posting. Both graphics include a QR code to the Arena. The record covers [100 games against Stockfish 19 at its 2,400 setting](https://jepafish.com/?games=981).
