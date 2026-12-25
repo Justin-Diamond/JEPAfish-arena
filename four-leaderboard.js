@@ -1,7 +1,7 @@
 import { engineName, ratedLabel } from "./games.js";
 import { trainingGames } from "./training-games.js";
 
-export const FLAGSHIP = "Super JEPAfish";
+export const FLAGSHIP = "JEPAfish 384 (1M)";
 export const FISH = "JEPAfish 384 (1M)";
 const NNUE = "Benchmark NNUE 384 (1M)";
 const blindFish = "Blind JEPAfish";
@@ -17,7 +17,7 @@ export const arenaName = (name) => rankedStockfish(name) ? ratedLabel(name) : en
 
 // A model's group alone is ambiguous. Both Oracle and the external LeWM use "Policy".
 export function isVariant(name) {
-  return Boolean(name && name !== FLAGSHIP && /JEPAfish|JEPAminnow|JEPAguppy|Benchmark/.test(arenaName(name)));
+  return Boolean(name && name !== FLAGSHIP && /JEPAfish|JEPAminnow|JEPAguppy|Latent NNUE|Benchmark/.test(arenaName(name)));
 }
 
 const lowestFirst = new Set(["rank", "name", "ms", "acpl", "mb", "parameters"]);
@@ -80,7 +80,7 @@ export function standings(data, selected, showVariants = true) {
     counts.pairings === counts.expectedPairings &&
     rows.every((r) => Number.isFinite(r.rank) && Number.isFinite(r.elo));
   // Visibility affects only the list. All published ranks, games and totals stay intact.
-  const visible = data.variants ? (showVariants ? [...rows, ...data.variants] : rows) : rows.filter(row => showVariants || !isVariant(row.name));
+  const visible = data.family ? [...rows,...data.variants] : data.variants ? (showVariants ? [...rows, ...data.variants] : rows) : rows.filter(row => showVariants || !isVariant(row.name));
   const subject = visible.find((row) => row.name === selected);
   const names = (a, b) =>
     arenaName(a.name).localeCompare(arenaName(b.name), "en");
@@ -111,10 +111,10 @@ export function standings(data, selected, showVariants = true) {
 }
 
 const comparisons = [
-  ["superVsRegularBenchmark", FLAGSHIP, "Super Benchmark NNUE"],
-  ["superVsRegularBenchmark", FLAGSHIP, "Classic Benchmark NNUE"],
+  ["superVsRegularBenchmark", "Super JEPAfish", NNUE],
+  ["superVsRegularBenchmark", "Super JEPAfish", "Classic Benchmark NNUE"],
   ["regularBenchmarkVsClassical", "Classic Benchmark NNUE", "Classical Benchmark"],
-  ["superVsClassical", FLAGSHIP, "Classical Benchmark"],
+  ["superVsClassical", "Super JEPAfish", "Classical Benchmark"],
   ["superBlindVsClassical", "Super Blind JEPAfish", "Classical Benchmark"],
   ["jepaVsClassical", FISH, "Classical Benchmark"],
   ["nnueVsClassical", NNUE, "Classical Benchmark"],

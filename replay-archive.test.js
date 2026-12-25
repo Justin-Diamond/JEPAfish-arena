@@ -60,7 +60,7 @@ test("The two public tournaments remain separate even where the PGN tags differ 
   assert.equal(page("877","classic-benchmark-nnue-w").total, 27);
   assert.equal(page("877","d").total, 44);
   assert.deepEqual(page("877").rows[0].names,[modern,benchmark]);
-  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=tiny-jepafish"),profileKey), "long");
+  assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=jepafish"),profileKey), "long");
   assert.equal(arenaEvent(new URLSearchParams("?leaderboard=1&profile=nnue-benchmark"),profileKey), "long");
 });
 
@@ -69,13 +69,13 @@ test("Public profile slugs resolve to their original checkpoint keys as the rost
   const speed = {ratings: {...main, "JEPAfish 384 (1M)": 2400, "Blind Benchmark NNUE": 2350}};
   const before = arenaRoutes({ratings:main, speed});
   const after = arenaRoutes({ratings:speed.ratings, speed});
-  for (const key of ["tiny-jepafish", "tiny-latent-nnue-benchmark"]) {
+  for (const key of ["jepafish", "latent-nnue"]) {
     const query = new URLSearchParams("?games=" + key);
     assert.equal(before.arenaEvent(query, profileKey), "speed");
     assert.equal(after.arenaEvent(query, profileKey), "long");
   }
-  assert.equal(after.entrantKey("tiny-jepafish", profileKey), "jepafish-384-1m");
-  assert.equal(after.entrantKey("tiny-latent-nnue-benchmark", profileKey), "blind-benchmark-nnue");
+  assert.equal(after.entrantKey("jepafish", profileKey), "jepafish-384-1m");
+  assert.equal(after.entrantKey("latent-nnue", profileKey), "blind-benchmark-nnue");
 });
 
 test("the verified field admits pilots once and keeps unranked controls accessible only by ID", () => {

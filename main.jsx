@@ -245,7 +245,7 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
   const [opponent, setOpponent] = state("");
   const standard = event === "long";
   const pgn = archiveDownload(event);
-  const csv = "./study-data/" + (standard ? "fixed" : "fixed-speed") + "-";
+  const csv = "./study-data/" + (standard ? "family" : "family-speed") + "-";
   const label = name => arenaPlayerLabel(name, undefined, event);
   const matches = tests ?? [];
   const players = [...archivePlayers(matches).values()];
@@ -269,7 +269,8 @@ function OfficialBench({ tests, event = arenaEvent(new URLSearchParams(location.
         <h2>OpenBench <small>Read-only archive</small></h2>
         <div className="result-links">
           <a href={pgn} download><Download size={15} /> Original archive · PGN ZIP</a>
-          <a href={csv+"benchmark.zip"} download><Download size={15} /> Matched NNUE · PGN ZIP</a>
+          <a href={csv+"benchmark.zip"} download><Download size={15} /> JEPAfish vs NNUE · PGN ZIP</a>
+          {standard && <><a href="./minnow/games.pgn.gz" download>All Minnow games · PGN.gz</a><a href="./guppy/games.pgn.gz" download>All Guppy games · PGN.gz</a></>}
           {(standard || showSpeedLeaderboard) && <a href={csv+"field.csv"} download><Download size={15} /> Standings CSV</a>}
           <a href={csv+"opponents.csv"} download><Download size={15} /> JEPAfish vs. field CSV</a>
         </div>
@@ -512,7 +513,7 @@ function BestGames({ replay, event }) {
           <section className="best-win" key={test+"-"+game}>
             <div className="best-opponent">
               <EngineBadge name={opponent} compact />
-              <strong>{arenaPlayerLabel(opponent === "NNUE Benchmark" ? "Super Benchmark NNUE" : opponent, undefined, matchEvent(test))}</strong>
+              <strong>{arenaPlayerLabel(opponent === "NNUE Benchmark" ? "Benchmark NNUE 384 (1M)" : opponent, undefined, matchEvent(test))}</strong>
               <small>{color === "White" ? "1–0" : "0–1"}</small>
             </div>
             <a href={href} onClick={event=>{
@@ -849,7 +850,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
                 Round robin
               </button>
               <button type="button" aria-pressed={best} onClick={() => changeFilter("best")}>
-                <EngineBadge name="Super JEPAfish" compact />
+                <EngineBadge name="JEPAfish 384 (1M)" compact />
                 Best Games
               </button>
               {supplementalTests.length > 0 && (

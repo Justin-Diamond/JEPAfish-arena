@@ -30,7 +30,7 @@ test("offline export preserves recorded scores and never substitutes another eva
   game.reports[0].info.blendCp = [25, 15, 20];
   game.reports[0].info.current = [[38,39],[40,20],[41,21],[90,80]];
   const { positions, warnings, pgn } = await exportGame(game);
-  assert.equal(warnings.length, 2);
+  assert.equal(warnings.length, 1);
   assert.equal(pgn, game.board.pgn());
   assert.equal(positions[0].recorded, null);
   assert.equal(positions[0].evaluations.b.staticCp, null);
@@ -42,7 +42,7 @@ test("offline export preserves recorded scores and never substitutes another eva
   assert.deepEqual(black.concepts.Material, {unit:"pawns",w:38,b:39});
 });
 
-test("Watch includes every root, both checkpoints, forecast and actual PV even when viewing ply zero", async t => {
+test("Watch includes every root, both checkpoints, no live forecast and actual PV even when viewing ply zero", async t => {
   const fetch = localWeights(t);
   const game = session("jepafish", "nnue");
   const [first, second] = game.reports;
@@ -50,7 +50,7 @@ test("Watch includes every root, both checkpoints, forecast and actual PV even w
   Object.assign(first.info, { windowCp: 40, retries: 1, openingVariation: true });
   const data = JSON.parse(JSON.stringify(await exportGame(game)));
   assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]).sort(), [
-    "/engine/Benchmark-384.nnue", "/engine/JEPAfish-384.nnue", "/engine/JEPAfish-live.pred",
+    "/engine/Benchmark-384.nnue", "/engine/JEPAfish-384.nnue",
   ]);
   assert.deepEqual(data.warnings, []);
   assert.equal(data.mode, "watch");
@@ -77,9 +77,9 @@ test("Watch includes every root, both checkpoints, forecast and actual PV even w
   assert.equal(last.move, null);
   for (const { fen, evaluations: {w,b} } of data.positions) {
     assert.deepEqual(w.activations, readFeatures(fen, weights));
-    assert.deepEqual(w.forecast4.activations, forecastFeatures(fen, weights, "fish", predictor));
+    assert.equal(w.forecast4, null);
     assert.equal(w.concepts["King safety"].b, w.activations[383] * 100);
-    assert.equal(w.forecast4.concepts.Material.w, w.forecast4.activations[188] * 40);
+
     assert.equal(Object.keys(w.concepts).length, 12);
     assert.equal(Object.keys(b.concepts).length, 12);
     assert.equal(b.activations.length, 384);
@@ -185,7 +185,7 @@ test("Arena 632-1 preserves the entire replay and separates search, static score
   assert.deepEqual(data.frames, game.frames);
   assert.deepEqual(data.moves, game.moves.map(m => m.lan));
   assert.deepEqual(data.positions.map(row => row.fen), game.positions);
-  assert.equal(data.players.w.name, "JEPAfish");
+  assert.equal(data.players.w.name, "JEPAfish · live predictor");
   assert.equal(data.players.w.checkpoint, "fish");
   assert.equal(data.players.b.name, "NNUE Benchmark (4 labels)");
   assert.equal(data.players.b.checkpoint, "regularBenchmark");

@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Chess } from "chess.js";
 import { Diagram } from "./Lookahead";
-const base = import.meta.env.BASE_URL + "minnow/";
+const base = import.meta.env.BASE_URL;
 const header = (raw, key) =>
   raw
     .match(new RegExp("\\[" + key + ' "([^"]+)"'))?.[1]
-    ?.replace("NNUEminnow", "NNUE Minnow Benchmark");
+    ?.replace("NNUEminnow", "NNUE Minnow Benchmark").replace("NNUEguppy","NNUE Guppy Benchmark");
 
 export default function MinnowReplay({ id, close, initialGame = 1, initialPly = 0 }) {
   const ref = useRef(null);
@@ -16,14 +16,14 @@ export default function MinnowReplay({ id, close, initialGame = 1, initialPly = 
     ref.current.showModal();
     const controller = new AbortController();
     (async () => {
-      const r = await fetch(base + "games.pgn.gz", {
+      const r = await fetch(base + id.split("-")[0]+"/games.pgn.gz", {
         signal: controller.signal,
       });
       if (!r.ok) throw Error();
       const data = await new Response(
         r.body.pipeThrough(new DecompressionStream("gzip")),
       ).text();
-      const event = "OpenBench " + (90000 + Number(id.slice(7)));
+      const event = "OpenBench " + ((id.startsWith("guppy-") ? 96000 : 90000) + Number(id.split("-")[1]));
       const list = data
         .trim()
         .split(/\n+(?=\[Event )/)
@@ -53,7 +53,7 @@ export default function MinnowReplay({ id, close, initialGame = 1, initialPly = 
       <button type="button" onClick={close}>
         Close
       </button>{" "}
-      <a href={base + "games.pgn.gz"} download>
+      <a href={base + id.split("-")[0]+"/games.pgn.gz"} download>
         Download PGNs
       </a>
       {!raw ? (

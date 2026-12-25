@@ -94,13 +94,13 @@ test("player profiles enforce archive identity even for a familiar name",()=>{
 
 test("flagship controls and Tiny players keep their own names and score sources",()=>{
   const checks=[
-    ["Super JEPAfish","JEPAfish","fish"],
+    ["Super JEPAfish","JEPAfish · live predictor","fish"],
     ["Classic Benchmark NNUE","NNUE Benchmark (4 labels)","regularBenchmark"],
-    ["Super Benchmark NNUE","NNUE Benchmark","benchmark"],
-    ["Super Blind JEPAfish","Latent JEPAfish","blind"],
-    ["JEPAfish 384 (1M)","Tiny JEPAfish","fish"],
-    ["Benchmark NNUE 384 (1M)","Tiny NNUE Benchmark","benchmark"],
-    ["Blind Benchmark NNUE","Tiny Latent NNUE Benchmark","blindBenchmark"],
+    ["Super Benchmark NNUE","NNUE · fixed window","benchmark"],
+    ["Super Blind JEPAfish","Latent JEPAfish · live predictor","blind"],
+    ["JEPAfish 384 (1M)","JEPAfish","fish"],
+    ["Benchmark NNUE 384 (1M)","NNUE Benchmark","benchmark"],
+    ["Blind Benchmark NNUE","Latent NNUE","blindBenchmark"],
     ["Searchless JEPAfish","Tiny Searchless JEPAfish","fish"],
   ];
   for(const [raw,publicName,model] of checks){

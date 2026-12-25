@@ -20,11 +20,6 @@ import {
 import "./leaderboard.css";
 import "./four-leaderboard.css";
 
-// Display only. The six-player Guppy study is outside the CCI fit and field totals.
-const guppy = {
-  name:"JEPAguppy", provisionalGuppy:true, supplemental:true, pilot:true,
-  elo:1811, parameters:9253, games:500, w:221, d:56, l:223, scorePct:49.8,
-};
 const integer = new Intl.NumberFormat("en-US");
 const compact = new Intl.NumberFormat("en-US", {
   notation: "compact",
@@ -308,7 +303,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
   const [chosenOrder, setOrder] = useState(null);
   const archived=(legacy?.rows ?? []).filter(r=>!data?.rows.some(other=>r.name===other.name))
     .map(r=>({...r,rank:null,pilot:true,frozen:true}));
-  const pilots = !showExperiments ? [] : pilotRows(profiles)
+  const pilots = data?.family || !showExperiments ? [] : pilotRows(profiles)
     .filter((p) => !data?.rows.some((row) => row.name === p.name))
     .map((p) => {
       const estimate=data?.pilotRatings?.[p.name];
@@ -316,7 +311,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
     })
     .concat(archived)
     .sort((a,b)=>(b.elo ?? -Infinity)-(a.elo ?? -Infinity));
-  const profile = [...(data?.rows ?? []), ...(data?.variants ?? []), ...(standard && data?.variants && showVariants ? [guppy] : []), ...pilots].find(
+  const profile = [...(data?.rows ?? []), ...(data?.variants ?? []), ...pilots].find(
     (r) => profileKey(r.name) === active,
   );
   function openProfile(name) {
@@ -371,8 +366,8 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
     );
   const { subject, complete, rows, visible } = standings(data, field, expanded);
   const order = chosenOrder ?? nextOrder(null, complete || data.provisional ? "elo" : "name");
-  const showGuppy = standard && data.variants && expanded && !subject;
-  const rankedRows = sortStandings(showGuppy ? [...rows, {engine:guppy,result:guppy}] : rows, order);
+
+  const rankedRows = sortStandings(rows, order);
   const pilotRowsByColumn = sortStandings(
     pilots.map((engine) => ({ engine, result: engine.games ? engine : null })),
     order,
@@ -403,7 +398,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
           >
             {complete ? "Full leaderboard" : "All engines"}
           </button>
-          {expanded && (
+          {(expanded || data.family) && (
             <button
               type="button"
               aria-pressed={family}
@@ -464,23 +459,17 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             <strong>
               {family
                 ? "JEPAfish and controls"
-                : data.variants ? (expanded ? ("19 engines + " + (data.variants.length + (showGuppy ? 1 : 0)) + " comparisons") : "19 rated engines") : expanded ? data.rows.length + " tournament engines"
+                : data.variants ? visible.length + " rated engines" : expanded ? data.rows.length + " tournament engines"
                 : visible.length + " of " + data.rows.length + " engines"}
             </strong>
             <span>
-              {data.variants ? "Main ratings use 17 external engines. The NNUE matches the evaluator and uses a fixed ±40 cp window. The Tiny pair isolates predictive training." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
+              {data.variants ? "Each pair uses the same evaluator architecture, training games and search. Only the JEPA side trains with a predictive task." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
             </span>
           </>
         )}
         {!complete && (
           <span><b>Provisional Elo</b> · Rankings update as matches finish.</span>
         )}
-        <div className="pe-options four-models">
-          <button type="button" role="switch" aria-checked={expanded} onClick={toggleVariants}>
-            <i aria-hidden="true" />
-            <span>{data.variants ? "Show variants and controls" : "Show benchmarks and other modes of JEPAfish"}</span>
-          </button>
-        </div>
       </div>
       <div
         className="lb-frame"
@@ -509,7 +498,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             {rankedRows
               .filter(
                 ({ engine }) =>
-                  !family || engine.name === FLAGSHIP || isVariant(engine.name),
+                  !family || engine.name === FLAGSHIP || isVariant(engine.name) || engine.name === "Benchmark NNUE 384 (1M)",
               )
               .map(({ engine, result }) => (
                 <EngineRow
@@ -527,7 +516,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
                 />
               ))}
           </tbody>
-          {showExperiments && expanded && !subject && (
+          {!data.family && showExperiments && expanded && !subject && (
             <tbody>
               <tr className="pilot-heading">
                 <th colSpan={15}>
@@ -549,8 +538,8 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
           )}
         </table>
       </div>
-      {showGuppy && <small>* Provisional Elo</small>}
-      {standard && data.minnow && expanded && !subject && <MinnowComparison data={data.minnow} />}
+
+      {standard && data.minnow && !data.family && expanded && !subject && <MinnowComparison data={data.minnow} />}
       {profile && (
         <EngineProfile
           engine={profile}
@@ -581,7 +570,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             )}</ul>
           </details>
         )}
-        {data.variants && "Main ranks cover JEPAfish, NNUE Benchmark and 17 external entries. CCI-aligned variants are fitted separately against external engines and their counterpart when available. "}
+        {data.variants && "The main field has 17 external engines and the JEPAfish pair. Minnow and Guppy are each rated against the same external field and their own benchmark. "}
         {!data.variants && !expanded && "Ranks and overall records include all " + data.rows.length + " tournament engines. "}
         {counts.historicalPairings > 0 &&
           count(counts.historicalPairings) +

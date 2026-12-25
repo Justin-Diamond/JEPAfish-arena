@@ -25,7 +25,8 @@ export const fieldRoles = {
 
 const stockfish19Eval = "Its feature set includes which pieces attack or defend other pieces. Eight output stacks specialize the score for different amounts of material.";
 const specs = {
-  "JEPAguppy": ["Labeled NNUE · 12 units per side","Like JEPAfish, JEPAguppy learns named chess concepts. All 12 neurons per side are labeled. JEPAminnow uses only latent neurons.","Trained on 10,000 games. Its provisional rating comes from a separate six-engine study."],
+  "NNUE Guppy Benchmark": ["Labeled NNUE · 12 units per side","This supervised evaluator learns the same score and twelve chess concepts as JEPAguppy from the same 10,000 games. Both use the same search."],
+  "JEPAguppy": ["Labeled NNUE · 12 units per side","Like JEPAfish, JEPAguppy learns named chess concepts. All 12 neurons per side are labeled. JEPAminnow uses only latent neurons.","Trained on 10,000 games. Its 1,800 games include 100 against its matched NNUE and 100 against each of 17 external opponents."],
   "JEPAminnow": ["Latent NNUE · 12 units per side","All 12 neurons per side are latent. JEPAminnow trained on 20,000 games with position scores and four-ply feature prediction. Unlike JEPAfish and the playable JEPAguppy, it used no heuristic labels.","The Guppy search uses the 9,253-parameter evaluator. The predictor and target encoder are removed for play."],
   "NNUE Minnow Benchmark": ["Latent NNUE · 12 units per side","The same 9,253-parameter architecture trained on the same 20,000 games with only annotated scores. There are no concept targets or predictive loss.","Uses exactly the same Guppy search as JEPAminnow."],
   "Classical Benchmark": [

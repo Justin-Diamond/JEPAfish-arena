@@ -1,4 +1,4 @@
-import arena from "./fixed-summary.json" with { type: "json" };
+import arena from "./family-summary.json" with { type: "json" };
 import { arenaPlayerLabel, engineName } from "./games.js";
 import { fishWorker } from "./active384.js";
 
@@ -7,12 +7,13 @@ import { fishWorker } from "./active384.js";
 const model = id => "engine/worker.js?model=" + id;
 const compact = id => "opponents/compact/worker.js?model=" + id;
 const players = [
-  ["jepafish","Super JEPAfish",fishWorker,"JEPAfish"],
+  ["jepafish","JEPAfish 384 (1M)",fishWorker,"JEPAfish"],
   ["minnow","JEPAminnow",model("minnow"),"JEPAfish"],
   ["guppy","JEPAguppy",model("guppy"),"JEPAfish"],
-  ["tiny","JEPAfish 384 (1M)",model("384"),"JEPAfish"],
   ["searchless","Searchless JEPAfish",compact("searchless"),"JEPAfish"],
-  ["nnue","Super Benchmark NNUE",model("benchmark"),"Benchmarks"],
+  ["nnue","Benchmark NNUE 384 (1M)",model("benchmark384"),"Benchmarks"],
+  ["nnue-minnow","NNUE Minnow Benchmark",model("nnue-minnow"),"Benchmarks"],
+  ["nnue-guppy","NNUE Guppy Benchmark",model("nnue-guppy"),"Benchmarks"],
   ["classical","Classical Benchmark",compact("classical"),"Benchmarks"],
   ["stockfish","Stockfish 19 Lite","opponents/stockfish/worker.js","Other engines"],
   ["smallbrain","Smallbrain 7","opponents/smallbrain/worker.js","Other engines"],
@@ -59,7 +60,7 @@ export function setMatchParams(params, {challenger, opponent}) {
 }
 
 export function opponentLabel(engine) {
-  if(engine.id==="guppy")return "JEPAguppy · labeled";
+  if(engine.id==="guppy" || engine.id.startsWith("nnue-"))return arenaPlayerLabel(engine.raw);
   if(engine.id==="minnow")return "JEPAminnow (2403)";
   if(engine.id==="stockfish")return "Stockfish 19 Lite · Adjustable";
   if(!arena.ratings[engine.raw] && arena.speed?.ratings[engine.raw])

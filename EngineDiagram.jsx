@@ -54,7 +54,7 @@ export default function EngineDiagram(){
     if (location.hash==="#ed-title") document.getElementById("ed-title")?.scrollIntoView();
   },[]);
   return <section className="engine-diagram" aria-labelledby="ed-title">
-    <div className="home-eyebrow">JEPAfish vs NNUE Benchmark · Game 1</div>
+    <div className="home-eyebrow">Training forecast · Archived game 1</div>
     <div className="home-heading">
       <h2 id="ed-title">{copy.help}</h2>
       <a href={"./?test="+game.match+"&game="+game.game+"&ply="+game.ply}>Replay this position <ArrowUpRight size={16}/></a>
@@ -77,7 +77,7 @@ export default function EngineDiagram(){
           <p>{copy.evaluation.replace("{neural}", signed(game.neuralCp)).replace("{classical}", signed(game.ruleCp))}</p>
         </div>
         <div>
-          <h3>Guide the search <strong>±{(game.windowCp/100).toFixed(2)}</strong></h3>
+          <h3>Search legal moves</h3>
           <p>{copy.search}</p>
         </div>
         <div className="ed-result">

@@ -58,12 +58,12 @@ const data = {
 
 test("New, blind, large and historical competitors retain separate identities", () => {
   assert.deepEqual(names.map(arenaName), [
-    "Tiny JEPAfish",
+    "JEPAfish",
     "Classic JEPAfish",
-    "Tiny NNUE Benchmark",
+    "NNUE Benchmark",
     "NNUE Benchmark (4 labels)",
-    "Tiny Latent JEPAfish",
-    "Tiny Latent NNUE Benchmark",
+    "Latent JEPAfish",
+    "Latent NNUE",
     "JEPAfish Large",
   ]);
 });
@@ -139,7 +139,7 @@ test("The compact view keeps the main JEPAfish and external engines with origina
   const hidden = all.visible.filter(r => !compact.visible.includes(r));
   assert.deepEqual(hidden.map(r => r.name).sort(), [
     "Benchmark NNUE 384 (1M)", "Blind Benchmark NNUE", "Blind JEPAfish",
-    "Classical Benchmark", "Classic Benchmark NNUE", "JEPAfish 384 (1M)",
+    "Classical Benchmark", "Classic Benchmark NNUE", "Super JEPAfish",
     "Oracle JEPAfish", "Searchless JEPAfish", "Super Blind JEPAfish",
   ].sort());
   for (const name of [FLAGSHIP, "ChessJEPA Difference", "LeWM-Chess", "Weiss 2"]) {
@@ -308,7 +308,7 @@ test("Direct scores and paired pool intervals stay independent, with optional wi
   assert.equal(rows[1].result.scorePct, 59);
   assert.deepEqual(rows[1].gap, data.poolGaps.jepaVsNnue);
   assert.equal(rows[5].first, large);
-  assert.equal(rows[5].second, "Tiny JEPAfish");
+  assert.equal(rows[5].second, "JEPAfish");
   assert.deepEqual(rows[5].gap, data.poolGaps.largeVsJepa);
   assert.equal(rows[5].result, null);
   assert.equal(
@@ -318,15 +318,15 @@ test("Direct scores and paired pool intervals stay independent, with optional wi
 });
 
 test("the flagship profile and its opponent use the live and fixed windows",()=>{
-  assert.equal(profileKey("Super JEPAfish"),"jepafish");
-  assert.equal(profileKey(FISH),"tiny-jepafish");
+  assert.equal(profileKey("Super JEPAfish"),"jepafish-live-predictor");
+  assert.equal(profileKey(FISH),"jepafish");
   const j=describeEngine("Super JEPAfish");
   assert.equal(j.live,"One forecast per turn");
-  assert.equal(displayProfile(j.peer),"NNUE Benchmark");
+  assert.equal(displayProfile(j.peer),"NNUE · fixed window");
   assert.equal(describeEngine(j.peer).live,"No JEPA");
   assert.match(describeEngine(j.peer).play,/fixed ±40 centipawn window/);
   assert.equal(describeEngine(j.peer).concepts,"12 concepts per side");
-  assert.equal(displayProfile(describeEngine(FISH).peer),"Tiny NNUE Benchmark");
+  assert.equal(displayProfile(describeEngine(FISH).peer),"NNUE Benchmark");
   assert.equal(describeEngine("Super Blind JEPAfish").concepts,"No concept labels");
   assert.equal(describeEngine("Blind JEPAfish").live,"Training only");
   assert.equal(displayProfile("Classical Benchmark"),"Classical Eval Benchmark");
@@ -340,11 +340,11 @@ test("The external field and NNUE Benchmark always determine JEPAfish's rating",
   assert.equal(main.complete, true);
   const plus = standings(rated, "", true);
   assert.equal(plus.visible.length, 27);
-  const flagship = plus.visible.find(row => row.name === FLAGSHIP);
+  const flagship = plus.visible.find(row => row.name === "Super JEPAfish");
   assert.deepEqual([flagship.rank, flagship.games, flagship.elo], [11, 1800, 2709]);
-  assert.deepEqual(standings(rated, FLAGSHIP, true).rows, standings(rated, FLAGSHIP, false).rows);
+  assert.deepEqual(standings(rated, "Super JEPAfish", true).rows, standings(rated, "Super JEPAfish", false).rows);
   assert.equal(standings(rated, "Classic Benchmark NNUE", false).rows.length, 18);
-  const external = main.visible.filter(r=>r.name !== FLAGSHIP && r.name !== "Classic Benchmark NNUE");
+  const external = main.visible.filter(r=>r.name !== "Super JEPAfish" && r.name !== "Classic Benchmark NNUE");
   for (const engine of rated.variants) {
     const {rows} = standings(rated, engine.name, true);
     const expected = external.map(r => r.name);
@@ -362,7 +362,7 @@ import ratedSpeed from "./public/arena384/rated-speed-field.json" with { type: "
 test("Speed uses the same player pools, with its own results and a fixed Stockfish reference", () => {
   assert.equal(ratedSpeed.calibration.proxy,true);
   assert.equal(ratedSpeed.counts.games,17100);
-  assert.equal(ratedSpeed.rows.find(r=>r.name===FLAGSHIP).elo,2558);
+  assert.equal(ratedSpeed.rows.find(r=>r.name==="Super JEPAfish").elo,2558);
   const all = d => standings(d,"",true).visible.map(r=>r.name).sort();
   assert.deepEqual(all(ratedSpeed),all(rated));
   for (const player of all(rated)) {
@@ -401,5 +401,30 @@ test("Minnows receive isolated supplemental rows and no existing record changes"
       assert.equal(result.games,100);
     }
     for (const k of ["w","d","l"]) assert.equal(rows.reduce((v,r)=>v+r.result[k],0),subject[k]);
+  }
+});
+
+test("The family leaderboard exposes exactly three complete pairs and no pilot ratings", async () => {
+  const {default:field}=await import("./public/arena384/family-field.json",{with:{type:"json"}});
+  const {default:guppy}=await import("./public/guppy/results.json",{with:{type:"json"}});
+  const {default:summary}=await import("./family-summary.json",{with:{type:"json"}});
+  const data=withMinnows(withMinnows(field,minnowStudy),guppy,"guppy");
+  const visible=standings(data,"",false).visible;
+  assert.equal(visible.length,23);
+  assert.equal(data.provisional,false);
+  assert.equal(visible.some(r=>r.name.startsWith("Super ")||r.name.startsWith("Blind ")),false);
+  for (const [a,b,params,games] of [[FISH,"Benchmark NNUE 384 (1M)",148033,1000000],
+    ["JEPAminnow","NNUE Minnow Benchmark",9253,20000],
+    ["JEPAguppy","NNUE Guppy Benchmark",9253,10000]]) {
+    for(const name of [a,b]){
+      const {subject,rows}=standings(data,name,false);
+      assert.equal(subject.games,1800);
+      assert.equal(subject.parameters,params);
+      assert.equal(trainingGames(name).total,games);
+      assert.equal(rows.length,18);
+      assert.equal(rows.filter(r=>[a,b].includes(r.engine.name)).length,1);
+      assert.equal(subject.elo,summary.rated.ratings[name]??summary.rated.variantRatings[name]);
+      for(const k of ["w","d","l"])assert.equal(subject[k],rows.reduce((n,r)=>n+r.result[k],0));
+    }
   }
 });

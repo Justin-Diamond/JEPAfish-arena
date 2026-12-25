@@ -48,7 +48,7 @@ export default function ArenaLeaderboard(props) {
       timer;
     async function load() {
       try {
-        const file = props.event === "long" ? "fixed-field.json" : "fixed-speed-field.json";
+        const file = props.event === "long" ? "family-field.json" : "family-speed-field.json";
         const response = await fetch(
           import.meta.env.BASE_URL + "arena384/" + file,
           { cache: "no-store" },
@@ -58,9 +58,12 @@ export default function ArenaLeaderboard(props) {
         if (!active) return;
         setStatus(data);
         if (props.event === "long" && data.variants) {
-          fetch(import.meta.env.BASE_URL+"minnow/results.json")
-            .then(r=>r.json()).then(study=>{ if(active) setStatus(withMinnows(data,study)); })
-            .catch(()=>{ /* The main field remains available independently. */ });
+          for(const kind of ["minnow","guppy"]) {
+            const res=await fetch(import.meta.env.BASE_URL+kind+"/results.json",{cache:"no-store"});
+            if(!res.ok) continue;
+            const study=await res.json();
+            if(active) setStatus(field=>withMinnows(field,study,kind));
+          }
         }
         fail(false);
         if (data.dashboardComplete) return;
@@ -118,7 +121,7 @@ export default function ArenaLeaderboard(props) {
         showExperiments={!props.official}
         profiles={profiles}
         legacy={legacy}
-        filterGames={id=>String(id).startsWith("minnow-") ? setReplay(String(id)) : props.filterGames(id)}
+        filterGames={id=>/^(minnow|guppy)-/.test(String(id)) ? setReplay(String(id)) : props.filterGames(id)}
       />
     </>
   );

@@ -25,7 +25,7 @@ export const participantKeys = [
   ]),
 ];
 export const openingReplay = (event) => ({
-  id: event === "speed" ? "573-1" : "94000-1",
+  id: event === "speed" ? "544-1" : "1135-1",
   ply: 24,
 });
 // The original LeWM batches retain their URLs but now belong to the field.

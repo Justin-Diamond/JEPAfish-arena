@@ -134,9 +134,9 @@ class Paper:
             if (node.get("class") in ("diagram","bars") or
                 node.tag == "svg" and node.getparent().tag != "g" and not node.xpath("ancestor::svg")):
                 self.figures[node] = FIG / f"figure-{len(self.figures)}.png"
-        assert len(self.figures)==28
+        assert len(self.figures)==23
         self.tables = {t:i for i,t in enumerate(self.body.xpath(".//table"))}
-        assert len(self.tables)==9
+        assert len(self.tables)==23
         d.core_properties.author = "Justin Diamond"
         self.heading = self.body[0].find("h1")
         self.italic_title = self.heading.findtext("em", "")
@@ -188,21 +188,22 @@ class Paper:
     def grid(self,t,parent,width):
         i=self.tables[t]
         rows=t.xpath("./thead/tr|./tbody/tr")
-        weights=[
-            [25,18,17,16,10,14], [29,18,18,17,18], [16,8,15,19,13,13,16],
-            [30,16,27,27],[30,16,27,27],[16,12,12,12,12,10,26],
-            [28,30,21,21],[3,23,6,11,14,8,9,7,12,7],[3,24,13,8,12,16,15,9]
-        ][i]
+        heat=t.get('class')=='heat'
+        cols=len(rows[0])
+        weights=[10]+[7.5]*12 if heat else [
+            min(32,max(5,max(len(row[k].text_content().strip()) for row in rows)))
+            for k in range(cols)]
         half=width<100
-        size = 8 if half else {7:7.5,8:8}.get(i,9)
-        padding=24 if half else {7:42,8:42}.get(i,42)
+        size=6.8 if heat else (7.5 if half or cols>6 else 8.5)
+        padding=12 if heat else 27
         tab=frame(parent,len(rows),[width*w/sum(weights) for w in weights],padding)
         tab.rows[0]._tr.get_or_add_trPr().append(elem("tblHeader"))
         for j,(tr,row) in enumerate(zip(rows,tab.rows)):
             active=(i==7 and tr[1].text_content()=="JEPAfish") or (i==8 and tr[1].text_content()=="NNUE Benchmark")
             assert len(tr)==len(weights)
             for k,(td,cell) in enumerate(zip(tr,row.cells)):
-                bg="F2D7AE" if active else "DDD4C6" if not j else "F5F2EE" if j%2==0 else "FFFFFF"
+                tint=td.xpath(".//span/@style")
+                bg=tint[0].split("#")[-1] if heat and tint else "F2D7AE" if active else "DDD4C6" if not j else "F5F2EE" if j%2==0 else "FFFFFF"
                 cell._tc.get_or_add_tcPr().append(elem("shd",fill=bg))
                 p=cell.paragraphs[0]
                 p._p.get_or_add_pPr().append(elem("suppressAutoHyphens"))

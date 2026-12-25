@@ -1,138 +1,146 @@
 [
   {
-    "test": 634,
-    "game": 37,
-    "ply": 28,
-    "opponent": "Arasan 26.1",
-    "title": "Two pins save both bishops",
-    "note": "With both bishops attacked, JEPAfish plays 15.Qg6!! The f7 pawn is pinned by the bishop on c4. The queen now pins g7, protecting the bishop on h6. Taking the other bishop allows Qxg7 mate.",
-    "color": "White",
-    "fen": "r1bqr1k1/p4pp1/2pb1n1B/1p6/2BP4/5N1P/PPQ2PP1/R4RK1 w - - 0 15",
-    "move": "c2g6",
-    "line": "15. Qg6!! Bh2+ 16. Nxh2 Nh5 17. Bxf7+ Kf8 18. Qxh5",
+    "test": 531,
+    "game": 64,
+    "ply": 47,
+    "opponent": "Berserk 14",
+    "color": "Black",
+    "fen": "1r3rk1/5pp1/2R4p/Q3p3/2B1P1qb/2N5/PPP2PPP/6K1 b - - 0 24",
+    "move": "b8b2",
+    "line": "24...Rxb2 25. Bb3 Rb1+ 26. Nxb1 Qd1+ 27. Qe1 Qxe1#",
     "record": [
+      3,
       1,
-      5,
-      94
-    ]
+      96
+    ],
+    "elo": 3070,
+    "title": "A rook for the back rank",
+    "note": "Black offers the rook on b1 with check. The knight takes it and the queen enters on d1."
   },
   {
-    "test": 635,
-    "game": 87,
-    "ply": 82,
-    "opponent": "Berserk 14",
-    "title": "Two queens from the same square",
-    "note": "The push f5+ uncovers a rook check and attacks the bishop on e6. JEPAfish gives up the rook to promote on e8. Eleven moves later a second pawn promotes there and protects the first queen as it delivers mate.",
+    "test": 539,
+    "game": 47,
+    "ply": 54,
+    "opponent": "Stormphrax 8",
     "color": "White",
-    "fen": "8/2p4p/4b3/p3Pk2/3R1P2/r4N2/5K2/8 w - - 0 42",
-    "move": "f3h4",
-    "line": "42. Nh4+ Kg4 43. f5+ Kg5 44. fxe6 c5 45. e7 cxd4 46. e8=Q   …   56. e7 a3 57. e8=Q a2 58. Qge4#",
+    "fen": "5Bk1/1R1Q1pp1/4pP2/3p1n1p/3P2P1/7N/5P1P/2N2K1R w - - 2 28",
+    "move": "d7f7",
+    "line": "28. Qxf7+ Kh7 29. Ng5+ Kh8 30. fxg7+ Nxg7 31. Bxg7#",
     "record": [
       3,
       4,
       93
-    ]
+    ],
+    "elo": 3040,
+    "title": "Bring the knight to g5",
+    "note": "White starts with a queen check. After the knight joins the attack, a pawn exchange opens g7 for the bishop."
   },
   {
-    "test": 632,
-    "game": 44,
-    "ply": 75,
-    "opponent": "NNUE Benchmark",
-    "title": "One queen, two duties",
-    "note": "White’s queen guards both d4 and f1. JEPAfish sacrifices its queen on d4 to draw the defender away from f1, where the rook enters with check. The knight on c4 covers b2.",
+    "test": 530,
+    "game": 72,
+    "ply": 81,
+    "opponent": "Arasan 26.1",
     "color": "Black",
-    "fen": "5r2/1pp4k/3pB1p1/p2Pq1Pp/2nNP3/3Q4/P7/K7 b - - 7 38",
-    "move": "e5d4",
-    "line": "38…Qxd4+ 39. Qxd4 Rf1+ 40. Qd1 Rxd1#",
+    "fen": "8/6pk/7p/7P/1r1q4/4pbP1/5r2/2R2QK1 b - - 3 41",
+    "move": "f2f1",
+    "line": "41...Rxf1+ 42. Rxf1 e2+ 43. Kh2 exf1=Q 44. g4 Qe5#",
     "record": [
-      38,
-      37,
-      25
-    ]
-  },
-  {
-    "test": 637,
-    "game": 68,
-    "ply": 51,
-    "opponent": "Smallbrain 7",
-    "title": "The bishop clears the h-file",
-    "note": "The bishop checks on h2, then steps to g3. That opens the h-file for the queen and guards f2, the mating square. White has just one legal reply to each check.",
-    "color": "Black",
-    "fen": "6k1/rpp3p1/2nbp2p/1Q1N4/p1RP4/P6q/1P1B1P2/4R1K1 b - - 0 26",
-    "move": "d6h2",
-    "line": "26…Bh2+ 27. Kh1 Bg3+ 28. Kg1 Qh2+ 29. Kf1 Qxf2#",
-    "record": [
-      7,
-      8,
-      85
-    ]
-  },
-  {
-    "test": 652,
-    "game": 65,
-    "ply": 68,
-    "opponent": "Weiss 2",
-    "title": "A pawn delivers mate",
-    "note": "Pushing the e-pawn opens the queen’s diagonal. If Black takes the rook on f8, the pawn promotes with mate. The king runs instead, and a two-square pawn push ends the chase.",
-    "color": "White",
-    "fen": "4r1k1/7p/4P3/pp1Q4/8/4q2P/6P1/5R1K w - - 4 35",
-    "move": "e6e7",
-    "line": "35. e7+ Kh8 36. Rf8+ Kg7 37. Qf7+ Kh6 38. Qf6+ Kh5 39. g4#",
-    "record": [
-      75,
-      13,
-      12
-    ]
-  },
-  {
-    "test": 639,
-    "game": 58,
-    "ply": 111,
-    "opponent": "TinyPawn Goliath",
-    "title": "Three promotions in 70 moves",
-    "note": "In check, Black has two moves. After 56…Kf2? 57.Rxd2+ Kg3 58.Rxg2+, White wins the rook. JEPAfish plays 56…Ke2!, attacking the rook and guarding d1. The d-pawn promotes first, then the b- and h-pawns. Two queens finish the game.",
-    "color": "Black",
-    "fen": "8/8/8/5K2/1p5p/3R1k1P/P2p2r1/8 b - - 1 56",
-    "move": "f3e2",
-    "line": "56…Ke2 57. Rd4 d1=Q 58. Rxd1 Kxd1  …  70…Qa5#",
-    "record": [
-      43,
-      23,
-      34
-    ]
-  },
-  {
-    "test": 840,
-    "game": 34,
-    "ply": 51,
-    "opponent": "Stockfish 19 (2400)",
-    "title": "Only a knight gives mate",
-    "note": "After 26…Bd5+, White has two legal replies. JEPAfish expected 27.Kf1 Qe1#. Stockfish played 27.Kh2 instead. Only 27…f1=N# mates immediately. Promoting to a queen would not even give check.",
-    "color": "Black",
-    "fen": "2k4r/p1p3pp/2p1b3/8/5P1P/N3q3/PPR2pK1/8 b - - 3 26",
-    "move": "e6d5",
-    "line": "26…Bd5+ 27. Kh2 f1=N#",
-    "record": [
-      59,
-      17,
-      24
-    ]
-  },
-  {
-    "test": 684,
-    "game": 41,
-    "ply": 15,
-    "opponent": "LeWM-Chess",
-    "title": "Mate on move nine",
-    "note": "In its shortest win over LeWM, JEPAfish needed only four moves after the opening book. White’s knight on f3 guards d1 and blocks the bishop on g4. After 9.Nxe5, the knight can no longer take the rook on d1, and the bishop prevents the king from taking it.",
-    "color": "Black",
-    "fen": "2kr1bnr/ppp2ppp/2n5/4P3/6b1/2P2N2/PP3PPP/RNBBK2R b KQ - 0 8",
-    "move": "c6e5",
-    "line": "8…Nxe5 9. Nxe5 Rxd1#",
-    "record": [
-      99,
       1,
-      0
-    ]
+      2,
+      97
+    ],
+    "elo": 3038,
+    "title": "Promote with a capture",
+    "note": "Black captures the queen on f1. After the rook recaptures, the e-pawn checks and promotes by taking that rook."
+  },
+  {
+    "test": 537,
+    "game": 38,
+    "ply": 67,
+    "opponent": "PlentyChess 8",
+    "color": "Black",
+    "fen": "8/pp3p2/2p5/5k2/6R1/5P2/bB4PK/2q5 b - - 2 34",
+    "move": "c1b2",
+    "line": "34...Qxb2 35. Rf4+ Kxf4 36. Kg1 Kg3 37. Kf1 Qf2#",
+    "record": [
+      1,
+      4,
+      95
+    ],
+    "elo": 3019,
+    "title": "Queen and king work together",
+    "note": "Black accepts the rook on f4. The king steps to g3 to protect the queen’s mating square on f2."
+  },
+  {
+    "test": 538,
+    "game": 19,
+    "ply": 104,
+    "opponent": "Reckless 0.9.0",
+    "color": "White",
+    "fen": "8/8/2K1Q2P/8/5k2/8/B7/8 w - - 3 53",
+    "move": "h6h7",
+    "line": "53. h7 Kf3 54. h8=Q Kf4 55. Qh2+ Kg5 56. Qhh6#",
+    "record": [
+      2,
+      2,
+      96
+    ],
+    "elo": 2902,
+    "title": "From h8 to h2",
+    "note": "White promotes the h-pawn. The new queen checks on h2 and follows the king to h6 for mate."
+  },
+  {
+    "test": 533,
+    "game": 60,
+    "ply": 61,
+    "opponent": "Smallbrain 7",
+    "color": "Black",
+    "fen": "8/1pN2Bp1/1p1p2kp/8/r5n1/2P3Pq/1P5P/5RK1 b - - 2 31",
+    "move": "g6h7",
+    "line": "31...Kh7 32. Bg8+ Kh8 33. Rb1 Qxh2+ 34. Kf1 Qf2#",
+    "record": [
+      1,
+      3,
+      96
+    ],
+    "elo": 2795,
+    "title": "A check before the attack",
+    "note": "Black retreats to h8 after the bishop check, then the queen strikes on h2 and f2."
+  },
+  {
+    "test": 532,
+    "game": 34,
+    "ply": 61,
+    "opponent": "Koivisto 9",
+    "color": "Black",
+    "fen": "1k6/1pp3p1/p7/5q1p/Q3p1nP/2N1BnP1/PP1r1PB1/7K b - - 6 31",
+    "move": "b7b5",
+    "line": "31...b5 32. Qxa6 Nxe3 33. fxe3 Qh3+ 34. Bxh3 Rh2#",
+    "record": [
+      9,
+      9,
+      82
+    ],
+    "elo": 2629,
+    "title": "A queen offered on h3",
+    "note": "Black gives two pieces in succession. The bishop takes the queen on h3, and the rook lands on h2."
+  },
+  {
+    "test": 542,
+    "game": 41,
+    "ply": 36,
+    "opponent": "Lc0 0.32.1",
+    "color": "White",
+    "fen": "2k1r3/p1p2ppp/2p2n2/8/7P/2N1b2b/PP2BP2/R2R2K1 w - - 0 19",
+    "move": "f2e3",
+    "line": "19. fxe3 Rxe3 20. Ba6+ Kb8 21. Rd8+ Bc8 22. Rxc8#",
+    "record": [
+      37,
+      18,
+      45
+    ],
+    "elo": 2541,
+    "title": "Two lines to the king",
+    "note": "White checks on a6 with the bishop. The rook takes over on the d-file and captures the blocking bishop on c8."
   }
 ]

@@ -21,3 +21,9 @@ To audit, use Python 3.12 with python-chess and NumPy 2. From the root run `pyth
 Use `?play=1&opponent=minnow` or select JEPAminnow in Play or Watch. The browser loads the same 37,812-byte all-latent checkpoint and a separate WebAssembly build of the Guppy search. Position scores and JEPA prediction were used in training, without heuristic supervision. The CCI-aligned rating was measured on native CPUs. Browser speed varies by device.
 
 With Zig 0.14.1 on PATH, run `python engine/minnow/build_web.py` to rebuild the WASM module. Set ZIG to an absolute compiler path if needed.
+
+## JEPAguppy
+
+JEPAguppy is the labeled 10,000-game member of the same 9,253-parameter family. All 12 units per perspective receive concept targets on both sides of the comparison. Only JEPAguppy uses a predictive loss and a feature variance penalty in training. The two controls and their JEPA counterparts all run the same search. The embedded weights distinguish the engines.
+
+Run `python engine/minnow/build_guppy.py` for the native pair. Replay both sides with `?watch=1&white=guppy&opponent=nnue-guppy`. Verify all 3,500 PGNs and the CCI-aligned fit with `python bench/minnow_results.py --guppy --archive`. The archived event IDs start at 96000. The Minnow and Guppy matches are separate. Each pair shares 13,600 external games with the flagship analysis.

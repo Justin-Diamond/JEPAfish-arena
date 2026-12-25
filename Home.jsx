@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronRight, Download, FileText, Lightbulb, 
 import { ArenaHeader, PlayBoard } from "./Play";
 import { logoFor, initialsFor } from "./badges";
 import { showSpeedLeaderboard } from "./games";
-import archive from "./fixed-summary.json";
+import archive from "./family-summary.json";
 import games from "./best-games.json";
 import mainGames from "./best-games-long.json";
 import copy from "./home-copy.json";
@@ -19,15 +19,14 @@ const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
 const report = "./JEPAfish-Study.html";
 const source = "https://github.com/Justin-Diamond/JEPAfish";
 
-// Start at 14…b5 in the same game and position as the Best Games replay.
-const featured = games.find(g => g.test === 634 && g.game === 37);
+const featured = games.find(g => g.test === 539 && g.game === 47);
 export function Tactic({
   puzzle = featured,
   engine = "JEPAfish",
   prompt = "White to move. Can you find JEPAfish’s move?",
-  retry = "Try again. Can you save both bishops in one move?",
-  hint = "The bishop on c4 pins f7. How can you pin g7 too?",
-  solution = <><strong>15.Qg6!!</strong> The queen pins g7 and the bishop pins f7. If Black takes on c4, Qxg7 is mate.</>,
+  retry = "Try again. Start with a queen check.",
+  hint = "The queen can take on f7 with check.",
+  solution = <><strong>28.Qxf7+!</strong> After Kh7, the knight joins with Ng5+. A pawn capture clears g7 for the bishop to give mate.</>,
   onReplay,
 }){
   const [solved, setSolved] = useState(false);
@@ -62,16 +61,6 @@ export function Tactic({
 }
 
 function Highlights(){
-  const teasers = {
-    "877-78": "Taking the knight looks free. Two moves later, White has to give up the queen for a rook.",
-    882: "The rooks take turns chasing the king across the back rank.",
-    963: "A bishop draws the queen away from the file Black needs for the attack.",
-    964: "A queen sacrifice traps the king behind its own pieces. The knight finishes on f2.",
-    880: "A passed pawn on c2 turns the tables against Weiss, the highest-rated engine JEPAfish beat.",
-    877: "White lets Black take the knight with check. The recapture puts the queen right where it needs to be.",
-    875: "Leela takes the knight. Three moves later, White mates on the open d-file.",
-    876: "The rook and bishop take turns giving check. Black has only one legal reply each time.",
-  };
   return <section className="home-library" aria-labelledby="library">
     <div className="home-heading"><h2 id="library">Best games</h2>
       <a href="./?games=best">All {mainGames.length} Main Arena highlights <ArrowRight size={17}/></a></div>
@@ -79,9 +68,9 @@ function Highlights(){
       const mark = logoFor(g.opponent);
       return <a href={url(g)} key={g.test+"-"+g.game}>
         <div className="pick-title"><span>{mark?<img src={mark} alt=""/>:initialsFor(g.opponent)}</span>
-          <b>vs {g.test === 875 ? "Leela Chess Zero" : g.test === 876 ? "Stockfish 19 · 2,400" : g.opponent}</b><ArrowUpRight size={19}/></div>
+          <b>vs {g.test === 1051 ? "Leela Chess Zero" : g.test === 981 ? "Stockfish 19 · 2,400" : g.opponent}</b><ArrowUpRight size={19}/></div>
         <h3>{g.title}</h3>
-        <p>{teasers[g.test+"-"+g.game] ?? teasers[g.test]}</p>
+        <p>{g.note}</p>
         <small>{g.color} to move <span>{g.color==='White'?'1–0':'0–1'}</span></small>
       </a>
     })}</div>
@@ -105,21 +94,21 @@ export default function Home(){
               {copy.jepa}
             </a>{" "}
             {copy.purpose}{" "}
-            <a href="./?minnow=1">JEPAminnow</a>, an ultralight JEPAfish variant, reaches 2,403 Arena Elo with just 9,253 params and 20k training games.
+            <a href="./?minnow=1">JEPAminnow</a>, our most parameter-efficient release, reaches 2,403 Arena Elo with just 9,253 params and 20k training games.
           </p>
           <div className="home-cta">
             <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
           </div>
           <div className="home-quick-links">
             <div className="home-download">
-              <a href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
-              <span>Windows x64 · 1.02 MB ZIP</span>
+              <a href="./JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
+              <span>Windows x64 · 1.26 MB executable</span>
             </div>
             <a className="home-mobile-explore" href="#ed-title">Explore the 384 neurons <ArrowRight size={16}/></a>
           </div>
           <dl className="home-facts">
             <div><dt><a href="#arena-results">Est. Arena Elo</a></dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
-            <div><dt>Parameters</dt><dd>197,633</dd></div>
+            <div><dt>Parameters</dt><dd>148,033</dd></div>
             <div><dt>Engine file size</dt><dd>{(field.engineBytes / 1e6).toFixed(2)} MB</dd></div>
           </dl>
         </div>
@@ -148,7 +137,7 @@ export default function Home(){
         <div>
           <div className="home-eyebrow">Featured variant · 179 kB Linux engine</div>
           <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
-          <p>JEPAminnow uses 188,380 fewer parameters (−95.3%) and trained on 980,000 fewer games (−98%) than JEPAfish. Unlike JEPAfish, it learned without heuristic labels.</p>
+          <p>JEPAminnow uses 138,780 fewer parameters (−93.7%) and trained on 980,000 fewer games (−98%) than JEPAfish. It learned without heuristic labels. Its interpretable cousin, <a href="./?play=1&opponent=guppy">JEPAguppy</a>, labels all 12 neurons per side and trains on just 10,000 games.</p>
           <p>At 20,000 training games, JEPA reduced evaluation error by 3.33 cp without adding inference cost. Its slight Arena Elo lead over the matched NNUE (2,403 vs 2,383) was inconclusive.</p>
           <div className="home-cta">
             <a href="./?play=1&opponent=minnow"><Swords size={18}/>Challenge JEPAminnow</a>
@@ -157,8 +146,8 @@ export default function Home(){
         <div className="minnow-scale">
           <div className="minnow-scale-title">Evaluator parameters</div>
           <div className="minnow-count">JEPAminnow <b>9,253</b></div>
-          <div className="minnow-track"><i style={{width:"4.68%"}}/></div>
-          <div className="minnow-count">JEPAfish <b>197,633</b></div>
+          <div className="minnow-track"><i style={{width:"6.25%"}}/></div>
+          <div className="minnow-count">JEPAfish <b>148,033</b></div>
           <div className="minnow-track"><i/></div>
           <a href="./?minnow=1">Explore JEPAminnow <ArrowRight size={15}/></a>
         </div>
@@ -172,8 +161,8 @@ export default function Home(){
           <p>The Arena estimates Elo using five engine versions that the <a href="https://computer-chess-index.github.io/cci/CCIRatings2.html">Computer Chess Index</a> tested at the same time control.</p>
           <a className="home-row" href="./?leaderboard=all">Main Arena leaderboard <ChevronRight size={17}/></a>
           {showSpeedLeaderboard && <a className="home-row" href="./?leaderboard=all&event=speed">Speed Chess · 20 ms target <ChevronRight size={17}/></a>}
-          <a className="home-row" href="./?games=94000">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
-          {field.stockfish2400 && <a className="home-row" href="./?games=876">JEPAfish vs Stockfish 19 · 2,400 setting <ChevronRight size={17}/></a>}
+          <a className="home-row" href="./?games=1135">JEPAfish vs NNUE Benchmark <ChevronRight size={17}/></a>
+          {field.stockfish2400 && <a className="home-row" href="./?games=981">JEPAfish vs Stockfish 19 · 2,400 setting <ChevronRight size={17}/></a>}
           <a className="home-row" href="./?leaderboard=super-jepafish">JEPAfish vs the field <ChevronRight size={17}/></a>
           <a className="home-row" href="./?games=">Game database <ChevronRight size={17}/></a>
           <a className="home-row" href="./?openbench=1">OpenBench archive and downloads <ChevronRight size={17}/></a>
@@ -184,7 +173,7 @@ export default function Home(){
           <p>{copy.hypothesis} <strong>{copy.approach}</strong>{copy.finding}</p>
           <p>{copy.nextTests}</p>
           <a className="home-row" href={report}>Read the Whitepaper <FileText size={17}/></a>
-          <a className="home-row" href="./?window=H0887">Inspect the seven changed moves <ChevronRight size={17}/></a>
+          <a className="home-row" href="./?window=H0887">Explore the archived search experiment <ChevronRight size={17}/></a>
           <a className="home-row" href={report+"#training"}>Training data and loss curve <ChevronRight size={17}/></a>
           <a className="home-row" href={report+"#references"}>Methods and references <ChevronRight size={17}/></a>
           <a className="home-row" href="./JEPAfish-Study.pdf" download>Download PDF <Download size={17}/></a>
@@ -197,10 +186,10 @@ export default function Home(){
           <p>{copy.install}</p>
         </div>
         <div>
-          <a className="home-row" href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip" download>Windows x64 · 1.02 MB ZIP <Download size={17}/></a>
+          <a className="home-row" href="./JEPAfish-Windows-x64.zip" download>Windows x64 · 1.26 MB executable <Download size={17}/></a>
           <p>{copy.hardware}</p>
-          <a className="home-text-link" href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.sha256" download>SHA-256 checksum <Download size={14}/></a><br/>
-          <a className="home-text-link" href="https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip" download>Engine source and weights <Download size={14}/></a>
+          <a className="home-text-link" href="./JEPAfish-Windows-x64.sha256" download>SHA-256 checksum <Download size={14}/></a><br/>
+          <a className="home-text-link" href="./JEPAfish-Engine-Source.zip" download>Engine source and weights <Download size={14}/></a>
         </div>
       </section>
       <div className="home-footer"><strong className="arena-wordmark">JEPA<i>fish</i> Arena</strong>

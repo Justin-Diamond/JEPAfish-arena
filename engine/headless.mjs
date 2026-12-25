@@ -8,10 +8,9 @@ const usage = `JEPAfish • offline position analysis
   node engine/headless.mjs [--nodes N | --ms N | --evaluate | --explain] --fen "FEN"
 
 Moves use UCI coordinates from the initial board. Omit them for the initial board.
-Search defaults to 8,000 nodes. Choose --model jepafish for live prediction,
---model benchmark (alias fixed384) for the matched 12-label NNUE, --model archived201 for the old
-201k full-window control, --model 384 or --model benchmark384 for
-the Tiny players, --model minnow for JEPAminnow, --model guppy for labeled JEPAguppy, or --model classic for the legacy default. Use --evaluate for a static reading. The classic model also supports
+Search defaults to 8,000 nodes. Choose --model jepafish for the full-bounds engine,
+benchmark for its matched control, minnow, nnue-minnow, guppy or nnue-guppy.
+Use --evaluate for a static reading. The classic model also supports
 --explain for forecast scoring and piece sensitivity. Output is JSON.`;
 
 function limit(name, raw, min, max) {
@@ -35,8 +34,8 @@ async function main() {
     },
   });
   if (values.help) return console.log(usage);
-  if (!["jepafish","benchmark","archived201","fixed384","classic","384","minnow","guppy","benchmark384"].includes(values.model))
-    throw Error("Choose --model jepafish, benchmark, archived201, fixed384, classic, minnow, guppy, 384 or benchmark384.");
+  if (!["jepafish","benchmark","archived201","fixed384","classic","384","minnow","guppy","nnue-minnow","nnue-guppy","benchmark384"].includes(values.model))
+    throw Error("Choose --model jepafish, benchmark, archived201, fixed384, classic, minnow, guppy, nnue-minnow, nnue-guppy, 384 or benchmark384.");
   if (values.model !== "classic" && values.explain)
     throw Error("--explain requires the classic model's live predictor.");
   if (values.fen !== undefined && (!values.fen.trim() || moves.length)) {

@@ -44,6 +44,11 @@ class QuadraticReadout(torch.nn.Module):
         self.linear=linear
         self.extra=torch.nn.Parameter(torch.zeros(256))
 
+    @property
+    def weight(self):
+        # assess() extracts the linear coefficient for each labeled unit.
+        return self.linear.weight
+
     def rows(self):
         return self.linear.rows()
 
@@ -90,6 +95,13 @@ def train(folder,data,valid,width,predict,exact=False):
     metrics=evaluate(model,valid,predict)
     terms=assess(model,valid,data.baseline(),slots(width))
     assert len(terms)==12
+    if exact:
+        for term in terms.values():
+            own,other=term['indices']
+            assert other==own+width
+            c=float(model.head.extra[own].detach().double())*100
+            term['linear_cp']=term.pop('cp_per_activation')
+            term['quadratic_cp']=[c,-c]
     save_bin(folder/'eval.nnue', [*model.encoder.parameters(),*model.head.rows()])
     if exact:
         assert model.head.extra.count_nonzero()==256

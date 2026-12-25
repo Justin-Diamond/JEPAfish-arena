@@ -512,10 +512,6 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
               <option value="b">Black</option>
             </select>
           </label>}
-        {allowChange && <label title={hasGuppy ? "Choose another opponent to hide variants" : undefined}>
-          <input type="checkbox" checked={showVariants || hasGuppy} disabled={hasGuppy}
-            onChange={e=>setShowVariants(e.target.checked)}/>Show variants
-        </label>}
         <label className="move-budget" title={untimed ? "This player needs no clock" : "Time per engine move"}>
           <Clock3 size={15} aria-hidden="true"/>
           <select

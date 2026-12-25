@@ -6,18 +6,18 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const QRCode = require("qrcode-terminal/vendor/QRCode");
 const levels = require("qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel");
-const field = require("../public/arena384/fixed-field.json");
-const match = {test:876, opponent:"Stockfish 19", setting:2400};
+const field = require("../public/arena384/family-field.json");
+const match = {test:981, opponent:"Stockfish 19", setting:2400};
 const game = field.matches.find(m => m.id === match.test);
-const player = field.rows.find(row => row.name === game.dev);
-assert.equal(game.base, match.opponent + " (" + match.setting + ")");
-assert.deepEqual([game.w, game.d, game.l], [79, 13, 8]);
+const player = field.rows.find(row => row.name === game.base);
+assert.equal(game.dev, match.opponent + " (" + match.setting + ")");
+assert.deepEqual([game.w, game.d, game.l], [10, 8, 82]);
 assert.equal(field.calibration.source, "CCI E1 LTC");
 const digits = n => n.toLocaleString("en-US");
 const site = "https://jepafish.com/";
 // Size of JEPAfish.exe in the Windows x64 v0.1.0 release, excluding the
 // separate README and licenses. The Arena uses a different build.
-const executableMB = (1_460_736 / 1_000_000).toFixed(2);
+const executableMB = (1_262_080 / 1_000_000).toFixed(2);
 const qr = new QRCode(-1, levels.M);
 qr.addData(site);
 qr.make();
@@ -74,10 +74,10 @@ a svg{width:70px;height:70px;padding:13px}
 <article>
 <header>${digits(player.parameters)} parameters · ${executableMB} MB DOWNLOAD</header>
 <h1>JEPA<i>fish</i></h1>
-<p><strong>Tiny engine. Tough opponent.</strong>A single JEPA predictor trains an NNUE evaluator and guides alpha-beta search, with labeled neurons to improve interpretability.</p>
+<p><strong>Tiny engine. Tough opponent.</strong>JEPAfish learns to evaluate chess positions by predicting future board features during training. Twelve neurons per side track named chess concepts.</p>
 <section>
 <div><b>${digits(player.elo)}</b><small>Est. Arena Elo</small></div>
-<div><b>${game.w}W &nbsp;${game.d}D &nbsp;${game.l}L</b><small>vs. ${match.opponent} (${digits(match.setting)} setting)</small></div>
+<div><b>${game.l}W &nbsp;${game.d}D &nbsp;${game.w}L</b><small>vs. ${match.opponent} (${digits(match.setting)} setting)</small></div>
 </section>
 <footer>
 <a href="${site}">jepafish.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 20L20 4M5 4H20V19"/></svg></a>

@@ -38,7 +38,7 @@ export default function AnalysisControls({controls,children}) {
       ...others,
       ["Show NNUE Benchmark",benchmark,v=>set("benchmark",v),hasBenchmark?"Game participant":"Optional static evaluation"],
       ["Show Net Values",net,setNet,"White minus Black"],
-      ...(fish ? [["Forecast +4",forecast,setForecast,"Predict the score and concepts four half-moves ahead"]] : []),
+      ...(fish ? [["Forecast +4",forecast,setForecast,"Analysis only. The training predictor forecasts features four half-moves ahead and never selects moves here."]] : []),
     ].map(([label,value,change,help])=><button key={label} type="button" role="switch" title={help}
         aria-checked={value} onClick={()=>change(!value)}><i aria-hidden="true"/><span>{label}</span></button>)}
     {children ?? <span className="analysis-help">{net ? "Net values · White − Black" : "Values by side · White / Black"}</span>}

@@ -1,4 +1,4 @@
-<a href="https://jepafish.com/"><img src="public/logos/jepafish-share.png" alt="Play JEPAfish, the gold leopardfish holding a black pawn. Estimated 2,708 Arena Elo with 197,633 parameters." width="800"></a>
+<a href="https://jepafish.com/"><img src="public/logos/jepafish-share.png" alt="Play JEPAfish, the gold leopardfish holding a black pawn. Estimated 2,687 Arena Elo with 148,033 parameters." width="800"></a>
 
 # JEPAfish Arena
 
@@ -12,74 +12,41 @@ To refresh the template from this checkout, run `python bench/arena_template.py`
 
 [JEPAminnow · 179 kB Linux executable including weights](public/minnow/JEPAminnow-Linux.zip) · [Linux UCI pair](public/minnow/Minnow-Linux.zip) · [Reproduction](engine/minnow/README.md)
 
-JEPAminnow uses 9,253 evaluator parameters and 20,000 training games. Its 3,500-game comparison with the NNUE Minnow Benchmark and 17 external engines leaves the main standings unchanged. Open **Show variants and controls** in the Main Arena for CCI-aligned ratings.
+## The JEPAfish family
 
-**[Download JEPAfish for Windows x64](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.zip)** · [SHA-256](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Windows-x64.sha256) · [Main Arena PGNs](https://jepafish.com/JEPAfish-60s-PGN.zip) · [Speed Chess PGNs](https://jepafish.com/JEPAfish-OpenBench-PGN.zip)
+The [Main Arena](https://jepafish.com/?leaderboard=1) tests three pairs at 60 seconds plus 600 ms per move. Each engine played 1,800 games against 17 external engines and its matched opponent. For each pair we fit a separate round robin with the same external games, aligned to five [CCI](https://computer-chess-index.github.io/cci/CCIRatings2.html) reference engines. The small models leave the primary field unchanged. These are Arena estimates.
 
-Extract the ZIP and select `JEPAfish.exe` as a UCI engine in your chess GUI. The Arena and study report the uncompressed engine file size of 1.46 MB (1,460,736 bytes), including both trained networks. It requires Windows x64 with AVX2, BMI2 and FMA. The unsigned package contains the UCI engine, instructions and licenses. [Rebuildable source and model weights](https://github.com/Justin-Diamond/JEPAfish/releases/download/v0.1.0/JEPAfish-Engine-Source.zip) are separate. The tournament program loaded the same weights separately. All 82 reference searches agreed on moves, scores, principal variations, node counts and window selection.
+| Engine | Parameters | Training games | Labels per side | Arena Elo | Matched NNUE | Direct W–D–L |
+|---|---:|---:|---:|---:|---:|---:|
+| JEPAfish | 148,033 | 1,000,000 | 12 | 2,687 | 2,709 | 22–50–28 |
+| JEPAminnow | 9,253 | 20,000 | 0 | 2,403 | 2,383 | 28–42–30 |
+| JEPAguppy | 9,253 | 10,000 | 12 | 1,987 | 2,007 | 36–24–40 |
 
-**Artwork** · [Transparent](public/jepafish-paper.png) · [White](public/jepafish-white.png) · [Cream](public/jepafish.png) · [X card](public/logos/jepafish-share.png) · [Instagram Story](public/logos/jepafish-story.png) · [Credits](public/logos/README.md)
+Only the JEPA side learns to predict features four plies ahead. It also uses a feature variance penalty. Within each pair, both engines share the deployed architecture, training games, score and concept targets, and search. All three paired 95% intervals for long-clock Elo differences include zero. The predictor never runs during play.
 
-The public [Arena](https://jepafish.com/) serves a read-only snapshot of the results. Play and Watch use WebAssembly on your own device. The public site never needs a connection to the private training machine or its OpenBench database. Each pairing links to the game records. [Standings CSV](public/study-data/fixed-field.csv) · [JEPAfish vs. field CSV](public/study-data/fixed-opponents.csv) · [Word paper](https://jepafish.com/JEPAfish-Study.docx)
+**Where does predictive training help?** Compared with their respective controls, JEPAminnow and JEPAguppy reduced mean absolute error by 3.33 and 3.54 centipawns across ten training seeds. The 95% intervals were 1.24 to 5.42 and 2.55 to 4.53 cp. At one million games JEPAfish averaged 120.51 cp against 120.23 cp for its control, an inconclusive difference. The [paper](https://jepafish.com/JEPAfish-Study.pdf) separates pre-search accuracy, direct match scores and field estimates.
 
-**JEPAfish uses 197,633 learned parameters.** JEPAfish uses a joint-embedding predictive architecture (JEPA) to train its efficiently updatable neural network (NNUE). The JEPA-trained NNUE learns from four-ply prediction errors, annotated scores and 12 explicit heuristics per side. The explicit heuristic targets guide learning and help players interpret the evaluation. The engine averages its neural score with a classical score for material and piece placement. Once per move a 49,600-parameter predictor estimates how the representation will change over four plies. From depth four, alpha-beta uses that change to set an initial score window and searches again if a bound fails.
+JEPAfish is the strongest release in this family. JEPAminnow is the most parameter-efficient. Its interpretable cousin JEPAguppy assigns chess concepts to all 12 units per side and trains on half as many games. At the same size and 10,000 games, the latent model still had lower absolute error than the labeled model.
 
-JEPAfish placed **11th of 19 at an estimated 2,708 Arena Elo** in the [Main Arena](https://jepafish.com/?leaderboard=1). Each side started with 60 seconds and earned 600 ms per move. The rated pool includes 17 external entries, JEPAfish and NNUE Benchmark. All 17,100 rated games finished without a time forfeit under the 250 ms grace rule. JEPAfish won 28 games, drew 47 and lost 25 against the new NNUE Benchmark, which finished at 2,695 Elo. The field gap was +12.5 Elo (95% interval −20.5 to +43.2). The games do not establish a strength advantage.
+## Downloads and verification
 
-Both models learned from the same million games, with identical initial evaluator weights, score targets and 12 heuristic labels per side. Both use a 148,033-parameter evaluator. JEPAfish adds a 49,600-parameter predictor during training and uses it to choose a search window during play. The supervised benchmark uses a fixed ±40 cp window. Mean absolute error before search was 120.51 cp for JEPAfish and 120.23 cp for NNUE. The paired 95% interval for the difference spans zero (−0.36 to +0.91 cp).
+[JEPAfish for Windows x64](https://jepafish.com/JEPAfish-Windows-x64.zip) · [SHA-256](https://jepafish.com/JEPAfish-Windows-x64.sha256) · [Matched NNUE](https://jepafish.com/NNUE-Benchmark-Windows-x64.zip) · [Engine source](https://jepafish.com/JEPAfish-Engine-Source.zip)
 
-The new matches used Windows builds of both primary engines under Wine. Stockfish 19 ran on Linux. The speed fit reuses 1,700 verified fixed-window games and adds 100 against Stockfish 19 at its 2,400 setting. The previous [four-label match](https://jepafish.com/?games=877) remains in the archive.
+Extract the ZIP and select JEPAfish.exe in a UCI chess GUI. The 1,262,080-byte executable requires AVX2, BMI2 and FMA. The original Tiny JEPAfish and Tiny NNUE names remain in the historical records. Match 1135 is the current direct comparison. Both engines use full search bounds. The previous live-window experiment is separate.
 
-In a [separate 1,000-game test](https://jepafish.com/study-data/retry-1000.json) at the same clock, JEPA reduced full-window retries by 13.3% (95% interval 12.2–14.4%) with no clear change in speed or strength.
+Run these commands from the repository root with the research dependencies installed.
 
-The Arena aligns the average rating of five matching releases with the [Computer Chess Index](https://computer-chess-index.github.io/cci/CCIRatings2.html) at the same clock. The 95% interval for JEPAfish (2,645–2,766) covers opening variation only. CCI has not rated JEPAfish directly. The [Speed Chess archive](https://jepafish.com/?openbench=1&event=speed) retains all 35,100 games at a flexible 20 ms target per move. The [Speed Chess leaderboard](https://jepafish.com/?leaderboard=1&event=speed) refits the same 19 entries. All Speed Chess ratings are provisional because 20 ms per move is not a standard CCI time control. Each speed pool assigns Stockfish 19 at its 2,400 setting a fixed 2,400 Elo. JEPAfish ranks ninth at 2,556 and NNUE Benchmark ranks 14th at 2,474.
+```sh
+python bench/minnow_results.py --archive
+python bench/minnow_results.py --guppy --archive
+python bench/family_field.py
+python bench/family_games.py
+python bench/family_audit.py
+python bench/family_highlights.py
+python bench/family_paper.py
+```
 
-JEPAfish scored [79 wins, 13 draws and 8 losses](https://jepafish.com/?games=876) against Stockfish 19 at its 2,400 setting, which finished at 2,320 estimated Arena Elo. Against [unrestricted Stockfish 19](https://jepafish.com/?games=878) it drew once and lost 99. [Replay the win against Weiss 2](https://jepafish.com/?test=880&game=44&ply=89), the highest-rated engine JEPAfish beat. [More Main Arena highlights](https://jepafish.com/?games=best) · [Speed Chess highlights](https://jepafish.com/?games=best&event=speed).
-
-Rebuild both rating tables from public opening scores with `python bench/fixed_field.py` and NumPy. [Clock protocol and calibration](bench/arena-ltc.md) · [Whitepaper](public/JEPAfish-Study.pdf).
-
-[Training curve](public/study-data/flagship-mae.svg) · [All 20 checkpoints](public/study-data/flagship-mae.json) · [Separate 1,200-game strength test](public/study-data/flagship-ladder.json). With 197,633 parameters held constant, pre-search error in the learned value fell from 146.00 to 120.51 centipawns between 50,000 games and one million. This compares scores against annotations. The ACPL column in Speed Chess measures played moves.
-
-Run `npm run dev` and open the printed address. Use `?leaderboard=1` for standings and `?test=94000&game=1&ply=24` for the main pair. The [engine guide](engine/README.md) lists the Tiny, regular and Large benchmarks.
-
-**[Challenge](https://jepafish.com/?play=1)** defaults to JEPAfish. Click an engine name above or below the board to change it before play. Play the first move to start as White, or use **Start game** for a random or selected color. For its first three moves in a browser challenge, JEPAfish gives closely scored moves a small random preference of up to ten centipawns each. The displayed evaluation excludes that preference. **New game** returns to setup. The menu includes Tiny JEPAfish, Searchless JEPAfish, NNUE Benchmark, Classical Benchmark, [Stockfish 19 Lite](public/opponents/stockfish/index.html), [Smallbrain 7](public/opponents/smallbrain/index.html), [TinyPawn David and TinyPawn Goliath](public/opponents/tinypawn/README.txt). Move budgets range from 20 ms to two seconds for engines with timed search. Stockfish Lite uses a different network from the native Arena entrants. Its Elo settings are target strengths.
-
-**[Watch](https://jepafish.com/?watch=1)** starts at the normal initial position. Choose either engine by clicking its name. To vary the first three moves per side, the JEPAfish models and benchmarks give each candidate a small random preference of up to ten centipawns in either direction. The displayed score excludes the preference. Other browser engines use their own search or policy to vary their openings. The six-ply variation applies only to unrated exhibitions. Select a move or a point on the evaluation chart to pause and review. Left and Right step through the game. **Resume** returns to the latest position and continues live play. Download the PGN to keep a game. **Replay** in the game archive plays recorded moves at your chosen speed.
-
-**Save a game** after the first move in Challenge, or pause or finish a Watch game. The controls below the board offer three options.
-
-- **Copy game link** opens a read-only replay at the selected move. Anyone with the link can see the whole game and the saved engine reports. The browser compresses the game into the URL fragment. No game goes into the Arena database. Some messaging apps truncate long links.
-- **PGN** saves the moves and result for a chess reader.
-- **Full download** saves a JSON file in the `jepafish.game.v1` format. It includes the PGN, every board, the recorded search reports and available position analyses. The `guide` explains the units, which readings were recorded, and which the browser reconstructed from weights. A missing reading is `null`. Shared games are user-supplied and unrated.
-
-On mobile, use **Board**, **Moves**, **Eval** and **Neurons** to jump between panels. **More** lists the other visible panels. Tap a square on the heatmap or pin a neuron, then step through the game with the arrows at the bottom. **Analysis & layout** lets you hide panels. Tap a panel’s grip to move it up or down. The phone layout is saved separately from the desktop layout.
-
-**Community** · [Join the list](https://jepafish.com/#community) with an email address. Name and phone number are optional. The site stores contact details with permission. The separate [community service](community/README.md) keeps daily page-load counts and signup records private. Game analysis works without that service.
-
-In **vs field**, the highlighted first row gives the selected engine's record across all opponents. Each remaining row gives that engine's head-to-head results. Paired move statistics put the selected engine first. Select the game count to replay the match.
-
-Select the engine name above the board to change the evaluation bar. Left and Right step through the game, including when a chart or an analysis board has focus. **Forecast +4** displays the readout from the predicted features four plies ahead and projections for the 12 explicit heuristics. This estimate uses no searched moves or future board. Only the predicted change in features guides the search.
-
-The **Piece heatmap** measures how the static score changes when one piece's inputs are hidden. **Neural** uses the selected player's checkpoint. **Engine value** follows the player’s static scoring rule. For JEPAfish, it hides the piece from both the network and the classical score, keeping the turn and game phase fixed. The engine truncates each blended score to whole centipawns before subtraction. **Placement** isolates the square bonus. The heatmap is a replay diagnostic. Piece effects can overlap, so adding them will not recover the position score.
-
-| Comparison | What changes |
-|---|---|
-| JEPAfish vs NNUE Benchmark | Same 148,033-parameter evaluator and 12 labels per side. JEPAfish adds predictive training and live window selection. The supervised benchmark uses a fixed ±40 cp window. |
-| 148k fixed-window NNUE vs Classical Eval Benchmark | Half neural and half rules vs rules alone. Both use fixed ±40 cp windows. |
-| Tiny JEPAfish vs Tiny NNUE Benchmark | Predictive training, with the same full-window search. |
-| Tiny Latent JEPAfish vs Tiny Latent NNUE Benchmark | The same training comparison without concept labels. |
-| JEPAfish vs Tiny JEPAfish Fixed | A live prediction chooses the window width instead of always using ±40 cp. |
-| Latent JEPAfish vs JEPAfish | Omission of the twelve concept targets per side. Both retain the live predictor. |
-
-The [model name map](arena-names.json) keeps original OpenBench game identities intact. Archived Elo estimates and pilot games do not affect the current ratings.
-
-## Hosting and verification
-
-After `npm ci`, run `npm test` and `npm run build:official`. The latter checks the archived and current tournaments, the calibration records and the current model hashes. Serve the contents of `dist/` from a static HTTPS host. For a local preview, use `python -m http.server 5196 --bind 127.0.0.1 --directory dist`. Push Arena source to `JEPAfish-arena/main`. GitHub Pages serves only the compiled site from the root of `JEPAfish-arena/gh-pages`. The engine and its release downloads live in the separate `JEPAfish` repository. Keep the generated `.nojekyll` file and the `CNAME` file from `public/` to serve [jepafish.com](https://jepafish.com/). Forks should remove `public/CNAME` or set their own domain before publishing. Ensure the browser supports WebAssembly SIMD and DecompressionStream.
-
-Run `python bench/verify_arena.py` to independently recover all 27 Elo estimates from the published match totals and compare them with both CSV tables. It uses only the Python standard library. The original uncertainty estimates use 5,000 paired resamples of openings in [four_ratings.py](bench/four_ratings.py).
-
-The current report generator is [study384.py](bench/study384.py). The report and exports in `public/` are ready for deployment without retraining or an OpenBench server. Rebuilding the research results from scratch also needs the original dataset and experimental run files. [PGN export](bench/export_openbench_pgn.py) · [JEPA training](training/dozen_million.py) · [Loss computation](training/train.py) · [Live predictor](engine/super384.py) · [Native packaging](engine/package_flagship.py)
+Each archive check verifies 3,500 legal games, both colors per opening, results, and the paired estimates. The full-size pair uses the original recorded game scores and the same 5,000 paired opening resamples. [Training](training/dozen_million.py) · [Loss](training/train.py) · [Windows packaging](engine/package_family.py) · [Small engines](engine/minnow/README.md)
 
 <details>
 <summary>Historical experiments and the original 18-engine tournament</summary>

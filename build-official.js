@@ -214,7 +214,7 @@ assert(current.rows.every(r => r.games === 2600 && r.acplComplete && r.name !== 
 const primary = JSON.parse(readFileSync(arena + "/long-field.json", "utf8"));
 const longBatches = read("long", arena);
 const clockPairs = JSON.parse(readFileSync("public/study-data/clock-pairs.json", "utf8"));
-const aliases = JSON.parse(readFileSync("arena-names.json", "utf8"));
+const aliases = JSON.parse(readFileSync("bench/recorded-names.json", "utf8"));
 // Original long-clock PGNs kept the four-label checkpoint under its original name.
 const rawName = name => name === "Classic Benchmark NNUE" ? "NNUE Benchmark" : aliases[name] ?? name;
 const eventIds = new Map(clockPairs.long.map(m => [m.id, m]));
@@ -400,33 +400,48 @@ for (const [i, row] of primary.rows.entries()) {
 assert.equal(primary.flags, longFlags);
 assert.equal(primary.counts.flags, longFlags);
 const newHighlights=JSON.parse(readFileSync("best-games-long.json","utf8"));
-assert.equal(newHighlights.length,8);
-assert.equal(newHighlights[0].test,875);
-assert.equal(newHighlights[0].game,21);
-assert.equal(newHighlights.find(g => g.test === 877 && g.game === 71).move,"b1h1");
-for (const [test, game] of [[880,44],[877,71],[877,78],[876,63],[875,21]])
-  assert(newHighlights.some(g => g.test === test && g.game === game));
-for (const game of newHighlights) {
-  const m=primaryMatches.get(game.test);
-  const dev=m.dev === topFish.name;
-  assert(dev || m.base === topFish.name);
-  assert.equal(game.opponent, rawName(dev ? m.base : m.dev));
-  assert.deepEqual(game.record, dev ? [m.w,m.d,m.l] : [m.l,m.d,m.w]);
-  const raw=read(game.test+"-"+Math.floor((game.game-1)/10),arena)[(game.game-1)%10];
-  assert(raw.gameNumber===game.game && raw.testId===game.test);
-  assert(raw.pgn.includes('['+game.color+' "JEPAfish"]'));
-  assert(raw.pgn.includes('[Result "'+(game.color==="White"?"1-0":"0-1")+'"]'));
+function checkHighlights(games,clock) {
+  const field=JSON.parse(readFileSync(arena+"/"+clock+"-field.json","utf8"));
+  const fish="JEPAfish 384 (1M)";
+  const top=field.rows.filter(r=>field.matches.some(m=>
+    m.dev===fish && m.base===r.name && m.w>0 || m.base===fish && m.dev===r.name && m.l>0
+  )).slice(0,8);
+  assert.equal(games.length,8);
+  for(const [i,g] of games.entries()){
+    const m=field.matches.find(m=>m.id===g.test);
+    const dev=m.dev===fish;
+    assert.equal(dev?m.base:m.dev,top[i].name);
+    assert.equal(g.elo,top[i].elo);
+    assert.deepEqual(g.record,dev?[m.w,m.d,m.l]:[m.l,m.d,m.w]);
+    const raw=read(g.test+"-"+Math.floor((g.game-1)/10),arena)[(g.game-1)%10];
+    assert.equal(raw.testId,g.test);
+    assert.equal(raw.gameNumber,g.game);
+    assert(raw.pgn.includes('['+g.color+' "'+(clock==="family"?"Tiny JEPAfish":fish)+'"]'));
+    assert(raw.pgn.includes('[Result "'+(g.color==="White"?"1-0":"0-1")+'"]'));
+    assert(g.line.endsWith("#"));
+  }
 }
+checkHighlights(newHighlights,"family");
 assert.equal(ladders.reduce((n, item) => n + item.games.length, 0), 1200);
 assert(ladders.every(item => !currentIds.has(item.test.id)));
 const curve = JSON.parse(readFileSync("public/study-data/flagship-mae.json","utf8"));
 assert.equal(curve.complete, true);
 assert.deepEqual(curve.points.map(p => p.games), Array.from({length:20}, (_, i) => (i + 1) * 50000));
 const reportHtml = readFileSync("public/JEPAfish-Study.html", "utf8");
-// Pin the rated comparison and the independent retry study.
-for (const label of ["JEPAfish v0.1.0", "December 24, 2026", "13.3%", "17,100", "2,708", "2,695", "2,672", "2,556", "CCI", "250 ms", "2,400 setting", "MAE · centipawns",
-                     "950,000", "120.44", "120.51", "145.50", "?games=876", "?games=94000"]) {
-  assert(reportHtml.includes(label), "Missing historical study evidence " + label);
+// Compare each release to the matching supervised evaluator.
+for(const label of ["December 24, 2026","13.3%","17,100","2,687","2,709","2,403","2,383","JEPAguppy","CCI","148,033","9,253","120.51","120.23","168.77","172.10","287.48","291.02","?games=1135"]){
+  assert(reportHtml.includes(label),"Missing family evidence "+label);
+}
+for(const clock of ["family","family-speed"]){
+  const field=JSON.parse(readFileSync(arena+"/"+clock+"-field.json","utf8"));
+  assert.equal(field.matches.length,171);
+  assert.equal(field.rows.length,19);
+  for(const row of field.rows){
+    const legs=field.matches.filter(m=>[m.dev,m.base].includes(row.name));
+    assert.equal(legs.length,18);
+    assert.equal(row.games,1800);
+    for(const k of "wdl")assert.equal(row[k],legs.reduce((s,m)=>s+m[m.dev===row.name?k:({w:"l",d:"d",l:"w"})[k]],0));
+  }
 }
 assert(!reportHtml.includes("Stockfish 16"));
 for (const file of ["Championship.xlsx", "JEPAfish-Study.pdf", "JEPAfish-Study.docx",
@@ -436,13 +451,7 @@ for (const file of ["Championship.xlsx", "JEPAfish-Study.pdf", "JEPAfish-Study.d
   assert(existsSync("public/" + file), "Missing public artifact " + file);
 }
 const library = JSON.parse(readFileSync("best-games.json","utf8"));
-assert.equal(library.length, 8);
-for (const game of library) {
-  assert(currentIds.has(game.test));
-  const record = current.matches.find(m => m.id === game.test);
-  assert.deepEqual(game.record, record.dev === "Super JEPAfish"
-    ? [record.w, record.d, record.l] : [record.l, record.d, record.w]);
-}
+checkHighlights(library,"family-speed");
 for (const game of [...newHighlights, ...library]) {
   assert(reportHtml.includes(`?test=${game.test}&amp;game=${game.game}&amp;ply=${game.ply}`));
 }
@@ -558,7 +567,7 @@ const bundle = await build({ base: "./", build: {
   copyPublicDir: false,
   rolldownOptions: {input: ["index.html", "community-static.jsx"]},
 } });
-const omitted = new Set(["public/dozen.nnue", "public/dozen.nnue.pred", "public/arena384/standings.json",
+const omitted = new Set(["public/minnow/JEPAminnow-Draft.pdf","public/engine/JEPAfish-live.wasm","public/dozen.nnue", "public/dozen.nnue.pred", "public/arena384/standings.json",
   "public/arena384/legacy.json", "public/arena384/profiles.json"]);
 cpSync("public","dist",{recursive:true,filter:path=>!omitted.has(path.replaceAll("\\","/"))});
 for (const file of assets) cpSync(file, "dist/" + file);

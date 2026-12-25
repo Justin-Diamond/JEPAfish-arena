@@ -33,7 +33,7 @@ export default function Welcome({elo}) {
         </div>
         <h2 id="welcome-heading">Hi, I’m JEPA<i>fish</i>!</h2>
         <p>I’m setting out to test experimental methods in AI, and prove how powerful a tiny engine can be.
-          With just <strong>198k parameters and under 2 MB</strong>, my estimated Arena rating is <strong>{elo.toLocaleString("en-US")} Elo</strong>.</p>
+          With just <strong>148,033 parameters and a 1.26 MB executable</strong>, my estimated Arena rating is <strong>{elo.toLocaleString("en-US")} Elo</strong>.</p>
         <p className="welcome-contact">To collaborate, you can <a href="https://x.com/justindiamondhq" target="_blank" rel="noopener noreferrer">follow my creator on X</a>.</p>
         <button className="welcome-explore" onClick={close}>
           Explore JEPAfish <ArrowRight size={18} aria-hidden="true"/>

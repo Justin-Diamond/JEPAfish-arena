@@ -167,16 +167,26 @@ def publish(directory, audit=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", action="store_true")
-    if parser.parse_args().archive:
+    parser.add_argument("--guppy", action="store_true", help="Use the labeled 10k pair")
+    parser.add_argument("--directory",type=Path,help="Directory with the 3,500 individual PGNs")
+    args=parser.parse_args()
+    event=90000
+    if args.guppy:
+        import minnow
+        MINNOW=minnow.MINNOW=("JEPAguppy","NNUEguppy")
+        PUBLIC=ROOT/"public/guppy"
+        PUBLIC.mkdir(exist_ok=True)
+        event=96000
+    if args.archive:
         with tempfile.TemporaryDirectory() as tmp:
             with gzip.open(PUBLIC/"games.pgn.gz","rt",encoding="utf8") as f:
                 for body in f.read().split('[Event ')[1:]:
                     raw = "[Event " + body.strip()
                     headers = chess.pgn.read_headers(io.StringIO(raw))
-                    k = int(headers["Event"].split()[1])-90000
+                    k = int(headers["Event"].split()[1])-event
                     j, rev = divmod(int(headers["Round"])-1, 2)
                     with (Path(tmp)/f"{k}-{j+1:02}-{rev}.pgn").open("x") as out:
                         out.write(raw+"\n\n")
             publish(Path(tmp), audit=True)
     else:
-        publish(DEST/"event/games")
+        publish(args.directory or DEST/"event/games")

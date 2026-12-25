@@ -1,7 +1,7 @@
 const label = (name) =>
-  name === "NNUEminnow" ? "NNUE Minnow Benchmark" : name;
+  name === "NNUEguppy" ? "NNUE Guppy Benchmark" : name === "NNUEminnow" ? "NNUE Minnow Benchmark" : name;
 
-export function withMinnows(field, study) {
+export function withMinnows(field, study, kind="minnow") {
   if (
     !field.variants ||
     study.games !== 3500 ||
@@ -14,7 +14,7 @@ export function withMinnows(field, study) {
   )
     throw Error("Incompatible Minnow field");
   const matches = study.matches.map((m, i) => ({
-    id: "minnow-" + i,
+    id: kind+"-" + i,
     dev: label(m.player),
     base: label(m.opponent),
     games: 100,
@@ -29,12 +29,12 @@ export function withMinnows(field, study) {
   const rows = study.players.map((p, i) => ({
     name: label(p.name),
     counterpart: label(study.players[1 - i].name),
-    minnow: true,
+    minnow: kind==="minnow", guppy: kind==="guppy",
     supplemental: true,
     group: i ? "Control" : "Candidate",
     parameters: 9253,
     weightMB: 0.037812,
-    mb: 0.179,
+    mb: kind==="guppy" ? 0.196496 : 0.179,
     games: 1800,
     source:
       "https://github.com/Justin-Diamond/JEPAfish-arena/tree/main/engine/minnow",
@@ -50,7 +50,7 @@ export function withMinnows(field, study) {
   }));
   return {
     ...field,
-    minnow: study,
+    [kind]: study,
     variants: [...field.variants, ...rows],
     variantMatches: [...field.variantMatches, ...matches],
   };

@@ -4,19 +4,15 @@
 
 JEPAfish and NNUE Benchmark share iterative deepening, alpha-beta, tactical extensions, a transposition table and the same 50/50 blend of neural and classical evaluation. Both trained on one million games.
 
-| Player | Parameters | Activations | Concepts per side | Search window |
-|---|---:|---:|---:|---|
-| JEPAfish | 197,633 | 384 | 12 | ±20, ±40 or ±60 cp from depth four |
-| NNUE Benchmark | 148,033 | 384 | 12 | ±40 cp from depth four |
-| Tiny JEPAfish | 148,033 | 384 | 12 | Full |
-| Tiny NNUE Benchmark | 148,033 | 384 | 12 | Full |
-| Large NNUE Benchmark | 400,921 | 1,040 | 12 | Full |
+| Pair | Parameters | Activations | Concepts per side | Training games |
+|---|---:|---:|---:|---:|
+| JEPAfish and NNUE Benchmark | 148,033 | 384 | 12 | 1,000,000 |
+| JEPAminnow and NNUE Minnow Benchmark | 9,253 | 24 | 0 | 20,000 |
+| JEPAguppy and NNUE Guppy Benchmark | 9,253 | 24 | 12 | 10,000 |
 
-JEPAfish’s 49,600-parameter predictor estimates four-ply change once per turn. Its search starts near the previous score and retries with full bounds on failure. Both Tiny players use the same full-window search, so their comparison isolates predictive training. The primary NNUE matches the evaluator width, score targets, training data and concept labels. The primary games measure predictive training together with live window selection. Miniature boards show searched continuations.
+Each pair shares a search implementation. JEPA adds four-ply feature prediction and a feature variance penalty during training. The deployed evaluator runs without a predictor. The former Tiny pair uses full search bounds.
 
-Run `node engine/headless.mjs --model jepafish --nodes 8000 e2e4 e7e5` or select `--model benchmark` for the matched control. The Watch workers are `engine/worker.js?model=jepafish` and `engine/worker.js?model=benchmark`. The Tiny models use `--model 384` and `--model benchmark384`. For the original four-label comparison use `--model archived201`.
-
-Latent players omit the named concept labels. Super JEPAfish uses only the neural value at every static evaluation, retaining the live predictor. Classical Eval Benchmark uses only material and placement with a fixed ±40 cp window. Tiny Searchless JEPAfish and Oracle JEPAfish rank legal successors without searching replies. See the [Arena study](../public/JEPAfish-Study.html) for comparisons.
+Use `node engine/headless.mjs --model jepafish --nodes 8000 e2e4 e7e5`. The matched control uses `--model benchmark`. For the other pairs choose `minnow`, `nnue-minnow`, `guppy` or `nnue-guppy`. See the [Windows packaging script](package_family.py) and [small engine guide](minnow/README.md).
 
 Public names in [arena-names.json](../arena-names.json) resolve the original OpenBench identifiers, which remain unchanged for replay and audit integrity.
 

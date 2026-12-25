@@ -13,7 +13,7 @@ const puzzle = {
 };
 const linux = "./minnow/JEPAminnow-Linux.zip";
 const source = "https://github.com/Justin-Diamond/JEPAfish-arena/tree/main/engine/minnow";
-const paper = "./minnow/JEPAminnow-Draft.pdf";
+const paper = "./JEPAfish-Study.pdf";
 
 export default function MinnowPage() {
   const [replayPly, setReplayPly] = useState(null);
@@ -32,7 +32,7 @@ export default function MinnowPage() {
           </p>
           <div className="home-cta">
             <a href="./?play=1&opponent=minnow"><Swords size={20}/>Challenge JEPAminnow</a>
-            <a href={paper}><FileText size={17}/>Read the draft paper</a>
+            <a href={paper}><FileText size={17}/>Read the JEPAfish family paper</a>
           </div>
           <div className="home-quick-links">
             <div className="home-download">
@@ -79,7 +79,7 @@ export default function MinnowPage() {
           <div className="home-eyebrow">Inside the engine</div>
           <h2>12 features per side</h2>
           <p>We sampled four scored positions from each game, giving both engines 80,000 training examples. Both learned their own features without the heuristic labels used by JEPAfish. JEPAminnow also learned to predict the board’s representation four plies ahead.</p>
-          <p>Of the 17 external Arena entries, the smallest neural engine above 2,400 Elo was Smallbrain 7. Its evaluator has 394,753 parameters, about 43 times as many as JEPAminnow’s. Smallbrain was also much stronger at 3,196 Elo.</p>
+          <p>Of the 17 external Arena entries, the smallest neural engine above 2,400 Elo was Smallbrain 7. Its evaluator has 394,753 parameters, about 43 times as many as JEPAminnow’s. Smallbrain was also much stronger at 3,192 Elo.</p>
           <a className="home-row" href="./?leaderboard=1&profile=jepaminnow">View Arena results <ChevronRight size={17}/></a>
           <a className="home-row" href="./minnow/games.pgn.gz" download>Download all 3,500 games <Download size={17}/></a>
         </section>
@@ -90,7 +90,7 @@ export default function MinnowPage() {
           <p>For this 9,253-parameter evaluator without heuristic labels, the improvement was statistically significant at every tested size from 15,000 to 60,000 training games. At 5,000 and 10,000 games, we found no clear gain.</p>
           <p>At 20,000 games, JEPA reduced error in nine of ten paired runs. The average reduction was 3.33 centipawns (95% interval 1.24 to 5.42).</p>
           <p>The score-only NNUE reached 2,383 Elo with the same evaluator architecture and search. JEPAminnow’s 20 Elo lead is consistent with the accuracy gain, but the 95% interval (−16 to +55 Elo) leaves the effect on playing strength inconclusive.</p>
-          <a className="home-row" href={paper}>Read the draft whitepaper <FileText size={17}/></a>
+          <a className="home-row" href={paper}>Read the JEPAfish family whitepaper <FileText size={17}/></a>
           <a className="home-row" href={source}>Source and test protocol <ArrowUpRight size={17}/></a>
         </section>
       </div>

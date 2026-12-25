@@ -46,11 +46,11 @@ test("browser history preserves the source ply, missing scores, and actual mate 
 
 test("Watch starts the million-game 384 NNUE on either side, Play loads only JEPAfish", () => {
   for (const side of ["w", "b"]) {
-    const fish = { [side]: "engine/worker.js?model=jepafish" };
+    const fish = { [side]: "engine/worker.js?model=384" };
     assert.deepEqual(playWorkers(side, false), fish);
     assert.deepEqual(playWorkers(side, true), {
       ...fish,
-      [side === "w" ? "b" : "w"]: "engine/worker.js?model=benchmark",
+      [side === "w" ? "b" : "w"]: "engine/worker.js?model=benchmark384",
     });
   }
   const weights = readFileSync(new URL("./public/engine/Benchmark-384.nnue", import.meta.url));
@@ -110,7 +110,7 @@ test("all challenge choices resolve to local workers with the correct Watch side
   assert.equal(resolveOpponent("stockfish",false,0).path,"opponents/stockfish/worker.js");
   const ids = new Set(browserEngines.map(p=>p.id));
   assert.equal(ids.size,browserEngines.length);
-  for(const key of ["jepafish","minnow","guppy","tiny","searchless","nnue","classical","stockfish"])assert.ok(ids.has(key));
+  for(const key of ["jepafish","minnow","guppy","nnue-minnow","nnue-guppy","searchless","nnue","classical","stockfish"])assert.ok(ids.has(key));
   for(const key of ["50k","500k","classic","latent","tiny-latent","tiny-nnue","tiny-latent-nnue"])assert.ok(!ids.has(key));
   for(const {id} of browserEngines){
     const player=resolveOpponent(id);

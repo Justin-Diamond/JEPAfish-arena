@@ -1,5 +1,5 @@
 import arenaNames from "./arena-names.json" with { type: "json" };
-import arena from "./fixed-summary.json" with { type: "json" };
+import arena from "./family-summary.json" with { type: "json" };
 import { Chess } from "chess.js";
 
 // Keep PGNs, match presets and OpenBench labels unchanged for historical lookups.
@@ -207,7 +207,7 @@ export function leaderboardCsv(rows) {
 }
 
 // Prefer the main engine's match ID. Tiny, Latent and Classic have separate records.
-const mainEntrant = "Super JEPAfish";
+const mainEntrant = "JEPAfish 384 (1M)";
 export function archivePlayers(tests) {
   const names = new Set(tests.flatMap((t) => [t.dev, t.base]));
   return new Map(

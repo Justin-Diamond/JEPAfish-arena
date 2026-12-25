@@ -5,7 +5,7 @@ import { browserEngines, opponentLabel, stockfishLevels } from "./browser-engine
 // The visible name and icon are the full click target of a native select.
 // The browser handles keyboard navigation and the mobile picker.
 export default function OpponentPicker({ player, other, color, change, showVariants, children }) {
-  const available=browserEngines.filter(p=>p.id!==other?.id && (p.id!=="guppy" || showVariants));
+  const available=browserEngines.filter(p=>p.id!==other?.id);
   const stock=player.id==="stockfish";
   return <>
     <label className="opponent-picker" title={"Change "+color+" engine"}>

@@ -49,31 +49,28 @@ import {
   projectionNote,
 } from "./preview.js";
 
-test("The Arasan homepage puzzle uses the recorded move and both pawn pins", () => {
+test("The Stormphrax puzzle replays the new JEPAfish mating attack", () => {
   const games = JSON.parse(readFileSync(new URL("./best-games.json", import.meta.url)));
-  const puzzle = games.find(g => g.test === 634 && g.game === 37);
-  assert.equal(puzzle.ply, 28);
+  const puzzle = games.find(g => g.test === 539 && g.game === 47);
+  assert.equal(puzzle.ply,54);
   const board = new Chess(puzzle.fen);
-  assert.equal(board.turn(), "w");
-  assert.equal(board.move(puzzle.move).san, "Qg6");
-  assert.ok(!board.moves({square:"f7"}).includes("fxg6"));
-  assert.ok(!board.moves({square:"g7"}).includes("gxh6"));
-  board.move("bxc4");
-  assert.equal(board.move("Qxg7").san, "Qxg7#");
+  assert.equal(board.move(puzzle.move).san,"Qxf7+");
+  for (const san of ["Kh7","Ng5+","Kh8","fxg7+","Nxg7","Bxg7#"])assert.equal(board.move(san).san,san);
+  assert(board.isCheckmate());
 });
 
 test("Arena seats identify the entrant's Elo independently of its display name or UCI target", () => {
-  const summary = JSON.parse(readFileSync(new URL("./fixed-summary.json", import.meta.url)));
+  const summary = JSON.parse(readFileSync(new URL("./family-summary.json", import.meta.url)));
   for (const [event, entry] of [["long",summary.rated ?? summary],["speed",summary.ratedSpeed]]) {
     for (const [raw, elo] of Object.entries(entry.ratings)) {
       assert.ok(arenaPlayerLabel(raw, undefined, event).endsWith(" (" + elo + ")"), raw);
     }
   }
-  assert.equal(arenaPlayerLabel("Super JEPAfish"), "JEPAfish (" + (summary.rated ?? summary).elo + ")");
-  assert.equal(arenaPlayerLabel("Super JEPAfish",undefined,"speed"), "JEPAfish (" + summary.ratedSpeed.elo + ")");
+  assert.equal(arenaPlayerLabel("JEPAfish 384 (1M)"), "JEPAfish (" + (summary.rated ?? summary).elo + ")");
+  assert.equal(arenaPlayerLabel("JEPAfish 384 (1M)",undefined,"speed"), "JEPAfish (" + summary.ratedSpeed.elo + ")");
   assert.equal(arenaPlayerLabel("Stockfish 19 (2400)"), "Stockfish 19 · 2,400 setting (" + (summary.rated ?? summary).ratings["Stockfish 19 (2400)"] + ")");
   assert.equal(arenaPlayerLabel("HQ flex6 foresight"), "JEPAfish");
-  assert.equal(engineName("Super JEPAfish"), "JEPAfish");
+  assert.equal(engineName("Super JEPAfish"), "JEPAfish · live predictor");
 });
 
 test("Match IDs restore their own tournament even when a stale event is present", () => {
@@ -368,7 +365,7 @@ test("move time and depth use each matchup, reverse with player choice and prese
 });
 
 test("All engines puts JEPAfish first across pages and colors without mixing in variants", () => {
-  const dev = "Super JEPAfish", base = "Arena rival", tiny = "JEPAfish 384 (1M)";
+  const dev = "JEPAfish 384 (1M)", base = "Arena rival", tiny = "Super JEPAfish";
   const tests = [{id: 1, dev: tiny, base}, {id: 2, dev, base}];
   const other = {testId: 1, names: [tiny,base], result: "1-0"};
   const featured = Array.from({length:31}, (_,i) => ({

@@ -1,14 +1,14 @@
 {
-  "Super JEPAfish": "JEPAfish",
+  "Super JEPAfish": "JEPAfish · live predictor",
   "JEPAfish ladder (1000k)": "JEPAfish",
   "JEPAfish ladder (500k)": "JEPAfish · 500k",
   "JEPAfish ladder (50k)": "JEPAfish · 50k",
-  "Super Benchmark NNUE": "NNUE Benchmark",
-  "Super Blind JEPAfish": "Latent JEPAfish",
-  "JEPAfish 384 (1M)": "Tiny JEPAfish",
-  "Benchmark NNUE 384 (1M)": "Tiny NNUE Benchmark",
-  "Blind JEPAfish": "Tiny Latent JEPAfish",
-  "Blind Benchmark NNUE": "Tiny Latent NNUE Benchmark",
+  "Super Benchmark NNUE": "NNUE · fixed window",
+  "Super Blind JEPAfish": "Latent JEPAfish · live predictor",
+  "JEPAfish 384 (1M)": "JEPAfish",
+  "Benchmark NNUE 384 (1M)": "NNUE Benchmark",
+  "Blind JEPAfish": "Latent JEPAfish",
+  "Blind Benchmark NNUE": "Latent NNUE",
   "Searchless JEPAfish": "Tiny Searchless JEPAfish",
   "Searchless Benchmark NNUE": "Tiny Searchless NNUE Benchmark",
   "Super JEPAfish (48k)": "JEPAfish · 48k",
@@ -32,5 +32,8 @@
   "Classic Benchmark NNUE": "NNUE Benchmark (4 labels)",
   "Benchmark NNUE (lab)": "NNUE Benchmark",
   "Benchmark NNUE (supplement)": "NNUE Benchmark",
-  "HQ supervised": "NNUE Benchmark"
+  "HQ supervised": "NNUE Benchmark",
+  "Equal NNUE": "NNUE · 197k",
+  "NNUEguppy": "NNUE Guppy Benchmark",
+  "NNUEminnow": "NNUE Minnow Benchmark"
 }
