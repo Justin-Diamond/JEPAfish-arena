@@ -569,6 +569,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
   const restore = useRef(Boolean(saved?.selected));
   const extra = isSupplement(filter);
   const best = official && filter === "best";
+  const familyFilters = event === "long" ? ["JEPAfish 384 (1M)", "JEPAminnow", "JEPAguppy"] : [];
   const reference = isCalibration(filter);
   const trial=archive?.trial?.id===+filter ? archive.trial : null;
   const active = reference
@@ -740,7 +741,8 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
             ? "Draw"
             : "In progress";
     const title = localLabel || "Game " + v.gameNumber + " · Test #" + v.testId;
-    const href = official && !localLabel ? "?test=" + v.testId + "&game=" + v.gameNumber : null;
+    const href = official && !localLabel ? "?test=" + v.testId + "&game=" + v.gameNumber +
+      "&from=" + encodeURIComponent(filter) : null;
     const Tag = href ? "a" : "button";
     function visit(event) {
       if (
@@ -827,7 +829,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
       <article className="game-explorer" ref={top}>
         <div className="gx-top">
           <h2>
-            {best ? (event==="long" ? "JEPAfish family wins · 60 + 0.6" : "JEPAfish wins · 20 ms") : trial ? (trial.scope==="calibration" ? "Rating calibration #" : trial.scope==="family" ? "Arena match #" : "Experimental match #") + trial.id : reference
+            {best ? (event==="long" ? "JEPAfish family wins · 60 + 0.6" : "JEPAfish wins · 20 ms") : trial ? (trial.scope==="calibration" ? "Rating calibration #" : "Experimental match #") + trial.id : reference
               ? "Rating calibration"
               : extra
                 ? "Supplemental games"
@@ -839,11 +841,17 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
             <div className="gx-collections" role="group" aria-label="Game collection">
               <button
                 type="button"
-                aria-pressed={!best && !extra && !reference && !trial}
+                aria-pressed={!best && !extra && !reference && !trial && !familyFilters.includes(engine)}
                 onClick={() => changeFilter("")}
               >
-                Round robin
+                {event === "long" ? "All games" : "Round robin"}
               </button>
+              {familyFilters.map(name => (
+                <button type="button" key={name} aria-pressed={!best && engine === name}
+                  onClick={() => changeFilter(playerKey(name), playerKey(name))}>
+                  {name === "JEPAfish 384 (1M)" ? "JEPAfish" : name}
+                </button>
+              ))}
               <button type="button" aria-pressed={best} onClick={() => changeFilter("best")}>
                 <EngineBadge name="JEPAfish 384 (1M)" compact />
                 Best Games
@@ -1196,6 +1204,9 @@ function App() {
   const opener = openingReplay(event);
   const requested = entrantKey(query.get("games"), profileKey) || query.get("test");
   const initialTest = /^[1-9]\d{0,8}$/.test(requested) ? requested : "";
+  const origin = query.get("from");
+  const returnFilter = origin === "best" || origin === "" || participantKeys.includes(origin) || origin === initialTest
+    ? origin : null;
   const fieldFilter =
     official && participantKeys.includes(requested) ? requested : "";
   const view = query.get("leaderboard");
@@ -1216,7 +1227,7 @@ function App() {
     [playbackRate, setPlaybackRate] = state(1),
     [catalogue, B] = state(null),
     [filter, setFilter] = state(
-      official && (requested === "best" || query.get("from") === "best") ? "best" : initialTest || (isSupplement(requested) ? "lewm" : fieldFilter),
+      official && requested === "best" ? "best" : returnFilter ?? (initialTest || (isSupplement(requested) ? "lewm" : fieldFilter)),
     ),
     [field, setField] = state(
       view === "all" || participantKeys.includes(view)
@@ -1330,7 +1341,7 @@ function App() {
               /^[1-9]\d{0,2}$/.test(query.get("feature")) ? "&feature="+query.get("feature") : "") +
             (query.get("view") === "projection" ? "&view=projection" : "") +
             (query.get("overview") === "1" ? "&overview=1" : "") +
-            (filter === "best" ? "&from=best" : ""),
+            (returnFilter !== null ? "&from=" + encodeURIComponent(returnFilter) : ""),
         );
       open(game);
       window.scrollTo(0,0);

@@ -237,6 +237,22 @@ export function archivePage({ tests, games }, filter, offset, outcome = "") {
     const win = (g.result === "1-0") === (side === 0);
     return outcome.endsWith(win ? "-w" : "-l");
   });
+  // Mix the three family engines on the first pages without changing the
+  // original order within an engine or the numbering of any match.
+  if (!filter && tests.some(t => t.scope === "family")) {
+    const engines = [mainEntrant, "JEPAminnow", "JEPAguppy"];
+    const groups = engines.map(() => []);
+    const other = [];
+    for (const row of rows) {
+      const index = engines.findIndex(name => row.names.includes(name));
+      (index === -1 ? other : groups[index]).push(row);
+    }
+    const mixed = [];
+    const count = Math.max(...groups.map(g => g.length));
+    for (let i=0; i<count; i++)
+      for (const group of groups) if (group[i]) mixed.push(group[i]);
+    return { total:rows.length, rows:mixed.concat(other).slice(offset,offset+30) };
+  }
   // Keep the archive order within each group, across both colors and all pages.
   if (!filter)
     rows.sort((a,b) => Number(b.names.includes(mainEntrant)) - Number(a.names.includes(mainEntrant)));

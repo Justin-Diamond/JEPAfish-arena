@@ -183,3 +183,18 @@ test("family highlights resolve to the original Arena positions and replay numbe
   assert.equal(familyTest("minnow-35"),null);
   assert.ok(!familySource(96035));
 });
+
+test("Games includes all Minnow and Guppy matches in the common list and filters", () => {
+  const family = JSON.parse(gunzipSync(readFileSync("public/arena384/family-games.bin")));
+  const tests = family.map(({test}) => test);
+  const games = family.flatMap(({games}) => games);
+  assert.equal(tests.length,70);
+  assert.equal(new Set(games.map(g=>g.id)).size,7000);
+  for (const key of ["jepaguppy","jepaminnow","nnue-guppy-benchmark","nnue-minnow-benchmark"]) {
+    assert.equal(archivePage({tests,games},key,0).total,1800);
+  }
+  games.unshift({id:"1135-1",names:["JEPAfish 384 (1M)","Benchmark NNUE 384 (1M)"]});
+  const page=archivePage({tests,games},"",0);
+  assert.equal(page.total,7001);
+  assert.deepEqual(page.rows.slice(0,3).map(g=>g.id),["1135-1","90000-1","96000-1"]);
+});

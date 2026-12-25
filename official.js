@@ -18,6 +18,7 @@ const direct = report.matches.find((m) => m.name === "Benchmark NNUE");
 export const participantKeys = [
   ...new Set([
     ...entrantKeys,
+    "jepaminnow", "jepaguppy", "nnue-minnow-benchmark", "nnue-guppy-benchmark",
     ...report.rows.map((row) => playerKey(row.name)),
     ...report.rows.map((row) => playerKey(archivedName(row.name))),
     // Older experiment links refer to names retired from both fields.
@@ -116,11 +117,20 @@ function standardEvent() {
   return longCatalogue ??= Promise.all([
     updatedPool("long",false),
     updatedMatches(false),
-  ]).then(([pool, field]) => {
+    read("family-games","arena384"),
+  ]).then(([pool, field, family]) => {
     const archive = arenaCatalogue([], [], pool, [], field.matches.filter(m => m.verified));
     if (!field.dashboardComplete || archive.tests.length !== field.counts.pairings ||
         archive.tests.some(t => t.pending || matchEvent(t.id) !== "long"))
       throw Error("The standard tournament archive is incomplete.");
+    // Extend the browser only, leaving the rated round robin unchanged.
+    for (const {test,games} of family) {
+      if (!familySource(test.id) || archive.entries.has(test.id) || games.length !== test.games)
+        throw Error("Invalid family game index");
+      const entry = archiveEntry(test, familySource(test.id));
+      archive.entries.set(test.id, {...entry, games});
+      archive.tests.push(entry.test);
+    }
     return archive;
   }).catch(error => {
     longCatalogue = null;
@@ -203,12 +213,6 @@ export async function listGames(test, offset, outcome, event) {
     return (
       await fetch("/api/replays?test=" + test + "&offset=" + offset)
     ).json();
-  if (familySource(test)) {
-    const games = await readFamily(+test);
-    const [dev,base] = games[0].names;
-    const trial = {id:+test, dev, base, games:games.length, scope:"family"};
-    return {...archivePage({tests:[trial], games}, test, offset, outcome), trial};
-  }
   if (isCalibration(test)) {
     const games = await (reference ??= read("games", "calibration").catch(
       (err) => {
@@ -272,7 +276,7 @@ export async function listGames(test, offset, outcome, event) {
     offset,
     outcome,
   );
-  return direct && !direct.rated ? {...page, trial:direct.test} : page;
+  return direct && !direct.rated && !familySource(test) ? {...page, trial:direct.test} : page;
 }
 
 export async function getGame(id) {
