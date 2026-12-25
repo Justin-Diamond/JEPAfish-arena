@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Pin, PinOff } from "lucide-react";
 import { FoldPanel } from "./ArenaPanels";
-import FeatureGrid, { compactNeuronId } from "./FeatureGrid";
+import FeatureGrid, { neuronId, neuronOrder } from "./FeatureGrid";
 import { featureLabels } from "./dozen";
 import { readFeatures, featurePredictor, loadFeaturePredictor, forecastFeatures } from "./match-weights";
 import "./game-features.css";
@@ -14,16 +14,13 @@ const sideName = (i,width) => i<width ? "White" : "Black";
 const playerName = p => (p.overlay ? "Analysis" : p.side===0 ? "White" : "Black")+" · "+p.name;
 // Concept targets occupy the last 12 channels of each perspective.
 const labelAt = (i,width) => featureLabels.get(192-width+i%width);
-const featureName = (i,named,width) => (named && labelAt(i,width)?.label) || "Latent "+(1+i%width);
-const featureTitle = (i,named,width) => width===12
-  ? compactNeuronId(i)+" · "+(named ? featureName(i,named,width) : "Latent")
-  : sideName(i,width)+" · "+featureName(i,named,width)+" · #"+(i+1);
+const featureName = (i,named,width) => (named && labelAt(i,width)?.label) || "Latent";
+const featureTitle = (i,named,width) => neuronId(i,width,named)+" · "+featureName(i,named,width);
 
 // Place the 12 named choices first in each group. Keep the options stable
 // as the pointer crosses the grid.
 const NeuronOptions=React.memo(function NeuronOptions({named,width}){
-  const slots=Array.from({length:width},(_,i)=>i);
-  if(named) slots.sort((a,b)=>Number(!!labelAt(b,width))-Number(!!labelAt(a,width)));
+  const slots=neuronOrder(width,named).slice(0,width);
   return [0,width].map(start=><optgroup key={start} label={sideName(start,width)}>
     {slots.map(i=><option key={i} value={i+start}>{featureTitle(i+start,named,width)}</option>)}
   </optgroup>);
@@ -71,7 +68,7 @@ function readings(current,future,searched,step) {
 const ActivationRow=React.memo(function ActivationRow({i,named,width,active,views,pin}){
   return <tr className={active?"active":""}>
     <th><button type="button" onClick={()=>pin(i)}>
-      <span>{width===12 ? compactNeuronId(i) : "#"+(i+1)+" "+sideName(i,width)}</span> {width===12 && !named ? "Latent" : featureName(i,named,width)}
+      <span>{neuronId(i,width,named)}</span> {featureName(i,named,width)}
     </button></th>
     {views.map((v,j)=>!v.delta && <td key={v.id}>
       {raw(v,i)}
@@ -151,7 +148,7 @@ function Inspector({player,weights,fen,line,oracleChild,forecastEnabled}) {
       <summary>All {current.length} activations</summary>
       {details && <div className="fm-table" tabIndex={0}>
         <table><thead><tr><th>Neuron</th>{views.map(v=>!v.delta && <th key={v.id}>{v.label}</th>)}</tr></thead>
-          <tbody>{current.map((_,i)=><ActivationRow key={i} i={i} named={named} width={width}
+          <tbody>{neuronOrder(width,named).map(i=><ActivationRow key={i} i={i} named={named} width={width}
             views={views} active={i===index} pin={lock}/>)}</tbody>
         </table>
       </div>}

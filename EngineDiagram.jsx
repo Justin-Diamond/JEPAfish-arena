@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Pin, PinOff } from "lucide-react";
-import FeatureGrid from "./FeatureGrid";
+import FeatureGrid, { neuronId } from "./FeatureGrid";
 import { featureLabels } from "./dozen";
 import { Diagram } from "./Lookahead";
 import game from "./home-example.json";
@@ -22,8 +22,8 @@ function FeatureMap() {
   }
   const value = i => mode === 2 ? game.predicted[i] - game.current[i]
     : mode === 1 ? game.predicted[i] : game.current[i];
-  const label = i => (i < 192 ? "White" : "Black") + " · " +
-    (featureLabels.get(i % 192)?.label || "Latent feature " + (i % 192 + 1));
+  const label = i => neuronId(i,192,true) + " · " +
+    (featureLabels.get(i % 192)?.label || "Latent");
   const number = i => (mode === 2 && value(i)>0 ? "+" : "") + value(i).toFixed(3);
   const describe = i => label(i)+" · "+number(i);
   const Icon=pinned ? PinOff : Pin;
