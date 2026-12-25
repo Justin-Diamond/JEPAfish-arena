@@ -342,8 +342,12 @@ class Paper:
             p.alignment=Align.CENTER
             text(p,r,[13,9.5,9][i],i==0,INK if i==0 else GRAY)
         tight(self.doc.add_paragraph())
+        featured=self.body[1]
+        p=para(self.doc,after=2)
+        p.alignment=Align.CENTER
+        style_run(p.add_run(featured.find("h2").text),14,True,INK)
         t=frame(self.doc,1,[W/4]*4,55)
-        for c,m in zip(t.rows[0].cells,self.body[1]):
+        for c,m in zip(t.rows[0].cells,featured.find("div")):
             p=c.paragraphs[0]
             p.alignment=Align.CENTER
             p.paragraph_format.space_after=Pt(2)
