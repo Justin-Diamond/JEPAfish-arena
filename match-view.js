@@ -81,6 +81,20 @@ export function recordedRoot(game, index) {
   return {side, report, frames};
 }
 
+// Keep offline analysis separate from the original report and evaluation.
+export function replayRoot(game,index) {
+  const root=recordedRoot(game,index);
+  const data=game.recomputed;
+  if(root.frames.length || data?.side!==root.side || !game.moves[index]) return root;
+  const entry=data.lines?.[Math.floor(index/2)];
+  if(!entry) return root;
+  const [depth,nodes,...pv]=entry.split(" ");
+  const before=game.positions[index];
+  const frames=principalFrames(before,{before,move:pv[0],info:{pv}});
+  if(frames.length<2) return root;
+  return {...root,frames,analysis:{depth:+depth,nodes:+nodes,pv,ply:index,saved:true}};
+}
+
 export function reportConcepts(current) {
   if (!Array.isArray(current) || current.length !== 4) return null;
   return ["Material", "Space", "Activity", "King safety"].map((label,i) => ({

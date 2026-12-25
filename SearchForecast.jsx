@@ -251,7 +251,7 @@ function ForecastPanel({
   const expanded = view === "expanded";
   const hidden = view.startsWith("minimized-");
   const root = frames ? rootPly(frames[0].fen) : 0;
-  const subject = recordedOnly ? "recorded line" : "forecast";
+  const subject = line?.recomputed ? "recomputed line" : recordedOnly ? "recorded line" : "forecast";
   const resize = (expanded ? "Shrink " : "Expand ") + subject;
   const minimize = (hidden ? "Restore " : "Minimize ") + subject;
   const side = frames?.[step].fen.split(" ")[1] === "w" ? "White" : "Black";
@@ -275,7 +275,9 @@ function ForecastPanel({
     <article
       className="lookahead pv-forecast"
       data-view={hidden ? "minimized" : view}
-      data-recorded={recordedOnly || undefined}
+      data-match-line={recordedOnly || undefined}
+      data-recorded={(recordedOnly && !line?.recomputed) || undefined}
+      data-recomputed={line?.recomputed || undefined}
       data-root-label={rootLabel}
     >
       <h2>
@@ -292,7 +294,7 @@ function ForecastPanel({
           {recordedOnly && rootLabel ? (
             <span className="sf-player">
               {playerName}
-              <small>Recorded line · {rootLabel}</small>
+              <small>{line?.recomputed ? "Recomputed" : "Recorded line"} · {rootLabel}</small>
             </span>
           ) : recordedOnly ? (
             <span>
@@ -403,13 +405,7 @@ function ForecastPanel({
                     Ply {root} → {root + step} · {side} to move
                   </strong>
                   {stats && <span>{stats}</span>}
-                  {recordedOnly ? (
-                    <p>
-                      {playerName} reported this line during the game. Each step
-                      shows one move by White or Black. The moves played in the
-                      game may differ.
-                    </p>
-                  ) : (
+                  {recordedOnly ? null : (
                     <p>
                       JEPAfish found this line with alpha-beta search. Each move
                       advances the preview by one ply.{" "}

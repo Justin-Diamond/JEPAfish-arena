@@ -7,8 +7,10 @@ import ReviewLayout from "./ReviewLayout";
 import GameFeatures from "./GameFeatures";
 import RuleHeatmap from "./RuleHeatmap";
 import { ruleScore } from "./rule-score";
-import { liveRoots, matchPlayer, recordedRoot, reportConcepts, staticReading } from "./match-view";
+import { liveRoots, matchPlayer, replayRoot, reportConcepts, staticReading } from "./match-view";
 import { loadMatchWeights, readMatchWeights, loadForecastWeights, readForecast } from "./match-weights";
+import { principalFrames } from "./preview";
+import { DEFAULT_POSITION } from "chess.js";
 import "./match-evaluation.css";
 
 const format = cp => !Number.isFinite(cp) ? "—" : (cp>0?"+":"")+(cp/100).toFixed(2);
@@ -148,7 +150,7 @@ function CandidateScores({players, visible, roots, net, latest}) {
   </FoldPanel>
 }
 
-// Replay only the lines the players actually supplied. A move by one side
+// Recorded lines take priority over fresh analysis. A move by one side
 // can leave a usable continuation of the other player's previous search.
 export function MatchPanels({variation,fen, players, roots, flip, controls, reports, review, steps, gameOver=false}) {
   const [cursors, setCursors] = useState({});
@@ -165,10 +167,11 @@ export function MatchPanels({variation,fen, players, roots, flip, controls, repo
   const {result:forecast,unavailable}=useForecast(projecting,fen,assets.fish);
   const score=useMemo(()=>enabled.length?ruleScore(fen):null,[fen,enabled.length]);
   const lines=roots.filter(r=>visible[r.side] && r.frames?.length>1 && !gameOver).map(root=>{
-    const {side,report,frames}=root;
+    const {side,frames,analysis}=root;
+    const report=analysis ?? root.report;
     const id=fen+" / "+side+" / "+report?.pv;
     const step=frames[cursors[id]] ? cursors[id] : frames.length-1;
-    return {frames,step,position:frames[step].fen,side,depth:report?.depth,nodes:report?.nodes,
+    return {frames,step,recomputed:analysis?.saved ? "saved" : analysis ? "browser" : null,position:frames[step].fen,side,depth:report?.depth,nodes:report?.nodes,
       choose:next=>{prefer({fen,side});setCursors(prev=>({...prev,[id]:next}))},ply:report?.ply};
   });
   const focus=lines.find(l=>l.side===(preferred?.fen===fen ? preferred.side : Number(fen.split(" ")[1]==="b"))) ?? lines[0];
@@ -204,7 +207,7 @@ export function MatchPanels({variation,fen, players, roots, flip, controls, repo
       </div>)}
       {named.some(p=>!p.classic) && <div className="pe-key match-concept-head">
         {focus && (lines.length>1 ? <label>Line
-          <select aria-label="Recorded line for concept comparison" value={focus.side}
+          <select aria-label="Search line for concept comparison" value={focus.side}
             onChange={e=>prefer({fen,side:+e.target.value})}>
             {lines.map(l=><option key={l.side} value={l.side}>{players[l.side].name} · {distance(l.step)}</option>)}
           </select>
@@ -246,21 +249,70 @@ export function MatchPanels({variation,fen, players, roots, flip, controls, repo
   }}/>;
 }
 
+// These archives retained scores but no PV. Search from the viewed board
+// with only its past moves, never the continuation or the challenge variation.
+const replayCache=new Map();
+function useReplaySearch(g,i,model,enabled) {
+  const fen=g.positions[i];
+  const moves=useMemo(()=>g.positions[0]===DEFAULT_POSITION
+    ? g.moves.slice(0,i).map(m=>m.lan).join(" ") : "",[g,i]);
+  const key=enabled && (model==="guppy" || model==="minnow") ? [model,fen,moves].join("|") : null;
+  const [result,setResult]=useState(null);
+  const cached=key && replayCache.get(key);
+  useEffect(()=>{
+    if(!key || cached) return;
+    let worker;
+    const timer=setTimeout(()=>{
+      worker=new Worker(import.meta.env.BASE_URL+"engine/worker.js?model="+model);
+      worker.onerror=()=>worker.terminate();
+      worker.onmessage=({data})=>{
+        if(data.type==="ready") {
+          worker.postMessage({type:"go",id:1,fen,moves:moves ? moves.split(" ") : [],nodes:60000});
+          return;
+        }
+        worker.terminate();
+        if(data.type!=="bestmove") return;
+        const frames=principalFrames(fen,{...data,before:fen});
+        if(frames.length<2) return;
+        const ply=2*(Number(fen.split(" ")[5])-1)+Number(fen.split(" ")[1]==="b");
+        const entry={key,frames,analysis:{...data.info,ply}};
+        if(replayCache.size>=256) replayCache.delete(replayCache.keys().next().value);
+        replayCache.set(key,entry);
+        setResult(entry);
+      };
+    },100);
+    return ()=>{clearTimeout(timer);worker?.terminate()};
+  },[key,cached,model,fen,moves]);
+  return cached || (result?.key===key ? result : null);
+}
+
 export default function MatchEvaluation({variation,g,i,flip,controls,reports,review,steps}) {
   const trusted=!!g.testId && !g.sample;
   const players=g.names.map(n=>matchPlayer(n,trusted));
   const roots=useMemo(()=>{
-    const rows=[recordedRoot(g,i)];
+    const rows=[replayRoot(g,i)];
     if(i){
-      const prior=recordedRoot(g,i-1);
+      const prior=replayRoot(g,i-1);
       if(prior.frames[1]?.fen===g.positions[i] ||
           (prior.report?.chosen?.move && prior.report.chosen.move===g.moves[i-1]?.lan))
         rows.push({...prior,previous:true,frames:prior.frames.slice(1)});
     }
     return rows.sort((a,b)=>a.side-b.side);
   },[g,i]);
-  return <MatchPanels {...{players,flip,controls,reports,review,steps}} variation={variation} roots={variation?[]:roots} fen={variation?.board.fen() || g.positions[i]}
-    gameOver={!variation && i===g.moves.length && g.result!=="*"} />;
+  const gameOver=!variation && i===g.moves.length && g.result!=="*";
+  const needsLine=side=>trusted && !variation && !gameOver && controls.visible[side] &&
+    !roots.some(r=>r.side===side && r.frames.length>1);
+  const white=useReplaySearch(g,i,players[0]?.model,needsLine(0));
+  const black=useReplaySearch(g,i,players[1]?.model,needsLine(1));
+  const combined=roots.slice();
+  [white,black].forEach((entry,side)=>{
+    if(!entry || !needsLine(side)) return;
+    const at=combined.findIndex(r=>r.side===side);
+    if(at===-1) combined.push({...entry,side,previous:true});
+    else combined[at]={...combined[at],...entry};
+  });
+  return <MatchPanels {...{players,flip,controls,reports,review,steps,gameOver}} variation={variation}
+    roots={variation?[]:combined} fen={variation?.board.fen() || g.positions[i]} />;
 }
 
 export function LiveEvaluation({fen, flip, controls, reports, current,played,gameOver,engines,review,steps}) {

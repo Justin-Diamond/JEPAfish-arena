@@ -27,3 +27,11 @@ With Zig 0.14.1 on PATH, run `python engine/minnow/build_web.py` to rebuild the 
 JEPAguppy is the labeled 10,000-game member of the same 9,253-parameter family. All 12 units per perspective receive concept targets on both sides of the comparison. Only JEPAguppy uses a predictive loss and a feature variance penalty in training. The two controls and their JEPA counterparts all run the same search. The embedded weights distinguish the engines.
 
 Run `python engine/minnow/build_guppy.py` for the native pair. Replay both sides with `?watch=1&white=guppy&opponent=nnue-guppy`. Verify all 3,500 PGNs and the CCI-aligned fit with `python bench/minnow_results.py --guppy --archive`. The archived event IDs start at 96000. The Minnow and Guppy matches are separate. Each pair shares 13,600 external games with the flagship analysis.
+
+## Arena replay analysis
+
+The 60+0.6 PGNs contain results, moves and search statistics. They omit the principal variations. To rebuild the separate replay lines on Linux with GCC and AVX2, run `python engine/minnow/replay.py` from the repository root. The script uses the published JEPAminnow and JEPAguppy weights and the same search code as the native engines.
+
+Each engine analyzes the position before every one of its moves, including book positions, with the preceding moves in history. It starts each game with an empty 16 MiB table and keeps it between turns. The first pass searches up to depth 6 or 12,000 nodes. A separate pass revisits lines shorter than four plies with up to 60,000 nodes. The script checks each variation for legality. The search never sees future game moves. This analysis can differ from the original timed decision and has no effect on match results or ratings.
+
+Each gzip JSON file `public/{minnow,guppy}/search-{0,1,2}.bin` holds six matches indexed by event and game number. For side 0 (White) or 1 (Black), entry i starts at ply 2i + side. Each line contains the completed depth, node count and UCI moves. Arena shows the rest of the preceding variation only if its first move matches the game. When a line is missing it can search the displayed board locally with the matching WebAssembly engine.

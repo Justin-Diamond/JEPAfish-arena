@@ -92,7 +92,6 @@ function Inspector({player,weights,fen,line,oracleChild,forecastEnabled}) {
   const [details,showDetails]=useState(false);
   const optional=player.regular || player.model==="minnow" || player.model==="guppy";
   const head=optional && !forecastEnabled ? null : featurePredictor(player);
-  const opponentsTurn=!player.overlay && player.side!==Number(fen.split(" ")[1]==="b");
   // Oracle sees each child board, while the other live predictors see the root.
   const predictor=head==="oracle" && !oracleChild ? null : head;
   const current=useMemo(()=>readFeatures(fen,weights),[fen,weights]);
@@ -134,16 +133,6 @@ function Inspector({player,weights,fen,line,oracleChild,forecastEnabled}) {
         {named ? " · 12 named per side" : width===12 ? " · 12 latent per side" : ""}</span>
       {view.delta ? <span><b>+ Increase</b> · <em>− Decrease</em></span> : <span>0 <i/> 1</span>}
     </div>
-    <p className="fm-origin">
-      {player.overlay ? "Optional analysis." : "Recomputed from match weights."}
-      {future && (oracleChild ? " JEPA +4 starts after Oracle’s chosen move." : opponentsTurn ?
-        " JEPA +4 is analysis on the opponent’s turn." : " JEPA +4 predicts four plies ahead.")}
-      {searched && " Search +"+step+(opponentsTurn ? " follows the remaining line from the previous move." :
-        " follows the recorded line.")}
-      {future && optional && !searched && " No search line recorded for this engine here."}
-      {predictor && future===null && " Forecast unavailable."}
-      {predictor && future===undefined && " Loading forecast…"}
-    </p>
     <details onToggle={e=>showDetails(e.currentTarget.open)}>
       <summary>All {current.length} activations</summary>
       {details && <div className="fm-table" tabIndex={0}>

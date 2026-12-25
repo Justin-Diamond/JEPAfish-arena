@@ -534,6 +534,7 @@ export function parse(pgn, sample = false, frames = [], allowStart = false) {
 export function telemetry(snapshot) {
   const { pgn, frames, testId, gameNumber } = snapshot;
   const game = parse(pgn, false, frames, true);
+  if(snapshot.recomputed) game.recomputed=snapshot.recomputed;
   if (Number.isSafeInteger(+testId) && +testId > 0) game.testId = +testId;
   if (Number.isSafeInteger(+gameNumber) && +gameNumber > 0)
     game.gameNumber = +gameNumber;

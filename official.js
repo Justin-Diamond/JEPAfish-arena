@@ -279,6 +279,24 @@ export async function listGames(test, offset, outcome, event) {
   return direct && !direct.rated && !familySource(test) ? {...page, trial:direct.test} : page;
 }
 
+// Batch six matches per download. Never make PGN playback depend on analysis.
+let lastSearchBatch;
+async function withSearch(game) {
+  const name=familySource(game.testId);
+  const side=game.names.indexOf("JEPA"+name);
+  if(side<0) return game;
+  const batch=Math.floor((game.testId%100+1)/12);
+  const file=name+"/search-"+batch;
+  try {
+    if(lastSearchBatch?.file!==file) lastSearchBatch={file, data:read("search-"+batch,name)};
+    const entry=(await lastSearchBatch.data)[game.id];
+    if(entry?.side===side) return {...game,recomputed:entry};
+  } catch {
+    if(lastSearchBatch?.file===file) lastSearchBatch=null;
+  }
+  return game;
+}
+
 export async function getGame(id) {
   if (!official) {
     const res = await fetch("/api/replays/" + id);
@@ -293,7 +311,7 @@ export async function getGame(id) {
     if (familySource(testId)) {
       const game = (await readFamily(testId))[gameNumber-1];
       if (!game || game.id !== id) throw Error("Unknown game");
-      return game;
+      return withSearch(game);
     }
     if (isCalibration(testId)) {
       entry = calibrationEntry;

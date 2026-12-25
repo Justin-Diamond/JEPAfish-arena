@@ -233,6 +233,7 @@ export async function exportArenaGame(game, viewedPly = game.moves.length) {
   }
   return {
     schema: "jepafish.game.v1", mode: "arena", exportedAt: new Date().toISOString(),
+    ...(game.recomputed && {recomputed:game.recomputed}),
     testId: game.testId ?? null, gameNumber: game.gameNumber ?? null,
     opening: game.opening, result: game.result, end: game.termination ?? null,
     searchLimit: game.limit ?? null, limits: game.limits ?? null, viewedPly,
@@ -240,6 +241,7 @@ export async function exportArenaGame(game, viewedPly = game.moves.length) {
     pgn: game.pgn, frames: game.frames, moves: game.moves.map(move => move.lan),
     guide: {
       ...guide,
+      ...(game.recomputed && {recomputed: "Offline search, depth limit 6 and node limit 12000 (60000 for the second pass on short lines). Side 0 is White, 1 is Black. Entry i starts at ply 2*i + side and contains depth, nodes and UCI moves."}),
       recorded: "frames preserves the replay snapshots, including carried reports. positions[].recorded.info is the report for that decision only. eval is in pawns and mate in moves, both from White’s perspective. pv is SAN. Book moves may have no report.",
       timing: "searchLimit and limits are the original game and player limits. MT is a target in milliseconds. 60+0.6 gives each side 60 seconds plus 600 ms per move. wallNs is charged time and clockNs is remaining time after the increment, in nanoseconds where available. timeMs is reported engine time. Depth is in plies, nps in nodes per second.",
       forecast4: "Recomputed four-ply activations from matching weights. Oracle uses the child after its chosen move. Other forecasts on the opponent’s turn or before the first decision are analysis. Only info contains recorded search decisions.",

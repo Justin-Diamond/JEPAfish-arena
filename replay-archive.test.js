@@ -198,3 +198,41 @@ test("Games includes all Minnow and Guppy matches in the common list and filters
   assert.equal(page.total,7001);
   assert.deepEqual(page.rows.slice(0,3).map(g=>g.id),["1135-1","90000-1","96000-1"]);
 });
+
+test("Saved family searches follow the right side and never replace match reports", async () => {
+  const { familyMatch } = await import("./family-archive.js");
+  const { telemetry } = await import("./games.js");
+  const { replayRoot, recordedRoot } = await import("./match-view.js");
+  const read = path => gunzipSync(readFileSync(new URL("./public/"+path, import.meta.url))).toString();
+  for (const [family,start] of [["minnow",90000],["guppy",96000]]) {
+    const pgn = read(family+"/games.pgn.gz");
+    const ids = new Set();
+    for (let batch=0;batch<3;batch++) {
+      const data = JSON.parse(read(family+"/search-"+batch+".bin"));
+      assert.equal(Object.keys(data).length,600);
+      for (const [key,entry] of Object.entries(data)) {
+        assert.equal(Math.floor((Number(key.split("-")[0])-start+1)/12),batch);
+        ids.add(key);
+        assert.ok(entry.lines.every(line=>/^[1-6] \d+( [a-h][1-8][a-h][1-8][qrbn]?)+$/.test(line)));
+      }
+      const testId=start+[0,11,33][batch];
+      const games=familyMatch(pgn,testId);
+      for (const snapshot of games.slice(0,2)) {
+        const recomputed=data[snapshot.id];
+        const game=telemetry({...snapshot,recomputed});
+        const side=recomputed.side;
+        assert.equal(snapshot.names[side],"JEPA"+family);
+        assert.equal(recomputed.lines.length,Math.ceil((game.moves.length-side)/2));
+        const ply=16+side;
+        const root=replayRoot(game,ply);
+        assert.equal(root.analysis.saved,true);
+        assert.equal(root.frames[0].fen,game.positions[ply]);
+        assert.equal(root.frames[1].move.lan,root.analysis.pv[0]);
+        assert.deepEqual(root.report,recordedRoot(game,ply).report);
+        assert.equal(replayRoot(game,ply+1).analysis,undefined);
+        assert.equal(replayRoot(game,game.moves.length).analysis,undefined);
+      }
+    }
+    assert.equal(ids.size,1800);
+  }
+});

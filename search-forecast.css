@@ -33,31 +33,31 @@
   color: var(--mint);
   flex-shrink: 0;
 }
-.pv-forecast[data-recorded] .sf-title {
+.pv-forecast[data-match-line] .sf-title {
   flex: 1 1 0;
   min-width: 0;
 }
-.pv-forecast[data-recorded] .sf-title > span {
+.pv-forecast[data-match-line] .sf-title > span {
   display: flex;
   align-items: baseline;
   gap: 3px 10px;
   flex-wrap: wrap;
   overflow-wrap: anywhere;
 }
-.pv-forecast[data-recorded] .sf-title small {
+.pv-forecast[data-match-line] .sf-title small {
   display: inline;
   letter-spacing: 0;
   font-size: 12px;
   font-weight: 500;
   color: var(--mint);
 }
-.pv-forecast[data-recorded] .sf-title > .sf-player {
+.pv-forecast[data-match-line] .sf-title > .sf-player {
   display: grid;
   gap: 4px;
   min-width: 0;
   line-height: 1.25;
 }
-.pv-forecast[data-recorded] .sf-title > .sf-player small {
+.pv-forecast[data-match-line] .sf-title > .sf-player small {
   font-size: 11px;
 }
 .pv-forecast .sf-title:hover {
@@ -206,7 +206,7 @@
   .pv-forecast .mini {
     --side: 34cqw;
   }
-  .pv-forecast:not([data-recorded]) .preview-progress span {
+  .pv-forecast:not([data-match-line]) .preview-progress span {
     display: none;
   }
   .pv-forecast .sf-title {
@@ -229,31 +229,31 @@
   }
 }
 @container (max-width: 350px) {
-  .pv-forecast[data-recorded] .sf-title {
+  .pv-forecast[data-match-line] .sf-title {
     font-size: 15px;
     padding-block: 0;
     justify-content: space-between;
     gap: 5px;
   }
-  .pv-forecast[data-recorded] .preview-content {
+  .pv-forecast[data-match-line] .preview-content {
     flex-direction: column;
     align-items: center;
     gap: 9px;
   }
-  .pv-forecast[data-recorded][data-view="compact"] .mini {
+  .pv-forecast[data-match-line][data-view="compact"] .mini {
     flex: none;
     --side: min(100%, clamp(144px, 64cqw, 184px));
   }
-  .pv-forecast[data-recorded] .preview-detail {
+  .pv-forecast[data-match-line] .preview-detail {
     width: 100%;
   }
-  .pv-forecast[data-recorded] .sf-details {
+  .pv-forecast[data-match-line] .sf-details {
     overflow-wrap: anywhere;
   }
-  .pv-forecast[data-recorded] .preview-moves {
+  .pv-forecast[data-match-line] .preview-moves {
     margin-bottom: 0;
   }
-  .pv-forecast[data-recorded] .pv-values {
+  .pv-forecast[data-match-line] .pv-values {
     margin-top: 10px;
     font-size: 12px;
   }
