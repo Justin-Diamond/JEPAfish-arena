@@ -51,3 +51,16 @@
   .game-features .fm-metrics small,.fm-metrics .fm-difference {font-size:11px}
   .fm-body .ed-map.grouped .named {min-height:28px}
 }
+
+.fm-body .ed-map.compact-map {
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:4px;
+}
+.fm-body .compact-map i {
+  display:grid;place-items:center;aspect-ratio:auto;height:32px;
+  border-radius:4px;font:600 12px Inter,sans-serif;
+}
+.fm-body .compact-map i span {
+  color:white;text-shadow:0 1px 2px #000,0 0 4px #000;pointer-events:none;
+}
+.fm-body .compact-map i:nth-child(n+13):nth-child(-n+18) {margin-top:8px}

@@ -5,6 +5,8 @@ import { liveReport } from "./search-score.js";
 // A checkpoint is only assigned to an identified Arena player. Imported PGN
 // names alone don't establish the engine build, weights or search options.
 const models = new Map([
+  ["JEPAminnow","minnow"], ["NNUE Minnow Benchmark","minnowBenchmark"],
+  ["JEPAguppy","guppy"], ["NNUE Guppy Benchmark","guppyBenchmark"],
   ["JEPAfish ladder (1000k)", "fish"],
   ["JEPAfish 384 (1M)", "fish"], ["JEPAfish", "fish"],
   ["Benchmark NNUE 384 (1M)", "benchmark"], ["Benchmark NNUE", "benchmark"],
@@ -26,11 +28,11 @@ const models = new Map([
 export function matchPlayer(raw, trusted) {
   const name = engineName(raw);
   const model = trusted ? models.get(raw) : null;
-  const blind = Boolean(model?.startsWith("blind") || /\bblind\b|without (?:concept )?labels/i.test(raw));
+  const blind = Boolean(model?.startsWith("minnow") || model?.startsWith("blind") || /\bblind\b|without (?:concept )?labels/i.test(raw));
   const classic = raw==="Classic JEPAfish";
   const grid = /^Grid CNN 384 (named|blind) \(48k\)$/.test(raw);
   const rulesOnly = !!trusted && raw==="Classical Benchmark";
-  const neuralOnly = !!trusted && (raw === "Neural JEPAfish (48k)" || raw === "Neural JEPAfish (1M)");
+  const neuralOnly = !!trusted && (model?.startsWith("minnow") || model?.startsWith("guppy") || raw === "Neural JEPAfish (48k)" || raw === "Neural JEPAfish (1M)");
   const ladder = /^JEPAfish ladder \((50|500)k\)$/.test(raw);
   const rules = !!trusted && !neuralOnly && !!(rulesOnly || model || classic || grid || ladder || raw === "Benchmark NNUE Large");
   const regular = model === "fish" && name === "JEPAfish";

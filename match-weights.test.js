@@ -279,3 +279,43 @@ test("unknown or unavailable models never substitute the default evaluator", asy
   assert.equal(a, b);
   assert.equal(fetch.mock.callCount(), 5);
 });
+
+test("Minnow and Guppy display their own 12 activations per side in White-first order", async t=>{
+  fromDisk(t);
+  // White-oriented cp from engine/headless.mjs --evaluate after 1.e4 and 1...c5.
+  const {staticReading}=await import("./match-view.js");
+  const {featureLabels}=await import("./dozen.js");
+  for (const [name,scores,named] of [
+    ["JEPAminnow",[3,35],false], ["NNUE Minnow Benchmark",[-6,45],false],
+    ["JEPAguppy",[-6,18],true], ["NNUE Guppy Benchmark",[-6,18],true],
+  ]) {
+    const player=matchPlayer(name,true);
+    assert.equal(matchPlayer(name,false).model,null);
+    assert.equal(player.neuralOnly,true);
+    assert.equal(player.blind,!named);
+    assert.equal(featurePredictor(player),null);
+    const weights=await loadMatchWeights(player.model);
+    assert.equal(weights.width,12);
+    const board=new Chess();
+    for (const moves of [["e2e4"],["e2e4","c7c5"]]) {
+      board.move(moves.at(-1));
+      const fen=board.fen(), values=readFeatures(fen,weights);
+      assert.equal(values.length,24);
+      assert.ok(values.every(x=>x>=0 && x<=1));
+      const reading=readMatchWeights(fen,weights,x=>{
+        for(let i=0;i<24;i++)assert.equal(values[i],x[(i+(board.turn()==="b"?12:0))%24]);
+      });
+      assert.equal(staticReading(player,null,reading)[2],scores[moves.length-1]);
+      if(!named)assert.equal(reading.concepts,null);
+      else {
+        assert.equal(reading.concepts.length,12);
+        for(const [slot,unit] of featureLabels) {
+          const row=reading.concepts.find(c=>c.label===unit.label);
+          assert.ok(row);
+          if (unit.unit==="points") for (let side=0;side<2;side++)
+            assert.ok(Math.abs(row.fish[side]-unit.decode(values[side*12+slot-180]))<.001);
+        }
+      }
+    }
+  }
+});

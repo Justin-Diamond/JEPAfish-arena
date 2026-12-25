@@ -6,22 +6,24 @@ import { featureLabels } from "./dozen";
 import { readFeatures, featurePredictor, loadFeaturePredictor, forecastFeatures } from "./match-weights";
 import "./game-features.css";
 
-function initialFeature(named) {
+function initialFeature(named,width) {
   const feature = Number(new URLSearchParams(location.search).get("feature"));
-  return Number.isInteger(feature) && feature >= 1 && feature <= 384 ? feature-1 : named ? 191 : 0;
+  return Number.isInteger(feature) && feature >= 1 && feature <= width*2 ? feature-1 : named ? width-1 : 0;
 }
-const sideName = i => i<192 ? "White" : "Black";
+const sideName = (i,width) => i<width ? "White" : "Black";
 const playerName = p => (p.overlay ? "Analysis" : p.side===0 ? "White" : "Black")+" · "+p.name;
-const featureName = (i,named) => (named && featureLabels.get(i%192)?.label) || "Latent "+(1+i%192);
-const featureTitle = (i,named) => sideName(i)+" · "+featureName(i,named);
+// Concept targets occupy the last 12 channels of each perspective.
+const labelAt = (i,width) => featureLabels.get(192-width+i%width);
+const featureName = (i,named,width) => (named && labelAt(i,width)?.label) || "Latent "+(1+i%width);
+const featureTitle = (i,named,width) => sideName(i,width)+" · "+featureName(i,named,width);
 
 // Place the 12 named choices first in each group. Keep the options stable
 // as the pointer crosses the grid.
-const NeuronOptions=React.memo(function NeuronOptions({named}){
-  const slots=Array.from({length:192},(_,i)=>i);
-  if(named) slots.sort((a,b)=>Number(featureLabels.has(b))-Number(featureLabels.has(a)));
-  return [0,192].map(start=><optgroup key={start} label={sideName(start)}>
-    {slots.map(i=><option key={i} value={i+start}>{featureTitle(i+start,named)} · #{i+start+1}</option>)}
+const NeuronOptions=React.memo(function NeuronOptions({named,width}){
+  const slots=Array.from({length:width},(_,i)=>i);
+  if(named) slots.sort((a,b)=>Number(!!labelAt(b,width))-Number(!!labelAt(a,width)));
+  return [0,width].map(start=><optgroup key={start} label={sideName(start,width)}>
+    {slots.map(i=><option key={i} value={i+start}>{featureTitle(i+start,named,width)} · #{i+start+1}</option>)}
   </optgroup>);
 });
 
@@ -64,10 +66,10 @@ function readings(current,future,searched,step) {
   return views;
 }
 
-const ActivationRow=React.memo(function ActivationRow({i,named,active,views,pin}){
+const ActivationRow=React.memo(function ActivationRow({i,named,width,active,views,pin}){
   return <tr className={active?"active":""}>
     <th><button type="button" onClick={()=>pin(i)}>
-      <span>#{i+1} {sideName(i)}</span> {featureName(i,named)}
+      <span>#{i+1} {sideName(i,width)}</span> {featureName(i,named,width)}
     </button></th>
     {views.map((v,j)=>!v.delta && <td key={v.id}>
       {raw(v,i)}
@@ -76,9 +78,11 @@ const ActivationRow=React.memo(function ActivationRow({i,named,active,views,pin}
   </tr>;
 });
 
-function Inspector({player,weights,fen,line,oracleChild,locked,lock,projecting}) {
+function Inspector({player,weights,fen,line,oracleChild,projecting}) {
+  const {width}=weights;
+  const [locked,lock]=useState(null);
   const named=!!weights.named;
-  const [preview,inspect]=useState(()=>initialFeature(named));
+  const [preview,inspect]=useState(()=>initialFeature(named,width));
   const pinned=locked!==null;
   const index=locked ?? preview;
   function toggle(i){
@@ -97,13 +101,13 @@ function Inspector({player,weights,fen,line,oracleChild,locked,lock,projecting})
   const searched=useMemo(()=>end && readFeatures(end,weights),[end,weights]);
   const views=useMemo(()=>readings(current,future,searched,line?.step),[current,future,searched,line?.step]);
   const view=views.find(v=>v.id===selected) ?? views[0];
-  const unit=named && featureLabels.get(index%192);
-  const describe=i=>featureTitle(i,named)+" · #"+(i+1)+" · "+value(view,i,named && featureLabels.get(i%192));
+  const unit=named && labelAt(index,width);
+  const describe=i=>featureTitle(i,named,width)+" · #"+(i+1)+" · "+value(view,i,named && labelAt(i,width));
   const Icon=pinned ? PinOff : Pin;
   return <>
     <div className="fm-selection">
       <select aria-label="Inspect neuron" value={index} onChange={e=>lock(Number(e.target.value))}>
-        <NeuronOptions named={named}/>
+        <NeuronOptions named={named} width={width}/>
       </select>
       <button type="button" className="fm-pin" aria-pressed={pinned} aria-label="Pin neuron"
         title={pinned?"Unpin neuron":"Pin neuron"} onClick={()=>toggle(index)}>
@@ -124,7 +128,7 @@ function Inspector({player,weights,fen,line,oracleChild,locked,lock,projecting})
       values={view.values} description={describe(index)+" "+view.label}/>
     <div className="fm-legend">
       <span>{unit ? (unit.unit==="points" ? "0–100" : unit.unit==="pair" ? "0–1" : unit.unit) : "Activation"}
-        {named && " · 12 named per side"}</span>
+        {named ? " · 12 named per side" : width===12 ? " · 12 latent per side" : ""}</span>
       {view.delta ? <span><b>+ Increase</b> · <em>− Decrease</em></span> : <span>0 <i/> 1</span>}
     </div>
     <p className="fm-origin">
@@ -137,10 +141,10 @@ function Inspector({player,weights,fen,line,oracleChild,locked,lock,projecting})
       {predictor && future===undefined && " Loading forecast…"}
     </p>
     <details onToggle={e=>showDetails(e.currentTarget.open)}>
-      <summary>All 384 activations</summary>
+      <summary>All {current.length} activations</summary>
       {details && <div className="fm-table" tabIndex={0}>
         <table><thead><tr><th>Neuron</th>{views.map(v=>!v.delta && <th key={v.id}>{v.label}</th>)}</tr></thead>
-          <tbody>{current.map((_,i)=><ActivationRow key={i} i={i} named={named}
+          <tbody>{current.map((_,i)=><ActivationRow key={i} i={i} named={named} width={width}
             views={views} active={i===index} pin={lock}/>)}</tbody>
         </table>
       </div>}
@@ -150,9 +154,9 @@ function Inspector({player,weights,fen,line,oracleChild,locked,lock,projecting})
 
 export default function GameFeatures({entries,assets,fen,roots,lines,projecting}) {
   const [preferred,choose]=useState("");
-  const [locked,lock]=useState(null);
-  const models=entries.filter(p=>assets[p.model]?.width===192);
-  const player=models.find(p=>playerName(p)===preferred) ?? models[0];
+  const models=entries.filter(p=>[12,192].includes(assets[p.model]?.width));
+  const player=models.find(p=>playerName(p)===preferred) ??
+    models.find(p=>p.model==="minnow" || p.model==="guppy") ?? models[0];
   if(!player)return null;
   // After a move, MatchPanels keeps the verified continuation of that
   // player's line. Its first frame is the board now visible in the replay.
@@ -164,6 +168,6 @@ export default function GameFeatures({entries,assets,fen,roots,lines,projecting}
       <select aria-label="Neuron model" value={playerName(player)} onChange={e=>choose(e.target.value)}>
         {models.map(p=><option key={playerName(p)}>{playerName(p)}</option>)}
       </select>}
-    <Inspector {...{player,fen,line,oracleChild,locked,lock,projecting}} weights={assets[player.model]}/>
+    <Inspector key={assets[player.model].width} {...{player,fen,line,oracleChild,projecting}} weights={assets[player.model]}/>
   </FoldPanel>;
 }

@@ -4,6 +4,10 @@ import { ruleScore } from "./rule-score.js";
 
 // Exact exported checkpoints. Super JEPAfish uses the same static value head as fish.
 const assets = {
+  minnow: ["JEPAminnow", "52b3f3aade839a8934eabd83845c0bceb1a5759a5822d4e3e911158c82492f83", 12],
+  minnowBenchmark: ["NNUEminnow", "7016e65acd30cfc013bd00e5cdc2950fda2ae4f7bf937d38f58c08d38ad648fe", 12],
+  guppy: ["JEPAguppy", "32446771109ff42147017a24e1943b05dce6c7305502c31e55bc6b7e1d913d4b", 12],
+  guppyBenchmark: ["NNUEguppy", "126492abf007a157bee2727a35db8f98c8bc830f4864cb80442648578fc080d5", 12],
   fish: ["JEPAfish-384", "eb4f793b425fae2bb870492566019baeb6d95aaa044798e1a0a176f96df2c5b1"],
   benchmark: ["Benchmark-384", "41123c864870403fb20d2f9e14c38a35b889a71b4223e3f8848868f4b06ca855"],
   regularBenchmark: ["hq-baseline", "c7cf51e7c0c516d4c253f23f4123f0628123dd266ac3519780f76adecd7a4802"],
@@ -29,9 +33,9 @@ const featureHeads = {
 const predictorKeys = new WeakMap();
 
 // The last 12 channels of each perspective use identical supervision and units
-// at both widths. Pack just those columns for the shared dashboard decoder.
+// at every width. Pack just those columns for the shared dashboard decoder.
 function conceptWeights(key, values, width) {
-  if (key.startsWith("blind") || key === "regularBenchmark") return null;
+  if (key.startsWith("minnow") || key.startsWith("blind") || key === "regularBenchmark") return null;
   if (width === 192) return values;
   const compact = new Float32Array(787 * 192 + 9);
   for (let i = 1; i <= 769; i++) {
@@ -59,10 +63,10 @@ async function checkpoint(file, sha, count, optional = false) {
 }
 
 async function fetchWeights(key) {
-  const [file, sha] = assets[key];
+  const [file, sha, compactWidth] = assets[key];
   const regular = key === "regularBenchmark";
-  const width = regular ? 256 : key.startsWith("large") ? 520 : 192;
-  const folder = regular ? "opponents/" : "engine/";
+  const width = compactWidth ?? (regular ? 256 : key.startsWith("large") ? 520 : 192);
+  const folder = compactWidth ? "minnow/" : regular ? "opponents/" : "engine/";
   const values = await checkpoint(folder + file + ".nnue", sha, 787 * width + 9, key === "large");
   return values && { key, width, values, regular, named: conceptWeights(key, values, width) };
 }
@@ -199,7 +203,7 @@ export function whiteFirst(x, turn) {
 }
 
 export function readFeatures(fen, weights) {
-  if (weights?.width !== size / 2) return null;
+  if (![12, size / 2].includes(weights?.width)) return null;
   const { turn, embed } = encode(fen, ruleScore(fen).pieces, weights);
   return whiteFirst(embed(), turn);
 }
