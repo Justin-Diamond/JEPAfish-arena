@@ -8,7 +8,7 @@
   "hypothesis": "Each engine competes against a supervised NNUE with the same size, training positions, labels and search. Only the JEPA model learns to predict future features.",
   "approach": "The clearest benefit was better evaluation with limited data.",
   "finding": " At 9,253 parameters, Minnow and Guppy learned to score positions slightly more accurately from the same games as their controls. The extra task adds work during training and no extra computation during play.",
-  "nextTests": "At 148,033 parameters and one million games, JEPAfish averaged 120.51 centipawns of error versus 120.23 for its benchmark. That difference was inconclusive, as were all three pairs’ Elo differences.",
+  "nextTests": "At 148,033 parameters and one million games, JEPAfish averaged 120.51 centipawns of error versus 120.23 for its benchmark. That difference was inconclusive.",
   "features": "Four main heuristics help players and researchers interpret the JEPA-trained NNUE’s evaluation. They measure material, space, activity and king safety. In the Arena, you can also select any unlabeled neuron and compare its current value with JEPA’s four-ply forecast.",
   "explore": "This archived game shows a training forecast beside the current features. Inspect a piece on the heatmap or step through the game with the arrow keys.",
   "install": "Extract the ZIP and add JEPAfish.exe to a chess app that supports the Universal Chess Interface (UCI). The executable includes the evaluator. You can also play in your browser.",

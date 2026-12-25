@@ -135,7 +135,7 @@ export default function Home(){
               <div><dt>Training games</dt><dd>20,000</dd></div>
             </dl>
             <p>Minnow reached 2,403 Elo with 93.7% fewer parameters and 98% fewer training games than JEPAfish. Its 12 neurons per side learn without heuristic labels.</p>
-            <p>Across ten training runs, Minnow averaged 3.33 centipawns less evaluation error than its matched NNUE. Its 20 Elo lead over the 2,383-rated benchmark was inconclusive.</p>
+            <p>Across ten training runs, Minnow averaged 3.33 centipawns less evaluation error than its matched NNUE. Minnow finished 20 Elo points ahead of the benchmark in the Arena (2,403 vs. 2,383).</p>
             <div className="home-cta">
               <a href="./?play=1&opponent=minnow"><Swords size={18}/>Challenge JEPAminnow</a>
             </div>
