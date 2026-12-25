@@ -52,35 +52,3 @@
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
-.minnow-replay {
-  width: min(92vw, 60vh, 500px);
-  padding: 16px;
-  background: #211e1a;
-  color: #eee;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-.minnow-replay::backdrop {
-  background: #000a;
-}
-.minnow-replay a {
-  color: #afdab6;
-}
-.minnow-replay button,
-.minnow-replay select {
-  color: #eee;
-  background: #453d33;
-  padding: 7px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.minnow-replay select,
-.minnow-replay input {
-  width: 100%;
-  margin: 10px 0;
-}
-.minnow-replay > div:last-child {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}

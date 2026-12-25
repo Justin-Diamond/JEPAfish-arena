@@ -1,3 +1,4 @@
+import { familySource } from "./family-archive.js";
 import arenaNames from "./arena-names.json" with { type: "json" };
 import arena from "./family-summary.json" with { type: "json" };
 import { Chess } from "chess.js";
@@ -41,7 +42,7 @@ export function arenaRoutes(summary) {
   const speed = Object.keys(summary.speed?.ratings ?? {});
   const players = [...new Set([...main, ...speed])];
   const entrantKeys = players.map(playerKey);
-  const matchEvent = id => matches.has(+id) ? "long" : "speed";
+  const matchEvent = id => (matches.has(+id) || familySource(id)) ? "long" : "speed";
 
   function entrantKey(key, profileKey = playerKey) {
     if (key === "lewm") return "lewm-chess";

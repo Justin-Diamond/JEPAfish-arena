@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
 import { ArrowUpRight, ChevronRight, Download, FileText } from "lucide-react";
-import MinnowReplay from "./MinnowReplay";
 
 const puzzle = {
   fen: "6rk/1p2Q3/6R1/7P/p1P5/P3P3/5N1K/8 w - - 3 48",
@@ -12,7 +11,6 @@ const source = "https://github.com/Justin-Diamond/JEPAfish-arena/tree/main/engin
 const paper = "./JEPAfish-Study.pdf";
 
 export default function MinnowDetails({Tactic}) {
-  const [replayPly, setReplayPly] = useState(null);
   return <details className="minnow-details">
     <summary>Explore JEPAminnow’s results, games and training</summary>
     <div className="home-learning">
@@ -49,10 +47,8 @@ export default function MinnowDetails({Tactic}) {
           retry="Try again. Look for a check on the h-file."
           hint="The queen covers g7 and h7. Which piece can deliver check?"
           solution={<><strong>48.Rh6#</strong> The rook gives check and Black’s own rook blocks g8.</>}
-          onReplay={solved => setReplayPly(solved ? 95 : 94)}/>
+          onReplay={solved => location.assign("./?test=90000&game=75&ply="+(solved ? 95 : 94))}/>
       </div>
-      {replayPly !== null && <MinnowReplay id="minnow-0" initialGame={75}
-        initialPly={replayPly} close={()=>setReplayPly(null)}/>}
       <section className="home-install" id="minnow-download">
         <div>
           <div className="home-eyebrow">Run JEPAminnow locally</div>

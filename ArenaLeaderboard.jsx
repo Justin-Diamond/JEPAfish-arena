@@ -1,12 +1,11 @@
 import { withMinnows } from "./minnow.js";
-import MinnowReplay from "./MinnowReplay";
+import { familyTest } from "./family-archive";
 import React, { useEffect, useState } from "react";
 import FourLeaderboard from "./FourLeaderboard";
 import { arenaName } from "./four-leaderboard";
 import "./arena-progress.css";
 
 export default function ArenaLeaderboard(props) {
-  const [replay, setReplay] = useState(null);
   const [profiles, setProfiles] = useState(null);
   const [legacy, setLegacy] = useState(null);
   useEffect(()=>{
@@ -114,14 +113,13 @@ export default function ArenaLeaderboard(props) {
           })}
         </div>
       )}
-      {replay && <MinnowReplay id={replay} close={()=>setReplay(null)} />}
       <FourLeaderboard
         event={props.event}
         data={status}
         showExperiments={!props.official}
         profiles={profiles}
         legacy={legacy}
-        filterGames={id=>/^(minnow|guppy)-/.test(String(id)) ? setReplay(String(id)) : props.filterGames(id)}
+        filterGames={id=>props.filterGames(familyTest(id) ?? id)}
       />
     </>
   );

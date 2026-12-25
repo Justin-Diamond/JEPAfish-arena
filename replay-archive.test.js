@@ -159,3 +159,27 @@ test("completed pairings wait for verified replay batches without inventing rows
   assert.equal(after.entries.get(900).games.length, 1);
   assert.equal(after.tests.length, before.tests.length);
 });
+
+test("family highlights resolve to the original Arena positions and replay numbers", async () => {
+  const { familyTest, familyMatch, familySource } = await import("./family-archive.js");
+  const { telemetry } = await import("./games.js");
+  const wins = JSON.parse(readFileSync("small-wins.json","utf8"));
+  for (const family of ["minnow","guppy"]) {
+    const text = gunzipSync(readFileSync("public/"+family+"/games.pgn.gz")).toString();
+    for (const win of wins.filter(g=>g.test.startsWith(family+"-"))) {
+      const id = familyTest(win.test);
+      assert.equal(familySource(id),family);
+      assert.equal(matchEvent(id),"long");
+      const games = familyMatch(text,id);
+      assert.equal(games.length,100);
+      const snapshot = games[win.game-1];
+      assert.equal(snapshot.id,id+"-"+win.game);
+      const game = telemetry(snapshot);
+      assert.equal(game.moves[win.ply].before,win.fen);
+      assert.equal(game.moves[win.ply].lan,win.move);
+      assert.ok(snapshot.names.includes(win.engine));
+    }
+  }
+  assert.equal(familyTest("minnow-35"),null);
+  assert.ok(!familySource(96035));
+});

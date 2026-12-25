@@ -44,7 +44,6 @@ import "./style.css";
 import "./game-explorer.css";
 import bestGames from "./best-games.json";
 import {familyWins as mainGames, winUrl} from "./family-wins";
-import MinnowReplay from "./MinnowReplay";
 import Home from "./Home";
 import "./replay.css";
 import { ReplayBar, MoveList, WatchLiveGame } from "./ReplayBar";
@@ -504,44 +503,29 @@ function useFeed() {
   }, []);
   return { live, status };
 }
-function BestGames({ replay, event }) {
-  const [selected, select] = state(() => event==="long" && mainGames.find(g =>
-    g.engine && g.test===routes.get("highlight") && g.game===Number(routes.get("game"))));
-  function closeHighlight(){
-    select(null);
-    if (routes.has("highlight")) history.replaceState(null,"","?games=best");
-  }
+function BestGames({ event }) {
   return (
     <div className="best-library">
-      {selected && <MinnowReplay id={selected.test} initialGame={selected.game} initialPly={selected.ply} close={closeHighlight}/>}
       {(event === "long" ? mainGames : bestGames).map(g => {
-        const {test,game,ply,fen,color,title,note,line,opponent,engine,elo,record}=g;
+        const {test,game,fen,color,title,note,opponent,engine,elo,record}=g;
         const href=winUrl(g);
         return (
-          <section className="best-win" key={test+"-"+game}>
+          <a href={href} className="best-win" key={test+"-"+game}>
             <div className="best-opponent">
               <EngineBadge name={opponent} compact />
               <strong>{opponent === "Lc0 0.32.1" ? "Leela Chess Zero" : opponent === "Stockfish 19 (2400)" ? "Stockfish 19 (2,400 setting)" : opponent} · {elo.toLocaleString("en-US")} Elo{event==="speed"?"*":""}</strong>
               <small>{color === "White" ? "1–0" : "0–1"}</small>
             </div>
-            <a href={href} onClick={event=>{
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-              event.preventDefault();
-              if (engine) { select(g); return; }
-              replay(test+"-"+game,ply);
-              window.scrollTo(0,0);
-            }}>
+            <div className="best-position">
               <div aria-hidden="true"><Diagram fen={fen} flip={color==="Black"} /></div>
               <div>
                 <small>{engine || "JEPAfish"} as {color} · Game {game} · {event === "long" ? "60 + 0.6" : "20 ms"}</small>
                 <h3>{title}</h3>
                 <p>{note}</p>
                 <p>Match · {record[0]} W · {record[1]} D · {record[2]} L</p>
-                <b><Play size={14} fill="currentColor"/> Watch from move {Math.floor(ply/2)+1}</b>
               </div>
-            </a>
-            <details><summary>Show the winning line</summary><p>{line}</p></details>
-          </section>
+            </div>
+          </a>
         );
       })}
     </div>
@@ -764,7 +748,6 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
         (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || event.button !== 0)
       )
         return;
-      event.preventDefault();
       try {
         sessionStorage.setItem(
           returnKey,
@@ -773,6 +756,8 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
       } catch {
         /* Replay is available without session storage. */
       }
+      if (href) return;
+      event.preventDefault();
       click();
     }
     const opening = v.opening || "Unknown opening";
@@ -842,7 +827,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
       <article className="game-explorer" ref={top}>
         <div className="gx-top">
           <h2>
-            {best ? (event==="long" ? "JEPAfish family wins · 60 + 0.6" : "JEPAfish wins · 20 ms") : trial ? (trial.scope==="calibration" ? "Rating calibration #" : "Experimental match #") + trial.id : reference
+            {best ? (event==="long" ? "JEPAfish family wins · 60 + 0.6" : "JEPAfish wins · 20 ms") : trial ? (trial.scope==="calibration" ? "Rating calibration #" : trial.scope==="family" ? "Arena match #" : "Experimental match #") + trial.id : reference
               ? "Rating calibration"
               : extra
                 ? "Supplemental games"
@@ -872,7 +857,7 @@ function GameExplorer({ games, live, open, replay, tests, filter, setFilter, fie
             </div>
           )}
         </div>
-        {best ? <BestGames replay={replay} event={event}/> : <>
+        {best ? <BestGames event={event}/> : <>
         <div className="gx-filters">
           {official ? (
             <>
@@ -1231,7 +1216,7 @@ function App() {
     [playbackRate, setPlaybackRate] = state(1),
     [catalogue, B] = state(null),
     [filter, setFilter] = state(
-      official && requested === "best" ? "best" : initialTest || (isSupplement(requested) ? "lewm" : fieldFilter),
+      official && (requested === "best" || query.get("from") === "best") ? "best" : initialTest || (isSupplement(requested) ? "lewm" : fieldFilter),
     ),
     [field, setField] = state(
       view === "all" || participantKeys.includes(view)
@@ -1344,7 +1329,8 @@ function App() {
             (Number(query.get("test"))===game.testId && Number(query.get("game"))===game.gameNumber &&
               /^[1-9]\d{0,2}$/.test(query.get("feature")) ? "&feature="+query.get("feature") : "") +
             (query.get("view") === "projection" ? "&view=projection" : "") +
-            (query.get("overview") === "1" ? "&overview=1" : ""),
+            (query.get("overview") === "1" ? "&overview=1" : "") +
+            (filter === "best" ? "&from=best" : ""),
         );
       open(game);
       window.scrollTo(0,0);
@@ -1668,6 +1654,12 @@ function App() {
       )}
     </main>
   );
+}
+// Existing paper links use the original highlight keys.
+const legacy = new URLSearchParams(location.search);
+if (legacy.has("highlight")) {
+  const win = mainGames.find(g => g.test === legacy.get("highlight") && g.game === Number(legacy.get("game")));
+  if (win) history.replaceState(null, "", winUrl(win));
 }
 const routes = new URLSearchParams(location.search);
 if (routes.get("minnow") === "1") {

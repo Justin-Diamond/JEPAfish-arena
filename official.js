@@ -1,3 +1,4 @@
+import { familySource, familyMatch } from "./family-archive.js";
 // Pages has no OpenBench database. Keep each audited collection separate.
 import report from "./championship.json";
 import { archiveFrames, archivePage, entrantKeys, playerKey, matchEvent } from "./games.js";
@@ -180,11 +181,34 @@ export async function allTests(event) {
   return (await findCatalogue(null, event)).tests;
 }
 
+// Keep the current match available for next/previous and the Games list.
+let cachedFamily;
+function readFamily(testId) {
+  if (cachedFamily?.testId === testId) return cachedFamily.games;
+  const games = (async () => {
+    const response = await fetch(import.meta.env.BASE_URL + familySource(testId) + "/games.pgn.gz");
+    if (!response.ok) throw Error("Archive unavailable");
+    const text = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).text();
+    return familyMatch(text, testId);
+  })().catch(error => {
+    if (cachedFamily?.games === games) cachedFamily = null;
+    throw error;
+  });
+  cachedFamily = {testId, games};
+  return games;
+}
+
 export async function listGames(test, offset, outcome, event) {
   if (!official)
     return (
       await fetch("/api/replays?test=" + test + "&offset=" + offset)
     ).json();
+  if (familySource(test)) {
+    const games = await readFamily(+test);
+    const [dev,base] = games[0].names;
+    const trial = {id:+test, dev, base, games:games.length, scope:"family"};
+    return {...archivePage({tests:[trial], games}, test, offset, outcome), trial};
+  }
   if (isCalibration(test)) {
     const games = await (reference ??= read("games", "calibration").catch(
       (err) => {
@@ -262,6 +286,11 @@ export async function getGame(id) {
     item = await read("historic");
   } else {
     const [testId, gameNumber] = id.split("-").map(Number);
+    if (familySource(testId)) {
+      const game = (await readFamily(testId))[gameNumber-1];
+      if (!game || game.id !== id) throw Error("Unknown game");
+      return game;
+    }
     if (isCalibration(testId)) {
       entry = calibrationEntry;
     } else if (testId < 497) {
