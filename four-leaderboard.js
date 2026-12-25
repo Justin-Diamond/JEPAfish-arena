@@ -80,7 +80,7 @@ export function standings(data, selected, showVariants = true) {
     counts.pairings === counts.expectedPairings &&
     rows.every((r) => Number.isFinite(r.rank) && Number.isFinite(r.elo));
   // Visibility affects only the list. All published ranks, games and totals stay intact.
-  const visible = data.family ? [...rows,...data.variants] : data.variants ? (showVariants ? [...rows, ...data.variants] : rows) : rows.filter(row => showVariants || !isVariant(row.name));
+  const visible = data.family ? [...rows,...data.variants.filter(row => !row.archivedPolicy || showVariants)] : data.variants ? (showVariants ? [...rows, ...data.variants] : rows) : rows.filter(row => showVariants || !isVariant(row.name));
   const subject = visible.find((row) => row.name === selected);
   const names = (a, b) =>
     arenaName(a.name).localeCompare(arenaName(b.name), "en");

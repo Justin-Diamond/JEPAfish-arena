@@ -101,7 +101,7 @@ test("flagship controls and Tiny players keep their own names and score sources"
     ["JEPAfish 384 (1M)","JEPAfish","fish"],
     ["Benchmark NNUE 384 (1M)","NNUE Benchmark","benchmark"],
     ["Blind Benchmark NNUE","Latent NNUE","blindBenchmark"],
-    ["Searchless JEPAfish","Tiny Searchless JEPAfish","fish"],
+    ["Searchless JEPAfish","Searchless JEPAfish","fish"],
   ];
   for(const [raw,publicName,model] of checks){
     const p=matchPlayer(raw,true);

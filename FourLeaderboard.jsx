@@ -349,12 +349,17 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
   };
   // Direct profile links can open an otherwise hidden engine without changing
   // the saved preference. The same is true for its head-to-head view.
-  const expanded = showVariants || (data?.variants ? data.variants.some(r => r.name === field || r.name === profile?.name) : isVariant(field) || isVariant(profile?.name));
+  const expanded = showVariants || (data?.variants ? data.variants.some(r => (!data.family || r.archivedPolicy) && (r.name === field || r.name === profile?.name)) : isVariant(field) || isVariant(profile?.name));
   const toggleVariants = () => {
     if (expanded) {
-      setFamily(false);
-      if (isVariant(field)) setField("");
-      if (isVariant(profile?.name)) close();
+      if (data.family) {
+        if (data.variants.some(r=>r.archivedPolicy && r.name===field)) setField("");
+        if (profile?.archivedPolicy) close();
+      } else {
+        setFamily(false);
+        if (isVariant(field)) setField("");
+        if (isVariant(profile?.name)) close();
+      }
     }
     saveVariants(!expanded);
   };
@@ -416,6 +421,11 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
               JEPAfish vs field
             </button>
           )}
+          {standard && data.variants?.some(r=>r.archivedPolicy) && (
+            <button type="button" aria-pressed={expanded} onClick={toggleVariants}>
+              {expanded ? "Hide variants" : "Show variants"}
+            </button>
+          )}
           <label className={subject ? "four-selector is-active" : "four-selector"}>
             {subject && (
               <span aria-hidden="true">
@@ -463,7 +473,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
                 : visible.length + " of " + data.rows.length + " engines"}
             </strong>
             <span>
-              {data.variants ? "Each pair uses the same evaluator architecture, training games and search. Only the JEPA side trains with a predictive task." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
+              {data.variants ? "Each JEPA and NNUE pair shares its evaluator architecture, training games and search." : "Select a column to sort, a name for its profile or the arrow for head-to-head records."}
             </span>
           </>
         )}
@@ -571,6 +581,7 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
           </details>
         )}
         {data.variants && "The main field has 17 external engines and the JEPAfish pair. Minnow and Guppy are each rated against the same external field and their own benchmark. "}
+        {standard && expanded && data.family && "Searchless and Oracle retain their archived ratings from 1,700 games each against the 17 external engines. They do not change the main ratings. "}
         {!data.variants && !expanded && "Ranks and overall records include all " + data.rows.length + " tournament engines. "}
         {counts.historicalPairings > 0 &&
           count(counts.historicalPairings) +

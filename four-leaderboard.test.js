@@ -411,6 +411,15 @@ test("The family leaderboard exposes exactly three complete pairs and no pilot r
   const data=withMinnows(withMinnows(field,minnowStudy),guppy,"guppy");
   const visible=standings(data,"",false).visible;
   assert.equal(visible.length,23);
+  const expanded=standings(data,"",true).visible;
+  assert.deepEqual(expanded.filter(r=>!visible.includes(r)).map(r=>r.name).sort(),["Oracle JEPAfish","Searchless JEPAfish"]);
+  for(const name of ["Oracle JEPAfish","Searchless JEPAfish"]){
+    const {subject,rows}=standings(data,name,true);
+    assert.equal(subject.elo,summary.rated.variantRatings[name]);
+    assert.equal(subject.games,1700);
+    assert.equal(rows.length,17);
+    assert.ok(rows.every(r=>["External","Policy"].includes(r.engine.group)));
+  }
   assert.equal(data.provisional,false);
   assert.equal(visible.some(r=>r.name.startsWith("Super ")||r.name.startsWith("Blind ")),false);
   for (const [a,b,params,games] of [[FISH,"Benchmark NNUE 384 (1M)",148033,1000000],
