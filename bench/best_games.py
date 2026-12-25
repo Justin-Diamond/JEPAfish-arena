@@ -127,11 +127,15 @@ def panel(v):
     start = f'./?test={v["test"]}&amp;game={v["game"]}&amp;ply={v["ply"]}'
     opp = "Stockfish 19 (2,400 setting)" if v["test"] in (840,876) else "Leela Chess Zero" if v["test"]==875 else escape(v["opponent"])
     summary = "–".join(str(x) for x in v["record"])
-    prefix = f'{opp} ({v["elo"]:,}{v.get("mark","")}) · JEPAfish as {v["color"]}'
+    prefix = f'{opp} ({v["elo"]:,}{v.get("mark","")}) · {v.get("engine","JEPAfish")} as {v["color"]}'
+    archive = f'./?games={v["test"]}'
+    if "engine" in v:
+        start = f'./?games=best&amp;highlight={v["test"]}&amp;game={v["game"]}'
+        archive = f'./{v["test"].split("-")[0]}/games.pgn.gz'
     return f"""<figure class="boards highlight">{picture}<div><h3>{escape(v['title'])}</h3>
     <p class="byline">{prefix} · {summary}</p>
     <p>{escape(v['note'])}</p><p class="big">{escape(v['line'])}</p>
-    <a href="{start}">Replay game {v['game']}</a> · <a href="./?games={v['test']}">All 100 games</a></div></figure>"""
+    <a href="{start}">Replay game {v['game']}</a> · <a href="{archive}">{"Event PGN" if "engine" in v else "All 100 games"}</a></div></figure>"""
 
 
 def report_games():

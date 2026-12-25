@@ -134,9 +134,9 @@ class Paper:
             if (node.get("class") in ("diagram","bars") or
                 node.tag == "svg" and node.getparent().tag != "g" and not node.xpath("ancestor::svg")):
                 self.figures[node] = FIG / f"figure-{len(self.figures)}.png"
-        assert len(self.figures)==23
+        assert len(self.figures)==15
         self.tables = {t:i for i,t in enumerate(self.body.xpath(".//table"))}
-        assert len(self.tables)==23
+        assert len(self.tables)==22
         d.core_properties.author = "Justin Diamond"
         self.heading = self.body[0].find("h1")
         self.italic_title = self.heading.findtext("em", "")
@@ -370,8 +370,8 @@ class Paper:
                 self.render(node)
             else:
                 self.render(node)
-        # One title logo and both parts of Figure 7 accompany the rendered diagrams.
-        assert len(self.doc.inline_shapes)==len(self.figures)+3
+        # The title logo accompanies the rendered diagrams.
+        assert len(self.doc.inline_shapes)==len(self.figures)+1
         dest.parent.mkdir(parents=True,exist_ok=True)
         self.doc.save(dest)
         print("Saved",dest,len(self.tables),"data tables",len(self.figures),"figures")

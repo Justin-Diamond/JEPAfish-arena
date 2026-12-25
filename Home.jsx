@@ -6,7 +6,7 @@ import { logoFor, initialsFor } from "./badges";
 import { showSpeedLeaderboard } from "./games";
 import archive from "./family-summary.json";
 import games from "./best-games.json";
-import mainGames from "./best-games-long.json";
+import {familyWins as mainGames, winUrl} from "./family-wins";
 import copy from "./home-copy.json";
 import "./home.css";
 import EngineDiagram from "./EngineDiagram";
@@ -67,12 +67,12 @@ function Highlights(){
       <a href="./?games=best">All {mainGames.length} Main Arena highlights <ArrowRight size={17}/></a></div>
     <div className="home-picks">{mainGames.map(g=>{
       const mark = logoFor(g.opponent);
-      return <a href={url(g)} key={g.test+"-"+g.game}>
+      return <a href={winUrl(g)} key={g.test+"-"+g.game}>
         <div className="pick-title"><span>{mark?<img src={mark} alt=""/>:initialsFor(g.opponent)}</span>
-          <b>vs {g.test === 1051 ? "Leela Chess Zero" : g.test === 981 ? "Stockfish 19 · 2,400" : g.opponent}</b><ArrowUpRight size={19}/></div>
+          <b>{g.engine || "JEPAfish"} vs {g.opponent === "Lc0 0.32.1" ? "Leela Chess Zero" : g.opponent} · {g.elo.toLocaleString("en-US")}</b><ArrowUpRight size={19}/></div>
         <h3>{g.title}</h3>
         <p>{g.note}</p>
-        <small>{g.color} to move <span>{g.color==='White'?'1–0':'0–1'}</span></small>
+        <small>60 + 0.6 · {g.color} to move <span>{g.color==='White'?'1–0':'0–1'}</span></small>
       </a>
     })}</div>
     <a className="home-text-link" href="./?games=best&event=speed">Explore {games.length} Speed Chess highlights <ArrowRight size={17}/></a>

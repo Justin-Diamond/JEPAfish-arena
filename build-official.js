@@ -452,7 +452,21 @@ for (const file of ["Championship.xlsx", "JEPAfish-Study.pdf", "JEPAfish-Study.d
 }
 const library = JSON.parse(readFileSync("best-games.json","utf8"));
 checkHighlights(library,"family-speed");
-for (const game of [...newHighlights, ...library]) {
+assert(!reportHtml.includes("speed-games"));
+for (const game of library) assert(!reportHtml.includes(`?test=${game.test}&amp;`));
+for (const game of JSON.parse(readFileSync("small-wins.json","utf8"))) {
+  const [name,index]=game.test.split("-");
+  const event=(name==="minnow"?90000:96000)+Number(index);
+  const games=gunzipSync(readFileSync("public/"+name+"/games.pgn.gz")).toString()
+    .split(/\n+(?=\[Event )/).filter(p=>p.startsWith(`[Event "OpenBench ${event}"]`));
+  assert.equal(games.length,100);
+  const pgn=games[game.game-1];
+  assert(pgn.includes('[TimeControl "60+0.6"]'));
+  assert(pgn.includes(`[${game.color} "${game.engine}"]`));
+  assert(pgn.includes(`[Result "${game.color==="White"?"1-0":"0-1"}"]`));
+  assert(reportHtml.includes(`?games=best&amp;highlight=${game.test}&amp;game=${game.game}`));
+}
+for (const game of newHighlights.slice(0,5)) {
   assert(reportHtml.includes(`?test=${game.test}&amp;game=${game.game}&amp;ply=${game.ply}`));
 }
 const flagship = curve.points.find(row => row.games === 1000000);

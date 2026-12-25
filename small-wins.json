@@ -1,0 +1,59 @@
+[
+  {
+    "engine": "JEPAminnow",
+    "test": "minnow-21",
+    "game": 14,
+    "ply": 103,
+    "color": "Black",
+    "fen": "8/1p1r3p/5p2/2p5/5p1P/7K/5kP1/8 b - - 2 52",
+    "line": "52...h5 53. Kh2 Rd1 54. g4 fxg3+ 55. Kh3 Rh1#",
+    "move": "h7h5",
+    "record": [
+      19,
+      8,
+      73
+    ],
+    "opponent": "Lc0 0.32.1",
+    "elo": 2596,
+    "title": "En passant with check",
+    "note": "After 54.g4, the f-pawn takes en passant. The check drives the king to h3, where the rook mates down the h-file."
+  },
+  {
+    "engine": "JEPAguppy",
+    "test": "guppy-23",
+    "game": 31,
+    "ply": 72,
+    "color": "White",
+    "fen": "4r3/6R1/7p/R2Bp2k/4P2P/5Kp1/5P2/1r6 w - - 0 37",
+    "line": "37. Bf7+ Kxh4 38. Bxe8 h5 39. Rxe5 gxf2 40. Rxh5#",
+    "move": "d5f7",
+    "record": [
+      1,
+      4,
+      95
+    ],
+    "opponent": "Stockfish 19 (2400)",
+    "elo": 2328,
+    "title": "A check wins the rook",
+    "note": "The bishop checks on f7 and takes the rook on e8. Guppy then mates one move before Black can promote."
+  },
+  {
+    "engine": "JEPAminnow",
+    "test": "minnow-0",
+    "game": 96,
+    "ply": 63,
+    "color": "Black",
+    "fen": "3r3k/pp4pp/8/8/1P4P1/P5PK/1q2r2P/7R b - - 1 32",
+    "line": "32...g5 33. a4 Rdd2 34. a5 Rxh2+ 35. Rxh2 Rxh2#",
+    "move": "g7g5",
+    "record": [
+      28,
+      42,
+      30
+    ],
+    "opponent": "NNUE Minnow Benchmark",
+    "elo": 2383,
+    "title": "Two rooks on the second rank",
+    "note": "The first rook takes on h2 with check. White captures it, and the second rook follows to give mate."
+  }
+]
