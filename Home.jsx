@@ -80,7 +80,7 @@ function Highlights(){
 }
 
 export default function Home(){
-  useEffect(()=>{document.title="JEPAfish · Interpretable chess engines and ultralight JEPAminnow";
+  useEffect(()=>{document.title="JEPAfish · Predictive learning for chess evaluation";
     if (location.hash === "#minnow") document.getElementById("minnow")?.scrollIntoView();
   },[]);
   return <main className="home">
@@ -88,60 +88,69 @@ export default function Home(){
     <div className="home-inner">
       <div className="home-hero">
         <div className="home-intro">
-          <div className="home-eyebrow">The JEPAfish family · Flagship</div>
           <h1><img alt="" width="96" height="96" src="./jepafish-320.webp"/><span>JEPA<i>fish</i></span></h1>
-          <p>
-            <strong>{copy.tagline}</strong>{" "}
-            {copy.intro}{" "}
-            <a href="https://en.wikipedia.org/wiki/Self-supervised_learning#Joint-Embedding_and_Predictive_Architectures">
-              {copy.jepa}
-            </a>{" "}
-            {copy.purpose}{" "}
-            Our ultralight <a href="#minnow">JEPAminnow</a> reaches 2,403 Arena Elo with just 9,253 parameters.
-          </p>
-          <div className="home-cta">
-            <a href="./?play=1"><Swords size={20}/>Challenge JEPAfish</a>
-            <a href="#minnow">Explore JEPAminnow <ArrowRight size={16}/></a>
+          <p><strong>{copy.tagline}</strong>{copy.intro}</p>
+          <div className="home-method">
+            <div className="home-eyebrow">How JEPA works</div>
+            <p>A <a href="https://en.wikipedia.org/wiki/Self-supervised_learning#Joint-Embedding_and_Predictive_Architectures">{copy.jepa}</a> {copy.purpose}</p>
+            <p>We check the prediction against the position actually reached in the game. Prediction errors update the same weights that score the current position. During play, the engine keeps the trained evaluator and drops the predictor.</p>
           </div>
-          <div className="home-quick-links">
+          <div className="home-cta">
+            <a href="#family">Meet the engines <ArrowRight size={17}/></a>
+            <a href={report}><FileText size={17}/>Read the paper</a>
+          </div>
+        </div>
+        <Tactic/>
+      </div>
+      <div className="home-family" id="family">
+        <div className="home-heading">
+          <h2>The JEPAfish family</h2>
+          <a href="./?leaderboard=1">Arena results <ArrowRight size={16}/></a>
+        </div>
+        <div className="family-pair">
+          <section className="family-model" aria-labelledby="flagship-title">
+            <div className="home-eyebrow">Interpretable flagship</div>
+            <h3 id="flagship-title"><img src={logoFor("JEPAfish")} width="48" height="48" alt=""/>JEPA<i>fish</i></h3>
+            <dl className="home-facts">
+              <div><dt>Arena Elo</dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
+              <div><dt>Parameters</dt><dd>148,033</dd></div>
+              <div><dt>Training games</dt><dd>1 million</dd></div>
+            </dl>
+            <p>Our strongest engine combines a JEPA-trained chess evaluator with alpha-beta search. You can inspect 12 named neurons per side, including material, space, activity and king safety.</p>
+            <p>Another 180 neurons per side learn patterns without labels. <a href="#ed-title">Explore the 384 neurons <ArrowRight size={14}/></a></p>
+            <div className="home-cta">
+              <a href="./?play=1"><Swords size={18}/>Challenge JEPAfish</a>
+            </div>
             <div className="home-download">
               <a href="./JEPAfish-Windows-x64.zip" download><Download size={16}/>Download JEPAfish</a>
               <span>Windows x64 · 1.26 MB executable</span>
             </div>
-            <a className="home-mobile-explore" href="#ed-title">Explore the 384 neurons <ArrowRight size={16}/></a>
-          </div>
-          <dl className="home-facts">
-            <div><dt><a href="#arena-results">Est. Arena Elo</a></dt><dd>{field.elo.toLocaleString("en-US")}</dd></div>
-            <div><dt>Parameters</dt><dd>148,033</dd></div>
-            <div><dt>Engine file size</dt><dd>{(field.engineBytes / 1e6).toFixed(2)} MB</dd></div>
-          </dl>
+          </section>
+          <section id="minnow" className="family-model home-minnow" aria-labelledby="minnow-title">
+            <div className="home-eyebrow">Most efficient · Ultralight</div>
+            <h3 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt=""/>JEPA<i>minnow</i></h3>
+            <dl className="home-facts">
+              <div><dt>Arena Elo</dt><dd>2,403</dd></div>
+              <div><dt>Parameters</dt><dd>9,253</dd></div>
+              <div><dt>Training games</dt><dd>20,000</dd></div>
+            </dl>
+            <p>Minnow reached 2,403 Elo with 93.7% fewer parameters and 98% fewer training games than JEPAfish. Its 12 neurons per side learn without heuristic labels.</p>
+            <p>Across ten training runs, Minnow averaged 3.33 centipawns less evaluation error than its matched NNUE. Its 20 Elo lead over the 2,383-rated benchmark was inconclusive.</p>
+            <div className="home-cta">
+              <a href="./?play=1&opponent=minnow"><Swords size={18}/>Challenge JEPAminnow</a>
+            </div>
+            <div className="home-download">
+              <a href="./minnow/JEPAminnow-Linux.zip" download><Download size={16}/>Download JEPAminnow</a>
+              <span>Linux x86-64 · 179 kB executable</span>
+            </div>
+          </section>
         </div>
-        <Tactic/>
       </div>
-      <section id="minnow" className="home-minnow" aria-labelledby="minnow-title">
-        <div>
-          <div className="home-eyebrow">Ultralight · 179 kB Linux engine</div>
-          <h2 id="minnow-title"><img src={logoFor("JEPAminnow")} width="48" height="48" alt="" />JEPA<i>minnow</i></h2>
-          <p><strong>2,403 Arena Elo with just 20,000 training games.</strong> JEPAminnow finishes 284 Elo behind JEPAfish with roughly one-sixteenth the parameters and 98% fewer training games. All 12 neurons per side learn without heuristic labels.</p>
-          <p>Across ten training seeds, JEPAminnow averaged 3.33 centipawns less evaluation error than its matched NNUE. Its 20 Elo lead in the Arena was inconclusive.</p>
-          <div className="home-cta">
-            <a href="./?play=1&opponent=minnow"><Swords size={18}/>Challenge JEPAminnow</a>
-          </div>
-        </div>
-        <div className="minnow-scale">
-          <div className="minnow-scale-title">Evaluator parameters · 93.7% fewer in Minnow</div>
-          <div className="minnow-count">JEPAminnow <b>9,253</b></div>
-          <div className="minnow-track"><i style={{width:"6.25%"}}/></div>
-          <div className="minnow-count">JEPAfish <b>148,033</b></div>
-          <div className="minnow-track"><i/></div>
-          <a href="./minnow/JEPAminnow-Linux.zip" download>Download JEPAminnow · Linux x86-64 <Download size={15}/></a>
-        </div>
-      </section>
       <section className="home-guppy" aria-labelledby="guppy-title">
         <img src={logoFor("JEPAguppy")} alt="" width="44" height="44"/>
         <div>
           <h2 id="guppy-title">JEPA<i>guppy</i></h2>
-          <p>Minnow’s interpretable cousin reached 1,987 Arena Elo. It labels all 12 neurons per side and has the same 9,253 parameters. It trained on just 10,000 games, half as many as Minnow.</p>
+          <p>Guppy reached 1,987 Arena Elo with the same 9,253 parameters and just 10,000 training games. All 12 neurons per side track named chess concepts. Guppy averaged 3.54 centipawns less error than its labeled NNUE benchmark, though unlabeled models scored positions more accurately overall at 10,000 games.</p>
         </div>
         <a className="home-text-link" href="./?play=1&opponent=guppy">Challenge JEPAguppy <ArrowRight size={16}/></a>
       </section>
