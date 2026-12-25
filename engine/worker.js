@@ -4,10 +4,10 @@
 
 const requestModel = new URL(self.location.href).searchParams.get("model");
 const guppy = requestModel === "guppy";
-const minnow = guppy || requestModel === "minnow";
-const liveWindow = self.jepaOpponent !== "baseline" && ["jepafish","benchmark"].includes(requestModel);
+const minnow = guppy || ["minnow","nnue-minnow","nnue-guppy"].includes(requestModel);
+
 const compact384 = self.jepaOpponent !== "baseline" &&
-  (liveWindow || requestModel === "384" || requestModel === "benchmark384");
+  ["384","benchmark384","jepafish","benchmark"].includes(requestModel);
 let engine;
 let output = "";
 const utf8 = new TextDecoder();
@@ -66,14 +66,15 @@ async function loadFile(name, expected) {
 
 async function start() {
   const baseline = self.jepaOpponent === "baseline";
-  const model = guppy ? "../minnow/JEPAguppy.nnue" : minnow ? "../minnow/JEPAminnow.nnue" : compact384
+  const model = requestModel === "nnue-minnow" ? "../minnow/NNUEminnow.nnue" :
+    requestModel === "nnue-guppy" ? "../minnow/NNUEguppy.nnue" : guppy ? "../minnow/JEPAguppy.nnue" : minnow ? "../minnow/JEPAminnow.nnue" : compact384
     ? (["benchmark384","benchmark"].includes(requestModel) ? "Benchmark-384.nnue" : "JEPAfish-384.nnue")
     : (baseline ? "hq-baseline.nnue" : "JEPAfish-v1.nnue");
-  const wasm = minnow ? "../minnow/JEPAminnow.wasm" : liveWindow ? "JEPAfish-live.wasm" : compact384 ? "JEPAfish-384.wasm" : baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm";
+  const wasm = minnow ? "../minnow/JEPAminnow.wasm" : compact384 ? "JEPAfish-384.wasm" : baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm";
   const [module, net, pred] = await Promise.all([
     loadFile(wasm),
     loadFile(model, minnow ? 37812 : compact384 ? 604452 : 805924),
-    requestModel === "jepafish" && liveWindow ? loadFile("JEPAfish-live.pred",198400) :
+
       minnow || baseline || compact384 ? null : loadFile(model + ".pred", 793344),
   ]);
   const { instance } = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: wasi });

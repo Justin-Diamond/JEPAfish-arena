@@ -1,0 +1,19 @@
+opponent,estimated_elo,wins,draws,losses,score_pct,lo95,hi95,game_list
+Stockfish 19,3628.46,0,1,99,0.5,0.0,1.5,https://jepafish.com/?games=1037
+PlentyChess 8,3599.27,0,1,99,0.5,0.0,1.5,https://jepafish.com/?games=1121
+Reckless 0.9.0,3595.86,0,2,98,1.0,0.0,2.5,https://jepafish.com/?games=1093
+Berserk 14,3568.46,0,1,99,0.5,0.0,1.5,https://jepafish.com/?games=1107
+Stormphrax 8,3562.21,0,1,99,0.5,0.0,1.5,https://jepafish.com/?games=1144
+RubiChess 20240817,3507.05,0,1,99,0.5,0.0,1.5,https://jepafish.com/?games=1143
+Arasan 26.1,3471.19,0,3,97,1.5,0.0,3.5,https://jepafish.com/?games=1142
+Koivisto 9,3435.96,0,2,98,1.0,0.0,2.5,https://jepafish.com/?games=1065
+Smallbrain 7,3192.04,0,4,96,2.0,0.5,4.0,https://jepafish.com/?games=995
+Weiss 2,3026.08,1,15,84,8.5,5.0,12.0,https://jepafish.com/?games=1009
+NNUE Benchmark,2709.23,22,50,28,47.0,40.5,53.0,https://jepafish.com/?games=1135
+Lc0 0.32.1,2602.37,59,20,21,69.0,61.0,76.5,https://jepafish.com/?games=1051
+TinyPawn Goliath,2318.13,82,16,2,90.0,84.0,95.0,https://jepafish.com/?games=1023
+Stockfish 19 (2400),2316.46,82,8,10,86.0,79.0,92.5,https://jepafish.com/?games=981
+TinyPawn David,2137.34,97,3,0,98.5,96.5,100.0,https://jepafish.com/?games=1079
+ChessDux,1189.23,100,0,0,100.0,100.0,100.0,https://jepafish.com/?games=1145
+ChessJEPA Difference,1185.79,100,0,0,100.0,100.0,100.0,https://jepafish.com/?games=1147
+LeWM-Chess,1181.21,100,0,0,100.0,100.0,100.0,https://jepafish.com/?games=1146
