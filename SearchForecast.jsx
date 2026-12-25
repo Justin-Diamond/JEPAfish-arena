@@ -294,7 +294,7 @@ function ForecastPanel({
           {recordedOnly && rootLabel ? (
             <span className="sf-player">
               {playerName}
-              <small>{line?.recomputed ? "Recomputed" : "Recorded line"} · {rootLabel}</small>
+              <small>{line?.recomputed==="matched" ? "Reconstructed" : line?.recomputed ? "Recomputed" : "Recorded line"} · {rootLabel}</small>
             </span>
           ) : recordedOnly ? (
             <span>

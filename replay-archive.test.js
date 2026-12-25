@@ -213,7 +213,9 @@ test("Saved family searches follow the right side and never replace match report
       for (const [key,entry] of Object.entries(data)) {
         assert.equal(Math.floor((Number(key.split("-")[0])-start+1)/12),batch);
         ids.add(key);
-        assert.ok(entry.lines.every(line=>/^[1-6] \d+( [a-h][1-8][a-h][1-8][qrbn]?)+$/.test(line)));
+        assert.equal(entry.matched.length,entry.lines.length);
+        assert.ok(/^[01]+$/.test(entry.matched));
+        assert.ok(entry.lines.every(line=>/^[1-9]\d* \d+( [a-h][1-8][a-h][1-8][qrbn]?)+$/.test(line)));
       }
       const testId=start+[0,11,33][batch];
       const games=familyMatch(pgn,testId);
@@ -226,6 +228,7 @@ test("Saved family searches follow the right side and never replace match report
         const ply=16+side;
         const root=replayRoot(game,ply);
         assert.equal(root.analysis.saved,true);
+        if (root.analysis.matched) assert.equal(root.analysis.pv[0],game.moves[ply].lan);
         assert.equal(root.frames[0].fen,game.positions[ply]);
         assert.equal(root.frames[1].move.lan,root.analysis.pv[0]);
         assert.deepEqual(root.report,recordedRoot(game,ply).report);

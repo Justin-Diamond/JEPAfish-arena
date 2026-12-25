@@ -92,7 +92,7 @@ export function replayRoot(game,index) {
   const before=game.positions[index];
   const frames=principalFrames(before,{before,move:pv[0],info:{pv}});
   if(frames.length<2) return root;
-  return {...root,frames,analysis:{depth:+depth,nodes:+nodes,pv,ply:index,saved:true}};
+  return {...root,frames,analysis:{depth:+depth,nodes:+nodes,pv,ply:index,saved:true,matched:data.matched?.[Math.floor(index/2)]==="1"}};
 }
 
 export function reportConcepts(current) {

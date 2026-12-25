@@ -171,7 +171,7 @@ export function MatchPanels({variation,fen, players, roots, flip, controls, repo
     const report=analysis ?? root.report;
     const id=fen+" / "+side+" / "+report?.pv;
     const step=frames[cursors[id]] ? cursors[id] : frames.length-1;
-    return {frames,step,recomputed:analysis?.saved ? "saved" : analysis ? "browser" : null,position:frames[step].fen,side,depth:report?.depth,nodes:report?.nodes,
+    return {frames,step,recomputed:analysis?.matched ? "matched" : analysis?.saved ? "saved" : analysis ? "browser" : null,position:frames[step].fen,side,depth:report?.depth,nodes:report?.nodes,
       choose:next=>{prefer({fen,side});setCursors(prev=>({...prev,[id]:next}))},ply:report?.ply};
   });
   const focus=lines.find(l=>l.side===(preferred?.fen===fen ? preferred.side : Number(fen.split(" ")[1]==="b"))) ?? lines[0];

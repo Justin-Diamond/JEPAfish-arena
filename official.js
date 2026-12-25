@@ -78,7 +78,7 @@ let index, listings, extras, reference;
 const examples = new Map();
 async function read(name, root = "official") {
   const response = await fetch(
-    import.meta.env.BASE_URL + root + "/" + name + ".bin",
+    import.meta.env.BASE_URL + root + "/" + name + ".bin" + (String(name).startsWith("search-") ? "?nodes=1" : ""),
     root === "arena384" && ["long", "index", "pilots", "calibrations", "reference"].includes(name)
       ? { cache: "no-store" }
       : undefined,

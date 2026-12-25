@@ -30,8 +30,22 @@ Run `python engine/minnow/build_guppy.py` for the native pair. Replay both sides
 
 ## Arena replay analysis
 
-The 60+0.6 PGNs contain results, moves and search statistics. They omit the principal variations. To rebuild the separate replay lines on Linux with GCC and AVX2, run `python engine/minnow/replay.py` from the repository root. The script uses the published JEPAminnow and JEPAguppy weights and the same search code as the native engines.
+The original 60+0.6 PGNs preserve the played moves, scores, depth, selective depth and node counts. They omit the principal variations. The extra files in this release hold separate analysis and leave the games and ratings unchanged.
 
-Each engine analyzes the position before every one of its moves, including book positions, with the preceding moves in history. It starts each game with an empty 16 MiB table and keeps it between turns. The first pass searches up to depth 6 or 12,000 nodes. A separate pass revisits lines shorter than four plies with up to 60,000 nodes. The script checks each variation for legality. The search never sees future game moves. This analysis can differ from the original timed decision and has no effect on match results or ratings.
+For the original searches, start a fresh native JEPAminnow or JEPAguppy process per game, set the hash to 16 MiB and issue `ucinewgame`. Replay the moves from the standard start. On each of the engine’s turns with a search report, pass the history up to that position and issue `go nodes N` with that report’s node count. Keep the engine alive between turns to preserve its transposition table and search history. Book moves enter the history without a search. The engine receives no future moves. The actual move is used to verify the resulting line.
 
-Each gzip JSON file `public/{minnow,guppy}/search-{0,1,2}.bin` holds six matches indexed by event and game number. For side 0 (White) or 1 (Black), entry i starts at ply 2i + side. Each line contains the completed depth, node count and UCI moves. Arena shows the rest of the preceding variation only if its first move matches the game. When a line is missing it can search the displayed board locally with the matching WebAssembly engine.
+* **Reconstructed** means the search agreed on the first move, score, depth, selective depth and node count. Each continuation is checked for legal moves. Later moves in the original search line were never logged and cannot be verified independently.
+* **Recomputed** identifies separate analysis of positions without a matched report. This includes book positions. The offline fallback uses up to six plies or 12,000 nodes and revisits short lines in a separate pass with up to 60,000 nodes. If the preceding variation starts with the played move, Arena can show its remaining moves. Otherwise the browser can analyze the current position with the same WebAssembly engine as Play.
+
+Each gzip JSON file `public/{minnow,guppy}/search-{0,1,2}.bin` holds six matches keyed by event and game number. For side 0 (White) or 1 (Black), entry i starts at ply 2i + side. Each line contains completed depth, node count and UCI moves. The corresponding character of `matched` is 1 for a reconstructed search and 0 for separate analysis.
+
+### Reproduction
+
+On Linux with GCC, AVX2 and Python 3.12 with python-chess, run these commands at the repository root. The full searches take many CPU hours. The final command caches one JSON file per game in the directory supplied. Omit `--calculate` to verify and pack an existing complete set of logs.
+
+```sh
+python engine/minnow/build.py
+python engine/minnow/build_guppy.py
+python engine/minnow/replay.py
+python engine/minnow/reconstruct.py runs/reconstructed --calculate --jobs 4
+```
