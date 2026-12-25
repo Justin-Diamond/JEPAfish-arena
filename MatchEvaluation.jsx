@@ -217,7 +217,8 @@ export function MatchPanels({variation,fen, players, roots, flip, controls, repo
       },[]).map(group=><Concepts key={group[0].raw} entries={group} net={net} projecting={projecting} forecast={forecast}
         step={focus?.step}/>)}
     </FoldPanel>;
-  const neurons=<GameFeatures {...{fen,entries,roots,assets,lines,projecting}}/>;
+  const neurons=<GameFeatures {...{fen,entries,roots,assets,lines}}
+    forecastEnabled={controls.forecast && !gameOver}/>;
   const choices=<CandidateScores {...{players,visible,roots,net}} latest={reports}/>;
   const heatmap=!!entries.length && <RuleHeatmap {...{fen,flip,score,entries,assets,net}}/>;
   // Live games reserve a slot for each engine that searches replies, even

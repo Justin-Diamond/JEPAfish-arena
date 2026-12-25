@@ -21,10 +21,11 @@ const assets = {
 };
 const pending = new Map();
 const size = 384, hidden = 64;
-const inputBias = hidden * size, outputMatrix = inputBias + hidden;
-const outputBias = outputMatrix + size * hidden;
-const predictorSize = outputBias + size;
+const headSize = channels => 2 * hidden * channels + hidden + channels;
+const predictorSize = headSize(size);
 const featureHeads = {
+  minnow: ["minnow", "JEPAminnow", "c0ddc990684633980e1fb4538b7e9be0a51332a1365cad7d30f0e89cb139a53e", 24],
+  guppy: ["guppy", "JEPAguppy", "6b6309360a559d98acfcd5491c33a4f203dded590b38d9b4f462d00e4ca9677b", 24],
   fish: ["fish", "JEPAfish-live", "af6a53e20b376334ec679b16ca818ebfd91938eb1d166358dbe4a7248eb927a8"],
   blind: ["blind", "JEPAfish-latent", "ebf9c814b0a13c8ba50b04c1ee5b183b5aa87b396187739990a3431dd37db619"],
   oracle: ["fish", "JEPAfish-oracle", "efae7a140c17d4cc19793cf165a5cd064fdd7c3d1772d58a3b9810b712d98d57"],
@@ -100,6 +101,9 @@ export function featurePredictor(player) {
   switch (player.raw) {
     case "JEPAfish": // The short name was also used by historical players.
       return player.overlay && player.model === "fish" ? "fish" : null;
+    case "JEPAminnow": return player.model === "minnow" ? "minnow" : null;
+    case "JEPAguppy": return player.model === "guppy" ? "guppy" : null;
+    case "JEPAfish 384 (1M)":
     case "Super JEPAfish":
     case "JEPAfish ladder (1000k)":
     case "Neural JEPAfish (1M)":
@@ -116,9 +120,10 @@ export function featurePredictor(player) {
 export async function loadFeaturePredictor(key) {
   if (!Object.hasOwn(featureHeads, key)) return null;
   return cached("forecast:" + key, async () => {
-    const [, file, sha] = featureHeads[key];
-    const count = predictorSize + (key === "oracle" ? 6 * hidden : 0);
-    const predictor = await checkpoint("engine/" + file + ".pred", sha, count);
+    const [, file, sha, channels = size] = featureHeads[key];
+    const folder = channels === 24 ? "minnow/" : "engine/";
+    const count = headSize(channels) + (key === "oracle" ? 6 * hidden : 0);
+    const predictor = await checkpoint(folder + file + ".pred", sha, count);
     predictorKeys.set(predictor, key);
     return predictor;
   });
@@ -209,6 +214,9 @@ export function readFeatures(fen, weights) {
 }
 
 function predictFour(x, predictor, oracle = false) {
+  const size = x.length;
+  const inputBias = hidden * size, outputMatrix = inputBias + hidden;
+  const outputBias = outputMatrix + size * hidden;
   const h = new Float32Array(hidden);
   const y = new Float32Array(size);
   const sums = new Float32Array(8);
@@ -227,7 +235,7 @@ function predictFour(x, predictor, oracle = false) {
 
 /** Supply the root board for live search, the chosen child board for Oracle. */
 export function forecastFeatures(fen, weights, key, predictor) {
-  if (weights?.width !== size / 2 || !Object.hasOwn(featureHeads, key) ||
+  if (!Object.hasOwn(featureHeads, key) || weights?.width * 2 !== (featureHeads[key][3] ?? size) ||
       weights.key !== featureHeads[key][0] || predictorKeys.get(predictor) !== key) return null;
   const { turn, embed } = encode(fen, ruleScore(fen).pieces, weights);
   return whiteFirst(predictFour(embed(), predictor, key === "oracle"), turn);

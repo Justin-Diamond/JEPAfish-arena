@@ -78,7 +78,7 @@ const ActivationRow=React.memo(function ActivationRow({i,named,width,active,view
   </tr>;
 });
 
-function Inspector({player,weights,fen,line,oracleChild,projecting}) {
+function Inspector({player,weights,fen,line,oracleChild,forecastEnabled}) {
   const {width}=weights;
   const [locked,lock]=useState(null);
   const named=!!weights.named;
@@ -91,15 +91,19 @@ function Inspector({player,weights,fen,line,oracleChild,projecting}) {
   }
   const [selected,select]=useState("now");
   const [details,showDetails]=useState(false);
-  const head=player.regular && !projecting ? null : featurePredictor(player);
+  const optional=player.regular || player.model==="minnow" || player.model==="guppy";
+  const head=optional && !forecastEnabled ? null : featurePredictor(player);
   const opponentsTurn=!player.overlay && player.side!==Number(fen.split(" ")[1]==="b");
   // Oracle sees each child board, while the other live predictors see the root.
   const predictor=head==="oracle" && !oracleChild ? null : head;
   const current=useMemo(()=>readFeatures(fen,weights),[fen,weights]);
   const future=usePrediction(predictor,fen,weights);
-  const end=line?.step ? line.position : null;
+  // Compare at the same horizon when possible. Never extend a short PV
+  // with played moves or substitute the opponent's search.
+  const step=future && optional && line?.frames[4] ? 4 : line?.step;
+  const end=step ? line.frames[step].fen : null;
   const searched=useMemo(()=>end && readFeatures(end,weights),[end,weights]);
-  const views=useMemo(()=>readings(current,future,searched,line?.step),[current,future,searched,line?.step]);
+  const views=useMemo(()=>readings(current,future,searched,step),[current,future,searched,step]);
   const view=views.find(v=>v.id===selected) ?? views[0];
   const unit=named && labelAt(index,width);
   const describe=i=>featureTitle(i,named,width)+" · #"+(i+1)+" · "+value(view,i,named && labelAt(i,width));
@@ -135,8 +139,9 @@ function Inspector({player,weights,fen,line,oracleChild,projecting}) {
       {player.overlay ? "Optional analysis." : "Recomputed from match weights."}
       {future && (oracleChild ? " JEPA +4 starts after Oracle’s chosen move." : opponentsTurn ?
         " JEPA +4 is analysis on the opponent’s turn." : " JEPA +4 predicts four plies ahead.")}
-      {searched && " Search +"+line.step+(opponentsTurn ? " follows the remaining line from the previous move." :
+      {searched && " Search +"+step+(opponentsTurn ? " follows the remaining line from the previous move." :
         " follows the recorded line.")}
+      {future && optional && !searched && " No search line recorded for this engine here."}
       {predictor && future===null && " Forecast unavailable."}
       {predictor && future===undefined && " Loading forecast…"}
     </p>
@@ -152,11 +157,11 @@ function Inspector({player,weights,fen,line,oracleChild,projecting}) {
   </>;
 }
 
-export default function GameFeatures({entries,assets,fen,roots,lines,projecting}) {
+export default function GameFeatures({entries,assets,fen,roots,lines,forecastEnabled}) {
   const [preferred,choose]=useState("");
   const models=entries.filter(p=>[12,192].includes(assets[p.model]?.width));
   const player=models.find(p=>playerName(p)===preferred) ??
-    models.find(p=>p.model==="minnow" || p.model==="guppy") ?? models[0];
+    models.find(p=>!p.overlay && (p.regular || p.model==="minnow" || p.model==="guppy")) ?? models[0];
   if(!player)return null;
   // After a move, MatchPanels keeps the verified continuation of that
   // player's line. Its first frame is the board now visible in the replay.
@@ -168,6 +173,6 @@ export default function GameFeatures({entries,assets,fen,roots,lines,projecting}
       <select aria-label="Neuron model" value={playerName(player)} onChange={e=>choose(e.target.value)}>
         {models.map(p=><option key={playerName(p)}>{playerName(p)}</option>)}
       </select>}
-    <Inspector key={assets[player.model].width} {...{player,fen,line,oracleChild,projecting}} weights={assets[player.model]}/>
+    <Inspector key={assets[player.model].width} {...{player,fen,line,oracleChild,forecastEnabled}} weights={assets[player.model]}/>
   </FoldPanel>;
 }

@@ -30,7 +30,7 @@ test("offline export preserves recorded scores and never substitutes another eva
   game.reports[0].info.blendCp = [25, 15, 20];
   game.reports[0].info.current = [[38,39],[40,20],[41,21],[90,80]];
   const { positions, warnings, pgn } = await exportGame(game);
-  assert.equal(warnings.length, 1);
+  assert.equal(warnings.length, 2);
   assert.equal(pgn, game.board.pgn());
   assert.equal(positions[0].recorded, null);
   assert.equal(positions[0].evaluations.b.staticCp, null);
@@ -42,7 +42,7 @@ test("offline export preserves recorded scores and never substitutes another eva
   assert.deepEqual(black.concepts.Material, {unit:"pawns",w:38,b:39});
 });
 
-test("Watch includes every root, both checkpoints, no live forecast and actual PV even when viewing ply zero", async t => {
+test("Watch includes every root, both checkpoints, analysis forecast and actual PV even when viewing ply zero", async t => {
   const fetch = localWeights(t);
   const game = session("jepafish", "nnue");
   const [first, second] = game.reports;
@@ -50,7 +50,7 @@ test("Watch includes every root, both checkpoints, no live forecast and actual P
   Object.assign(first.info, { windowCp: 40, retries: 1, openingVariation: true });
   const data = JSON.parse(JSON.stringify(await exportGame(game)));
   assert.deepEqual(fetch.mock.calls.map(call => call.arguments[0]).sort(), [
-    "/engine/Benchmark-384.nnue", "/engine/JEPAfish-384.nnue",
+    "/engine/Benchmark-384.nnue", "/engine/JEPAfish-384.nnue", "/engine/JEPAfish-live.pred",
   ]);
   assert.deepEqual(data.warnings, []);
   assert.equal(data.mode, "watch");
@@ -77,7 +77,7 @@ test("Watch includes every root, both checkpoints, no live forecast and actual P
   assert.equal(last.move, null);
   for (const { fen, evaluations: {w,b} } of data.positions) {
     assert.deepEqual(w.activations, readFeatures(fen, weights));
-    assert.equal(w.forecast4, null);
+    assert.deepEqual(w.forecast4.activations, forecastFeatures(fen, weights, "fish", predictor));
     assert.equal(w.concepts["King safety"].b, w.activations[383] * 100);
 
     assert.equal(Object.keys(w.concepts).length, 12);
@@ -104,15 +104,15 @@ test("Challenge keeps human moves and external reports free of unrelated model r
   assert.equal(fetch.mock.callCount(), 0);
 });
 
-test("Tiny and Searchless share the evaluator without acquiring a predictor", async t => {
+test("Tiny and Searchless share the evaluator but only the flagship displays a forecast", async t => {
   localWeights(t);
   const game = session("tiny", "searchless");
   Object.assign(game.reports[1].info, { mode: "greedy", depth: 0, chosen: {move:"c7c5",blendedCp:3} });
   const { positions } = await exportGame(game);
   const { w, b } = positions[0].evaluations;
   assert.equal(w.activations.length, 384);
-  assert.deepEqual(w, b);
-  assert.equal(w.forecast4, null);
+  assert.deepEqual({...w, forecast4:null}, b);
+  assert.equal(w.forecast4.activations.length, 384);
   assert.equal(positions[1].recorded.lineEnd, null);
   assert.deepEqual(positions[1].recorded.info.chosen, game.reports[1].info.chosen);
 });
@@ -252,7 +252,9 @@ test("Arena 606-1 preserves all Oracle horizons and predicts from the chosen chi
   const weights = await loadMatchWeights("fish"), oracle = await loadFeaturePredictor("oracle");
   assert.deepEqual(child.evaluations.w.forecast4.activations,
     forecastFeatures(child.fen, weights, "oracle", oracle));
-  assert.equal(child.evaluations.b.forecast4, null);
+  // Black is the flagship, with its own four-ply forecast from the current board.
+  assert.deepEqual(child.evaluations.b.forecast4.activations,
+    forecastFeatures(child.fen, weights, "fish", await loadFeaturePredictor("fish")));
 });
 
 test("resigning while the engine thinks ends both downloads at the last played position", async t => {

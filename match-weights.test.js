@@ -91,7 +91,7 @@ test("feature forecasts follow the actual policy, not the shared static checkpoi
     assert.equal(featurePredictor(matchPlayer(raw,false)), null);
   }
   assert.equal(featurePredictor({...matchPlayer("JEPAfish",true),overlay:true}), "fish");
-  for (const raw of ["JEPAfish 384 (1M)", "Blind JEPAfish", "Searchless JEPAfish", "Fixed window",
+  for (const raw of ["Blind JEPAfish", "Searchless JEPAfish", "Fixed window",
     "Classic Benchmark NNUE", "Arasan 26.1", "JEPAfish Large", "Oracle Benchmark NNUE"])
     assert.equal(featurePredictor(matchPlayer(raw,true)), null);
   assert.equal(await loadFeaturePredictor("toString"), null);
@@ -293,7 +293,7 @@ test("Minnow and Guppy display their own 12 activations per side in White-first 
     assert.equal(matchPlayer(name,false).model,null);
     assert.equal(player.neuralOnly,true);
     assert.equal(player.blind,!named);
-    assert.equal(featurePredictor(player),null);
+    assert.equal(featurePredictor(player),name.startsWith("JEPA") ? player.model : null);
     const weights=await loadMatchWeights(player.model);
     assert.equal(weights.width,12);
     const board=new Chess();
@@ -316,6 +316,27 @@ test("Minnow and Guppy display their own 12 activations per side in White-first 
             assert.ok(Math.abs(row.fish[side]-unit.decode(values[side*12+slot-180]))<.001);
         }
       }
+    }
+  }
+});
+
+test("recovered seed-42 predictors match PyTorch and stay paired to their evaluator", async t => {
+  fromDisk(t);
+  assert.equal(featurePredictor(matchPlayer("JEPAfish 384 (1M)", true)), "fish");
+  const refs = {
+    minnow: [[.0410593,0,.4321103,.3582699,.0515684,0,.15868,.376996],[.0606327,.0251555,.4198477,.3751389,.0295948,0,.1029912,.3579581]],
+    guppy: [[.2332638,.2699815,.0118675,.8267332,.256019,0,.9339269,.820027],[.2628034,.2843771,.0154861,.8165331,.2176202,0,.9332651,.8042762]]
+  };
+  for (const [key, expected] of Object.entries(refs)) {
+    const w = await loadMatchWeights(key), p = await loadFeaturePredictor(key);
+    const board = new Chess();
+    for (const row of expected) {
+      const map = forecastFeatures(board.fen(), w, key, p);
+      assert.equal(map.length, 24);
+      [0,2,7,11,12,16,20,23].forEach((i,j) => assert.ok(Math.abs(map[i]-row[j]) < .000002, key+" "+i));
+      assert.equal(forecastFeatures(board.fen(), await loadMatchWeights(key+"Benchmark"), key, p), null);
+      assert.equal(forecastFeatures(board.fen(), w, key, await loadFeaturePredictor(key==="guppy"?"minnow":"guppy")), null);
+      if (board.turn()==="w") board.move("e4");
     }
   }
 });
