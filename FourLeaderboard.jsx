@@ -422,9 +422,10 @@ function FourLeaderboard({ data, event, filterGames, profiles, legacy, showExper
             </button>
           )}
           {standard && data.variants?.some(r=>r.archivedPolicy) && (
-            <button type="button" aria-pressed={expanded} onClick={toggleVariants}>
-              {expanded ? "Hide variants" : "Show variants"}
-            </button>
+            <label className="variant-switch">
+              <input type="checkbox" role="switch" checked={expanded} onChange={toggleVariants} />
+              Show variants
+            </label>
           )}
           <label className={subject ? "four-selector is-active" : "four-selector"}>
             {subject && (

@@ -22,6 +22,7 @@ const out = path.join(root,"tmp","study-word");
     await page.evaluate(async base => {
       await Promise.all([...document.images].map(img=>img.decode()));
       for(const link of document.querySelectorAll("a[href]")) {
+        if(link.getAttribute("href").startsWith("#")) continue;
         link.href = new URL(link.getAttribute("href"), base).href;
       }
     }, new URL("JEPAfish-Study.html", site).href);

@@ -64,6 +64,48 @@
 .four-lb .four-models i {
   flex: none;
 }
+.variant-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  min-height: 36px;
+  color: #faf2e2;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.variant-switch input {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  width: 34px;
+  height: 20px;
+  border: 1px solid #978d80;
+  border-radius: 12px;
+  padding: 2px;
+  background: #49443e;
+  cursor: pointer;
+}
+.variant-switch input::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff6e8;
+  transition: transform 150ms ease;
+}
+.variant-switch input:checked {background: var(--lb-accent);border-color: var(--lb-accent)}
+.variant-switch input:checked::before {transform: translateX(14px);background: #282016}
+.variant-switch input:focus-visible {outline: 2px solid var(--lb-accent);outline-offset: 3px}
+@media (prefers-reduced-motion: reduce) {
+  .variant-switch input::before {transition: none}
+}
+@media (forced-colors: active) {
+  .variant-switch input {appearance: auto}
+  .variant-switch input::before {display: none}
+}
 .four-selector {
   position: relative;
   max-width: 100%;

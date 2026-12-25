@@ -136,7 +136,7 @@ class Paper:
                 self.figures[node] = FIG / f"figure-{len(self.figures)}.png"
         assert len(self.figures)==14
         self.tables = {t:i for i,t in enumerate(self.body.xpath(".//table"))}
-        assert len(self.tables)==24
+        assert len(self.tables)==25
         d.core_properties.author = "Justin Diamond"
         self.heading = self.body[0].find("h1")
         self.italic_title = self.heading.findtext("em", "")
@@ -212,6 +212,13 @@ class Paper:
                 p.paragraph_format.keep_with_next=not j
                 if k and not (i in (0,6,7,8) and k==1 or i==0 and k==2):
                     p.alignment=Align.RIGHT
+                if heat:
+                    p.alignment=Align.CENTER
+                    if td.xpath(".//span[contains(@class,'release-point')]"):
+                        borders=elem("tcBorders")
+                        for side in ("top","bottom","left","right"):
+                            borders.append(elem(side,val="single",sz=10,color="302818"))
+                        cell._tc.get_or_add_tcPr().append(borders)
                 text(p,td,size,not j or active)
         tight(parent.add_paragraph())
 
@@ -269,6 +276,11 @@ class Paper:
         if tag in ("h2","h3"):
             major=tag=="h2"
             p=para(parent,"Heading 1" if major else "Heading 2",before=5,after=6 if major else 2)
+            if major and getattr(self,"anchor",None):
+                index,key=self.anchor
+                p._p.append(elem("bookmarkStart",id=index,name="sec_"+key.replace("-","_")))
+                p._p.append(elem("bookmarkEnd",id=index))
+                self.anchor=None
             if major and e.getparent().get("class") in ("abstract","mechanism"):
                 p.alignment=Align.CENTER
             title(p,e.text_content(),(15 if width==W else 12) if major else 11.5,not major)
@@ -361,6 +373,22 @@ class Paper:
         self.begin()
         for node in self.body[2:]:
             classes=set((node.get("class") or "").split())
+            if "contents" in classes:
+                self.render(node[0])
+                tab=frame(self.doc,1,[W/2,W/2],18)
+                for col,group in zip(tab.rows[0].cells,node[1]):
+                    for j,item in enumerate(group):
+                        p=col.paragraphs[0] if j==0 else para(col,after=1)
+                        a=item[0]
+                        ref=OxmlElement("w:hyperlink")
+                        ref.set(qn("w:anchor"),"sec_"+a.get("href")[1:].replace("-","_"))
+                        r=p.add_run(a.text)
+                        style_run(r,9,False,GOLD,"Arial")
+                        ref.append(r._r)
+                        p._p.append(ref)
+                continue
+            if node.get("id"):
+                self.anchor=(self.body.index(node),node.get("id"))
             if "best-gallery" in classes:
                 self.section(newpage=True)
                 self.render(node[0])
