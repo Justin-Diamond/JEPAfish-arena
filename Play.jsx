@@ -11,7 +11,7 @@ import GameExport, { PgnDownload } from "./GameExport";
 import { readGameLink } from "./share-game";
 import { liveSearchHistory } from "./search-score";
 import OpponentPicker from "./OpponentPicker";
-import { browserMatch, opponentLabel, resolveOpponent, setMatchParams } from "./browser-engines";
+import { browserMatch, challengeOpponent, opponentLabel, resolveOpponent, setMatchParams } from "./browser-engines";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -337,7 +337,8 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
         );
       };
       try {
-        const w = (pool[color] = new Worker(import.meta.env.BASE_URL + path));
+        const workerPath = path.startsWith("engine/worker.js?") ? path + "&opening=1" : path;
+        const w = (pool[color] = new Worker(import.meta.env.BASE_URL + workerPath));
         w.onerror = fail;
         w.onmessage = ({ data }) => {
           if (data.type === "ready") {
@@ -396,6 +397,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     }
     w.addEventListener("message", receive);
     w.postMessage({ type: "go", id, fen: board.fen(), ms, moves,
+      challenge: !watch,
       openingSeed: openingSeed(watch, engines[board.turn()].id, moves.length + 1) });
     return () => {
       clearTimeout(timer);
@@ -488,7 +490,7 @@ function Game({ ms, setMs, restart, watch, opponent, challenger, change, swap, c
     return <div className={"play-player box"+(active?" to-move":"")} data-side={color}>
       {(watch || started) && <i className={color === "w" ? "white-side" : "black-side"} />}
       {bot && allowChange ?
-        <OpponentPicker showVariants={showVariants || hasGuppy} player={bot} other={engines[color==="w"?"b":"w"]} color={watch ? colorName(color) : "Opponent"}
+        <OpponentPicker watch={watch} showVariants={showVariants || hasGuppy} player={bot} other={engines[color==="w"?"b":"w"]} color={watch ? colorName(color) : "Opponent"}
           change={(id,level)=>change(color,id,level)}>{logo}</OpponentPicker> :
         <>{logo}<strong title={displayName}>{displayName}</strong></>}
       {credits && !started && <a className="engine-credit" href={"./opponents/"+credits}
@@ -764,6 +766,7 @@ export default function PlayPage({ watch = false }) {
   const [session, reset] = useState(0);
   const [{opponent,challenger}, setMatch] = useState(()=>browserMatch(new URLSearchParams(location.search),watch));
   function updateMatch(match) {
+    if (!watch) match = {...match, opponent:challengeOpponent(match.opponent)};
     const url=new URL(location.href);
     setMatchParams(url.searchParams,match);
     if(shared){

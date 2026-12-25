@@ -36,3 +36,29 @@ if __name__ == "__main__":
         "opponents/compact/worker.js?model=searchless",
     ):
         check(worker)
+
+
+def test_challenge_openings():
+    """Tiny challengers vary their own searches, with no book or post-opening noise."""
+    for name in ("guppy", "minnow"):
+        path = "engine/worker.js?model=" + name
+        board = chess.Board()
+        for move in (None, "e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"):
+            if move:
+                board.push_uci(move)
+            if 1 < board.ply() < 6:
+                continue
+            pos = dict(type="go", fen=board.fen(), moves=[m.uci() for m in board.move_stack], nodes=12000)
+            plain, watch, *games = call([pos, dict(pos, openingSeed=7)] + [
+                dict(pos, challenge=True, openingSeed=i) for i in range(1, 33 if board.ply()<6 else 2)
+            ], path)
+            assert not watch["info"].get("openingVariation")
+            if board.ply() >= 6:
+                assert not games[0]["info"].get("openingVariation")
+                assert games[0]["move"] == plain["move"]
+                continue
+            assert len({r["move"] for r in games}) > 1
+            for r in games:
+                assert r["info"]["openingVariation"]
+                assert r["info"]["pv"][0] == r["move"]
+                board.parse_uci(r["move"])

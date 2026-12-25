@@ -452,6 +452,16 @@ struct Engine {
             }
 #endif
             int s;
+#ifdef JEPA_WATCH
+            // Translate both bounds into the child's unmodified score scale.
+            // Keep the same adjustment on every re-search, even after a retry.
+            const int offset = !ply && watchSeed ? watchOffset(m.move()) : 0;
+            const int originalAlpha = alpha, originalBeta = beta;
+            if (offset) {
+                if (abs(alpha)<MATE-MAXPLY) alpha-=offset;
+                if (abs(beta)<MATE-MAXPLY) beta-=offset;
+            }
+#endif
 #ifndef JEPA_CONV
             if(!ply&&reducible) {
 #ifdef JEPA_SELECTIVE
@@ -489,6 +499,13 @@ struct Engine {
                 if(!stop&&s>alpha&&r) s=-search(depth-1,-alpha-1,-alpha,ply+1);
                 if(!stop&&s>alpha&&s<beta) s=-search(depth-1,-beta,-alpha,ply+1);
             }
+#ifdef JEPA_WATCH
+            if (offset) {
+                alpha=originalAlpha;
+                beta=originalBeta;
+                if (abs(s)<MATE-MAXPLY) s+=offset;
+            }
+#endif
             board.unmakeMove(m);
             if (stop) return 0;
 #ifndef JEPA_CONV
@@ -524,6 +541,9 @@ struct Engine {
             if(s>MATE-MAXPLY) s+=ply;
             if(s<-MATE+MAXPLY) s-=ply;
             entry={key,int16_t(s),choice.move(),uint8_t(depth),uint8_t(best>=beta?LOWER:best<=original?UPPER:EXACT)};
+#ifdef JEPA_WATCH
+            if (!ply && watchSeed) entry.depth=0;
+#endif
 #ifdef JEPA_SELECTIVE
             // Retain the hash move, but never cut off a later descendant
             // using a score that was adjusted only at the root.
@@ -685,10 +705,18 @@ struct Engine {
             best=pv[0][0];
             line.clear();
             for(int j=0;j<ends[0];++j) line+=" "+uci::moveToUci(pv[0][j]);
+#ifdef JEPA_WATCH
+            // Report the selected line's real score, also on timeout.
+            scoreInfo(d,abs(s)<MATE-MAXPLY ? s-watchOffset(best.move()) : s,line);
+#else
             scoreInfo(d,s,line);
+#endif
             if (abs(s)>=MATE-MAXPLY || nodes>=limit.nodes ||
                 (limit.ms && int64_t(ms())*100>=int64_t(limit.ms)*percent)) break;
         }
+#ifdef JEPA_WATCH
+        if (stop && reached && abs(score)<MATE-MAXPLY) score-=watchOffset(best.move());
+#endif
         if(stop) scoreInfo(reached,score,reached?line:" "+uci::moveToUci(best));
 #ifdef JEPA_CONV
 #ifdef JEPA_WIDE

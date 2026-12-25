@@ -26,6 +26,11 @@ export const browserEngines = players.map(([id,raw,path,group]) => ({
   elo:id==="minnow" ? 2403 : arena.rated?.ratings[raw] ?? arena.rated?.variantRatings[raw] ?? arena.ratings[raw] ?? arena.speed?.ratings[raw],
   timed:!["searchless","david","goliath"].includes(id),
 }));
+export const challengeEngines = browserEngines.filter(p => !["nnue-minnow", "nnue-guppy"].includes(p.id));
+export function challengeOpponent(player) {
+  return challengeEngines.some(p => p.id === player.id) ? player : resolveOpponent("nnue");
+}
+
 export const stockfishLevels = [1320,1500,1700,1900,2100,2200,2300,2400,2500,2600,2800,3000,3190,0];
 
 export function resolveOpponent(id, watch=false, level=2400, otherId="jepafish") {
@@ -44,7 +49,7 @@ export function browserMatch(params, watch) {
   const challenger=watch ? resolveOpponent(params.get("white"), false, Number(params.get("whiteElo") ?? 2400)) : null;
   const opponent=resolveOpponent(params.get("opponent") ?? (watch ? "nnue" : "jepafish"),
     watch, Number(params.get("elo") ?? 2400), challenger?.id);
-  return {challenger,opponent};
+  return {challenger,opponent: watch ? opponent : challengeOpponent(opponent)};
 }
 
 export function setMatchParams(params, {challenger, opponent}) {

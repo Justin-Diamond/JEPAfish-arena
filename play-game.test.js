@@ -128,11 +128,12 @@ test("all challenge choices resolve to local workers with the correct Watch side
   }
 });
 
-test("Watch and JEPAfish challenges vary only the first three turns per side",()=>{
+test("Watch and all challenges vary only the first three turns per side",async()=>{
+  const { challengeEngines } = await import("./browser-engines.js");
   const never=()=>assert.fail("Move choice should stay unchanged");
-  for (const [watch,id] of [[true,"nnue"],[true,"jepafish"],[false,"jepafish"]]) {
+  for (const [watch,id] of [[true,"nnue"],[true,"jepafish"],...challengeEngines.map(p=>[false,p.id])]) {
     for (let ply=0;ply<20;ply++) {
-      assert.equal(openingSeed(false,"nnue",ply,never),0);
+      for (const control of ["nnue-minnow","nnue-guppy"]) assert.equal(openingSeed(false,control,ply,never),0);
       if (ply===0 || ply>6) assert.equal(openingSeed(watch,id,ply,never),0);
       else {
         assert.equal(openingSeed(watch,id,ply,()=>0),1);
@@ -205,4 +206,14 @@ test("review uses reports from the selected position and preserves the live game
   assert.equal(frame(null).fen,board.fen());
   assert.equal(frame(null).reviewing,false);
   assert.equal(board.pgn(),pgn);
+});
+
+test("only the main NNUE is challengeable while Watch retains all controls", async () => {
+  const { challengeEngines, browserMatch } = await import("./browser-engines.js");
+  assert.deepEqual(challengeEngines.map(p=>p.id).filter(id=>id.startsWith("nnue")),["nnue"]);
+  for (const id of ["nnue-minnow","nnue-guppy"]) {
+    const params=new URLSearchParams({opponent:id});
+    assert.equal(browserMatch(params,false).opponent.id,"nnue");
+    assert.equal(browserMatch(params,true).opponent.id,id);
+  }
 });

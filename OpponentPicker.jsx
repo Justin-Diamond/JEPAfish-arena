@@ -1,11 +1,11 @@
 import React from "react";
 import { ChevronDown } from "lucide-react";
-import { browserEngines, opponentLabel, stockfishLevels } from "./browser-engines";
+import { browserEngines, challengeEngines, opponentLabel, stockfishLevels } from "./browser-engines";
 
 // The visible name and icon are the full click target of a native select.
 // The browser handles keyboard navigation and the mobile picker.
-export default function OpponentPicker({ player, other, color, change, showVariants, children }) {
-  const available=browserEngines.filter(p=>p.id!==other?.id);
+export default function OpponentPicker({ watch, player, other, color, change, showVariants, children }) {
+  const available=(watch ? browserEngines : challengeEngines).filter(p=>p.id!==other?.id);
   const stock=player.id==="stockfish";
   return <>
     <label className="opponent-picker" title={"Change "+color+" engine"}>

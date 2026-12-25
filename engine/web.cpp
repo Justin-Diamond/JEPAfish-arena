@@ -1,4 +1,4 @@
-// Exhibition only. A stable offset per root move slightly favors different
+// Browser opening variation only. A stable offset per root move slightly favors different
 // close choices across games. Normal searches always pass zero.
 #define JEPA_WATCH
 static unsigned watchSeed;
@@ -7,7 +7,13 @@ static int watchOffset(unsigned move) {
     unsigned v = watchSeed ^ (move * 0x9e3779b9u);
     v = (v ^ (v >> 16)) * 0x7feb352du;
     v = (v ^ (v >> 15)) * 0x846ca68bu;
-    return int((v ^ (v >> 16)) % 21) - 10;
+#ifdef JEPA_MINNOW
+    // The width-12 players often converge on a single reply at short clocks.
+    constexpr int spread=18;
+#else
+    constexpr int spread=10;
+#endif
+    return int((v ^ (v >> 16)) % (2*spread+1)) - spread;
 }
 
 #include "search.hpp"

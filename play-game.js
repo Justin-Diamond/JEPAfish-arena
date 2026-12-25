@@ -1,5 +1,5 @@
 import { Chess } from "chess.js";
-import { resolveOpponent } from "./browser-engines.js";
+import { challengeEngines, resolveOpponent } from "./browser-engines.js";
 import { formatSearch, whiteSearch } from "./search-score.js";
 
 // Start only the selected workers, with independent transposition tables.
@@ -23,7 +23,7 @@ export function moveFromUci(board, uci) {
 // The worker varies close root choices for three turns per side. Count plies
 // from 1, the same way the move list and replay reports number them.
 export function allowsOpeningVariation(watch, engineId, ply) {
-  return (watch || engineId === "jepafish") && ply >= 1 && ply <= 6;
+  return (watch || challengeEngines.some(p => p.id === engineId)) && ply >= 1 && ply <= 6;
 }
 
 export function openingSeed(watch, engineId, ply, random = Math.random) {

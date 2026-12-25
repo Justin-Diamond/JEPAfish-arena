@@ -3,13 +3,11 @@ from pathlib import Path
 import subprocess,os,tempfile
 from build import HERE,ROOT
 web=(HERE.parent/'web.cpp').read_text()
-src=r'''
-#define JEPA_MINNOW
+src='#define JEPA_MINNOW\n' + web[:web.index('#include "search.hpp"')] + r'''
 #include "search.hpp"
 using namespace jepa;
 static Engine engine;
 static char positionText[16384];
-static unsigned watchSeed;
 extern "C" Network* setup(int) {
     static_assert(N==12 && sizeof(Network)==37812);
     engine.mode=PLAIN;

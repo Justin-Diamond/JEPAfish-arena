@@ -85,7 +85,7 @@ export async function gameLink(game,base=location.href){
 }
 
 const modes={
-  jepafish:"super",tiny:"tuned",nnue:"tuned",classical:"classical",
+  minnow:"minnow",guppy:"minnow",jepafish:"super",tiny:"tuned",nnue:"tuned",classical:"classical",
   searchless:"greedy",stockfish:"external",smallbrain:"external",
 };
 const counts=new Set(["nodes","depth","seldepth","nps","hashfull","attempts","retries",

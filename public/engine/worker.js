@@ -70,7 +70,7 @@ async function start() {
     requestModel === "nnue-guppy" ? "../minnow/NNUEguppy.nnue" : guppy ? "../minnow/JEPAguppy.nnue" : minnow ? "../minnow/JEPAminnow.nnue" : compact384
     ? (["benchmark384","benchmark"].includes(requestModel) ? "Benchmark-384.nnue" : "JEPAfish-384.nnue")
     : (baseline ? "hq-baseline.nnue" : "JEPAfish-v1.nnue");
-  const wasm = minnow ? "../minnow/JEPAminnow.wasm" : compact384 ? "JEPAfish-384.wasm" : baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm";
+  const wasm = minnow ? "../minnow/JEPAminnow.wasm?opening=1" : compact384 ? "JEPAfish-384.wasm" : baseline ? "../engine/JEPAfish-v1.wasm" : "JEPAfish-v1.wasm";
   const [module, net, pred] = await Promise.all([
     loadFile(wasm),
     loadFile(model, minnow ? 37812 : compact384 ? 604452 : 805924),
@@ -138,7 +138,7 @@ function parseInfo(summary) {
   };
 }
 
-// Watch opts in at the start of a game. Never perturb evaluations or replays.
+// Watch and challenges opt in at the start of a game. Never perturb evaluations or replays.
 function exhibitionSeed(data) {
   return data.type === "go" && data.moves?.length < 6 &&
     Number.isInteger(data.openingSeed) && data.openingSeed > 0 && data.openingSeed <= 0x7fffffff
@@ -185,7 +185,8 @@ function search(data) {
       withoutForecast: run(CONTROL, 0, budget),
     };
   }
-  const seed=minnow ? 0 : exhibitionSeed(data);
+  const varyMini = data.challenge === true && (guppy || requestModel === "minnow");
+  const seed = !minnow || varyMini ? exhibitionSeed(data) : 0;
   const result=run(PLAY, ms, nodes, seed);
   if (seed) result.info.openingVariation=true;
   return {type:"bestmove", ...result};
