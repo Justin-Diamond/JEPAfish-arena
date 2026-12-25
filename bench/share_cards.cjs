@@ -6,6 +6,9 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const QRCode = require("qrcode-terminal/vendor/QRCode");
 const levels = require("qrcode-terminal/vendor/QRCode/QRErrorCorrectLevel");
+// --minnow writes separate share and Story copies. Keep the original artwork.
+const minnow = process.argv.includes("--minnow");
+const ratings = require("../family-summary.json").rated.variantRatings;
 const field = require("../public/arena384/family-field.json");
 const match = {test:981, opponent:"Stockfish 19", setting:2400};
 const game = field.matches.find(m => m.id === match.test);
@@ -68,6 +71,24 @@ a{font-size:57px;gap:24px}
 a svg{width:70px;height:70px;padding:13px}
 .qr{width:${5*width}px;margin:0}
 }
+.minnow header{font-size:22px;letter-spacing:-.025em;text-transform:none;gap:13px}
+.minnow header:before,.minnow header:after{display:none}
+.minnow header span{color:#bc6300}
+.minnow h1{font-size:100px;margin:18px 0 16px -4px}
+.minnow p{font-size:29px;margin-bottom:24px}
+.minnow strong{font-size:35px;margin-bottom:10px}
+.minnow section{gap:42px}
+.minnow section div+div{padding-left:42px}
+.minnow b{font-size:52px}
+.minnow small{font-size:22px}
+@media (orientation:portrait){
+  .minnow header{font-size:32px;justify-content:center;gap:18px}
+  .minnow h1{font-size:155px;margin:22px 0 32px}
+  .minnow p{font-size:44px;margin-bottom:44px}
+  .minnow strong{font-size:55px;margin-bottom:18px}
+  .minnow b{font-size:76px}
+  .minnow small{font-size:34px}
+}
 </style>
 <main>
 <img src="data:image/png;base64,${base64("jepafish-paper.png")}" alt="">
@@ -89,7 +110,16 @@ a svg{width:70px;height:70px;padding:13px}
   try {
     for (const [name, w, h] of [["share",1280,640],["story",1080,1920]]) {
       const page = await browser.newPage({viewport:{width:w,height:h}});
-      await page.setContent(content);
+      const artwork = minnow ? content.replace(/<header>[\s\S]*?<footer>/, `
+<header>9,253 Params <span>•</span> 20k Training games <span>•</span> 179 kB download</header>
+<h1>JEPA<i>minnow</i></h1>
+<p><strong>Tiny Engine. Tough Opponent.</strong>Using a JEPA predictor to improve NNUE evaluation with smaller networks and less data.</p>
+<section>
+<div><b>${digits(ratings.JEPAminnow)}</b><small>JEPAminnow Arena Elo</small></div>
+<div><b>${digits(ratings["NNUE Minnow Benchmark"])}</b><small>Matched NNUE Arena Elo</small></div>
+</section>
+<footer>`).replace("<article>", '<article class="minnow">') : content;
+      await page.setContent(artwork);
       await page.evaluate(async () => {
         await document.fonts.ready;
         await document.images[0].decode();
@@ -105,9 +135,9 @@ a svg{width:70px;height:70px;padding:13px}
         const label = document.querySelector("header");
         return label.scrollWidth <= label.clientWidth && label.offsetHeight < parseFloat(getComputedStyle(label).fontSize) * 1.6;
       }), "Keep the parameter count and executable size on one line");
-      const card = path.join(root,"logos","jepafish-"+name+".png");
+      const card = path.join(root,"logos",(minnow ? "jepaminnow-" : "jepafish-")+name+".png");
       await page.screenshot({path:card});
-      if (name === "share") {
+      if (!minnow && name === "share") {
         fs.copyFileSync(card, path.join(root, "logos", "jepafish-arena-" + player.elo + ".png"));
       }
     }
