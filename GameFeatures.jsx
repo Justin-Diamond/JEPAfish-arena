@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Pin, PinOff } from "lucide-react";
 import { FoldPanel } from "./ArenaPanels";
-import FeatureGrid from "./FeatureGrid";
+import FeatureGrid, { compactNeuronId } from "./FeatureGrid";
 import { featureLabels } from "./dozen";
 import { readFeatures, featurePredictor, loadFeaturePredictor, forecastFeatures } from "./match-weights";
 import "./game-features.css";
@@ -15,7 +15,9 @@ const playerName = p => (p.overlay ? "Analysis" : p.side===0 ? "White" : "Black"
 // Concept targets occupy the last 12 channels of each perspective.
 const labelAt = (i,width) => featureLabels.get(192-width+i%width);
 const featureName = (i,named,width) => (named && labelAt(i,width)?.label) || "Latent "+(1+i%width);
-const featureTitle = (i,named,width) => sideName(i,width)+" · "+featureName(i,named,width);
+const featureTitle = (i,named,width) => width===12
+  ? compactNeuronId(i)+" · "+(named ? featureName(i,named,width) : "Latent")
+  : sideName(i,width)+" · "+featureName(i,named,width)+" · #"+(i+1);
 
 // Place the 12 named choices first in each group. Keep the options stable
 // as the pointer crosses the grid.
@@ -23,7 +25,7 @@ const NeuronOptions=React.memo(function NeuronOptions({named,width}){
   const slots=Array.from({length:width},(_,i)=>i);
   if(named) slots.sort((a,b)=>Number(!!labelAt(b,width))-Number(!!labelAt(a,width)));
   return [0,width].map(start=><optgroup key={start} label={sideName(start,width)}>
-    {slots.map(i=><option key={i} value={i+start}>{featureTitle(i+start,named,width)} · #{i+start+1}</option>)}
+    {slots.map(i=><option key={i} value={i+start}>{featureTitle(i+start,named,width)}</option>)}
   </optgroup>);
 });
 
@@ -69,7 +71,7 @@ function readings(current,future,searched,step) {
 const ActivationRow=React.memo(function ActivationRow({i,named,width,active,views,pin}){
   return <tr className={active?"active":""}>
     <th><button type="button" onClick={()=>pin(i)}>
-      <span>#{i+1} {sideName(i,width)}</span> {featureName(i,named,width)}
+      <span>{width===12 ? compactNeuronId(i) : "#"+(i+1)+" "+sideName(i,width)}</span> {width===12 && !named ? "Latent" : featureName(i,named,width)}
     </button></th>
     {views.map((v,j)=>!v.delta && <td key={v.id}>
       {raw(v,i)}
@@ -106,7 +108,7 @@ function Inspector({player,weights,fen,line,oracleChild,forecastEnabled}) {
   const views=useMemo(()=>readings(current,future,searched,step),[current,future,searched,step]);
   const view=views.find(v=>v.id===selected) ?? views[0];
   const unit=named && labelAt(index,width);
-  const describe=i=>featureTitle(i,named,width)+" · #"+(i+1)+" · "+value(view,i,named && labelAt(i,width));
+  const describe=i=>featureTitle(i,named,width)+" · "+value(view,i,named && labelAt(i,width));
   const Icon=pinned ? PinOff : Pin;
   return <>
     <div className="fm-selection">

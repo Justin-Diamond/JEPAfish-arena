@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { featureLabels } from "./dozen";
 import "./engine-diagram.css";
 
+export const compactNeuronId = i => (i % 12 + 1) + (i < 12 ? "W" : "B");
+
 // A labeled dashboard map has nine rows of 20 and one larger row of 12
 // per perspective. The other maps have eight equal rows of 24.
 function vertical(index, direction, grouped) {
@@ -56,7 +58,7 @@ export default function FeatureGrid({values,named,change,index,inspect,descripti
         const opacity = .06 + .94 * Math.min(1,Math.sqrt(Math.abs(v) * (change ? 5 : 1)));
         return <i key={i} data-neuron={i+1} className={(named && (compact || featureLabels.has(i%width))?"named ":"")+(i===index?"selected":"")}
           style={{backgroundColor:"rgba("+tint+","+opacity+")"}} aria-hidden="true"
-          onPointerMove={e=>preview(e,i)} onClick={()=>{setHover(null);(pin ?? inspect)(i)}}>{compact && <span>{i+1}</span>}</i>;
+          onPointerMove={e=>preview(e,i)} onClick={()=>{setHover(null);(pin ?? inspect)(i)}}>{compact && <span>{compactNeuronId(i)}</span>}</i>;
       })}
       {pinned && hover && hover.i!==index && <span className="fm-tip" role="tooltip"
         style={{left:"clamp(100px, "+hover.x+"px, 100% - 100px)",top:hover.y}}>
