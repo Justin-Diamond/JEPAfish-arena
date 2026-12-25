@@ -150,7 +150,8 @@ export default function Home(){
         <img src={logoFor("JEPAguppy")} alt="" width="44" height="44"/>
         <div>
           <h2 id="guppy-title">JEPA<i>guppy</i></h2>
-          <p>Guppy reached 1,987 Arena Elo with the same 9,253 parameters and just 10,000 training games. All 12 neurons per side track named chess concepts. Guppy averaged 3.54 centipawns less error than its labeled NNUE benchmark, though unlabeled models scored positions more accurately overall at 10,000 games.</p>
+          <p>At 9,253 parameters, Guppy ties Minnow for the smallest engine in the family. It trained on the fewest games, just 10,000. Its evaluation layer is fully interpretable by design. All 12 neurons per side track named chess concepts.</p>
+          <p>Guppy reached 1,987 Arena Elo and averaged 3.54 centipawns less evaluation error than its labeled NNUE benchmark.</p>
         </div>
         <a className="home-text-link" href="./?play=1&opponent=guppy">Challenge JEPAguppy <ArrowRight size={16}/></a>
       </section>
