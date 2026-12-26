@@ -6,6 +6,7 @@ import { logoFor, initialsFor } from "./badges";
 import { showSpeedLeaderboard } from "./games";
 import archive from "./family-summary.json";
 import games from "./best-games.json";
+import featured from "./featured-game.json";
 import {familyWins as mainGames, winUrl} from "./family-wins";
 import copy from "./home-copy.json";
 import "./home.css";
@@ -20,46 +21,52 @@ const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
 const report = "./JEPAfish-Study.html";
 const source = "https://github.com/Justin-Diamond/JEPAfish";
 
-// Start after the promotion and recapture in the main Arena highlight.
-const featured = {
-  ...mainGames.find(g => g.test === 1079 && g.game === 60),
-  ply: 66, fen: "r6k/6p1/5p1p/4q3/8/8/5PPP/RQ4K1 w - - 0 34", move: "a1a8",
-};
 export function Tactic({
   puzzle = featured,
   engine = "JEPAfish",
-  prompt = "White to move. Can you force mate in two?",
-  retry = "Try again. Can you force Black’s queen to block a check?",
-  hint = "White’s queen covers h7. How can the rook reach the back rank?",
-  solution = <><strong>34.Rxa8+!</strong> JEPAfish met 34…Qb8 with 35.Rxb8#. The only other defense, 34…Qe8, loses to 35.Rxe8#.</>,
+  prompt = ["Black is in check. Find the only winning move.", "Leela offers a queen trade. How can Black do better?", "White’s king is cornered. Find the winning capture.", "Finish the attack."],
+  retry = "Try again. Look for a more forcing move.",
+  hint = ["Block the diagonal and attack the queen at the same time.", "Bring the rook to the open file with check.", "Now the white queen has lost its king’s protection.", "Which square does the rook protect next to the king?"],
+  solution = <><strong>42…Qg2#</strong> The key was 39…e5! After 40.Qf2, JEPAfish checked on g8 before taking the queen.</>,
   onReplay,
 }){
-  const [solved, setSolved] = useState(false);
+  const [ply, setPly] = useState(0);
   const [info, setInfo] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const moves = puzzle.moves ?? [puzzle.move];
+  const solved = ply === moves.length;
+  const replying = !solved && ply % 2 === 1;
+  const message = text => Array.isArray(text) ? text[Math.floor(ply/2)] : text;
   const board = new Chess(puzzle.fen);
-  const last = solved ? board.move(puzzle.move) : null;
+  let last = null;
+  for (const move of moves.slice(0,ply)) last = board.move(move);
+  useEffect(()=>{
+    if (!replying) return;
+    const timer = setTimeout(()=>setPly(n=>n+1), 500);
+    return ()=>clearTimeout(timer);
+  },[replying,ply]);
   function choose(move) {
-    if(move !== puzzle.move) {
+    if (replying || solved) return;
+    if (move !== moves[ply]) {
       setAttempt(n=>n+1);
       setInfo(retry);
       return;
     }
     setInfo("");
-    setSolved(true);
+    setPly(ply+1);
   }
   return <section className="home-puzzle" aria-label="Featured puzzle">
     <div className="puzzle-heading">
-      <strong>{engine} vs {puzzle.opponent}</strong>
+      <strong>{engine} vs {puzzle.opponent === "Lc0 0.32.1" ? "Leela Chess Zero" : puzzle.opponent}</strong>
       {onReplay ? <button type="button" onClick={()=>onReplay(solved)}>Replay game <ArrowUpRight size={15}/></button> :
-      <a href={url(solved ? {...puzzle, ply:puzzle.ply+1} : puzzle)}>Replay game <ArrowUpRight size={15}/></a>}
+      <a href={url({...puzzle, ply:puzzle.ply+ply})}>Replay game <ArrowUpRight size={15}/></a>}
     </div>
-    <PlayBoard key={solved+"-"+attempt} board={board} last={last} flipped={false}
-      active={!solved} onMove={choose}/>
+    <PlayBoard key={ply+"-"+attempt} board={board} last={last} flipped={puzzle.color==="Black"}
+      active={!solved && !replying} onMove={choose}/>
     <div className="puzzle-row">
-      <p role="status">{solved ? solution : info || prompt}</p>
-      {solved ? <button onClick={()=>setSolved(false)}><RotateCcw size={15}/>Reset</button>
-        : <button onClick={()=>setInfo(hint)}>
+      <p role="status">{solved ? solution : replying ? "Leela’s reply…" : info || message(prompt)}</p>
+      {solved ? <button onClick={()=>setPly(0)}><RotateCcw size={15}/>Reset</button>
+        : <button disabled={replying} onClick={()=>setInfo(message(hint))}>
           <Lightbulb size={15}/>Hint</button>}
     </div>
   </section>

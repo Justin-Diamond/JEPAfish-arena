@@ -1474,3 +1474,20 @@ test("The TinyPawn David puzzle starts level and has just one forced mate in two
   board.move("Qe8");
   assert.equal(board.move("Rxe8").san,"Rxe8#");
 });
+
+test("The homepage puzzle follows JEPAfish’s four winning moves against Leela", async () => {
+  const { gunzipSync } = await import("node:zlib");
+  const puzzle = JSON.parse(readFileSync(new URL("./featured-game.json", import.meta.url)));
+  const archive = readFileSync(new URL("./public/arena384/1051-6.bin", import.meta.url));
+  const game = JSON.parse(gunzipSync(archive)).find(g => g.gameNumber === puzzle.game);
+  const board = new Chess();
+  board.loadPgn(game.pgn);
+  const line = board.history({verbose:true}).slice(puzzle.ply);
+  assert.equal(board.getHeaders().White,puzzle.opponent);
+  assert.equal(line[0].before,puzzle.fen);
+  assert.deepEqual(line.map(m=>m.lan),puzzle.moves);
+  assert.equal(line.at(-1).san,"Qg2#");
+  board.load(puzzle.fen);
+  assert.equal(board.turn(),"b");
+  assert(board.inCheck());
+});

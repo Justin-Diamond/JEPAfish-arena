@@ -1,0 +1,11 @@
+{
+  "test": 1051,
+  "game": 65,
+  "ply": 77,
+  "opponent": "Lc0 0.32.1",
+  "color": "Black",
+  "fen": "5r1k/8/4p3/7p/3Q1p2/5P1P/4q3/1R4K1 b - - 4 39",
+  "moves": ["e6e5", "d4f2", "f8g8", "g1h1", "e2f2", "b1f1", "f2g2"],
+  "title": "From check to checkmate",
+  "note": "Leela checks along the long diagonal. JEPAfish blocks the check with tempo and takes over the g-file."
+}
