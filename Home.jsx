@@ -146,12 +146,16 @@ export default function Home(){
           </section>
         </div>
       </div>
-      <section className="home-guppy" aria-labelledby="guppy-title">
+      <section id="guppy" className="home-guppy" aria-labelledby="guppy-title">
         <img src={logoFor("JEPAguppy")} alt="" width="44" height="44"/>
         <div>
           <h2 id="guppy-title">JEPA<i>guppy</i></h2>
           <p>At 9,253 parameters, Guppy ties Minnow for the smallest engine in the family. It trained on the fewest games, just 10,000. Its evaluation layer is fully interpretable by design. All 12 neurons per side track named chess concepts.</p>
           <p>Guppy reached 1,987 Arena Elo and averaged 3.54 centipawns less evaluation error than its labeled NNUE benchmark.</p>
+          <div className="home-download">
+            <a href="./guppy/JEPAguppy-Linux.zip" download><Download size={16}/>Download JEPAguppy</a>
+            <span>Linux x86-64 · 179 kB executable</span>
+          </div>
         </div>
         <a className="home-text-link" href="./?play=1&opponent=guppy">Challenge JEPAguppy <ArrowRight size={16}/></a>
       </section>
@@ -204,15 +208,23 @@ export default function Home(){
       </div>
       <section className="home-install" id="download">
         <div>
-          <div className="home-eyebrow">Run JEPAfish locally</div>
+          <div className="home-eyebrow">Engine downloads</div>
           <h2>{copy.run}</h2>
           <p>{copy.install}</p>
+          <p>{copy.hardware}</p>
         </div>
         <div>
-          <a className="home-row" href="./JEPAfish-Windows-x64.zip" download>Windows x64 · 1.26 MB executable <Download size={17}/></a>
-          <p>{copy.hardware}</p>
-          <a className="home-text-link" href="./JEPAfish-Windows-x64.sha256" download>SHA-256 checksum <Download size={14}/></a><br/>
-          <a className="home-text-link" href="./JEPAfish-Engine-Source.zip" download>Engine source and weights <Download size={14}/></a>
+          {[
+            ["JEPAfish", "./JEPAfish-Windows-x64.zip", "Windows x64 · 1.26 MB"],
+            ["JEPAminnow", "./minnow/JEPAminnow-Linux.zip", "Linux x86-64 · 179 kB"],
+            ["JEPAguppy", "./guppy/JEPAguppy-Linux.zip", "Linux x86-64 · 179 kB"],
+          ].map(([name,href,details])=>
+            <a className="home-row" key={name} href={href} download>
+              <span>{name}<small>{details} executable</small></span><Download size={17}/>
+            </a>)}
+          <a className="home-text-link" href="./SHA256SUMS" download>SHA-256 checksums <Download size={14}/></a><br/>
+          <a className="home-text-link" href={source+"/tree/main/downloads"}>All three engines on GitHub <ArrowUpRight size={14}/></a><br/>
+          <a className="home-text-link" href="./JEPAfish-Engine-Source.zip" download>JEPAfish source and weights <Download size={14}/></a>
         </div>
       </section>
       <div className="home-footer"><strong className="arena-wordmark">JEPA<i>fish</i> Arena</strong>

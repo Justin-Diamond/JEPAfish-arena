@@ -126,6 +126,7 @@
 .home-install h2{margin:20px 0 15px}
 .home-install p{line-height:1.65;font-size:15px}
 .home-install .home-row{border-top:0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.home-install .home-row small{display:block;color:#c9bdab;font-size:13px;font-weight:400;margin-top:4px}
 .home-install .home-text-link{margin-top:10px}
 @media(max-width:815px){.home-install{grid-template-columns:1fr;gap:14px;padding:32px 0}.home-download{margin-top:14px}}
 
