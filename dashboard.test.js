@@ -1445,3 +1445,32 @@ test("local live and replay endpoints are distinct and no launch is possible wit
     rmdirSync(dir);
   }
 });
+
+test("The TinyPawn David puzzle starts level and has just one forced mate in two", async () => {
+  const { gunzipSync } = await import("node:zlib");
+  const archive = readFileSync(new URL("./public/arena384/1079-5.bin", import.meta.url));
+  const game = JSON.parse(gunzipSync(archive)).find(g => g.gameNumber === 60);
+  const board = new Chess();
+  board.loadPgn(game.pgn);
+  const history = board.history({verbose:true});
+  assert.equal(history[66].before,"r6k/6p1/5p1p/4q3/8/8/5PPP/RQ4K1 w - - 0 34");
+  assert.deepEqual(history.slice(66).map(m => m.san),["Rxa8+","Qb8","Rxb8#"]);
+  board.load(history[66].before);
+  const wins = board.moves().filter(move => {
+    board.move(move);
+    const replies = board.moves();
+    const forced = replies.length > 0 && replies.every(reply => {
+      board.move(reply);
+      const mate = board.moves().some(san => san.endsWith("#"));
+      board.undo();
+      return mate;
+    });
+    board.undo();
+    return forced;
+  });
+  assert.deepEqual(wins,["Rxa8+"]);
+  board.move("Rxa8+");
+  assert.deepEqual(board.moves().sort(),["Qb8","Qe8"]);
+  board.move("Qe8");
+  assert.equal(board.move("Rxe8").san,"Rxe8#");
+});

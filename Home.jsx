@@ -20,14 +20,18 @@ const url = g => `./?test=${g.test}&game=${g.game}&ply=${g.ply}`;
 const report = "./JEPAfish-Study.html";
 const source = "https://github.com/Justin-Diamond/JEPAfish";
 
-const featured = games.find(g => g.test === 539 && g.game === 47);
+// Start after the promotion and recapture in the main Arena highlight.
+const featured = {
+  ...mainGames.find(g => g.test === 1079 && g.game === 60),
+  ply: 66, fen: "r6k/6p1/5p1p/4q3/8/8/5PPP/RQ4K1 w - - 0 34", move: "a1a8",
+};
 export function Tactic({
   puzzle = featured,
   engine = "JEPAfish",
-  prompt = "White to move. Can you find JEPAfish’s move?",
-  retry = "Try again. Start with a queen check.",
-  hint = "The queen can take on f7 with check.",
-  solution = <><strong>28.Qxf7+!</strong> After Kh7, the knight joins with Ng5+. A pawn capture clears g7 for the bishop to give mate.</>,
+  prompt = "White to move. Can you force mate in two?",
+  retry = "Try again. Can you force Black’s queen to block a check?",
+  hint = "White’s queen covers h7. How can the rook reach the back rank?",
+  solution = <><strong>34.Rxa8+!</strong> JEPAfish met 34…Qb8 with 35.Rxb8#. The only other defense, 34…Qe8, loses to 35.Rxe8#.</>,
   onReplay,
 }){
   const [solved, setSolved] = useState(false);
