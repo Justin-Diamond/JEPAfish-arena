@@ -210,10 +210,11 @@
 .home-guppy h2{margin:0 0 5px;font-size:24px;letter-spacing:-.035em}
 .home-guppy h2 i{color:var(--gold)}
 .home-guppy p{font-size:15px;line-height:1.55;max-width:680px}
-.home-guppy .home-text-link{margin:0 0 0 auto;white-space:nowrap}
+.home-guppy .home-cta{display:flex;margin-top:18px}
+.home-guppy .home-cta a{padding:12px 15px;font-size:14px}
+.home-guppy .home-download{margin-top:13px}
 @media(max-width:800px){
  .home-guppy{order:-1}
  .home-guppy{display:grid;grid-template-columns:38px 1fr;align-items:start;gap:10px 14px}
  .home-guppy img{width:38px;height:38px}
- .home-guppy .home-text-link{grid-column:2;margin:0}
 }

@@ -152,12 +152,14 @@ export default function Home(){
           <h2 id="guppy-title">JEPA<i>guppy</i></h2>
           <p>At 9,253 parameters, Guppy ties Minnow for the smallest engine in the family. It trained on the fewest games, just 10,000. Its evaluation layer is fully interpretable by design. All 12 neurons per side track named chess concepts.</p>
           <p>Guppy reached 1,987 Arena Elo and averaged 3.54 centipawns less evaluation error than its labeled NNUE benchmark.</p>
+          <div className="home-cta">
+            <a href="./?play=1&opponent=guppy"><Swords size={18}/>Challenge JEPAguppy</a>
+          </div>
           <div className="home-download">
             <a href="./guppy/JEPAguppy-Linux.zip" download><Download size={16}/>Download JEPAguppy</a>
             <span>Linux x86-64 · 179 kB executable</span>
           </div>
         </div>
-        <a className="home-text-link" href="./?play=1&opponent=guppy">Challenge JEPAguppy <ArrowRight size={16}/></a>
       </section>
       <MinnowDetails Tactic={Tactic}/>
       <EngineDiagram/>
